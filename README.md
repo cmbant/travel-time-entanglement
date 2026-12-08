@@ -1,14 +1,14 @@
 # Travel-time entanglement Hamiltonian and entanglement spectrum of one-dimensional inhomogeneous Fermi gases: companion material
 
-**Repository:** <https://github.com/cmbant/travel-time-entanglement> · **Compiled PDF:** [Companion document](companion/free_fermion_companion.pdf) · **Paper:** arXiv {{ARXIV}}
+**Repository:** <https://github.com/cmbant/travel-time-entanglement> · **Compiled PDF:** [Companion document](companion/free_fermion_companion.pdf) · **Paper:** Hexagon preprint [hexagon:2612.00804v1](https://hexagonmath.org/2612.00804v1)
 
 This repository accompanies the paper *Travel-time entanglement Hamiltonian and entanglement spectrum of one-dimensional inhomogeneous Fermi gases* by Antony
-Lewis (arXiv: {{ARXIV}}). The paper proves that, for one-dimensional free fermions in a smooth inhomogeneous potential,
+Lewis (Hexagon preprint hexagon:2612.00804v1, https://hexagonmath.org/2612.00804v1). The paper proves that, for one-dimensional free fermions in a smooth inhomogeneous potential,
 the entanglement Hamiltonian of a cut on a classical Fermi orbit is the anticommutator of the single-particle Hamiltonian
 with the cosine of the classical Fermi travel time, and derives the entropy, counting statistics and spectral consequences.
 The companion document collects the longer proofs, sharper rates and extensions (several intervals, rings, turning points,
-continuum traps) that the paper cites. The paper itself is on arXiv and is not part of this repository; the companion's
-references to its numbering (theorem, equation and page numbers) are those of the arXiv version.
+continuum traps) that the paper cites. The paper itself is on Hexagon and is not part of this repository; the companion's
+references to its numbering (theorem, equation and page numbers) are those of the Hexagon version.
 
 ## Contents
 
@@ -19,7 +19,7 @@ references to its numbering (theorem, equation and page numbers) are those of th
 | `verifiers/` | the finite computations cited in the paper and in the companion document: Python scripts, their captured output in `logs/`, `MAP.md` (script, log, and the paper and companion labels that name it) and `requirements.txt` |
 
 The PDF is built from exactly the sources in this tree. References from the companion to the paper are fixed to the
-numbers of the arXiv version, so the companion compiles on its own.
+numbers of the Hexagon version, so the companion compiles on its own.
 
 ## Claim classes
 
@@ -63,7 +63,7 @@ If you use this work, please cite the paper and this repository:
 @article{Lewis_travel_time_entanglement,
   author  = {Lewis, Antony},
   title   = {Travel-time entanglement Hamiltonian and entanglement spectrum of one-dimensional inhomogeneous Fermi gases},
-  eprint  = "{{ARXIV}}",
+  url     = "https://hexagonmath.org/2612.00804v1",
   year    = {2026}
 }
 
