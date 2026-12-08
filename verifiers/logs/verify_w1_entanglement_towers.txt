@@ -1,0 +1,5 @@
+PASS: exact charge-sector partition multiplicities, including edge of tested window
+PASS: charge/oscillator product, Bernoulli cancellation and half-integer offsets
+PASS: central phase inversion, cubic splitting and large-index log partition error at four scales
+PASS: simultaneous rectangular spectral frames with repeated exterior eigenvalues
+All four tower/crossover/frame regressions passed.

@@ -1,0 +1,67 @@
+== sweep over L: commutator norms
+  S: ||[T,P]|| L^2 = 0.313, 0.181, 0.160, 0.142, 0.133
+  G: ||[T,P]|| L^2 = 0.301, 0.287, 0.285, 0.284, 0.285
+  K: ||[T,P]|| L^2 = 0.399, 0.323, 0.359, 0.391, 0.381
+  N2: ||[T,P]|| L^2 = 0.301, 0.197, 0.172, 0.135, 0.144
+  N15: ||[T,P]|| L^2 = 1.079, 1.030, 0.877, 1.140, 1.455
+  linear ramp, chain G: commutator / level spacing = 0.126, 0.164, 0.202, 0.242, 0.283
+  linear ramp, chain H: commutator / level spacing = 0.157, 0.201, 0.248, 0.295, 0.344
+  travel-time profile, chain S: commutator / level spacing = 1.94e-04, 6.55e-05, 3.15e-05, 1.59e-05, 8.45e-06 ; times L/log L: 4.21e-03, 2.47e-03, 2.10e-03, 1.90e-03, 1.83e-03
+  travel-time profile, chain G: commutator / level spacing = 2.48e-04, 1.33e-04, 7.45e-05, 4.13e-05, 2.28e-05 ; times L/log L: 5.39e-03, 5.04e-03, 4.97e-03, 4.94e-03, 4.94e-03
+  travel-time profile, chain K: commutator / level spacing = 4.04e-04, 1.99e-04, 1.26e-04, 7.55e-05, 4.13e-05 ; times L/log L: 8.76e-03, 7.51e-03, 8.41e-03, 9.04e-03, 8.95e-03
+  travel-time profile, chain N2: commutator / level spacing = 2.17e-04, 5.99e-05, 3.19e-05, 1.54e-05, 9.10e-06 ; times L/log L: 4.71e-03, 2.26e-03, 2.13e-03, 1.85e-03, 1.97e-03
+PASS chain S: ||[T,P]|| L^2 <= 0.5 for all L and fitted exponent in [-2.3, -1.8] (prop:ttcomm, (S_2) case) : exponent -2.15; max ||[T,P]|| L^2 = 0.313
+PASS chain G: ||[T,P]|| L^2 <= 0.5 for all L and fitted exponent in [-2.3, -1.8] (prop:ttcomm, (S_2) case) : exponent -2.00; max ||[T,P]|| L^2 = 0.301
+PASS chain K: ||[T,P]|| L^2 <= 0.5 for all L and fitted exponent in [-2.3, -1.8] (prop:ttcomm, (S_2) case) : exponent -1.92; max ||[T,P]|| L^2 = 0.399
+PASS chain N2: ||[T,P]|| L^2 <= 0.5 for all L and fitted exponent in [-2.3, -1.8] (prop:ttcomm, (S_2) case) : exponent -2.17; max ||[T,P]|| L^2 = 0.301
+PASS chain N15 (noise L^-3/2, violates (S_2) everywhere): ||[T,P]|| L^2 <= 2, i.e. O(L^-2) numerically (prop:ttcomm guarantees only C(L^-2 + L^-1 V) with V ~ L^-1/2) : ||[T,P]|| L^2 = 1.08, 1.03, 0.88, 1.14, 1.45
+PASS travel-time commutant: commutator/level spacing <= 1e-3 at L = 1600 and falls by a factor >= 5 from L = 100 to 1600 (chains S, G, K, N2) : S: 1.9e-04 -> 8.5e-06, G: 2.5e-04 -> 2.3e-05, K: 4.0e-04 -> 4.1e-05, N2: 2.2e-04 -> 9.1e-06
+PASS linear ramp (rem:centrallaw): commutator/level spacing >= 0.2 at L = 1600 and does not decrease with L, chains G and H : G: 0.13 0.16 0.20 0.24 0.28, H: 0.16 0.20 0.25 0.30 0.34
+PASS the ramp is worse by a factor >= 1e3 than the travel-time profile at L = 1600 (chain G) : 1.2e+04
+  G: |g_hat - ramp| within 20 sites of the cut: 3.0e-05; far end g_hat(x=1) = -0.305, ramp -0.500
+PASS profile G: unit slope at the cut, g_hat = (x_c - x)(1 + O(distance)) to 5e-4 within 20 sites
+PASS profile G: g is not the ramp at distance O(1): |g_hat - ramp| >= 0.01 somewhere on the chain : 0.195
+  K: |g_hat - ramp| within 20 sites of the cut: 3.6e-05; far end g_hat(x=1) = -0.291, ramp -0.500
+PASS profile K: unit slope at the cut, g_hat = (x_c - x)(1 + O(distance)) to 5e-4 within 20 sites
+PASS profile K: g is not the ramp at distance O(1): |g_hat - ramp| >= 0.01 somewhere on the chain : 0.209
+  N15: |g_hat - ramp| within 20 sites of the cut: 1.1e-05; far end g_hat(x=1) = -0.279, ramp -0.500
+PASS profile N15: unit slope at the cut, g_hat = (x_c - x)(1 + O(distance)) to 5e-4 within 20 sites
+PASS profile N15: g is not the ramp at distance O(1): |g_hat - ramp| >= 0.01 somewhere on the chain : 0.220
+== logits against 2 pi x_r and calibration, chain S, |e| <= 20
+  L=400: 13 logits and 13 values 2 pi x_r in |.| <= 20; max|e_j - 2 pi x_j| = 4.52e-03; max|<u,Cu> - nu(2 pi x)| = 1.32e-05 (|2 pi x| <= 6: 1.32e-05)
+  L=800: 14 logits and 14 values 2 pi x_r in |.| <= 20; max|e_j - 2 pi x_j| = 1.74e-03; max|<u,Cu> - nu(2 pi x)| = 6.60e-06 (|2 pi x| <= 6: 6.60e-06)
+  L=1600: 14 logits and 14 values 2 pi x_r in |.| <= 20; max|e_j - 2 pi x_j| = 6.30e-04; max|<u,Cu> - nu(2 pi x)| = 3.44e-06 (|2 pi x| <= 6: 3.44e-06)
+PASS equal numbers of logits and of 2 pi x_r in |.| <= 20 (L = 400, 800, 1600)
+PASS caption: sorted-energy residuals < 4.6e-3, 1.8e-3, 6.4e-4 at L = 400, 800, 1600
+PASS caption: calibration residual < 3.5e-6 at L = 1600 throughout |2 pi x| <= 20
+PASS thm:cbglobal: max |e_j - 2 pi x_j| over |e| <= 20 is <= 3e-2 at L = 400 and <= 1e-2 at L = 1600, decreasing : L=400: 4.5e-03, L=800: 1.7e-03, L=1600: 6.3e-04
+PASS thm:ttcal: |<u,Cu> - nu(2 pi x)| <= 1e-2 for |2 pi x| <= 6 at L = 1600, decreasing from L = 400 : L=400: 1.3e-05, L=800: 6.6e-06, L=1600: 3.4e-06
+PASS negative control: the calibration without the logistic law (nu(2 pi x) replaced by nu(pi x)) is off by >= 0.05
+PASS energy matching travel time, L=400: distinct nearest-energy matches for |e| <= 12
+PASS mode matching travel time, L=400: distinct best-overlap matches
+  max central mode mismatch, travel time, L=400: 6.52e-09
+PASS energy matching linear ramp, L=400: distinct nearest-energy matches for |e| <= 12
+PASS mode matching linear ramp, L=400: distinct best-overlap matches
+  max central mode mismatch, linear ramp, L=400: 3.28e-02
+PASS energy matching travel time, L=800: distinct nearest-energy matches for |e| <= 12
+PASS mode matching travel time, L=800: distinct best-overlap matches
+  max central mode mismatch, travel time, L=800: 2.13e-09
+PASS energy matching linear ramp, L=800: distinct nearest-energy matches for |e| <= 12
+PASS mode matching linear ramp, L=800: distinct best-overlap matches
+  max central mode mismatch, linear ramp, L=800: 4.43e-02
+PASS energy matching travel time, L=1600: distinct nearest-energy matches for |e| <= 12
+PASS mode matching travel time, L=1600: distinct best-overlap matches
+  max central mode mismatch, travel time, L=1600: 3.33e-10
+PASS energy matching linear ramp, L=1600: distinct nearest-energy matches for |e| <= 12
+PASS mode matching linear ramp, L=1600: distinct best-overlap matches
+  max central mode mismatch, linear ramp, L=1600: 3.96e-02
+PASS travel-time modes: mismatch below 1e-7 for |e| <= 8 and decreases with size
+PASS linear-ramp modes: mismatch above 1e-2 at all three sizes
+  max |2 pi x - e| over |e| <= 12, travel time: L=400: 5.7e-04, L=800: 3.4e-04, L=1600: 2.5e-04
+  max |2 pi x - e| over |e| <= 12, linear ramp: L=400: 0.69, L=800: 0.66, L=1600: 0.74
+PASS travel-time energies: max error over |e| <= 12 below 1e-3 at every size and decreasing (thm:cbglobal)
+PASS linear ramp with the slope matched at the cut (no fit): max energy error over |e| <= 12 above 0.3 at every size, not decreasing (wrong spacing)
+PASS ramp energy errors grow with |e| (a wrong scale, rem:centrallaw): error at the outermost level exceeds 5 times that at the innermost (L=1600)
+figure=paper/figures/w1_traveltime_hamiltonian.pdf
+runtime 17.4 s
+RESULT=PASS (one smooth-chain illustration; mode-overlap comparison numerical; stress tests retained in log only)

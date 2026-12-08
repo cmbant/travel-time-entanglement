@@ -1,0 +1,6 @@
+EXACT VI: residual integrand is d[t/(exp(t)-1)]/dt, endpoints 1 and 0
+NUMERICAL VI: Fourier and digamma integrals agree to 28 digits
+NUMERICAL ES: log(LF)=8, max offset error=0.0005819138
+NUMERICAL ES: log(LF)=16, max offset error=3.772874e-7
+NUMERICAL ES: log(LF)=32, max offset error=8.343782e-14
+RESULT=PASS (VI derivative exact; integrals and ES sampled)

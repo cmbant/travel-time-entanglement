@@ -1,0 +1,40 @@
+[A] lem:tbe-llt on exact Bernoulli sums
+   sigma^2 =   25.4: sigma^2 sup|P - G| = 0.001; window |q - mu| <= sigma^2/4 has 12 points, max |r| = 0.000
+   sigma^2 =   98.6: sigma^2 sup|P - G| = 0.002; window |q - mu| <= sigma^2/4 has 49 points, max |r| = 0.003
+   sigma^2 =  377.4: sigma^2 sup|P - G| = 0.001; window |q - mu| <= sigma^2/4 has 189 points, max |r| = 0.007
+PASS lem:tbe-llt(a): sigma^2 sup_q |P(N=q) - (2 pi sigma^2)^(-1/2) e^(-(q-mu)^2/2sigma^2)| <= 0.002 for sigma^2 = 25..400 (bounded)
+PASS lem:tbe-llt(b): |r| / (|q-mu|^3/sigma^4 + |q-mu|/sigma^2 + 1/sigma) <= 0.003 on the whole window |q - mu| <= sigma^2/4
+PASS negative control: the Gaussian with variance 1.1 sigma^2 misses by sigma^2 sup|P - G| >= 0.09
+[B] the constants of u_n = p_n(1 - p_n), p_n = t^n/(t^n + (1-t)^n)
+   n = 0.5: E_{u_n} = 0.114652907217, c_n/(2 pi^2 n) = 0.114652907217, c_n = 1.1315788377
+   n = 1.0: E_{u_n} = 0.079902679014, c_n/(2 pi^2 n) = 0.079902679014, c_n = 1.5772156649
+   n = 2.0: E_{u_n} = 0.046220849997, c_n/(2 pi^2 n) = 0.046220849997, c_n = 1.8247260182
+   n = 3.0: E_{u_n} = 0.031992595037, c_n/(2 pi^2 n) = 0.031992595037, c_n = 1.8945255407
+PASS A_{u_n} = 1/(2 pi^2 n), E_{u_n} = c_n/(2 pi^2 n) with c_n of eq:cn (1e-12), c_1 = 1 + gamma_E
+PASS p_n(nu(x)) = nu(n x), so (p_n - t)(nu(2 pi s)) = nu(2 pi n s) - nu(2 pi s) is odd in s: A = E = 0 for the centre shift
+[C] whole balls: sigma_n^2 against cor:tbe-symres(ii); the centre shift Delta_n = q_n - <N_A>
+   d=2 xi^2=0.3 nmax=100 R=93: n=0.5: (sigma_n^2 - (ii))/R^(d-1) = +0.0004, Delta_n =     +2.55, Delta_n/R^(d-5/3) = +0.563, Delta_n/sigma_1 = +0.328;  n=2.0: (sigma_n^2 - (ii))/R^(d-1) = -0.0065, Delta_n =     -0.54, Delta_n/R^(d-5/3) = -0.119, Delta_n/sigma_1 = -0.069
+   d=2 xi^2=0.3 nmax=200 R=185: n=0.5: (sigma_n^2 - (ii))/R^(d-1) = +0.0004, Delta_n =     +3.43, Delta_n/R^(d-5/3) = +0.602, Delta_n/sigma_1 = +0.297;  n=2.0: (sigma_n^2 - (ii))/R^(d-1) = -0.0051, Delta_n =     -0.89, Delta_n/R^(d-5/3) = -0.156, Delta_n/sigma_1 = -0.077
+   d=2 xi^2=0.3 nmax=400 R=368: n=0.5: (sigma_n^2 - (ii))/R^(d-1) = +0.0004, Delta_n =     +4.53, Delta_n/R^(d-5/3) = +0.632, Delta_n/sigma_1 = +0.265;  n=2.0: (sigma_n^2 - (ii))/R^(d-1) = -0.0029, Delta_n =     -1.47, Delta_n/R^(d-5/3) = -0.205, Delta_n/sigma_1 = -0.086
+   d=2 xi^2=0.7 nmax=100 R=93: n=0.5: (sigma_n^2 - (ii))/R^(d-1) = -0.0064, Delta_n =     -6.16, Delta_n/R^(d-5/3) = -1.359, Delta_n/sigma_1 = -0.850;  n=2.0: (sigma_n^2 - (ii))/R^(d-1) = -0.0057, Delta_n =     +0.09, Delta_n/R^(d-5/3) = +0.020, Delta_n/sigma_1 = +0.012
+   d=2 xi^2=0.7 nmax=200 R=185: n=0.5: (sigma_n^2 - (ii))/R^(d-1) = -0.0019, Delta_n =     -7.73, Delta_n/R^(d-5/3) = -1.358, Delta_n/sigma_1 = -0.714;  n=2.0: (sigma_n^2 - (ii))/R^(d-1) = +0.0076, Delta_n =     +0.60, Delta_n/R^(d-5/3) = +0.105, Delta_n/sigma_1 = +0.055
+   d=2 xi^2=0.7 nmax=400 R=368: n=0.5: (sigma_n^2 - (ii))/R^(d-1) = -0.0004, Delta_n =     -9.77, Delta_n/R^(d-5/3) = -1.364, Delta_n/sigma_1 = -0.607;  n=2.0: (sigma_n^2 - (ii))/R^(d-1) = +0.0064, Delta_n =     +4.45, Delta_n/R^(d-5/3) = +0.621, Delta_n/sigma_1 = +0.276
+   d=3 xi^2=0.3 nmax=100 R=93: n=0.5: (sigma_n^2 - (ii))/R^(d-1) = +0.0009, Delta_n =   +231.38, Delta_n/R^(d-5/3) = +0.545, Delta_n/sigma_1 = +4.501;  n=2.0: (sigma_n^2 - (ii))/R^(d-1) = -0.0006, Delta_n =    -77.40, Delta_n/R^(d-5/3) = -0.182, Delta_n/sigma_1 = -1.506
+   d=3 xi^2=0.3 nmax=200 R=185: n=0.5: (sigma_n^2 - (ii))/R^(d-1) = +0.0007, Delta_n =   +618.48, Delta_n/R^(d-5/3) = +0.586, Delta_n/sigma_1 = +5.754;  n=2.0: (sigma_n^2 - (ii))/R^(d-1) = -0.0008, Delta_n =   -199.59, Delta_n/R^(d-5/3) = -0.189, Delta_n/sigma_1 = -1.857
+   d=3 xi^2=0.3 nmax=400 R=368: n=0.5: (sigma_n^2 - (ii))/R^(d-1) = +0.0004, Delta_n =  +1633.90, Delta_n/R^(d-5/3) = +0.619, Delta_n/sigma_1 = +7.272;  n=2.0: (sigma_n^2 - (ii))/R^(d-1) = -0.0001, Delta_n =   -506.38, Delta_n/R^(d-5/3) = -0.192, Delta_n/sigma_1 = -2.254
+   d=3 xi^2=0.7 nmax=100 R=93: n=0.5: (sigma_n^2 - (ii))/R^(d-1) = -0.0032, Delta_n =   -480.43, Delta_n/R^(d-5/3) = -1.132, Delta_n/sigma_1 = -10.086;  n=2.0: (sigma_n^2 - (ii))/R^(d-1) = +0.0011, Delta_n =   +135.23, Delta_n/R^(d-5/3) = +0.319, Delta_n/sigma_1 = +2.839
+   d=3 xi^2=0.7 nmax=200 R=185: n=0.5: (sigma_n^2 - (ii))/R^(d-1) = -0.0008, Delta_n =  -1244.51, Delta_n/R^(d-5/3) = -1.179, Delta_n/sigma_1 = -12.393;  n=2.0: (sigma_n^2 - (ii))/R^(d-1) = +0.0010, Delta_n =   +378.08, Delta_n/R^(d-5/3) = +0.358, Delta_n/sigma_1 = +3.765
+   d=3 xi^2=0.7 nmax=400 R=368: n=0.5: (sigma_n^2 - (ii))/R^(d-1) = -0.0000, Delta_n =  -3203.89, Delta_n/R^(d-5/3) = -1.213, Delta_n/sigma_1 = -15.160;  n=2.0: (sigma_n^2 - (ii))/R^(d-1) = +0.0000, Delta_n =  +1032.05, Delta_n/R^(d-5/3) = +0.391, Delta_n/sigma_1 = +4.884
+PASS cor:tbe-symres(ii): |sigma_n^2 - [c_d R^(d-1)(log 4R(1-xi^2) + c_n) + Q_d R^(d-1)]/(2 pi^2 n)| <= 0.0064 R^(d-1) at nmax = 400 (n = 1/2, 2; d = 2, 3; the d = 2 error, about 0.006, comes from the edge strip and decreases slowly)
+PASS negative control (d = 3, error 0.0004 R^(d-1)): c_1 in place of c_n misses sigma_n^2 by >= 0.0062 R^(d-1)
+   (numerical evidence for conj:tbe-symres; n = 2 only: for n < 1 the shift is sensitive to rounding in the tiny eigenvalues, p_n(t) ~ t^n) d = 3: Delta_2/R^(4/3) changes by at most 8% from nmax = 200 to 400, and |Delta_2|/sigma_1 grows by a factor >= 1.50 from nmax = 100 to 400
+   d = 3, n = 2: fraction of Delta_2 from the layer |alpha_l/R - 1| < 4R^(-2/3): xi^2=0.3 nmax=100: 1.09, xi^2=0.3 nmax=200: 0.95, xi^2=0.3 nmax=400: 0.94, xi^2=0.7 nmax=100: 0.82, xi^2=0.7 nmax=200: 0.93, xi^2=0.7 nmax=400: 0.92
+PASS d = 3, n = 2: Delta_n = q_n - <N_A> scales like R^(d-5/3) (relative change <= 15%%) and |Delta_n|/sigma_1 grows: the n-sector centre leaves the window |q - <N_A>| <= M sigma_1 (numerical evidence)
+[D] exact S_n(q) - S_n^A against cor:tbe-symres(iii)
+   d=2 n=0.5: Delta_n/sigma_1 = +0.30; max |S_n(q) - S_n^A - (iii)| = 0.000 (ratio to the error bound <= 0.001); equipartition form with q_n -> <N_A> misses by up to 0.49
+   d=2 n=2.0: Delta_n/sigma_1 = -0.08; max |S_n(q) - S_n^A - (iii)| = 0.000 (ratio to the error bound <= 0.001); equipartition form with q_n -> <N_A> misses by up to 0.16
+   d=3 n=0.5: Delta_n/sigma_1 = +4.50; max |S_n(q) - S_n^A - (iii)| = 0.013 (ratio to the error bound <= 0.003); equipartition form with q_n -> <N_A> misses by up to 17.53
+   d=3 n=2.0: Delta_n/sigma_1 = -1.51; max |S_n(q) - S_n^A - (iii)| = 0.004 (ratio to the error bound <= 0.009); equipartition form with q_n -> <N_A> misses by up to 5.09
+PASS cor:tbe-symres(iii): exact S_n(q) - S_n^A within the stated remainder (constant <= 0.009) on both windows, d = 2, 3, n = 1/2, 2
+PASS negative control (d = 3): centring the n-sector at <N_A> instead of q_n misses S_n(q) by >= 5.09
+RESULT=PASS

@@ -1,0 +1,539 @@
+
+\subsection{Calibration of the travel-time block at the rate $L^{-1}$ on chains with two Dirichlet ends}\label{sec:calibration}
+
+\paragraph{Claim classes.}
+\emph{Proved} (Theorem~\ref{thm:calone}, Corollary~\ref{cor:c1window} and the lemmas below): global class, \emph{two Dirichlet ends}, no layers, (S$_2$), $\mu_F$ mid-gap, $|x|\le X_L=L^{c_*}$ with $c_*<\frac12$.
+\emph{Numerical evidence} (floating point, $L\le1600$): the size of the true error (Remark~\ref{rem:calnum}).
+Nothing is conjectural.
+
+\paragraph{Setting and recalled results.}
+Global class of Definition~C.1 with two Dirichlet ends ($n_-=0$, $n_+=N+1$, no layers) and (S$_2$): $|\Delta^2a_n|+|\Delta^2b_n|\le C_0L^{-2}$ for $1\le n\le N-2$ (so (V) holds with $\kappa_V=1$), $\mu_F$ the mid-gap Fermi level of Definition~C.2.
+Notation of Definition~C.2: $H=Y-\mu_F$, $P$, $W$, $C=WPW|_{\operatorname{Ran}W}$, $g_n$, $T=gH+Hg$, $\varphi=\theta_{n_0}(\mu_F)\in[\eta_0,\pi-\eta_0]$, $\Omega_T$, $\hat A$, $\tau_c$, $\delta_c$, $\mathcal T$, $\nu(e)=(1+\e^e)^{-1}$.
+Corner coordinate $j=n_0-n\in\{0,\dots,J\}$, $J=n_0-1$; $m_j=j+\frac12$; $\Delta f_i=f_i-f_{i-1}$, $\Delta^2f_i=f_{i+1}-2f_i+f_{i-1}$; $\omega_i:=L^{-2}+(i+1)^{-3}L^{-1}$; $C(j,k)=P(n_0-j,n_0-k)$.
+The fictitious link of $\hat A$ at the Dirichlet end is $a^{\hat A}_J:=(g_0+g_1)a_0/\Omega_T$ ($a_0:=a_1$), as in the proof of Theorem~C.4; the eigenvalue condition $u_{J+1}=0$ does not depend on it.
+$C,c$ denote constants depending only on the class constants. $X_L=L^{c_*}$ with $c_*\in(0,\frac12)$, $L\ge L_0$, $|x|\le X_L$, so that $(1+|x|)^2\log(2+|x|)\le CL^{2c_*}\log L\le\delta L$.
+Put
+\begin{equation}\label{eq:calparams}
+ n_1=\lceil C_1(1+|x|)\rceil,\qquad N_0=2n_1,\qquad K:=2N_0,\qquad k_*:=\lfloor\delta L\rfloor,
+\end{equation}
+$C_1\ge2$ large (the ellipticity threshold of Lemma~B.1, of Lemma~\ref{lem:onestep}, of Lemma~\ref{lem:calphase} and of the frequencies in Lemma~\ref{lem:c1osc}, and $n_1\ge r_0$ of Lemma~\ref{lem:calphase}), $\delta\in(0,\kappa/4]$ small, so that every site $n_0-k$, $k\le k_*+2$, is in the orbit bulk at distance $\ge\kappa L/2$ from the ends; for $|x|\le X_L$ and $L\ge L_0$, $n_1<N_0<K<k_*<J$.
+($K=2N_0$ is always the cut index; the chord kernel is always written $K_{\rm chord}$.)
+For $\hat A$ at the spectral parameter $x$ write $a_i=a^{\hat A}_i$, $b_i=b^{\hat A}_i$, $\theta_i(x)=\arccos\frac{x-b_i}{2\sqrt{a_ia_{i-1}}}$, $r_i=\sqrt{a_i/a_{i-1}}$, $\eta_i=1-r_{i-1}/r_i$, $S_i$, $Z_i=S_i^{-1}\Psi_i=R_i\e^{\mathrm i\alpha_i}$, $\tilde R_i=R_i\sqrt{r_i\sin\theta_i}$ as in \eqref{eq:phaseB} and Lemma~\ref{lem:onestep}, $e_i=|\Delta\theta_i|+|\eta_i|$; the Meixner--Pollaczek block \eqref{eq:MP} of angle $\varphi$ carries the superscript MP ($a^{\rm MP}_i=\frac{i+1}{2\sin\varphi}$, $b^{\rm MP}_i=-m_i\cot\varphi$), $\delta\theta_i=\theta^{\hat A}_i(x)-\theta^{\rm MP}_i(x)$, $\delta\eta_i=\eta^{\hat A}_i-\eta^{\rm MP}_i$.
+Recalled, with the paper's labels:
+\begin{itemize}
+\item[(R1)] (Lemma~C.3) $a^{\hat A}_j=(g_{n-1}+g_n)a_{n-1}/\Omega_T$, $b^{\hat A}_j=2g_n(b_n-\mu_F)/\Omega_T$, $c\le L\Omega_T\le C$, the corner form \eqref{eq:ttcorner} for $j\le\kappa L/2$, and ellipticity $|\cos\theta^{\hat A}_j(x)|\le1-\eta_0/2$ for $C(1+|x|)\le j\le J$.
+\item[(R2)] (Corollary~\ref{cor:spacing2} of \NF{sharp_phase}; Theorem~C.4 for $c_*<\frac16$) eigenvalues of $\hat A$ in $[-2X_L,2X_L]$ are $\ge c/\log L$ apart, and $[-X,X]$ contains at most $CX\log L$ of them. (Proposition~C.8) $\|[\hat A,C]\|\le C(L^{-1}+\mathcal V)\le C/L$ under (S$_2$).
+\item[(R3)] (Theorem~\ref{thm:sharpcorner}) \eqref{eq:scmass}, \eqref{eq:sccompare} for $N\le2N_0$ (there $\varepsilon_N\le C(1+|x|)^2\log(2+|x|)/L\le\delta$); the elliptic envelope (E) $|\Psi^u_k|\asymp\mathfrak a:=|\Psi^u_{n_1}|$, $n_1\le k\le J$ (proof of Theorem~C.11; it holds up to $J$ at a Dirichlet end); uniform transfer of the MP chain beyond $n_1$ (Lemma~B.1).
+\item[(R4)] (Lemma~C.9, $i=0$) $|C(n,m)|\le C/(1+|n-m|)$; (Lemma~C.10) $\|\chi_M(C-P_{\rm arc})\chi_M\|\le CM(M+\log L)/L$, $\chi_M$ the projection on $j\le M$.
+\item[(R5)] (Lemma~\ref{lem:onestep}) the exact one-step Pr\"ufer identity: $\arg$ and modulus recursions, with smooth $\kappa(\theta,\Delta\theta,\eta)$, $\varrho(\theta,\Delta\theta,\eta)$, $|\kappa|\le Ce$, $|\varrho|\le C|\eta|e$, $e_i=|\Delta\theta_i|+|\eta_i|$. (Lemma~G.5(b)) $\sum_{m\ge0}P_{\rm arc}(n,m)v_m=\nu(2\pi x)v_n$ for the MP solution $v$ at $x$.
+\item[(R6)] (Theorem~\ref{thm:chordK}) For $1\le n<m\le N$, $|P(m,n)-K_{\rm chord}(m,n)|\le C/(L(m-n))$, where, with the trapezoid phase $\alpha_r=\frac\pi2-\sum_{i\le r}\theta_i+\frac12(\theta_r-\theta_1)$ ($\theta_i=\theta_i(\mu_F)$) and $c_r=w_r/\mathcal T$,
+\[
+ K_{\rm chord}(m,n)=\tfrac12\sqrt{c_mc_n}\Bigl[-\frac{\sin(\alpha_n-\alpha_m)}{\sin\frac{\pi(\tau_m-\tau_n)}2}+\frac{\sin(\alpha_n+\alpha_m)}{\sin\frac{\pi(\tau_m+\tau_n)}2}\Bigr].
+\]
+Its hypotheses (H1)--(H4) hold here ((H3) is (F$_g$) at $\mu_F$ with $\eta_0/2$). Note $\alpha_r-\alpha_{r+1}=\frac12(\theta_r+\theta_{r+1})$.
+\item[(R7)] (Lemma~\ref{lem:darboux2}) For $k\ge C_1(1+|x|)$ the continuous lift $\alpha^v_k$ of the Meixner--Pollaczek solution satisfies $\alpha^v_k=-m_k\varphi+x\log m_k+c_\infty(x)+\varepsilon_k$, with a constant $c_\infty(x)$ and $|\varepsilon_k|\le C(1+|x|)^2/k$.
+(The lemma gives $\varepsilon_k=-\frac{(4x^2-1)\cot\varphi}{8m_k}+O(\frac{1+|x|^3}{k^2})$; we define $\varepsilon_k$ by the displayed identity and use only the bound.)
+\item[(R8)] (Sharp-phase section, Section~\ref{sec:sharpTT}) $\Gamma(s)=\cos\pi(\tau_c-s)-\cos\pi\tau_c$, $s_j=\tau_c-\tau_{n_0-j}$, $g_{n_0-j}=\Gamma(s_j)+\kappa_0$ with $\kappa_0=\cos\pi\tau_c\,(1-\cos\frac{\pi\delta_c}2)=O(\delta_c^2)$ exactly (paragraph ``Hypotheses''); and, in the paragraph ``The slope'', $\gamma_{\rm cut}:=\Omega_T\mathcal T/(2\pi\sin\pi\tau_c)=\sin\varphi\,a_{n_0-1}\,\mathcal T\,(\cos\pi\tau_{n_0-1}-\cos\pi\tau_{n_0+1})/(\pi\sin\pi\tau_c)=1+O(L^{-1})$ under (S$_1$).
+\end{itemize}
+
+\begin{theorem}[Calibration at the rate $L^{-1}$]\label{thm:calone}\classP
+In the setting above, for $L\ge L_0$ and every normalised eigenvector $u$ of $\hat A$, $\hat Au=xu$, with $|x|\le X_L=L^{c_*}$, $0<c_*<\frac12$,
+\begin{equation}\label{eq:calone}
+ \bigl|\langle u,Cu\rangle-\nu(2\pi x)\bigr|\le\frac CL\Bigl[(1+|x|)^{5/2}+(1+|x|)^2\log L+(\log L)^{3/2}\Bigr].
+\end{equation}
+In particular the left side is $\le C(\log L)^3/L$ for $|x|\le c\log L$, and $\le CL^{-1}\bigl[L^{\frac52c_*}+L^{2c_*}\log L\bigr]$ on the whole window.
+\end{theorem}
+
+\begin{corollary}[Sum over the window]\label{cor:c1window}\classP
+For $1\le X\le X_L$, $\sum_{|x_r|\le X}|\langle u_r,Cu_r\rangle-\nu(2\pi x_r)|\le CL^{-1}\bigl[X^{7/2}\log L+X^3(\log L)^2+X(\log L)^{5/2}\bigr]$.
+\end{corollary}
+\begin{proof}
+There are $\le CX\log L$ eigenvalues in $[-X,X]$ (Corollary~\ref{cor:spacing2}; Lemma~B.6(o)), and the right side of \eqref{eq:calone} is increasing in $|x|$.
+\end{proof}
+
+\paragraph{Where the hypotheses enter.}
+(S$_2$) enters through second differences of the coefficients of $\hat A$ and of the weights $p_k$ below: quantitatively near the cut (the regular sequences of Lemma~\ref{lem:calinputs}, where the weights $\omega_i$ matter), along the rest of the orbit only through the summed bounds $\sum_i(|\Delta^2\delta\theta_i|+|\Delta\delta\eta_i|)\le C/L$ and the trapezoid weights of Lemma~\ref{lem:c1glue}, and at the $O(1)$ indices $E_J$ next to the Dirichlet end, where the conventions $a_0=a_1$, $w_0=w_1$ give only $O(L^{-1})$ second differences and each such index costs $O(1/L)$.
+No step uses a window beyond $n_1<N_0<K<k_*<J$, that is $c_*<1$, except the corner comparison, whose hypothesis is $(1+|x|)^2\log(2+|x|)\le\delta L$ (Theorem~\ref{thm:sharpcorner}), and the spacing (R2) (Corollary~\ref{cor:spacing2}): both hold on the window $c_*<\frac12$.
+
+\emph{Structure of the proof.} The identity \eqref{eq:calassy} is cut only at $K=2N_0$: the near corner $k\le K$ is Lemma~C.10 with the mass bounds of Theorem~\ref{thm:sharpcorner}; on $K<k\le J$ the kernel is replaced by $K_{\rm chord}(m,n)$ (R6) and $u$ by a WKB form
+$u^{\rm W}_k=\mathcal U_k\cos\beta_k$ built on the Meixner--Pollaczek solution and co-rotated with $\hat A$ (Lemma~\ref{lem:calprufer}, which needs the inputs of Lemma~\ref{lem:calinputs} up to the Dirichlet end).
+The product $K_{\rm chord}(m,n)u^{\rm W}_k$ splits into a \emph{stationary channel} (phases $\Xi_k$, $\alpha_m+\Psi_k$, slowly varying) and two \emph{oscillatory channels} (phases advancing by $\approx2\theta_n$ per site), and $P_{\rm arc}v$ likewise.
+In the stationary channel the direct and the image terms are one Riemann sum, in the conformal variable $t$ of Lemma~\ref{lem:c1map}, of the function whose integer-lattice sum is the Meixner--Pollaczek stationary sum:
+this uses the exact Cauchy--chord identity, the slope matching of Lemma~\ref{lem:c1angles}, the conformal phase law and the Sturm locking at the Dirichlet end (Lemma~\ref{lem:c1phase}) (Lemmas~\ref{lem:c1stat}, \ref{lem:c1glue}).
+The oscillatory channels are summed by parts twice (Lemma~\ref{lem:c1osc}).
+
+\subsubsection*{Notation}
+\emph{Chain side.} $\theta_r=\theta_r(\mu_F)$, $\alpha_r$ the trapezoid phase of (R6), $c_r=w_r/\mathcal T$ ($0\le r\le N+1$, $c_0=c_1$). For $0\le k\le J$ put $n=n_0-k$ (the site of the corner index $k$; the letter $n$ always has this meaning) and
+\[
+ p_k:=\tau_{n_0-k+1}-\tau_{n_0-k}=\frac{\varpi_{n_0-k+1}}{\mathcal T}\ (p_0=\delta_c),\qquad s_k:=\tau_c-\tau_{n_0-k}=\tfrac12\delta_c+\sum_{i=1}^kp_i .
+\]
+Since $w$ is a smooth function of $(a_{n-1},a_n,b_n)$ on a compact set, (S$_1$), (S$_2$) give $c\le Lp_k\le C$, $|p_k-p_{k'}|\le C|k-k'|L^{-2}$, $|\Delta^2p_k|\le CL^{-3}$, except for $O(1)$ indices $k\ge J-2$ where $|\Delta^2p_k|\le CL^{-2}$ (the conventions $a_0=a_1$, $w_0=w_1$), and
+\begin{equation}\label{eq:c1weights}
+ c_n=\tfrac12(p_k+p_{k+1})+O(L^{-3}),\qquad c_n-p_k=O(L^{-2}),\qquad s_k=m_kp_k\bigl(1+O(k/L)\bigr)
+\end{equation}
+($c_n-\frac12(p_k+p_{k+1})=-\frac14\Delta^2w_n/\mathcal T$, which is $O(L^{-2})$ instead of $O(L^{-3})$ at $n\le2$; and $s_k-m_kp_k=\frac12(\delta_c-p_k)+\sum_{i\le k}(p_i-p_k)=O(k^2L^{-2})$).
+Let $\mathsf A:=\pi\sin\pi\tau_c$, $\Gamma(s):=\cos\pi(\tau_c-s)-\cos\pi\tau_c$, $\mathsf h(s):=\mathsf A/\Gamma(s)$ ($0<s\le\tau_c$). Since $\Gamma(s)=\mathsf As(1+O(s))$ is analytic with $\Gamma(s)/s\ge c$ on $[0,\tau_c]$,
+\begin{equation}\label{eq:c1H}
+ \mathsf h(s)=\frac1s+\tilde{\mathsf h}(s),\qquad \tilde{\mathsf h}\ \text{analytic and bounded with all derivatives on }[0,\tau_c].
+\end{equation}
+\emph{Conformal map} (Lemma~\ref{lem:c1map}). $\Lambda:=\frac{2\sin\pi\tau_c}{\pi\delta_c}\asymp L$, $t(\tau):=\Lambda\sin\frac{\pi(\tau_c-\tau)}2\big/\sin\frac{\pi(\tau_c+\tau)}2$ on $(-\tau_c,\tau_c)$, $t':=-\frac{\dd t}{\dd\tau}>0$. Then
+$t'(\tau)/t(\tau)=\mathsf h(\tau_c-\tau)$ and $t(\tau_c-s)=\delta_c^{-1}s(1+O(s))$. Put
+\[
+ t_k:=t(\tau_{n_0-k}),\quad t^-_k:=t(-\tau_{n_0-k}),\quad w^\pm_k:=c_{n_0-k}\,t'(\pm\tau_{n_0-k})\qquad(1\le k\le J).
+\]
+\emph{Block side.} $\partial=\partial_x$. $v$ is the Meixner--Pollaczek solution at $x$ with $v_0=u_0$, $\alpha^v_k,R^v_k,\tilde R^v_k$ its Pr\"ufer data, $V_k=R^v_k/\sqrt{a^{\rm MP}_{k-1}}$, so $v_k=V_k\cos\alpha^v_k$ (Lemma~\ref{lem:calprufer}(i)).
+For $n_1\le k\le J$:
+\begin{equation}\label{eq:calvartheta}
+ \vartheta_k(x)=-\sum_{i=n_1+1}^k\delta\theta_i+\tfrac12(\delta\theta_k-\delta\theta_{n_1}),\qquad\mathcal A_k=\Bigl(\frac{a^{\rm MP}_ka^{\rm MP}_{k-1}\sin^2\theta^{\rm MP}_k}{a_ka_{k-1}\sin^2\theta_k}\Bigr)^{1/4},
+\end{equation}
+and
+\begin{equation}\label{eq:c1beta}
+ \beta_k:=\alpha^v_k+\vartheta_k,\qquad\mathcal U_k:=\tilde R^v_k\bigl(-2\partial\theta^{\hat A}_k(x)\bigr)^{1/2},\qquad u^{\rm W}_k:=\mathcal U_k\cos\beta_k,\qquad \Psi_k:=\alpha_{n_0-k}+\beta_k .
+\end{equation}
+Since $-\partial\theta_k=(2\sqrt{a_ka_{k-1}}\sin\theta_k)^{-1}$ and $\tilde R^2=R^2\sqrt{a_k/a_{k-1}}\sin\theta_k$, one has $R/\sqrt{a_{k-1}}=\tilde R(-2\partial\theta_k)^{1/2}$ for any solution; in particular $V_k=\tilde R^v_k(-2\partial\theta^{\rm MP}_k(x))^{1/2}$, and $u^{\rm W}_k=\mathcal A_kV_k\cos(\alpha^v_k+\vartheta_k)$ (the WKB form of $u$ built on the Meixner--Pollaczek solution, Lemma~\ref{lem:calprufer}(iii)).
+Amplitude ratios: $\rho^{\hat A}_k:=(-\partial\theta^{\hat A}_k(x)\,t_k/w^+_k)^{1/2}$, $\rho^{\rm MP}_k:=(-\partial\theta^{\rm MP}_k(x)\,m_k)^{1/2}$.
+Meixner--Pollaczek data of the stationary channel: with $\varepsilon_k$ of (R7),
+\begin{equation}\label{eq:c1Z}
+ Z_k:=\tilde R^v_k\rho^{\rm MP}_k\e^{\mathrm i\varepsilon_k},\qquad Z^\flat_k:=\tilde R^v_k\rho^{\rm MP}_k\e^{-\mathrm i\varepsilon_k},\qquad Z_\infty:=\lim_{k\to\infty}\tilde R^v_k .
+\end{equation}
+\emph{Row quantities.} Fix a row $0\le j\le N_0$ and put $m=n_0-j$, $t_{(j)}:=t(\tau_m)$, $w_{(j)}:=c_mt'(\tau_m)$. For $K<k\le J$ (and $n=n_0-k$):
+\begin{gather*}
+ d^+_k:=\frac{\sqrt{c_mc_n}}{2\sin\frac{\pi(\tau_m-\tau_n)}2}, \\
+   \quad d^-_k:=\frac{\sqrt{c_mc_n}}{2\sin\frac{\pi(\tau_m+\tau_n)}2}, \\
+   \quad d^0_k:=\frac1{\pi(k-j)},\\
+ \Xi_k:=\Psi_k-\alpha_m,\quad\Theta_k:=\alpha_n \\
+   -\alpha_m-\beta_k,\quad\Theta^\sharp_k:=\alpha_n \\
+   +\alpha_m-\beta_k,\qquad\Xi^0_k:=(k-j)\varphi \\
+   +\alpha^v_k,\quad\Theta^0_k:=(k-j)\varphi-\alpha^v_k
+\end{gather*}
+(the last two for all $k>K$), and $\mathcal G(t):=t^{\mathrm ix}(t-t_{(j)})^{-1}t^{-1/2}$, $\mathcal G^0(t):=t^{\mathrm ix}(t-m_j)^{-1}t^{-1/2}$.
+By (R7), $\Xi^0_k=B'+x\log m_k+\varepsilon_k$ \emph{exactly}, with the constant $B':=c_\infty(x)-m_j\varphi$.
+Since $P_{\rm arc}(j,k)=-d^0_k\sin((k-j)\varphi)$, the product formulae give the exact splitting
+\begin{equation}\label{eq:c1split}
+\begin{aligned}
+ K_{\rm chord}(m,n)u^{\rm W}_k&=-\tfrac12d^+_k\mathcal U_k\bigl[\sin\Xi_k+\sin\Theta_k\bigr]+\tfrac12d^-_k\mathcal U_k\bigl[\sin(\alpha_m+\Psi_k)+\sin\Theta^\sharp_k\bigr],\\
+ P_{\rm arc}(j,k)v_k&=-\tfrac12d^0_kV_k\bigl[\sin\Xi^0_k+\sin\Theta^0_k\bigr]
+\end{aligned}
+\end{equation}
+($K_{\rm chord}(m,n)=-d^+_k\sin(\alpha_n-\alpha_m)+d^-_k\sin(\alpha_n+\alpha_m)$, $\sin(\alpha_n-\alpha_m)\cos\beta_k=\frac12[\sin\Xi_k+\sin\Theta_k]$, $\sin(\alpha_n+\alpha_m)\cos\beta_k=\frac12[\sin(\alpha_m+\Psi_k)+\sin\Theta^\sharp_k]$).
+
+\subsubsection*{The identity, the near corner and the quasimode}
+Let $\lambda=\langle u,Cu\rangle$, $\nu=\nu(2\pi x)$, $q=(C-\lambda)u\perp u$ (so $(C-\nu)u=(\lambda-\nu)u+q$), $v$ the Meixner--Pollaczek solution with $v_0=u_0$ ($P_{\rm arc}v=\nu v$ by (R5)), and $\chi_N$ the projection on $j\le N$ ($\chi_{N_0}\chi_K=\chi_{N_0}$). Cutting $u$ and $v$ at $K$ in $\chi_{N_0}(C-\nu)u$ and in $0=\chi_{N_0}(P_{\rm arc}-\nu)v$ and subtracting gives the exact identity
+\begin{equation}\label{eq:calassy}
+ (\lambda-\nu)\chi_{N_0}u+\chi_{N_0}q=T_1+F,\qquad T_1:=\chi_{N_0}(C-P_{\rm arc})\chi_Ku+\chi_{N_0}(P_{\rm arc}-\nu)\chi_K(u-v),
+\end{equation}
+\[
+ F_j:=\sum_{k=K+1}^JC(j,k)u_k-\sum_{k>K}P_{\rm arc}(j,k)v_k\qquad(0\le j\le N_0;\ u_k=0\text{ for }k>J).
+\]
+\emph{Masses.} By (E) and $a_k\asymp k+1$, $|u_k|+|v_k|\le C\mathfrak a/\sqrt{k+1}$ for $n_1\le k\le J$ and $\|\chi_{N_0}u\|\ge(\sum_{k=n_1}^{2n_1}u_k^2)^{1/2}\ge c\mathfrak a$. On $k\le K=2N_0$, Theorem~\ref{thm:sharpcorner} (\eqref{eq:sccompare} at $N=K$, $\varepsilon_K\le C(1+|x|)^2\log(2+|x|)/L$) gives $|\Psi^v_{n_1}|\le2\mathfrak a$, so \eqref{eq:scmass} at $n=n_1$ and the uniform transfer give $\sum_{k\le K}|\Psi^v_k|^2/(k+1)\le C\log(2+|x|)\mathfrak a^2$, and $|\Psi^u_k|\le2|\Psi^v_k|$, $|u_k|\le|\Psi^u_k|/\sqrt{a^L_k}$,
+$|u_k-v_k|\le C(\varepsilon_K+\frac{k+1}L)|\Psi^v_k|/\sqrt{k+1}$ (second components of $\Psi^u_k/\sqrt{a^L_k}$ and $\Psi^v_k/\sqrt{a_k}$, \eqref{eq:sccompare}, $|a^L_k-a_k|\le C(k+1)^2/L$):
+\begin{gather}
+ \|\chi_{K}u\|\le C\log^{1/2}(2+|x|)\,\mathfrak a, \\
+   \quad\|\chi_{K}(u-v)\|\le C\frac{(1+|x|)^2\log^{3/2}(2+|x|)}L\, \\
+   \mathfrak a,\notag\\
+ 1\le C\mathfrak a^2\log L \label{eq:calmass}
+\end{gather}
+(for the last, $\|u\|^2\le\|\chi_Ku\|^2+C\mathfrak a^2\sum_{K<k\le J}\frac1{k+1}$ by (E)).
+\emph{Near corner and quasimode.} By Lemma~C.10 at $M=K$, $\|P_{\rm arc}-\nu\|\le1$ and \eqref{eq:calmass}, the first term of $T_1$ is $\le C(1+|x|)(1+|x|+\log L)L^{-1}\cdot\log^{1/2}(2+|x|)\,\mathfrak a$ and the second is $\le\|\chi_{K}(u-v)\|\le C(1+|x|)^2\log^{3/2}(2+|x|)L^{-1}\mathfrak a$; together
+\begin{equation}\label{eq:calT1}
+ \|T_1\|\le C\mathfrak aL^{-1}\bigl[(1+|x|)^2\log^{3/2}(2+|x|)+(1+|x|)\log^{1/2}(2+|x|)\log L\bigr],
+\end{equation}
+which is below the far-zone bound $(1+|x|)^{5/2}+(1+|x|)^{3/2}\log L$ used below.
+Since $(\hat A-x)q=[\hat A,C]u$ and $q\perp u$, (R2) gives $\|q\|\le\|[\hat A,C]\|/\operatorname{dist}(x,\operatorname{spec}\hat A\setminus\{x\})\le CL^{-1}\log L\le C\mathfrak a(\log L)^{3/2}L^{-1}$ by \eqref{eq:calmass}.
+The far part $F$ is the subject of the rest of the section.
+
+\subsubsection*{The coefficients of $\hat A$ under (S$_2$)}
+Call a sequence $f=(f_i)_{0\le i\le J}$ \emph{regular} if $|\Delta f_i|\le K_0/L$ and $|\Delta^2f_i|\le K_0\omega_i$ ($i\ge1$), with $K_0$ a class constant; then $|f_i-f_0|\le K_0i/L$. Sums, products (use $\Delta^2(fg)_i=f_{i+1}\Delta^2g_i+g_i\Delta^2f_i+(g_i-g_{i-1})(f_{i+1}-f_{i-1})$), shifts and $C^2$ functions of regular sequences with values in a compact set are regular, and $|\Delta^3f_i|\le|\Delta^2f_{i+1}|+|\Delta^2f_i|\le C\omega_i$. Under (S$_2$), every smooth function of $(a_n,a_{n-1},b_n)$ on the ellipticity region, evaluated at $n=n_0-i$, is regular: $a_{n-1}$, $a_n$, $\bar a_n$, $\cos\theta_n(\mu_F)$, $w_n$; the only exceptions are the $O(1)$ indices
+\[
+ E_J:=\{J-3,\dots,J\}
+\]
+touched by the conventions $a_0=a_1$, $w_0=w_1$ and the fictitious link, where the second differences are only $O(L^{-1})$.
+Write $a^{\hat A}_i=(i+1)\hat a_i$ and $b^{\hat A}_i=-m_i\hat b_i$; for MP, $\hat a^{\rm MP}=\frac1{2\sin\varphi}$ and $\hat b^{\rm MP}=\cot\varphi$ are constants.
+
+\begin{lemma}[Inputs of the comparison under (S$_2$), up to the Dirichlet end]\label{lem:calinputs}\classP
+(i) $\hat a_i$ and $\hat b_i$ are regular for $0\le i\le J$, except that $|\Delta^2\hat a_i|+|\Delta^2\hat b_i|\le C/L$ for $i\in E_J$; $c\le\hat a_i\le C$, $\hat a_0=\hat a^{\rm MP}$ and $|\hat b_0-\hat b^{\rm MP}|\le C/L$; hence $|\hat a_i-\hat a^{\rm MP}|+|\hat b_i-\hat b^{\rm MP}|\le C(i+1)/L$.
+(ii) For $n_1\le i\le J$ and $|\xi|\le|x|$: $|\cos\theta^{\hat A}_i(\xi)|,|\cos\theta^{\rm MP}_i(\xi)|\le1-\eta_0/4$; $e_i(\xi)\le C((1+|x|)i^{-2}+L^{-1})$ for both blocks; and
+\begin{multline*}
+ |\delta\theta_i|\le C\min\Bigl(1,\frac iL\Bigr), \\
+   \quad|\Delta\delta\theta_i|\le\frac CL,\quad|\Delta^2\delta\theta_i| \\
+   \le C\Bigl(L^{-2}+\frac{1+|x|}{i^2L}\Bigr)\ (i\notin E_J), \\
+   \quad|\partial\delta\theta_i(\xi)|\le\frac CL, \\
+   \quad|\partial^2\delta\theta_i(\xi)|\le\frac C{iL},
+\end{multline*}
+and $|\Delta^2\delta\theta_i|\le C/L$ for $i\in E_J$.
+(iii) $|\delta\eta_i|+|\Delta\delta\eta_i|\le C\omega_i$ for $i\notin E_J$, $\le C/L$ for $i\in E_J$; hence $\sum_{n_1<i\le J}(|\Delta^2\delta\theta_i|+|\Delta\delta\eta_i|)\le C/L$.
+\end{lemma}
+\begin{proof}
+\emph{(i)} Let $\varpi_r=\frac12(w_{r-1}+w_r)$ ($w$ of Definition~C.2), $\hat\varpi_r=\tau_r-\tau_{r-1}=\varpi_r/\mathcal T$, $\mathcal T\asymp L$, and $p_i=\hat\varpi_{n_0+1-i}$ ($p_0=\delta_c$), $\pi_i=p_i/p_0$. Then $\pi_i\asymp1$ is regular (S$_2$). Since $\tau_{n_0}=\tau_c-\delta_c/2$, $s_j:=\tau_c-\tau_{n_0-j}=\delta_c(\frac12\pi_0+\pi_1+\dots+\pi_j)=\delta_cm_j\sigma_j$, with $\sigma_j$ the cumulative average with weights $\frac1{2m_j},\frac1{m_j},\dots,\frac1{m_j}$. With $d_j=\pi_{j+1}-\sigma_j$ one has exactly $\Delta\sigma_{j+1}=d_j/m_{j+1}$ and
+\[
+ \Delta^2\sigma_{j+1}=\frac{m_{j+1}\Delta\pi_{j+2}-2d_j}{m_{j+1}m_{j+2}} .
+\]
+Now $d_j=\sum_iw_i(\pi_{j+1}-\pi_i)$ (weights $w_i$ of the average) and $\pi_{j+1}-\pi_i=(j+1-i)\Delta\pi_{j+2}+O((j+1-i)^2L^{-2})$, with $\sum_iw_i(j+1-i)=\frac{(j+1)^2}{2m_j}$ and $m_{j+1}-\frac{(j+1)^2}{m_j}=-\frac1{4m_j}$; so $|d_j|\le C(j+1)/L$, $|\Delta\sigma_j|\le C/L$ and $m_{j+1}\Delta\pi_{j+2}-2d_j=O(L^{-1}m_j^{-1}+j^2L^{-2})$, i.e.\ $|\Delta^2\sigma_j|\le C\omega_j$: $\sigma$ is regular. Next $g_{n_0-j}=\Gamma(s_j)+\kappa_0$ with $\Gamma(s)=\cos\pi(\tau_c-s)-\cos\pi\tau_c=sE(s)$, $E$ entire with $E(0)=\pi\sin\pi\tau_c$ and $E\ge c$ on $[0,\tau_c]$, and $\kappa_0=\cos\pi\tau_c(1-\cos\frac{\pi\delta_c}2)=O(\delta_c^2)$ (R8). Hence
+\[
+ \mathfrak g_j:=\frac{g_{n_0-j}}{\delta_cm_j}=E(s_j)\sigma_j+\frac{\kappa_0/\delta_c}{m_j}\asymp1
+\]
+is regular ($s_j$ has $\Delta s_j=p_{j+1}=O(L^{-1})$, $\Delta^2s_j=O(L^{-2})$; the last term has $\Delta=O(L^{-1}j^{-2})$, $\Delta^2=O(L^{-1}j^{-3})$); $\asymp1$ holds up to $j=J$ since $g_{n_0-j}=\Gamma(s_j)+\kappa_0\asymp s_j$ ($s_j\le\tau_c$). With $\gamma_j=g_{n_0-j}$, $\gamma_i+\gamma_{i+1}=\delta_c[(i+1)(\mathfrak g_i+\mathfrak g_{i+1})+\frac12\Delta\mathfrak g_{i+1}]$ (as $m_i=i+1-\frac12$), so by (R1) and $\Omega_T=2\sin\varphi\,(\gamma_0+\gamma_1)a_{n_0-1}$,
+\[
+ \hat a_i=\frac{a_{n_0-i-1}}{a_{n_0-1}}\frac{\hat{\mathfrak g}_i}{2\sin\varphi\,\hat{\mathfrak g}_0},\ \ \hat{\mathfrak g}_i=\mathfrak g_i+\mathfrak g_{i+1}+\frac{\Delta\mathfrak g_{i+1}}{2(i+1)},\qquad
+ \hat b_i=\frac{2}{\sin\varphi\,\hat{\mathfrak g}_0}\,\mathfrak g_i\,\frac{\bar a_{n_0-i}}{a_{n_0-1}}\cos\theta_{n_0-i}(\mu_F),
+\]
+the second from $b_n-\mu_F=-2\bar a_n\cos\theta_n$. $\hat{\mathfrak g}$ is regular ($\Delta(\Delta\mathfrak g_{i+1}/(i+1))=O(L^{-2}/i+L^{-1}i^{-2})$, and $\Delta^2$ of it is $O(\omega_i)$ using $|\Delta^3\mathfrak g|\le C\omega$), so $\hat a,\hat b$ are products and quotients of regular sequences. At $i=0$: $\hat a_0=\frac1{2\sin\varphi}$ exactly and $\hat b_0=\cot\varphi\,(1+O(1/L))$ since $\hat{\mathfrak g}_0=2\mathfrak g_0+O(L^{-1})$.
+All of this holds on $0\le i\le J$, with the single change that the second differences of $p_i$ and of $a_{n_0-i-1}$ are only $O(L^{-1})$ at the indices $E_J$ where $a_0=a_1$ or $w_0=w_1$ enter; the fictitious link $(g_0+g_1)a_0/\Omega_T$ is the same formula at $i=J$, so $\hat a_J$ is covered.
+
+\emph{(ii)} Put $\varsigma_i=m_i/\sqrt{i(i+1)}=1+O(i^{-2})$ (the amplitude ratios of Section~\ref{sec:calibration} below carry the letter $\rho$), $\bar{\hat a}_i=\sqrt{\hat a_i\hat a_{i-1}}$. Then
+\[
+ \cos\theta^{\hat A}_i(x)=\varsigma_i\hat\beta_i+\frac{x\hat\xi_i}{\sqrt{i(i+1)}},\quad\hat\beta_i=\frac{\hat b_i}{2\bar{\hat a}_i},\ \hat\xi_i=\frac1{2\bar{\hat a}_i};\qquad\cos\theta^{\rm MP}_i(x)=\varsigma_i\cos\varphi+\frac{x\sin\varphi}{\sqrt{i(i+1)}} .
+\]
+$\tilde\beta=\hat\beta-\cos\varphi$ and $\tilde\xi=\hat\xi-\sin\varphi$ are regular and $O(i/L)$. Hence $d_i:=\cos\theta^{\hat A}_i-\cos\theta^{\rm MP}_i=\varsigma_i\tilde\beta_i+x\tilde\xi_i/\sqrt{i(i+1)}$ satisfies, using $|x|\le i/C_1$ and $|\Delta^k\varsigma|\le Ci^{-2-k}$, $|\Delta^k(i(i+1))^{-1/2}|\le Ci^{-1-k}$: $|d_i|\le C\min(1,i/L)$, $|\Delta d_i|\le C/L$ (the worst term is $|x||\Delta\tilde\xi|/i\le|x|/(iL)$) and $|\Delta^2d_i|\le C(\omega_i+|x|(L^{-2}i^{-1}+i^{-2}L^{-1}))\le C(L^{-2}+(1+|x|)i^{-2}L^{-1})$ off $E_J$. Also $|\Delta c^{\rm MP}_i|\le C(1+|x|)i^{-2}$ and $|\Delta^2c^{\rm MP}_i|\le C(1+|x|)i^{-3}$. Ellipticity of $\hat A$ follows from (R1) (for $i\le k_*$ also from $|d_i|\le C\delta$), and that of MP is explicit. Now $\delta\theta_i=d_i\Lambda_i$ with $\Lambda_i=\int_0^1\arccos'(c^{\rm MP}_i+td_i)\dd t$, a smooth function of $(c^{\rm MP}_i,d_i)$, so $|\Delta\Lambda_i|\le C((1+|x|)i^{-2}+L^{-1})$ and $|\Delta^2\Lambda_i|\le C((1+|x|)i^{-3}+L^{-2}+(1+|x|)i^{-2}L^{-1}+(1+|x|)^2i^{-4})$. By the Leibniz rule, $|\Delta\delta\theta_i|\le C(1/L+\min(1,i/L)((1+|x|)i^{-2}+L^{-1}))\le C/L$ and $|\Delta^2\delta\theta_i|\le C[|\Delta^2d_i|+|\Delta d||\Delta\Lambda|+|d||\Delta^2\Lambda|]\le C(L^{-2}+(1+|x|)i^{-2}L^{-1})$ (the term $\frac iL(1+|x|)^2i^{-4}$ is $\le C(1+|x|)i^{-2}L^{-1}$ as $i\ge C_1(1+|x|)$; for $i>k_*$ one also has $i^{-2}\le C(iL)^{-1}\le C\delta^{-1}L^{-2}$, and $|\delta\theta_i|\le\pi$). At $E_J$ the bound $|\Delta^2\delta\theta_i|\le C/L$ is the same computation with $|\Delta^2\hat a_i|\le C/L$.
+Next $\partial\theta_i=-(2\sqrt{a_ia_{i-1}}\sin\theta_i)^{-1}$ is homogeneous of degree $-1$ in the coefficients: for both blocks $|\partial\theta_i|\le C/i$, and for $i\le k_*$ the coefficients differ from the MP ones by the relative $O(i/L)$ (part (i)), so $|\partial\delta\theta_i(\xi)|\le Ci^{-1}\cdot i/L$; for $i>k_*$, $|\partial\delta\theta_i|\le C/i\le C/L$. For $\partial^2$: $\partial^2\theta=-\cot\theta\,(\partial\theta)^2$, so $|\partial^2\delta\theta_i|\le|\cot\theta^{\hat A}_i-\cot\theta^{\rm MP}_i||\partial\theta^{\hat A}_i|^2+C|\partial\delta\theta_i|\,i^{-1}\le C\min(1,i/L)i^{-2}+CL^{-1}i^{-1}\le C/(iL)$.
+The bound on $e_i$: $|\Delta\theta^{\rm MP}_i|\le C(1+|x|)i^{-2}$, $|\eta^{\rm MP}_i|\le Ci^{-2}$ and $|\Delta\delta\theta_i|+|\delta\eta_i|\le C/L$ (and the same for $\hat A$ in the elliptic region).
+
+\emph{(iii)} $1-\eta_i=\frac{a_{i-1}}{\sqrt{a_ia_{i-2}}}=\frac{i}{\sqrt{(i+1)(i-1)}}\cdot\frac{\hat a_{i-1}}{\sqrt{\hat a_i\hat a_{i-2}}}$, so $\frac{1-\eta^{\hat A}_i}{1-\eta^{\rm MP}_i}=\exp(-\frac12\Delta^2\log\hat a_{i-1})=1+O(\omega_i)$ by (i) ($O(1/L)$ on $E_J$), and $\delta\eta_i=-(1-\eta^{\rm MP}_i)\bigl(\frac{1-\eta^{\hat A}_i}{1-\eta^{\rm MP}_i}-1\bigr)=O(\omega_i)$; $|\Delta\delta\eta_i|\le|\delta\eta_i|+|\delta\eta_{i-1}|$ (equivalently, a third difference of $\log\hat a$, $O(\omega_i)$ under (S$_2$)). The sum: $\sum_{i\le J}(L^{-2}+\frac{1+|x|}{i^2L}+\omega_i)+|E_J|\,C/L\le C/L$ ($J\le CL$, $\sum_{i>n_1}i^{-2}\le C/n_1$).
+\end{proof}
+
+\subsubsection*{The Pr\"ufer comparison up to the Dirichlet end}
+\begin{lemma}[Co-rotating comparison]\label{lem:calprufer}\classP
+Let $u$ solve the recurrence of $\hat A$ at $x$ on $0\le j\le J+1$ with $u_{-1}=0$, $\mathfrak a=|\Psi^u_{n_1}|$, and $v$ the MP solution with $v_0=u_0$. With $\alpha_i,\alpha^v_i$ the lifts of Lemma~\ref{lem:onestep} (continuous in $i$, with $\delta\alpha_{n_1}:=\alpha_{n_1}-\alpha^v_{n_1}\in(-\pi,\pi]$), $\vartheta_k$ of \eqref{eq:calvartheta} and $\mathcal E:=C((1+|x|)^2\log(2+|x|)+(1+|x|)\log L)/L$, for all $n_1\le k\le J$:
+\begin{enumerate}
+\item[(i)] $c\mathfrak a\le\tilde R^v_k\le C\mathfrak a$, $V_k\le C\mathfrak a/\sqrt{k+1}$, $|u_k|\le C\mathfrak a/\sqrt{k+1}$ and $\mathcal U_k\le C\mathfrak ak^{-1/2}$;
+\item[(ii)] $|\delta\alpha_k-\vartheta_k|\le\mathcal E$ and $|\tilde R^u_k/\tilde R^v_k-1|\le\mathcal E$;
+\item[(iii)] $|u_k-u^{\rm W}_k|\le C\mathfrak ak^{-1/2}\mathcal E$, with $u^{\rm W}_k=\mathcal U_k\cos\beta_k$ of \eqref{eq:c1beta}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{(i)} For any solution $w$ the second component of $\Psi_k=S_kZ_k$ is $\sqrt{a_k}w_k=r_kR_k\cos\alpha_k$ and $r_k=\sqrt{a_k/a_{k-1}}$, so $w_k=R_k\cos\alpha_k/\sqrt{a_{k-1}}$ identically. By \eqref{eq:sccompare} at $N=2N_0\ge n_1$, $\frac12\mathfrak a\le|\Psi^v_{n_1}|\le2\mathfrak a$, and the uniform transfer of the MP chain beyond $n_1$ gives $c\mathfrak a\le R^v_k\le C\mathfrak a$ (and the same for $\tilde R^v_k$, $r_k\sin\theta_k\asymp1$); (E) gives $R^u_k\le C\mathfrak a$ up to $J$ (a Dirichlet end), and $a_{k-1}\asymp k+1$, $-\partial\theta^{\hat A}_k=(2\sqrt{a_ka_{k-1}}\sin\theta_k)^{-1}\le C/k$.
+
+\emph{Start at $n_1$.} \eqref{eq:sccompare} gives $|\Psi^u_{n_1}-\Psi^v_{n_1}|\le C(1+|x|)^2\log(2+|x|)L^{-1}|\Psi^v_{n_1}|$ and $\|(S_{n_1}^{\hat A})^{-1}S^{\rm MP}_{n_1}-1\|\le Cn_1/L$ (Lemma~\ref{lem:calinputs}), so
+\begin{equation}\label{eq:calstart}
+ |\delta\alpha_{n_1}|+\Bigl|\log\frac{\tilde R_{n_1}}{\tilde R^v_{n_1}}\Bigr|\le C\frac{(1+|x|)^2\log(2+|x|)}L .
+\end{equation}
+
+\emph{Increments.} Both blocks satisfy the hypotheses of Lemma~\ref{lem:onestep} on $(n_1,J]$ (Lemma~\ref{lem:calinputs}(ii)). Subtract \eqref{eq:alphastep} for $u$ and MP; with $z_i=\kappa_i\e^{-2\mathrm i\alpha_{i-1}}$, $z^{\rm MP}_i=\kappa^{\rm MP}_i\e^{-2\mathrm i\alpha^v_{i-1}}$ and $\lambda(z)=\operatorname{Im}\log(1+z)-\operatorname{Im}z=O(|z|^2)$,
+\begin{equation}\label{eq:caldelta}
+ \delta\alpha_i-\delta\alpha_{i-1}=-\delta\theta_i+\tfrac12\Delta\delta\theta_i+\tfrac12(\eta_i\cot\theta_i-\eta^{\rm MP}_i\cot\theta^{\rm MP}_i)+(\varrho_i-\varrho^{\rm MP}_i)+\operatorname{Im}(z_i-z^{\rm MP}_i)+(\lambda(z_i)-\lambda(z_i^{\rm MP})).
+\end{equation}
+The terms, with Lemma~\ref{lem:calinputs} ($i>n_1\ge C_1(1+|x|)$; off $E_J$, and $O(1/L)$ each on the $O(1)$ indices $E_J$):
+\begin{itemize}
+\item $\eta_i\cot\theta_i-\eta^{\rm MP}_i\cot\theta^{\rm MP}_i=\delta\eta_i\cot\theta_i+\eta^{\rm MP}_i(\cot\theta_i-\cot\theta^{\rm MP}_i)=O(\omega_i+i^{-1}L^{-1})$.
+\item $\varrho$ is smooth in $(\theta,\Delta\theta,\eta)$ with $\partial_\eta\varrho=O(e)$, $\partial_{\Delta\theta}\varrho=O(|\eta|)$, $\partial_\theta\varrho=O(|\eta|e)$ (as $\varrho$ vanishes at $\eta=0$ and is $O(|\eta|e)$, $\varrho=\eta f(\theta,\Delta\theta,\eta)$ with $f$ smooth and $f=O(e)$); so $|\varrho_i-\varrho^{\rm MP}_i|\le C(e_i|\delta\eta_i|+|\eta_i||\Delta\delta\theta_i|+|\eta_i|e_i|\delta\theta_i|)$ with $|\eta_i|\le C(i^{-2}+\omega_i)$; each product is $\le C((1+|x|)i^{-2}L^{-1}+L^{-2})$, and the sum over $i>n_1$ is $\le C/L$.
+\item $|\delta\kappa_i|\le C(|\Delta\delta\theta_i|+|\delta\eta_i|+e_i|\delta\theta_i|)\le C/L$ and $|z_i-z^{\rm MP}_i|\le|\delta\kappa_i|+|\kappa^{\rm MP}_i|\min(2,2|\delta\alpha_{i-1}|)$, with $|\kappa^{\rm MP}_i|\le C(1+|x|)i^{-2}$, $|\Delta\kappa^{\rm MP}_i|\le C(1+|x|)i^{-3}$; and $\sum_i|\Delta\delta\kappa_i|\le C\sum_i(|\Delta^2\delta\theta_i|+|\Delta\delta\eta_i|+e_i|\Delta\delta\theta_i|+|\Delta e_i||\delta\theta_i|)\le C/L$, using $|\Delta e_i|\le C((1+|x|)i^{-3}+L^{-2})$ off $E_J$, $|\delta\theta_i|\le C\min(1,i/L)$ and Lemma~\ref{lem:calinputs}(iii).
+\end{itemize}
+\emph{A priori bound.} Every term of \eqref{eq:caldelta} other than the multiples of $\delta\alpha_{i-1}$ is $\le C\min(i,L)/L$, and the others are $\le C(1+|x|)i^{-2}|\delta\alpha_{i-1}|$, so by Gronwall ($\prod_{i>n_1}(1+C(1+|x|)i^{-2})\le C$) and \eqref{eq:calstart}
+\begin{equation}\label{eq:calapriori}
+ |\delta\alpha_i|\le C\frac{\min(i^2,iL)+(1+|x|)^2\log(2+|x|)}L,\qquad|\Delta\delta\alpha_i|\le C\frac{\min(i,L)+(1+|x|)\log(2+|x|)}L .
+\end{equation}
+(The bound on $\Delta\delta\alpha$ is not $Ci/L$, because $(1+|x|)i^{-2}\cdot(1+|x|)^2\log(2+|x|)/L$ is $\le(1+|x|)\log(2+|x|)/L$ and not $\le i/L$ near $n_1$. The bound \eqref{eq:calapriori} is used only inside $\min(2,2|\delta\alpha|)$ and in $\sum_i|\kappa^{\rm MP}_i||\Delta\delta\alpha_{i-1}|\le C(1+|x|)\sum_ii^{-2}\min(1,(i+(1+|x|)\log(2+|x|))/L)\le C(1+|x|)\log L/L+C(1+|x|)^2\log(2+|x|)/(n_1L)$.)
+
+\emph{Sums over $n_1<i\le k$, $k\le J$.} (1) The $\eta\cot$ terms: $\le C\sum_{i\le J}(\omega_i+i^{-1}L^{-1})\le C\log L/L$. (2) $\varrho$-terms: $\le C/L$. (3) $\lambda$-terms: $|\lambda(z_i)-\lambda(z^{\rm MP}_i)|\le C|z_i-z_i^{\rm MP}|(|z_i|+|z^{\rm MP}_i|)$ with $|z_i|+|z_i^{\rm MP}|\le C((1+|x|)i^{-2}+L^{-1})$, so by \eqref{eq:calapriori}
+\begin{multline*}
+ \sum_{i\le J}\Bigl[\frac1L+(1+|x|)i^{-2}\frac{i^2+(1+|x|)^2\log(2+|x|)}L\Bigr]\Bigl[\frac{1+|x|}{i^2}+\frac1L\Bigr] \\
+   \le\frac C L\Bigl[(1+|x|)\log(2+|x|)+(1+|x|)\Bigr]\le\frac{C(1+|x|)\log(2+|x|)}L
+\end{multline*}
+(the terms carry $(1+|x|)^2/(n_1L)$ and $(1+|x|)^4\log(2+|x|)/(n_1^3L)$, both $\le C(1+|x|)\log(2+|x|)/L$ since $n_1\ge c(1+|x|)$; the part $\sum_{i\le J}L^{-1}\cdot L^{-1}$ is $\le C/L$). (4) The oscillatory term: $z_i-z^{\rm MP}_i=\delta\kappa_i\e^{-2\mathrm i\alpha_{i-1}}+w_{i-1}\e^{-2\mathrm i\alpha^v_{i-1}}$, $w_{i-1}=\kappa^{\rm MP}_i(\e^{-2\mathrm i\delta\alpha_{i-1}}-1)$. By Lemma~\ref{lem:onestep} (Abel summation with $E_i=\e^{-2\mathrm i\alpha_i}$, $E_{i-1}=(E_i-E_{i-1})/(\e^{2\mathrm i\theta_i}-1)+O(e_i)$), $\sum\delta\kappa_i\e^{-2\mathrm i\alpha_{i-1}}$ is bounded by $C(\sup|\delta\kappa|+\sum|\Delta\delta\kappa_i|+\sum|\delta\kappa_i|e_i)\le C/L$ (chain rule for $\kappa$ and the bound on $\sum|\Delta\delta\kappa_i|$ above). For $w$ the same Abel summation (with $E^v_i$) gives $C(|w_{n_1}|+|w_k|+\sum_i(|\Delta\kappa^{\rm MP}_i||\e^{-2\mathrm i\delta\alpha_{i-1}}-1|+|\kappa^{\rm MP}_i||\Delta\delta\alpha_{i-1}|+|w_i|e_i))$; by \eqref{eq:calapriori} and $|\e^{-2\mathrm i\delta\alpha}-1|\le\min(2,2|\delta\alpha|)$, $|w_i|\le C(1+|x|)\min(i^{-2},(1+(1+|x|)^2\log(2+|x|)i^{-2})L^{-1})\le C(1+|x|)\log(2+|x|)/L$ ($i\le\sqrt L$; $\le2(1+|x|)i^{-2}\le C(1+|x|)/L$ for $i>\sqrt L$), and the sums are $\le C(1+|x|)\log L/L+C(1+|x|)^2\log(2+|x|)/(n_1L)\le C(1+|x|)\log L/L$.
+Collecting, with $\delta\alpha_k-\delta\alpha_{n_1}-\vartheta_k=\sum(\ldots)$ (the terms $-\delta\theta_i+\frac12\Delta\delta\theta_i$ sum to $\vartheta_k$ up to $\delta\alpha_{n_1}$) and \eqref{eq:calstart}, $|\delta\alpha_k-\vartheta_k|\le\mathcal E$.
+
+\emph{Modulus.} From $Z_i=\e^{-\mathrm i\theta_i}p_iZ_{i-1}(1+z_i)$ and $|p_i|^2(1-|\kappa_i|^2)=|p_i|^2-|q_i|^2=\det(S_i^{-1}S_{i-1})=\frac{r_{i-1}\sin\theta_{i-1}}{r_i\sin\theta_i}$ one gets the exact identity $\log\tilde R_i-\log\tilde R_{i-1}=\operatorname{Re}\log(1+z_i)-\frac12\log(1-|\kappa_i|^2)$. Subtract the same for MP, sum over $n_1<i\le k$ and use $\operatorname{Re}\log(1+z)=\operatorname{Re}z+O(|z|^2)$, the bounds (3), (4) above for the real parts, $\sum||\kappa_i|^2-|\kappa^{\rm MP}_i|^2|\le C\sum|\delta\kappa_i|((1+|x|)i^{-2}+L^{-1})\le C/L$ and \eqref{eq:calstart}: $|\log(\tilde R_k/\tilde R^v_k)|\le\mathcal E$. This is (ii).
+
+\emph{(iii)} By the identity before \eqref{eq:c1Z}, $R/\sqrt{a_{k-1}}=\tilde R(-2\partial\theta^{\hat A}_k)^{1/2}$ for any solution, so $u_k=\tilde R^u_k(-2\partial\theta^{\hat A}_k)^{1/2}\cos\alpha^u_k=\mathcal U_k\frac{\tilde R^u_k}{\tilde R^v_k}\cos(\beta_k+(\delta\alpha_k-\vartheta_k))$; use (ii), $|\cos(\beta+\epsilon)-\cos\beta|\le|\epsilon|$ and (i).
+\end{proof}
+
+\subsubsection*{Phase matching at $x=0$}
+\begin{lemma}[Phase matching and the $1/(8m_i^2)$ cancellation]\label{lem:calphase}\classP
+There is $r_0=r_0(\eta_0)$ such that for $r_0\le i\le J$, with $n=n_0-i$,
+\begin{equation}\label{eq:calphase}
+ \theta^{\hat A}_i(0)-\theta_n(\mu_F)=-\frac{\cot\theta_n(\mu_F)}{8m_i^2}+O\Bigl(\frac1{m_iL}+\frac1{m_i^4}\Bigr),\qquad\Bigl|\bigl(\theta^{\hat A}_i(0)-\theta_n(\mu_F)\bigr)-\bigl(\theta^{\rm MP}_i(0)-\varphi\bigr)\Bigr|\le\frac C{iL}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+With $n=n_0-i$ and (R1), $\sqrt{a^{\hat A}_ia^{\hat A}_{i-1}}=\sqrt{(g_{n-1}+g_n)(g_n+g_{n+1})}\,\bar a_n/\Omega_T$ and $-b^{\hat A}_i=4g_n\bar a_n\cos\theta_n/\Omega_T$, so
+\begin{equation}\label{eq:calUps}
+ \cos\theta^{\hat A}_i(0)=\cos\theta_n(\mu_F)\,\Upsilon_i,\qquad\Upsilon_i=\frac{2g_n}{\sqrt{(g_{n-1}+g_n)(g_n+g_{n+1})}} .
+\end{equation}
+With $\bar\Delta g_n=\frac12(g_{n-1}-g_{n+1})$ and $\Delta^2g_{n-1}=g_{n-1}-2g_n+g_{n+1}$, $g_{n-1}+g_n=2g_n+\frac12\Delta^2g_{n-1}+\bar\Delta g_n$ and $g_n+g_{n+1}=2g_n+\frac12\Delta^2g_{n-1}-\bar\Delta g_n$, which gives the exact identity
+\begin{equation}\label{eq:calid}
+ \frac{(g_{n-1}+g_n)(g_n+g_{n+1})}{4g_n^2}=\Bigl(1+\frac{\Delta^2g_{n-1}}{4g_n}\Bigr)^2-\Bigl(\frac{\bar\Delta g_n}{2g_n}\Bigr)^2 .
+\end{equation}
+Both are exact for $1\le i\le J$ (at $i=J$ with $g_0$, $a_0=a_1$ and the fictitious link). In the notation of Lemma~\ref{lem:calinputs}, $g_n=\delta_cm_i\mathfrak g_i$ with $\mathfrak g\asymp1$ regular, so $\bar\Delta g_n=\frac12\delta_c(m_{i+1}\mathfrak g_{i+1}-m_{i-1}\mathfrak g_{i-1})=\delta_c\mathfrak g_i(1+O(i/L))$ and $\Delta^2g_{n-1}=\delta_c[m_i\Delta^2\mathfrak g_i+\mathfrak g_{i+1}-\mathfrak g_{i-1}]=O(\delta_cL^{-1})$ ($m_i\omega_i\le C/L$; also at the indices $E_J$ and at $n=1$, where $\tau_2-2\tau_1+\tau_0=(\varpi_2-\varpi_1)/\mathcal T$). Hence $\frac{\Delta^2g_{n-1}}{4g_n}=O(\frac1{m_iL})$, $\bigl(\frac{\bar\Delta g_n}{2g_n}\bigr)^2=\frac1{4m_i^2}+O(\frac1{m_iL})$ (for $i>k_*$ both sides are $O(L^{-2})$), and \eqref{eq:calid} gives $\Upsilon_i^{-2}=1-\frac1{4m_i^2}+O(\frac1{m_iL})$, so
+\begin{equation}\label{eq:calUps2}
+ \Upsilon_i=\varsigma_i+O\Bigl(\frac1{m_iL}\Bigr),\qquad\varsigma_i:=\Bigl(1-\frac1{4m_i^2}\Bigr)^{-1/2}=\frac{m_i}{\sqrt{i(i+1)}}=1+\frac1{8m_i^2}+O(m_i^{-4}) .
+\end{equation}
+(For $i\ge1$; $\cos\theta^{\rm MP}_i(0)=\cos\varphi\,\varsigma_i$.) With $c_1=\cos\theta_n(\mu_F)$, $c_0=\cos\varphi$, $|c_1-c_0|\le C\min(1,i/L)$, and $r_0$ so large that $|c_1\Upsilon_i|\le1-\eta_0/4$, \eqref{eq:calUps}--\eqref{eq:calUps2} and $\arccos'(c_1)=-1/\sin\theta_n$ give the first display of \eqref{eq:calphase}. For the second put $\delta c_i=c_0(\varsigma_i-1)=O(i^{-2})$: $\cos\theta^{\rm MP}_i(0)=c_0+\delta c_i$ and $\cos\theta^{\hat A}_i(0)=c_1\varsigma_i+O(\frac1{iL})=c_1+\delta c_i+O\bigl((c_1-c_0)i^{-2}\bigr)+O(\frac1{iL})=c_1+\delta c_i+O(\frac1{iL})$. Then
+\[
+ \bigl(\theta^{\hat A}_i(0)-\theta_n\bigr)-\bigl(\theta^{\rm MP}_i(0)-\varphi\bigr)=\int_0^1\bigl[\arccos'(c_1+t\delta c_i)-\arccos'(c_0+t\delta c_i)\bigr]\delta c_i\dd t+O\Bigl(\frac1{iL}\Bigr)=O\Bigl(\frac1{iL}\Bigr)
+\]
+since $\arccos''$ is bounded on $[-1+\eta_0/4,1-\eta_0/4]$: the $\frac1{8m_i^2}$ terms (and the $m_i^{-4}$ terms) cancel between $\hat A$ and MP up to $|c_1-c_0|\,i^{-2}$.
+\end{proof}
+\noindent\classN\ Without the MP subtraction, numerically $iL|\theta^{\hat A}_i(0)-\theta_n|$ grows like $L$.
+
+\subsubsection*{Angles, slopes and the conformal map}
+\begin{lemma}[Slopes and amplitudes up to the Dirichlet end]\label{lem:c1angles}\classP
+Put $\epsilon'_k:=\theta_n-\varphi-\delta\theta_k(0)$ ($n=n_0-k$); by the second display of \eqref{eq:calphase}, $|\epsilon'_k|\le C/(kL)$ for $r_0\le k\le J$. For $r_0\le k\le J$ ($r_0$ of Lemma~\ref{lem:calphase}):
+(a) (slope matching) $\bigl|[-\partial\theta^{\hat A}_k(0)-\log\frac{t_k}{t_{k-1}}]-[-\partial\theta^{\rm MP}_k(0)-\log\frac{m_k}{m_{k-1}}]\bigr|\le C\bigl(\frac1{kL}+\frac1{L^2}\bigr)$.
+(b) For $n_1\le k\le J$, $|\rho^{\hat A}_k/\rho^{\rm MP}_k-1|\le C(1+|x|)/L$, and $c\le\rho^{\hat A}_k,\rho^{\rm MP}_k\le C$.
+\end{lemma}
+\begin{proof}
+(a) Put $\hat S(c,\Upsilon):=\Upsilon\sqrt{1-c^2}/\sqrt{1-c^2\Upsilon^2}$, so $\hat S(c,1)=1$ and $\partial_c\hat S=O(|\Upsilon-1|)$. From \eqref{eq:calUps} and (R1),
+\[
+ -\partial\theta^{\hat A}_k(0)=\frac{\Omega_Tw_n}{2g_n}\,\hat S(\cos\theta_n,\Upsilon_k),\qquad-\partial\theta^{\rm MP}_k(0)=\frac1{m_k}\hat S(\cos\varphi,\varsigma_k)
+\]
+($2\sqrt{a^{\hat A}_ka^{\hat A}_{k-1}}=4\bar a_ng_n/(\Omega_T\Upsilon_k)$, $\sin\theta^{\hat A}_k(0)=(1-\cos^2\theta_n\Upsilon_k^2)^{1/2}$; $2\sqrt{a^{\rm MP}_ka^{\rm MP}_{k-1}}=m_k/(\varsigma_k\sin\varphi)$).
+By \eqref{eq:calUps2}, $\hat S(\cos\theta_n,\Upsilon_k)=\hat S_k+O(\frac1{kL})$, $\hat S_k:=\hat S(\cos\varphi,\varsigma_k)=1+O(k^{-2})$. Next $g_n=\Gamma(s_k)+\kappa_0$ with $\kappa_0=\cos\pi\tau_c(1-\cos\frac{\pi\delta_c}2)=O(\delta_c^2)$ (exact; (R8), Section~\ref{sec:sharpTT}, paragraph ``Hypotheses'') and $\Omega_Tw_n=\Omega_T\mathcal Tc_n=2\mathsf A\gamma_{\rm cut}c_n$ with $\gamma_{\rm cut}:=\Omega_T\mathcal T/(2\mathsf A)=\sin\varphi\,a_{n_0-1}\mathcal T(\cos\pi\tau_{n_0-1}-\cos\pi\tau_{n_0+1})/(\pi\sin\pi\tau_c)=1+O(L^{-1})$ ((R8), Section~\ref{sec:sharpTT}, paragraph ``The slope''; $\mathsf A=\pi\sin\pi\tau_c$). Since $c_n\mathsf h(s_k)\le C/k$ and $\kappa_0/\Gamma(s_k)\le C\delta_c/k$,
+\begin{equation}\label{eq:c1slope0}
+ -\partial\theta^{\hat A}_k(0)=c_n\mathsf h(s_k)\,\hat S_k+O\Bigl(\frac1{kL}\Bigr),\qquad\text{and}\qquad\log\frac{t_k}{t_{k-1}}=\int_{s_{k-1}}^{s_k}\mathsf h(s)\,\dd s
+\end{equation}
+(as $(\log t)'=-\mathsf h(\tau_c-\cdot)$ and $t_k=t(\tau_c-s_k)$). Hence the left side of (a) is, up to $O(\frac1{kL})$,
+\[
+ \Bigl[c_n\mathsf h(s_k)-\int_{s_{k-1}}^{s_k}\mathsf h-\frac1{m_k}+\log\frac{m_k}{m_{k-1}}\Bigr]+(\hat S_k-1)\Bigl(c_n\mathsf h(s_k)-\frac1{m_k}\Bigr).
+\]
+The second term is $O(k^{-2}L^{-1})$: $c_n\mathsf h(s_k)=\frac{c_n}{s_k}+O(c_n)=\frac1{m_k}(1+O(\frac kL))+O(\frac1L)$ by \eqref{eq:c1weights}, \eqref{eq:c1H}. In the first, by \eqref{eq:c1H}, the smooth part is $c_n\tilde{\mathsf h}(s_k)-\int_{s_{k-1}}^{s_k}\tilde{\mathsf h}=(c_n-p_k)\tilde{\mathsf h}(s_k)+O(p_k^2)=O(L^{-2})$, and with $\mathfrak X(y):=y+\log(1-y)$ ($|\mathfrak X'(y)|\le2y$ for $0\le y\le\frac12$) the singular part is
+\[
+ \frac{c_n}{s_k}-\log\frac{s_k}{s_k-p_k}-\frac1{m_k}+\log\frac{m_k}{m_k-1}=\frac{c_n-p_k}{s_k}+\mathfrak X\Bigl(\frac{p_k}{s_k}\Bigr)-\mathfrak X\Bigl(\frac1{m_k}\Bigr)=O\Bigl(\frac1{kL}\Bigr),
+\]
+since $p_k/s_k=m_k^{-1}(1+O(k/L))$ by \eqref{eq:c1weights}.
+
+(b) $t_k/w^+_k=1/(c_n\mathsf h(s_k))$, so $(\rho^{\hat A}_k)^2=-\partial\theta^{\hat A}_k(x)/(c_n\mathsf h(s_k))$, while $(\rho^{\rm MP}_k)^2=-\partial\theta^{\rm MP}_k(x)m_k$. At $x=0$, \eqref{eq:c1slope0} and $\hat S(\cos\theta_n,\Upsilon_k)=\hat S_k+O(\frac1{kL})$ give $(\rho^{\hat A}_k(0))^2=\gamma_{\rm cut}\hat S_k(1+O(\frac1{kL})+O(\frac{\delta_c}k))=(\rho^{\rm MP}_k(0))^2(1+O(L^{-1}))$.
+For the $x$-dependence, $\partial_\xi\log(-\partial\theta_k(\xi))=-\cot\theta_k(\xi)\,\partial\theta_k(\xi)$, and $|\cot\theta^{\hat A}_k\partial\theta^{\hat A}_k-\cot\theta^{\rm MP}_k\partial\theta^{\rm MP}_k|\le C\min(1,\frac kL)\frac1k+C|\partial\delta\theta_k|\le\frac CL$ (Lemma~\ref{lem:calinputs}(ii)); integrate over $[0,x]$. The two-sided bounds follow from ellipticity and $c_n\mathsf h(s_k)\asymp-\partial\theta^{\hat A}_k(0)$.
+\end{proof}
+
+\begin{lemma}[The conformal map]\label{lem:c1map}\classP
+(a) (Cauchy--chord identity) For $\tau,\sigma\in(-\tau_c,\tau_c)$, $\tau\neq\sigma$: $\dfrac1{2\sin\frac{\pi(\sigma-\tau)}2}=\dfrac{\sqrt{t'(\tau)t'(\sigma)}}{\pi(t(\tau)-t(\sigma))}$.
+(b) (inversion) $t(-\tau)=\Lambda^2/t(\tau)$ and $t'(-\tau)=\Lambda^2t'(\tau)/t(\tau)^2$; hence $t^-_k=\Lambda^2/t_k$ and $w^-_k/t^-_k=w^+_k/t_k=c_n\mathsf h(s_k)$.
+(c) On $[0,\tau_c]$: $c\Lambda\le t'\le C\Lambda$ and $|t^{(r)}|\le C_r\Lambda$ ($r\le3$). For $1\le k\le J$: $ck\le t_k\le\min(Ck,\Lambda)$, $w^+_k\le C$, $c_n\mathsf h(s_k)\le C/k$; for $k\le k_*$: $|t_k-m_k|\le Ck^2/L$, $|w^+_k-1|\le Ck/L$, $|t_{(j)}-m_j|\le CN_0^2/L$, $|w_{(j)}-1|\le CN_0/L$. Moreover $|\log(t_J/\Lambda)|\le C/L$.
+(d) For $K<k\le J$: $d^+_k=\dfrac{\sqrt{w_{(j)}w^+_k}}{\pi(t_k-t_{(j)})}\le\dfrac Ck$, $d^-_k=\dfrac{\sqrt{w_{(j)}w^-_k}}{\pi(t^-_k-t_{(j)})}\le\dfrac CL$.
+\end{lemma}
+\begin{proof}
+(a) With $u_\pm=\frac\pi2(\tau_c\pm\tau)$, $v_\pm=\frac\pi2(\tau_c\pm\sigma)$: $t(\tau)-t(\sigma)=\Lambda\frac{\sin u_-\sin v_+-\sin u_+\sin v_-}{\sin u_+\sin v_+}=\Lambda\frac{\sin(\pi\tau_c)\sin\frac{\pi(\sigma-\tau)}2}{\sin u_+\sin v_+}$, and $t'(\tau)=\frac{\pi\Lambda\sin\pi\tau_c}{2\sin^2u_+}$; divide.
+(b) $t(\tau)t(-\tau)=\Lambda^2$ is immediate; differentiate. Then $w^-_k/t^-_k=c_nt'(-\tau_n)/t(-\tau_n)=c_nt'(\tau_n)/t(\tau_n)=c_n\mathsf h(s_k)$.
+(c) For $\tau\in[0,\tau_c]$, $\frac{\pi}{2}(\tau_c+\tau)\in[\frac\pi2\tau_c,\pi\tau_c]$, on which $\sin\ge c$; so $t/\Lambda$ is a smooth function with bounded derivatives and $t'\ge\frac\pi2\Lambda\sin\pi\tau_c$. $t(\tau_c-s)=\Lambda\sin\frac{\pi s}2/\sin(\pi\tau_c-\frac{\pi s}2)=\frac s{\delta_c}(1+O(s))$ (as $\frac{\pi\Lambda}{2\sin\pi\tau_c}=\delta_c^{-1}$), and $t'(\tau_c-s)=\delta_c^{-1}(1+O(s))$. With $s_k=m_kp_k(1+O(k/L))$ and $p_k=\delta_c(1+O(k/L))$ (regularity of $\pi_i$) this gives the statements on $t_k$, $w^+_k=c_nt'(\tau_n)$ ($c_n=p_k(1+O(L^{-1}))$), $t_{(j)}$, $w_{(j)}$ (the latter two at $s=s_j$, $j\le N_0$). $c_n\mathsf h(s_k)\le C/k$ since $\mathsf h(s)\le C/s$. Finally $\tau_1=c_1=O(L^{-1})$ and $t$ is smooth at $0$ with $t(0)=\Lambda$.
+(d) (a) with $\sigma=\tau_m$ and $\tau=\pm\tau_n$; $\tau_m+\tau_n\in[\tau_m,2\tau_c)$, so $\sin\frac{\pi(\tau_m+\tau_n)}2\ge c$; $\sin\frac{\pi(\tau_m-\tau_n)}2\ge c(s_k-s_j)\ge ck/L$.
+\end{proof}
+
+\begin{lemma}[Conformal phase law and Sturm locking]\label{lem:c1phase}\classP
+Let $E_\Xi:=C[(1+|x|)^2\log L+N_0^2]/L$. For $K\le k\le J$:
+\begin{equation}\label{eq:c1Xi}
+ \Xi_k=B'+x\log t_k+\varepsilon_k+e^\Xi_k,\qquad|e^\Xi_k|\le E_\Xi .
+\end{equation}
+If moreover $x\in\operatorname{spec}\hat A$, there is $\ell\in\mathbb Z$ such that for $K\le k\le J$
+\begin{equation}\label{eq:c1lock}
+ \Psi_k=\ell\pi+x\log\frac{t_k}\Lambda+\varepsilon_k+e^\Psi_k,\qquad|e^\Psi_k|\le E_\Xi+\mathcal E+C\frac{(1+|x|)^2}L,
+\end{equation}
+and consequently, for all rows $j$, $\sin(\alpha_m+\Psi_k)=-\sin(B'+x\log t^-_k-\varepsilon_k)+e^\sharp_k$ with $|e^\sharp_k|\le3(|e^\Psi_k|+|e^\Xi_k|)$.
+\end{lemma}
+\begin{proof}
+\emph{Conformal law.} By (R7), $\Psi_k=\Psi^\flat_k+\varepsilon_k+c_\infty$ with $\Psi^\flat_k:=\alpha_{n_0-k}-m_k\varphi+\vartheta_k+x\log m_k$. For $K<i\le J$, using $\alpha_{n_0-i}-\alpha_{n_0-i+1}=\frac12(\theta_{n_0-i}+\theta_{n_0-i+1})$, $\vartheta_i-\vartheta_{i-1}=-\frac12(\delta\theta_i+\delta\theta_{i-1})$ and the second display of \eqref{eq:calphase} in the form $\delta\theta_i(0)=\theta_{n_0-i}-\varphi-\epsilon'_i$, $|\epsilon'_i|\le C/(iL)$,
+\[
+ \Psi^\flat_i-\Psi^\flat_{i-1}-x\log\frac{m_i}{m_{i-1}}=\tfrac12(\epsilon'_i+\epsilon'_{i-1})-\tfrac12(\Delta_i+\Delta_{i-1}),\qquad\Delta_i:=\delta\theta_i(x)-\delta\theta_i(0).
+\]
+By Lemma~\ref{lem:calinputs}(ii), $\Delta_i=-xa_i+O(x^2/(iL))$ with $a_i:=-\partial\delta\theta_i(0)$, $|a_i|\le C/L$, and by Lemma~\ref{lem:c1angles}(a), $a_i=\log\frac{t_i}{t_{i-1}}-\log\frac{m_i}{m_{i-1}}+O(\frac1{iL}+\frac1{L^2})$. Summing over $K<i\le k$ ($\sum\frac12(a_i+a_{i-1})=\sum a_i+\frac12(a_K-a_k)$),
+\[
+ \bigl(\Psi^\flat_k-x\log t_k\bigr)-\bigl(\Psi^\flat_K-x\log t_K\bigr)=O\Bigl(\frac{(1+|x|+x^2)\log L}L\Bigr).
+\]
+\emph{Matching at $K$.} $\Xi_k-\Xi^0_k=D'_k:=\alpha_{n_0-k}-\alpha_m-(k-j)\varphi+\vartheta_k$ (the term $\alpha^v_k$ cancels), and $|D'_K|\le\sum_{i=j+1}^K|\theta_{n_0-i}-\varphi|+|\theta_m-\theta_{n_0-K}|+|\vartheta_K|\le CN_0^2/L$ ($|\theta_{n_0-i}-\varphi|,|\delta\theta_i|\le Ci/L$). Since $\Xi_k-x\log t_k-\varepsilon_k=\Psi^\flat_k-x\log t_k+c_\infty-\alpha_m$, the previous display gives
+$\Xi_k-x\log t_k-\varepsilon_k=\Xi_K-x\log t_K-\varepsilon_K+O(\cdot)=B'+D'_K+x\log\frac{m_K}{t_K}+O(\cdot)$, and $|x\log(m_K/t_K)|\le C|x|N_0/L$ by Lemma~\ref{lem:c1map}(c). This is \eqref{eq:c1Xi}.
+
+\emph{Locking.} Since $u_{J+1}=0$, $\Psi^u_J=\sqrt{a_J}(0,u_J)^{\mathsf T}$ and $Z^u_J=S_J^{-1}\Psi^u_J\propto(1,-\cot\theta^{\hat A}_J)$, whose angle is $\theta^{\hat A}_J-\frac\pi2$ mod $\pi$ (this is the eigenvalue condition $\Theta\in\pi\mathbb Z$ of Proposition~\ref{prop:sharp}). So $\alpha^u_J=\theta^{\hat A}_J(x)-\frac\pi2+\ell\pi$ and, with $\alpha_1=\frac\pi2-\theta_1$,
+\[
+ \Psi_J=\alpha_1+\alpha^u_J-(\delta\alpha_J-\vartheta_J)=\ell\pi+\bigl(\theta^{\hat A}_J(x)-\theta_1\bigr)-(\delta\alpha_J-\vartheta_J).
+\]
+$|\theta^{\hat A}_J(x)-\theta_1|\le|\theta^{\hat A}_J(0)-\theta_1|+C|x|/L\le C(1+|x|)/L$ (the first display of \eqref{eq:calphase} at $i=J$ and $|\partial\theta^{\hat A}_J|\le C/L$), and $|\delta\alpha_J-\vartheta_J|\le\mathcal E$ (Lemma~\ref{lem:calprufer}). By the conformal law between $k$ and $J$, $\Psi_k-x\log t_k-\varepsilon_k=\Psi_J-x\log t_J-\varepsilon_J+O(E_\Xi)$; with $|\varepsilon_J|\le C(1+|x|)^2/L$ and $|x\log(t_J/\Lambda)|\le C|x|/L$ this is \eqref{eq:c1lock}.
+
+\emph{Image phase.} Subtracting \eqref{eq:c1Xi} from \eqref{eq:c1lock} at any $k$: $B'=\ell\pi-x\log\Lambda-\alpha_m+e^\Psi_k-e^\Xi_k$. Then, with $\log t_k=2\log\Lambda-\log t^-_k$,
+$\alpha_m+\Psi_k=\alpha_m+\ell\pi+x\log\Lambda-x\log t^-_k+\varepsilon_k+e^\Psi_k=-(B'+x\log t^-_k-\varepsilon_k)+2\ell\pi+2e^\Psi_k-e^\Xi_k$.
+\end{proof}
+
+\subsubsection*{Meixner--Pollaczek data}
+\begin{lemma}\label{lem:c1MP}\classP
+For $k\ge n_1$:
+(a) $\tilde R^v_\infty=\lim\tilde R^v_k$ exists, $c\mathfrak a\le\tilde R^v_\infty\le C\mathfrak a$, $|\tilde R^v_k/\tilde R^v_\infty-1|\le C(1+|x|)k^{-2}$, $|\Delta\log\tilde R^v_k|+|\Delta^2\log\tilde R^v_k|\le C(1+|x|)k^{-2}$.
+(b) $|\rho^{\rm MP}_k-1|\le C(1+|x|)/k$; $|Z_k-Z_\infty|+|Z^\flat_k-Z_\infty|\le C\mathfrak a(1+|x|)^2/k$.
+(c) $\omega^0_k:=\Theta^0_{k+1}-\Theta^0_k=\varphi+\theta^{\rm MP}_{k+1}+O(e^{\rm MP}_{k+1})\in[\eta_1,2\pi-\eta_1]$, $|\Delta\omega^0_k|+|\Delta^2\omega^0_k|\le C(1+|x|)k^{-2}$.
+(d) $A^0_k:=\frac12d^0_kV_k$ satisfies $|A^0_k|\le C\mathfrak ak^{-3/2}$, $|\Delta A^0_k|\le C\mathfrak a(1+|x|)k^{-5/2}$, $|\Delta^2A^0_k|\le C\mathfrak a(1+|x|)k^{-7/2}$.
+\end{lemma}
+\begin{proof}
+(a) From the exact modulus identity (proof of Lemma~\ref{lem:calprufer}) $\log\tilde R_i-\log\tilde R_{i-1}=\operatorname{Re}\log(1+z_i)-\frac12\log(1-|\kappa_i|^2)$, $z_i=\kappa_i\e^{-2\mathrm i\alpha_{i-1}}$, with $|\kappa_i|\le Ce_i\le C(1+|x|)i^{-2}$ and $|\Delta\kappa_i|\le C(1+|x|)i^{-3}$ for MP ((R5), \eqref{eq:kappadiff}). So $|\Delta\log\tilde R|\le C(1+|x|)i^{-2}$, and $|\Delta^2\log\tilde R|\le C(1+|x|)i^{-2}$ trivially. Abel summation (as in Lemma~\ref{lem:onestep}) gives $|\sum_{i>k}\operatorname{Re}z_i|\le C(|\kappa_{k+1}|+\sum_{i>k}(|\Delta\kappa_i|+|\kappa_i|e_i))\le C(1+|x|)k^{-2}$, and $\sum_{i>k}|z_i|^2\le C(1+|x|)^2k^{-3}$. The two-sided bound is Lemma~\ref{lem:calprufer}(i).
+(b) $(\rho^{\rm MP}_k)^2=m_k/(2\sqrt{a^{\rm MP}_ka^{\rm MP}_{k-1}}\sin\theta^{\rm MP}_k(x))=\varsigma_k\sin\varphi/\sin\theta^{\rm MP}_k(x)$ and $\theta^{\rm MP}_k(x)=\varphi+O((1+|x|)/k)$. Then $|Z_k-Z_\infty|\le|\tilde R^v_k-\tilde R^v_\infty|+\tilde R^v_k(|\rho^{\rm MP}_k-1|+|\varepsilon_k|)$ and (R7).
+(c) $\Theta^0_{k+1}-\Theta^0_k=\varphi-(\alpha^v_{k+1}-\alpha^v_k)$, and by \eqref{eq:alphastep} $\alpha^v_{k+1}-\alpha^v_k=-\theta^{\rm MP}_{k+1}+\frac12\Delta\theta^{\rm MP}_{k+1}+\frac12\eta^{\rm MP}_{k+1}\cot\theta^{\rm MP}_{k+1}+\varrho^{\rm MP}_{k+1}+\operatorname{Im}\log(1+z^{\rm MP}_{k+1})$; all terms after the first are $O((1+|x|)k^{-2})$, and so are their first and second differences, while $|\Delta^r\theta^{\rm MP}_k|\le C(1+|x|)k^{-1-r}$. Since $\theta^{\rm MP}_k=\varphi+O((1+|x|)/k)$, $\omega^0_k=2\varphi+O((1+|x|)/k)\in[\eta_1,2\pi-\eta_1]$ for $k\ge n_1$ ($C_1$ large).
+(d) $V_k=\tilde R^v_k(2/m_k)^{1/2}\rho^{\rm MP}_k$; $\log\rho^{\rm MP}_k$ has $|\Delta^r\log\rho^{\rm MP}_k|\le C(1+|x|)k^{-1-r}$, and $d^0_k\sqrt{2/m_k}$ has relative differences $O(k^{-r})$; combine with (a).
+\end{proof}
+
+\subsubsection*{The stationary channel}
+Recall $F_j=\sum_{k=K+1}^JC(j,k)u_k-\sum_{k>K}P_{\rm arc}(j,k)v_k$, the far part of \eqref{eq:calassy}. By (R6), Lemma~\ref{lem:calprufer} and \eqref{eq:c1split},
+\begin{equation}\label{eq:c1F}
+\begin{gathered}
+ F_j=T_2(j)+T_3(j)+\mathfrak S_j+\mathfrak O_j+\mathfrak O^\sharp_j, \\
+   \qquad T_2(j):=\sum_{k=K+1}^J\bigl(C(j,k)-K_{\rm chord}(m,n)\bigr)u_k, \\
+   \quad T_3(j):=\sum_{k=K+1}^JK_{\rm chord}(m,n)(u_k-u^{\rm W}_k),\\
+ \mathfrak S_j:=\sum_{k=K+1}^J\tfrac12\mathcal U_k\bigl[-d^+_k\sin\Xi_k+d^-_k\sin(\alpha_m+\Psi_k)\bigr] \\
+   +\sum_{k>K}\tfrac12d^0_kV_k\sin\Xi^0_k,\\
+ \mathfrak O_j:=-\sum_{k=K+1}^J\tfrac12d^+_k\mathcal U_k\sin\Theta_k \\
+   +\sum_{k>K}\tfrac12d^0_kV_k\sin\Theta^0_k, \\
+   \qquad\mathfrak O^\sharp_j:=\sum_{k=K+1}^J\tfrac12d^-_k\mathcal U_k\sin\Theta^\sharp_k .
+\end{gathered}
+\end{equation}
+The Meixner--Pollaczek series converge absolutely, as $|d^0_kV_k|\le C\mathfrak ak^{-3/2}$ (Lemma~\ref{lem:c1MP}).
+For $t\ge\frac32\max(t_{(j)},m_j)$ (in particular for $t\ge\min(t_{K+1},m_{K+1})$, since $m_{K+1}/m_{N_0}\ge\frac{19}{10}$ and Lemma~\ref{lem:c1map}(c)) one has
+\begin{equation}\label{eq:c1Gbounds}
+ |\mathcal G^{(r)}(t)|+|(\mathcal G^0)^{(r)}(t)|\le C_r(1+|x|)^rt^{-3/2-r}\quad(r\le3),\qquad|\mathcal G(t)-\mathcal G^0(t)|\le C\frac{N_0^2}L\,t^{-5/2}.
+\end{equation}
+
+\begin{lemma}[Reduction of the stationary channel]\label{lem:c1stat}\classP
+Let $x\in\operatorname{spec}\hat A$. With the \emph{lattice gluing sum}
+\[
+ \mathfrak L:=\sum_{k=K+1}^Jw^+_k\mathcal G(t_k)+\sum_{k=K+1}^Jw^-_k\mathcal G(t^-_k)-\sum_{k>K}\mathcal G(m_k)
+\]
+(it depends on the row only through $t_{(j)}$; Lemma~\ref{lem:c1glue} bounds it uniformly in $0\le j\le N_0$),
+\[
+ \Bigl|\mathfrak S_j+\frac1{\sqrt2\,\pi}\operatorname{Im}\bigl(\e^{\mathrm iB'}Z_\infty\mathfrak L\bigr)\Bigr|\le\frac{C\mathfrak a}L\Bigl[(1+|x|)^2+(1+|x|)^2(\log L)\,N_0^{-1/2}+N_0^{3/2}+1\Bigr].
+\]
+\end{lemma}
+\begin{proof}
+\emph{Exact rewriting.} By Lemma~\ref{lem:c1map}(b),(d) and the definition of $\rho^{\hat A}$, $\mathcal U_k=\tilde R^v_k\rho^{\hat A}_k(2w^+_k/t_k)^{1/2}=\tilde R^v_k\rho^{\hat A}_k(2w^-_k/t^-_k)^{1/2}$, so with $Q_k:=\sqrt{w_{(j)}}\rho^{\hat A}_k/\rho^{\rm MP}_k$
+\[
+ \tfrac12d^\pm_k\mathcal U_k=\frac{Q_k}{\sqrt2\,\pi}\,\tilde R^v_k\rho^{\rm MP}_k\,\frac{w^\pm_k}{(t^\pm_k-t_{(j)})\sqrt{t^\pm_k}},\qquad\tfrac12d^0_kV_k=\frac1{\sqrt2\,\pi}\,\tilde R^v_k\rho^{\rm MP}_k\,\frac1{(m_k-m_j)\sqrt{m_k}}
+\]
+($t^+_k:=t_k$; $V_k=\tilde R^v_k(2/m_k)^{1/2}\rho^{\rm MP}_k$). By \eqref{eq:c1Xi}, $\sin\Xi_k=\operatorname{Im}(\e^{\mathrm iB'}t_k^{\mathrm ix}\e^{\mathrm i\varepsilon_k}\e^{\mathrm ie^\Xi_k})$; exactly, $\sin\Xi^0_k=\operatorname{Im}(\e^{\mathrm iB'}m_k^{\mathrm ix}\e^{\mathrm i\varepsilon_k})$; and by Lemma~\ref{lem:c1phase}, $\sin(\alpha_m+\Psi_k)=-\operatorname{Im}(\e^{\mathrm iB'}(t^-_k)^{\mathrm ix}\e^{-\mathrm i\varepsilon_k})+e^\sharp_k$. Hence, exactly,
+\begin{multline*}
+ -\sqrt2\,\pi\,\mathfrak S_j \\
+   =\operatorname{Im}\e^{\mathrm iB'}\Bigl[\sum_{k=K+1}^JQ_k\e^{\mathrm ie^\Xi_k}w^+_k\mathcal G(t_k)Z_k+\sum_{k=K+1}^JQ_kw^-_k\mathcal G(t^-_k)Z^\flat_k-\sum_{k>K}\mathcal G^0(m_k)Z_k\Bigr]\\
+ -\sum_{k=K+1}^JQ_k\tilde R^v_k\rho^{\rm MP}_k\frac{w^-_k\,e^\sharp_k}{(t^-_k-t_{(j)})\sqrt{t^-_k}} .
+\end{multline*}
+\emph{Sizes.} $|Z_k|,|Z^\flat_k|,\tilde R^v_k\rho^{\rm MP}_k\le C\mathfrak a$ (Lemma~\ref{lem:c1MP}). $w^+_k\le C$, $t_k\ge ck$, so $\sum_{k>K}w^+_k|\mathcal G(t_k)|\le CN_0^{-1/2}$. For the image, $t^-_k\ge\Lambda\ge2t_{(j)}$ and $w^-_k/t^-_k=c_n\mathsf h(s_k)\le C/k$, $t^-_k=\Lambda^2/t_k\ge c\Lambda^2/k$, so $w^-_k|\mathcal G(t^-_k)|\le Ck^{-1}(t^-_k)^{-1/2}\le Ck^{-1/2}/L$ and $\sum_{k\le J}w^-_k|\mathcal G(t^-_k)|\le CL^{-1/2}$.
+$|Q_k-1|\le C(N_0+1+|x|)/L$ by Lemmas~\ref{lem:c1map}(c), \ref{lem:c1angles}(b); $|\e^{\mathrm ie^\Xi_k}-1|\le E_\Xi$; $|e^\sharp_k|\le C(E_\Xi+\mathcal E+(1+|x|)^2L^{-1})$.
+
+\emph{Replacements.} (1) Replacing $Q_k\e^{\mathrm ie^\Xi_k}$ and $Q_k$ by $1$ costs $C\mathfrak a[(N_0+1+|x|)L^{-1}+E_\Xi]N_0^{-1/2}+C\mathfrak a(N_0+1+|x|)L^{-3/2}$; the $e^\sharp$ sum is $\le C\mathfrak aL^{-1/2}(E_\Xi+\mathcal E+(1+|x|)^2L^{-1})\le C\mathfrak aL^{-3/2}[(1+|x|)^2\log L+N_0^2]\le C\mathfrak a(1+|x|)^2L^{-1}$ (no condition on the window is used here).
+(2) Replacing $\mathcal G^0$ by $\mathcal G$ in the last sum costs, by \eqref{eq:c1Gbounds}, $C\mathfrak aN_0^2L^{-1}\sum_{k>K}k^{-5/2}\le C\mathfrak aN_0^{1/2}/L$.
+(3) Replacing $Z_k,Z^\flat_k$ by $Z_\infty$: the difference is
+\[
+ \sum_{k=K+1}^J\bigl(w^+_k\mathcal G(t_k)-\mathcal G(m_k)\bigr)(Z_k-Z_\infty)-\sum_{k>J}\mathcal G(m_k)(Z_k-Z_\infty)+\sum_{k=K+1}^Jw^-_k\mathcal G(t^-_k)(Z^\flat_k-Z_\infty).
+\]
+For $K<k\le k_*$, $|w^+_k\mathcal G(t_k)-\mathcal G(m_k)|\le|w^+_k-1||\mathcal G(t_k)|+|t_k-m_k|\sup|\mathcal G'|\le C(1+|x|)k^{-1/2}L^{-1}$ (Lemma~\ref{lem:c1map}(c), \eqref{eq:c1Gbounds}), and $|Z_k-Z_\infty|\le C\mathfrak a\min(1,(1+|x|)^2/k)$ (Lemma~\ref{lem:c1MP}(b) and $|Z_k|,|Z_\infty|\le C\mathfrak a$): this part is $\le C\mathfrak a(1+|x|)L^{-1}\sum_{k>K}k^{-1/2}\min(1,(1+|x|)^2k^{-1})\le C\mathfrak a(1+|x|)^2/L$ (the ranges $k\le(1+|x|)^2$ and $k>(1+|x|)^2$ contribute $(1+|x|)^2$ each). For $k>k_*$ each term is $\le C\mathfrak a(1+|x|)^2k^{-5/2}$, total $\le C\mathfrak a(1+|x|)^2L^{-3/2}$. The image part is $\le C\mathfrak aL^{-1}\sum_{k>K}k^{-1/2}\min(1,(1+|x|)^2k^{-1})\le C\mathfrak a(1+|x|)/L$.
+Collecting, with $LE_\Xi N_0^{-1/2}\le C(1+|x|)^2(\log L)N_0^{-1/2}+CN_0^{3/2}$, $K=2N_0$, gives the claim.
+\end{proof}
+
+\begin{lemma}[Lattice gluing]\label{lem:c1glue}\classP
+$|\mathfrak L|\le CL^{-1}\bigl[(1+|x|)^3K^{-3/2}+(1+|x|)K^{-1/2}+K^{1/2}\bigr]+C(1+|x|)^2L^{-3/2}$.
+\end{lemma}
+\begin{proof}
+\emph{The glued grid.} Let $G(\tau):=\mathcal G(t(\tau))\,t'(\tau)$, defined for $t(\tau)>t_{(j)}$, in particular on $[-\tau_{n_0-K-1},\tau_{n_0-K-1}]$. Since $w^\pm_k\mathcal G(t^\pm_k)=c_nG(\pm\tau_n)$, the first two sums of $\mathfrak L$ are $\sum_{\iota\ne J+1}W_\iota G(\sigma_\iota)$ over the \emph{symmetric grid}
+\[
+ \sigma_\iota=\tau_{n_0-\iota}\ (K+1\le\iota\le J+1),\qquad\sigma_\iota=-\tau_{\iota-J-1}\ (J+1\le\iota\le2J+1-K),
+\]
+with $W_\iota=c_{n_0-\iota}$, resp.\ $c_{\iota-J-1}$; the node $\sigma_{J+1}=\tau_0=0$ is \emph{missing}. The cell $[\sigma_\iota,\sigma_{\iota-1}]$ has length $h_\iota=p_\iota$ for $\iota\le J+1$ and $h_\iota=p_{2J+3-\iota}$ for $\iota\ge J+2$ (the grid is even about the Dirichlet node: $h_{J+1}=h_{J+2}=c_1$).
+By \eqref{eq:c1weights}, $W_\iota=\nu_\iota+O(L^{-3})$ with the trapezoid weights $\nu_\iota=\frac12(h_\iota+h_{\iota+1})$ at interior nodes, except $O(1)$ nodes next to $\sigma=0$ where the error is $O(L^{-2})$; at the ends $\nu_{K+1}=\frac12h_{K+2}$, $\nu_{2J+1-K}=\frac12h_{2J+1-K}$, and $W_{K+1}-\nu_{K+1}=\frac12p_{K+1}+O(L^{-3})$, likewise at the other end. The trapezoid rule on the full grid, with the Peano form of its error, reads
+\[
+ \sum_{\iota=K+1}^{2J+1-K}\nu_\iota G(\sigma_\iota)=\int_{\sigma_{2J+1-K}}^{\sigma_{K+1}}G\,\dd\tau+\sum_{\iota=K+2}^{2J+1-K}E_\iota,\qquad E_\iota=\frac{h_\iota^3}2\int_0^1\theta(1-\theta)\,G''(\sigma_{\iota-1}-\theta h_\iota)\,\dd\theta,
+\]
+and $\int_{\sigma_{2J+1-K}}^{\sigma_{K+1}}G\,\dd\tau=\int_{t_{K+1}}^{t^-_{K+1}}\mathcal G\,\dd t$. On the integer side, $\sum_{k>K}\mathcal G(m_k)=\frac12\mathcal G(m_{K+1})+\int_{m_{K+1}}^\infty\mathcal G+\sum_{k\ge K+2}E^0_k$ with $E^0_k=\frac12\int_0^1\theta(1-\theta)\mathcal G''(m_{k-1}+\theta)\,\dd\theta$. Therefore $\mathfrak L=\sum_{i=1}^6\mathfrak L_i$ with
+\begin{gather*}
+ \mathfrak L_1=\int_{t_{K+1}}^{t^-_{K+1}}\mathcal G \\
+   -\int_{m_{K+1}}^\infty\mathcal G,\qquad\mathfrak L_2 \\
+   =\sum_{k=K+2}^{k_*}(E_k-E^0_k),\qquad\mathfrak L_3 \\
+   =\sum_{\iota=k_*+1}^{2J+1-K}E_\iota,\qquad\mathfrak L_4=-\sum_{k>k_*}E^0_k,\\
+ \mathfrak L_5=\tfrac12p_{K+1}\bigl(G(\sigma_{K+1})+G(\sigma_{2J+1-K})\bigr) \\
+   -\tfrac12\mathcal G(m_{K+1}) \\
+   +O(L^{-3})\bigl(|G(\sigma_{K+1})|+|G(\sigma_{2J+1-K})|\bigr),\\
+ \mathfrak L_6=-c_1G(0) \\
+   +\sum_{\iota\ \rm interior,\ \iota\ne J+1}(W_\iota-\nu_\iota)G(\sigma_\iota),
+\end{gather*}
+where for $\iota=k\le J$ the cell $[\sigma_k,\sigma_{k-1}]=[\tau_n,\tau_{n+1}]$ is mapped by $t$ onto $[t_{k-1},t_k]$, the image of the integer cell $[m_{k-1},m_k]$ under comparison.
+
+\emph{Bounds.} We use Lemma~\ref{lem:c1map}(c) and \eqref{eq:c1Gbounds}. Write $T=t(\tau)$; then $G''=\mathcal G''(T)\,t'^3+3\mathcal G'(T)\,t'\,T_{\tau\tau}-\mathcal G(T)\,T_{\tau\tau\tau}$ ($T_\tau=-t'$).
+$\mathfrak L_1$: $=-\int_{m_{K+1}}^{t_{K+1}}\mathcal G-\int_{t^-_{K+1}}^\infty\mathcal G$, and $|t_{K+1}-m_{K+1}|\le CK^2/L$, $|\mathcal G|\le CK^{-3/2}$ between them, $t^-_{K+1}\ge cL^2/K$: $|\mathfrak L_1|\le CK^{1/2}/L$.
+$\mathfrak L_2$: on the cell $k\le k_*$, $h=p_k$, $|ht'(\tau)-1|\le Ck/L$, $h^2|T_{\tau\tau}|\le CL^{-1}$, $h^3|T_{\tau\tau\tau}|\le CL^{-2}$, and $|t(\sigma_{k-1}-\theta h)-(m_{k-1}+\theta)|\le|t_{k-1}-m_{k-1}|+\theta|ht'(\xi)-1|\le Ck^2/L$. Hence
+$|h^3G''(\sigma_{k-1}-\theta h)-\mathcal G''(m_{k-1}+\theta)|\le|\mathcal G''(T)|\,|(ht')^3-1|+|\mathcal G''(T)-\mathcal G''(m_{k-1}+\theta)|+C(|\mathcal G'(T)|+|\mathcal G(T)|)L^{-1}\le C(1+|x|)^3k^{-5/2}L^{-1}$, and $|\mathfrak L_2|\le C(1+|x|)^3K^{-3/2}/L$.
+$\mathfrak L_3$: direct cells $k_*<\iota\le J+1$: $t\ge ck_*$, so $|E_\iota|\le Ch^3\sup|G''|\le C(1+|x|)^2L^{-7/2}$, total $\le C(1+|x|)^2L^{-5/2}$. Image cells $\iota\ge J+2$: put $k=2J+3-\iota$; by Lemma~\ref{lem:c1map}(b), $G(-\tau)=\tilde{\mathcal G}(t(\tau))t'(\tau)$ with $\tilde{\mathcal G}(t):=\Lambda^2t^{-2}\mathcal G(\Lambda^2/t)=t^{-1/2}\Lambda^{-1}(\Lambda^2/t)^{\mathrm ix}(1-t_{(j)}t/\Lambda^2)^{-1}$, so $E_\iota$ is the trapezoid error of $\tilde{\mathcal G}(t(\cdot))t'$ on the direct cell $[\tau_n,\tau_{n+1}]$, and $|\tilde{\mathcal G}^{(r)}(t)|\le C_r(1+|x|)^r\Lambda^{-1}t^{-1/2-r}$ for $t\le\Lambda$ (as $t_{(j)}t/\Lambda^2\le t_{(j)}/\Lambda\le\frac12$). With $ht'\le C$, $t\ge ck$: $|E_\iota|\le C(1+|x|)^2k^{-5/2}/L$, total $\le C(1+|x|)^2K^{-3/2}/L$. (The two cells adjacent to $\sigma=0$ are covered by either bound.)
+$\mathfrak L_4$: $|E^0_k|\le C(1+|x|)^2k^{-7/2}$, total $\le C(1+|x|)^2L^{-5/2}$.
+$\mathfrak L_5$: $\frac12p_{K+1}G(\sigma_{K+1})=\frac12(p_{K+1}t'(\tau_{n_0-K-1}))\mathcal G(t_{K+1})$ and $|p_{K+1}t'-1|\le CK/L$, $|\mathcal G(t_{K+1})-\mathcal G(m_{K+1})|\le C(1+|x|)K^{-1/2}/L$; $\frac12p_{K+1}|G(\sigma_{2J+1-K})|\le Cw^-_{K+1}|\mathcal G(t^-_{K+1})|\le CK^{-1/2}/L$; $|G(\sigma_{K+1})|\le C\Lambda K^{-3/2}$. So $|\mathfrak L_5|\le C(1+|x|)K^{-1/2}/L$.
+$\mathfrak L_6$: $c_1|G(0)|=c_1t'(0)|\mathcal G(\Lambda)|\le CL^{-3/2}$; $|G(\sigma_k)|\le C\Lambda k^{-3/2}$ (direct), $|G(-\tau_n)|=w^-_k|\mathcal G(t^-_k)|/c_n\le Ck^{-1/2}$ (image); with $|W_\iota-\nu_\iota|\le CL^{-3}$, and $\le CL^{-2}$ at the $O(1)$ nodes next to $0$ where $|G|\le CL^{-1/2}$, the sum is $\le CL^{-2}$.
+\end{proof}
+
+\subsubsection*{The oscillatory channels}
+\begin{lemma}[Two summations by parts]\label{lem:c1osc}\classP
+$|\mathfrak O_j|+|\mathfrak O^\sharp_j|\le C\mathfrak a\bigl[(1+|x|)^2K^{-1/2}L^{-1}+K^{1/2}L^{-1}+(1+|x|)^2L^{-5/4}\bigr]\le C\mathfrak aL^{-1}(1+|x|)^2$ ($(1+|x|)^2L^{-5/4}\le(1+|x|)^2L^{-1}$; $K\asymp1+|x|$).
+\end{lemma}
+\begin{proof}
+\emph{Summation by parts.} For a sequence $(a_k)$ and phases $\Theta_k$ with $\gamma_k:=(\e^{\mathrm i(\Theta_{k+1}-\Theta_k)}-1)^{-1}$, $\e^{\mathrm i\Theta_k}=\gamma_k(\e^{\mathrm i\Theta_{k+1}}-\e^{\mathrm i\Theta_k})$ gives
+\[
+ \sum_{k=k_1}^{k_2}a_k\e^{\mathrm i\Theta_k}=a_{k_2}\gamma_{k_2}\e^{\mathrm i\Theta_{k_2+1}}-a_{k_1}\gamma_{k_1}\e^{\mathrm i\Theta_{k_1}}-\sum_{k=k_1+1}^{k_2}b_k\e^{\mathrm i\Theta_k},\qquad b_k:=a_k\gamma_k-a_{k-1}\gamma_{k-1},
+\]
+and, applied once more to $\sum b_k\e^{\mathrm i\Theta_k}$,
+\begin{multline}\label{eq:c1sbp2}
+ \sum_{k=k_1}^{k_2}a_k\e^{\mathrm i\Theta_k}=\mathcal B_{k_2}-\mathcal B'_{k_1} \\
+   +\sum_{k=k_1+2}^{k_2}\Delta(b\gamma)_k\,\e^{\mathrm i\Theta_k},\quad
+ \mathcal B_{k_2} \\
+   =(a_{k_2}-b_{k_2})\gamma_{k_2}\e^{\mathrm i\Theta_{k_2+1}},\ \mathcal B'_{k_1} \\
+   =a_{k_1}\gamma_{k_1}\e^{\mathrm i\Theta_{k_1}} \\
+   -b_{k_1+1}\gamma_{k_1+1}\e^{\mathrm i\Theta_{k_1+1}},
+\end{multline}
+with $\Delta(b\gamma)_k=b_k\gamma_k-b_{k-1}\gamma_{k-1}$; for $k_2=\infty$, $\mathcal B_\infty=0$ when $a_k,b_k\to0$ and the last series converges absolutely.
+Let $A_k:=\frac12d^+_k\mathcal U_k$ ($K<k\le J$), $A^0_k:=\frac12d^0_kV_k$ ($k>K$), $\omega_k:=\Theta_{k+1}-\Theta_k$, $\omega^0_k:=\Theta^0_{k+1}-\Theta^0_k$, and $\gamma_k,\gamma^0_k$ accordingly. Apply \eqref{eq:c1sbp2} to $\sum_{k=K+1}^{J-1}A_k\e^{\mathrm i\Theta_k}$ and to $\sum_{k>K}A^0_k\e^{\mathrm i\Theta^0_k}$ ($b,b^0$ the corresponding sequences):
+\begin{multline}\label{eq:c1Osplit}
+ \mathfrak O_j=\operatorname{Im}\bigl(\mathcal B'_{K+1}-\mathcal B'^0_{K+1}\bigr) \\
+   -\operatorname{Im}\bigl(\mathcal B_{J-1}+A_J\e^{\mathrm i\Theta_J}\bigr) \\
+   -\operatorname{Im}\sum_{k=K+3}^{k_*}\bigl[\Delta(b\gamma)_k\e^{\mathrm i\Theta_k}-\Delta(b^0\gamma^0)_k\e^{\mathrm i\Theta^0_k}\bigr]\\
+ -\operatorname{Im}\sum_{k=k_*+1}^{J-1}\Delta(b\gamma)_k\e^{\mathrm i\Theta_k} \\
+   +\operatorname{Im}\sum_{k>k_*}\Delta(b^0\gamma^0)_k\e^{\mathrm i\Theta^0_k}.
+\end{multline}
+\emph{Inputs.} (a) \emph{Phase difference.} $D_k:=\Theta_k-\Theta^0_k=\alpha_n-\alpha_m-(k-j)\varphi-\vartheta_k$; the Meixner--Pollaczek phase $\alpha^v_k$ cancels. $D_{k+1}-D_k=\frac12(\theta_{n-1}+\theta_n)-\varphi+\delta\theta_{k+1}-\frac12\Delta\delta\theta_{k+1}$, so by Lemma~\ref{lem:calinputs}(ii) and (S$_2$), for $k\le k_*$: $|D_k|\le Ck^2/L$, $|\Delta D_k|\le Ck/L$, $|\Delta^2D_k|\le C/L$, $|\Delta^3D_k|\le C(L^{-2}+(1+|x|)k^{-2}L^{-1})$.
+(b) \emph{Frequencies.} $\omega_k=\omega^0_k+\delta\omega_k$, $\delta\omega_k:=D_{k+1}-D_k$. By Lemma~\ref{lem:c1MP}(c) and (a), $\omega^0_k=2\varphi+O((1+|x|)/k)$ and $\omega_k=\frac12(\theta_{n-1}+\theta_n)+\theta^{\hat A}_{k+1}(x)+O((1+|x|)k^{-2}+L^{-1})=2\theta_n+O((1+|x|)/k+L^{-1})$ (by \eqref{eq:calphase}); both lie in $[\eta_1,2\pi-\eta_1]$ for $k\ge K$, $\eta_1=\eta_1(\eta_0)>0$ (as $\theta_n,\varphi\in[\eta_0',\pi-\eta_0']$), so $|\gamma_k|,|\gamma^0_k|\le C$. Moreover $|\Delta\gamma_k|\le C((1+|x|)k^{-2}+L^{-1})$ and $|\Delta^2\gamma_k|\le C((1+|x|)k^{-2}+L^{-2})$ (except $\le C/L$ at $k\in E_J$), and $|\Delta^r\gamma^0_k|\le C(1+|x|)k^{-2}$ ($r=1,2$). For $k\le k_*$ write $\gamma_k=\gamma^0_k+\delta\gamma_k$, $\delta\gamma_k=g_k\,\delta\omega_k$ with $g_k=\int_0^1\gamma'(\omega^0_k+s\delta\omega_k)\dd s$ ($\gamma(\omega)=(\e^{\mathrm i\omega}-1)^{-1}$): $|\Delta g_k|\le C((1+|x|)k^{-2}+L^{-1})$, $|\Delta^2g_k|\le C((1+|x|)k^{-2}+L^{-2})$, hence
+$|\delta\gamma_k|\le Ck/L$, $|\Delta\delta\gamma_k|\le C(1+|x|)/L$, $|\Delta^2\delta\gamma_k|\le C((1+|x|)/(kL)+L^{-2})$.
+(c) \emph{Amplitudes.} $|A_k|\le C\mathfrak ak^{-3/2}$; for $k_*<k<J$, $|\Delta A_k|\le C\mathfrak a(1+|x|)k^{-5/2}$ and $|\Delta^2A_k|\le C\mathfrak a(1+|x|)k^{-7/2}$ (except $\le C\mathfrak aL^{-5/2}$ at $k\in E_J$), since $d^+_k$, $(-\partial\theta^{\hat A}_k)^{1/2}$ have relative differences $O(k^{-r}+L^{-r})$ and $\tilde R^v_k$ those of Lemma~\ref{lem:c1MP}(a). For $K<k\le k_*$, $A_k=A^0_k(1+a_k)$ with
+\[
+ 1+a_k=\frac{d^+_k}{d^0_k}\Bigl(\frac{\partial\theta^{\hat A}_k(x)}{\partial\theta^{\rm MP}_k(x)}\Bigr)^{1/2},\qquad|a_k|\le C\frac kL,\quad|\Delta a_k|\le\frac CL,\quad|\Delta^2a_k|\le C\Bigl(\frac{1+|x|}{kL}+\frac1{L^2}\Bigr)
+\]
+($\tilde R^v_k$ cancels). Indeed $\frac{d^+_k}{d^0_k}=\frac{\sqrt{c_mc_n}}{P_k}\,\frac{y_k}{\sin y_k}$ with $P_k=\frac{s_k-s_j}{k-j}$ (the mean of $p$ over $(j,k]$: $P_k=p_k(1+O(k/L))$, $|\Delta P_k|\le CL^{-2}$, $|\Delta^2P_k|\le C/(kL^2)$) and $y_k=\frac\pi2(s_k-s_j)$ ($|y_k|\le Ck/L$, $|\Delta y_k|\le C/L$, $|\Delta^2y_k|\le CL^{-2}$); and $\frac{\partial\theta^{\hat A}_k}{\partial\theta^{\rm MP}_k}=\bigl(\frac{(\hat a^{\rm MP})^2}{\hat a_k\hat a_{k-1}}\bigr)^{1/2}F(c^{\rm MP}_k,d_k)$ with $F(c,d)=\frac{\sqrt{1-c^2}}{\sqrt{1-(c+d)^2}}$, $c^{\rm MP}_k=\cos\theta^{\rm MP}_k(x)$ and $d_k=\cos\theta^{\hat A}_k-c^{\rm MP}_k$ of the proof of Lemma~\ref{lem:calinputs}(ii) ($|d_k|\le Ck/L$, $|\Delta d_k|\le C/L$, $|\Delta^2d_k|\le C(L^{-2}+(1+|x|)k^{-2}L^{-1})$, $|\Delta^rc^{\rm MP}_k|\le C(1+|x|)k^{-1-r}$); since $F(c,0)=1$, $F-1=d\tilde F(c,d)$ with $\tilde F$ smooth, and the Leibniz rule gives the bounds. With Lemma~\ref{lem:c1MP}(d), for $k\le k_*$: $A_k\gamma_k=A^0_k\gamma^0_k+A^0_k\beta_k$, $\beta_k:=a_k\gamma^0_k+(1+a_k)\delta\gamma_k$,
+$|\beta_k|\le Ck/L$, $|\Delta\beta_k|\le C(1+|x|)/L$, $|\Delta^2\beta_k|\le C((1+|x|)/(kL)+L^{-2})$.
+
+\emph{Bounds.} Meixner--Pollaczek: $|b^0_k|\le C\mathfrak a(1+|x|)k^{-5/2}$, $|\Delta(b^0\gamma^0)_k|\le C\mathfrak a(1+|x|)^2k^{-7/2}$; so the last sum in \eqref{eq:c1Osplit} is $\le C\mathfrak a(1+|x|)^2L^{-5/2}$. Far $\hat A$ part: $|b_k|\le C\mathfrak a((1+|x|)k^{-5/2}+k^{-3/2}L^{-1})$ and $|\Delta(b\gamma)_k|\le C\mathfrak a((1+|x|)^2k^{-7/2}+(1+|x|)k^{-5/2}L^{-1}+k^{-3/2}L^{-2})$ (at most $C\mathfrak aL^{-5/2}$ at the $O(1)$ indices of $E_J$), so the fourth sum is $\le C\mathfrak a(1+|x|)^2L^{-5/2}$; $|\mathcal B_{J-1}|+|A_J|\le C\mathfrak aL^{-3/2}$.
+Comparison part ($K+3\le k\le k_*$): $\Delta(b\gamma)_k\e^{\mathrm i\Theta_k}-\Delta(b^0\gamma^0)_k\e^{\mathrm i\Theta^0_k}=\Delta(b\gamma-b^0\gamma^0)_k\e^{\mathrm i\Theta_k}+\Delta(b^0\gamma^0)_k(\e^{\mathrm i\Theta_k}-\e^{\mathrm i\Theta^0_k})$. The second term is $\le C\mathfrak a(1+|x|)^2k^{-7/2}\min(2,Ck^2/L)$, summing to $\le C\mathfrak a(1+|x|)^2(K^{-1/2}L^{-1}+L^{-5/4})$. For the first, $b_k=b^0_k+\Delta(A^0\beta)_k$, so $b\gamma-b^0\gamma^0=b^0\delta\gamma+\Delta(A^0\beta)\gamma$ and
+\[
+ |\Delta(b\gamma-b^0\gamma^0)_k|\le|\Delta b^0||\delta\gamma|+|b^0||\Delta\delta\gamma|+|\Delta^2(A^0\beta)||\gamma|+|\Delta(A^0\beta)||\Delta\gamma|\le C\mathfrak a\Bigl[\frac{(1+|x|)^2}{k^{5/2}L}+\frac{1+|x|}{k^{3/2}L^2}\Bigr],
+\]
+using $|\Delta(A^0\beta)_k|\le C\mathfrak a(1+|x|)k^{-3/2}L^{-1}$ and $|\Delta^2(A^0\beta)_k|\le C\mathfrak a((1+|x|)^2k^{-5/2}L^{-1}+k^{-3/2}L^{-2})$. Summing: $\le C\mathfrak a[(1+|x|)^2K^{-3/2}L^{-1}+(1+|x|)L^{-2}]$.
+Boundary at $K+1$: $A_{K+1}\gamma_{K+1}\e^{\mathrm i\Theta_{K+1}}-A^0_{K+1}\gamma^0_{K+1}\e^{\mathrm i\Theta^0_{K+1}}=A^0\beta\,\e^{\mathrm i\Theta}+A^0\gamma^0(\e^{\mathrm i\Theta}-\e^{\mathrm i\Theta^0})$ is $\le C\mathfrak aK^{-3/2}(K+K^2)/L$, and $b_{K+2}\gamma_{K+2}\e^{\mathrm i\Theta_{K+2}}-b^0_{K+2}\gamma^0_{K+2}\e^{\mathrm i\Theta^0_{K+2}}$ is $\le|b\gamma-b^0\gamma^0|+|b^0||D_{K+2}|\le C\mathfrak a(1+|x|)K^{-1/2}/L$. So $|\mathcal B'_{K+1}-\mathcal B'^0_{K+1}|\le C\mathfrak a[K^{1/2}+(1+|x|)K^{-1/2}]/L$.
+
+\emph{The image channel.} $\Theta^\sharp_k=\Theta_k+2\alpha_m$, so it has the same $\gamma_k$; with $A^\sharp_k:=\frac12d^-_k\mathcal U_k$, $|A^\sharp_k|\le C\mathfrak ak^{-1/2}L^{-1}$ and $|\Delta A^\sharp_k|\le C\mathfrak a(1+|x|)k^{-3/2}L^{-1}$ ($d^-$ has relative differences $O(L^{-1})$). One summation by parts on $[K+1,J-1]$:
+$|\mathfrak O^\sharp_j|\le C(|A^\sharp_{K+1}|+|A^\sharp_{J-1}|+|A^\sharp_J|)+C\sum_{k=K+2}^{J-1}(|\Delta A^\sharp_k|+|A^\sharp_{k-1}||\Delta\gamma_{k-1}|)\le C\mathfrak a[(1+|x|)K^{-1/2}L^{-1}+L^{-3/2}]$.
+\end{proof}
+
+\subsubsection*{Proof of Theorem~\ref{thm:calone}}
+By \eqref{eq:calassy}, $(\lambda-\nu)\chi_{N_0}u+\chi_{N_0}q=T_1+F$ with $F=(F_j)_{0\le j\le N_0}$. \emph{Near corner and quasimode:} $\|T_1\|\le C\mathfrak aL^{-1}[(1+|x|)^{5/2}+(1+|x|)^{3/2}\log L]$ by \eqref{eq:calT1}; $\|\chi_{N_0}u\|\ge c\mathfrak a$; and $\|q\|\le CL^{-1}\log L\le C\mathfrak a(\log L)^{3/2}L^{-1}$ by \eqref{eq:calmass}.
+\emph{Far part}, row by row, by \eqref{eq:c1F}:
+\begin{itemize}
+\item $|T_2(j)|\le\sum_{k>K}\frac C{L(k-j)}\cdot\frac{C\mathfrak a}{\sqrt k}\le C\mathfrak aN_0^{-1/2}L^{-1}$ ((R6), Lemma~\ref{lem:calprufer}(i), $k-j\ge k/2$).
+\item $|T_3(j)|\le\sum_{k>K}(d^+_k+d^-_k)\,C\mathfrak ak^{-1/2}\mathcal E\le C\mathfrak a\mathcal EN_0^{-1/2}$ (Lemmas~\ref{lem:calprufer}(iii), \ref{lem:c1map}(d)).
+\item $|\mathfrak S_j|\le C\mathfrak aL^{-1}[(1+|x|)^2+(1+|x|)^{3/2}\log L]$ by Lemmas~\ref{lem:c1stat} and \ref{lem:c1glue} ($|Z_\infty|\le C\mathfrak a$, $K=2N_0$, $N_0\asymp1+|x|$).
+\item $|\mathfrak O_j|+|\mathfrak O^\sharp_j|\le C\mathfrak aL^{-1}(1+|x|)^2$ by Lemma~\ref{lem:c1osc}.
+\end{itemize}
+With $N_0\asymp1+|x|$ and $L\mathcal E=C((1+|x|)^2\log(2+|x|)+(1+|x|)\log L)$: $|F_j|\le C\mathfrak aL^{-1}[(1+|x|)^2+(1+|x|)^{3/2}\log L]$, and over the $N_0+1\le C(1+|x|)$ rows
+\[
+ \|F\|\le C\mathfrak aL^{-1}\bigl[(1+|x|)^{5/2}+(1+|x|)^2\log L\bigr].
+\]
+Dividing $\|(\lambda-\nu)\chi_{N_0}u\|\le\|T_1\|+\|F\|+\|q\|$ by $\|\chi_{N_0}u\|\ge c\mathfrak a$:
+\[
+ |\lambda-\nu|\le\frac CL\Bigl[(1+|x|)^{5/2}+(1+|x|)^{3/2}\log L+(1+|x|)^2\log L+(\log L)^{3/2}\Bigr],
+\]
+and $(1+|x|)^{3/2}\log L\le(1+|x|)^2\log L$, which is \eqref{eq:calone}. For $|x|\le c\log L$ the bracket is $\le C(\log L)^3$; at $|x|=X_L$ it is $\le C[L^{\frac52c_*}+L^{2c_*}\log L]$. $\blacksquare$
+
+\begin{remark}[Where the powers come from]\label{rem:calpowers}
+(1) The power $(1+|x|)^{5/2}$ comes from the far zone: the replacement $Z_k\to Z_\infty$ in step~(3) of Lemma~\ref{lem:c1stat} costs $(1+|x|)^2/L$ per row, and the $\ell^2$ norm over the $N_0+1\asymp1+|x|$ rows multiplies it by $(N_0+1)^{1/2}$; the near corner contributes $(1+|x|)^2\log^{3/2}(2+|x|)/L$ (Theorem~\ref{thm:sharpcorner}), the start \eqref{eq:calstart} of the Pr\"ufer comparison $(1+|x|)^2\log(2+|x|)/L$, and the gluing (Lemma~\ref{lem:c1glue}) $(1+|x|)^{3/2}/L$ per row. The stated powers are not claimed sharp; numerically the rate $L^{-1}$ is attained (Remark~\ref{rem:calnum}).
+(2) The only source of $(\log L)^{3/2}$ is the quasimode $q$; the term $(1+|x|)^2\log L$ comes from the error $E_\Xi$ of the conformal phase law in the stationary channel (the sums $\sum_i(iL)^{-1}$, with the factor $x^2$), $(1+|x|)^{3/2}\log L$ per row; the term $(1+|x|)\log L$ of Lemma~C.10 in $T_1$ and $\mathcal E$ contribute lower powers.
+(3) Every bound in Lemmas~\ref{lem:c1stat}--\ref{lem:c1osc} is uniform in the row $j\le N_0$; the factor $(N_0+1)^{1/2}$ of the $\ell^2$ norm is the only loss in passing to $\|F\|$.
+\end{remark}
+
+\begin{remark}[Numerical evidence on the size of the error]\label{rem:calnum}\classN{}
+On the generic chain ($A=1+0.3\sin(2s+0.4)+0.2s$, $B=0.3\cos(s+0.7)$, $\mu=0.2$, cut $\frac12$, two Dirichlet ends, $L=200,\dots,1600$) the true error is $\max_{|x_r|\le2.5}|\langle u_r,Cu_r\rangle-\nu(2\pi x_r)|\approx(0.011,0.012,0.012,0.013)/L$ ($\approx0.115/L$ on a second profile): the rate $L^{-1}$ is attained, while the proved bound \eqref{eq:calone} carries the powers of $1+|x|$ and $\log L$ above.
+\end{remark}
+
+\begin{remark}[Design of the far-zone proof]\label{rem:calmech}
+(1) The image phase is $\Phi^{\rm im}+\beta_k=\alpha_m+\Psi_k$; the direct and image stationary summands are one function of $t$ only after the locking $\Psi_k=\ell\pi+x\log(t_k/\Lambda)+\varepsilon_k+O(\cdot)$, which turns $\sin(\alpha_m+\Psi_k)$ into $-\sin(B'+x\log t^-_k-\varepsilon_k)$; the mismatch $\pm\varepsilon_k$ costs only $(1+|x|)^2K^{-1/2}/L$ because the image summands are $O(k^{-1/2}/L)$ (Lemma~\ref{lem:c1stat}, step (3)).
+(2) The amplitude relation is $\mathcal U_k=\tilde R^v_k\rho^{\hat A}_k(2w^+_k/t_k)^{1/2}$ with $\rho^{\hat A}_k/\rho^{\rm MP}_k=1+O((1+|x|)/L)$ (Lemma~\ref{lem:c1angles}(b)); the factor $\sqrt{c_n}$ belongs to $d^\pm_k$, through the Cauchy--chord identity; the corner corrections $\rho^{\rm MP}_k-1$, $\varepsilon_k$, $\tilde R^v_k-\tilde R^v_\infty$ are \emph{not} expanded but carried in $Z_k$, which is common to the $\hat A$ and Meixner--Pollaczek sums.
+(3) The summand weights are the derivative weights $w^\pm_k=c_nt'(\pm\tau_n)$; the Riemann sum is a trapezoid rule on the $\tau$-grid made symmetric about the Dirichlet node, whose missing node at $\tau=0$ costs $L^{-3/2}$, and its errors are compared cell by cell with those of the integer lattice (Lemma~\ref{lem:c1glue}): this is where the lower-end Euler--Maclaurin terms and the shift $t_k-m_k=O(k^2/L)$ cancel.
+(4) The slope identity $-\partial\theta^{\hat A}_k(0)=\log\frac{t_k}{t_{k-1}}+[-\partial\theta^{\rm MP}_k(0)-\log\frac{m_k}{m_{k-1}}]+O(\frac1{kL}+\frac1{L^2})$ (Lemma~\ref{lem:c1angles}(a)) is what makes the conformal law hold with error $O((1+|x|)^2\log L/L)$; the corner corrections of order $k^{-2}$ cancel between $\hat A$ and Meixner--Pollaczek, they are not small.
+(5) The Pr\"ufer comparison carries $(1+|x|)^2\log(2+|x|)/L$ from its start (Theorem~\ref{thm:sharpcorner}), with $n_1=\lceil C_1(1+|x|)\rceil$, $N_0=2n_1$.
+(6) In the $2\varphi$ channels the phase difference $D_k=\Theta_k-\Theta^0_k$ does not contain $\alpha^v_k$, so the oscillatory corner corrections of the Meixner--Pollaczek phase cancel exactly; the comparison is used only for $k\le k_*$, beyond which both sums are bounded separately (a comparison up to $J$ would cost $\sum_kk^{-3/2}(\Delta D_k)^2\asymp L^{-1/2}$).
+\end{remark}
+
+\paragraph{What remains.}
+\classO\ The calibration power $(1+|x|)^{5/2}$ is set by the far zone, not the corner. If step~(3) of Lemma~\ref{lem:c1stat} were $O((1+|x|)^{3/2}/L)$ per row (the summand oscillates like $t^{\mathrm ix}$, and $\int_K^\infty t^{-3/2+\mathrm ix}\dd t$ gains $|x|^{-1}$; \emph{not proved}), the far part would be $(1+|x|)^2\mathrm{polylog}/L$, the window line $1-3c_*$, and the exponents of Corollary~\ref{cor:exponents} would be $b_k=\frac{2k}{2k+3}$ ($\frac25,\frac47,\frac23$ for $k=1,2,3$). Nothing in this section uses that route (checked in exact arithmetic). The powers of $1+|x|$ and $\log L$ in Theorem~\ref{thm:calone} are not claimed sharp.
+

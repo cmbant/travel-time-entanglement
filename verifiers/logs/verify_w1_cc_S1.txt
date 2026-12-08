@@ -1,0 +1,20 @@
+a=-1.4142  T=1.9904  om=1.5784  p0=1.9110  g1=0.7439  B/pi=0.6431  p0 g1 I* = 2.05772
+[1] Coulomb phase of F_x (eq. S1-coul)
+  PASS  x=+0  rho*|angle error| at rho=10,40,160: 0.35, 0.12, 0.02
+  PASS  x=+1  rho*|angle error| at rho=10,40,160: 1.09, 1.16, 0.28
+  PASS  x=-1  rho*|angle error| at rho=10,40,160: 1.08, 1.19, 0.51
+  PASS  x=+2  rho*|angle error| at rho=10,40,160: 2.59, 1.99, 1.61
+  PASS  x=-2  rho*|angle error| at rho=10,40,160: 3.29, 2.04, 3.16
+[2], [3] exact Theta, its monotonicity, the identity with G_0, and the recessive side
+  PASS  hbar=0.004: Theta strictly increasing on 21 points (Theta' about 7.94; G_0' = 7.64 - Re psi)  
+  PASS  hbar=0.004: max |Theta - Theta(0) - G_0| = 1.91e-02 <= hbar^(1/3) = 1.59e-01  (max over |x|<=1: 8.1e-03; hbar(1+x^2) at |x|=2: 2.0e-02)
+  PASS  hbar=0.004: recessive side |beta_B(x)-beta_B(0)+p0 g1 I* x| <= hbar(1+|x|)^2  max ratio 0.42
+  PASS  hbar=0.001: max |Theta - Theta(0) - G_0| = 5.70e-03 <= hbar^(1/3) = 1.00e-01  (max over |x|<=1: 3.0e-03; hbar(1+x^2) at |x|=2: 5.0e-03)
+  PASS  hbar=0.001: recessive side |beta_B(x)-beta_B(0)+p0 g1 I* x| <= hbar(1+|x|)^2  max ratio 0.43
+  PASS  sup error over x = -2,-1,1,2 decreases at least like hbar^(1/3) (factor 4^(1/3) = 1.59) from hbar = 4e-3 to 1e-3  sup errors 1.9e-02, 5.7e-03, ratio 3.3 (hbar^1: 4)
+[4] corner and Liouville--Green zone, hbar = 1e-3
+  PASS  R1=6 (s1 = 0.0031)  x=-2: e2=+4.9e-01 e2b=-8.3e-02 e3=-1.3e-02 D=+1.0e-02; x=-1: e2=+1.3e-01 e2b=-8.1e-03 e3=-4.3e-02 D=+3.4e-03; x=+1: e2=+3.2e-02 e2b=-4.3e-02 e3=+7.2e-02 D=+6.7e-04; x=+2: e2=+2.7e-01 e2b=-1.4e-04 e3=+6.6e-03 D=+5.4e-03
+  PASS  R1=10 (s1 = 0.0052)  x=-2: e2=+3.4e-01 e2b=-4.8e-02 e3=-6.7e-02 D=+1.1e-02; x=-1: e2=+1.2e-01 e2b=-1.8e-02 e3=-5.0e-02 D=+3.8e-03; x=+1: e2=+1.2e-01 e2b=-3.0e-02 e3=-4.5e-02 D=+2.6e-04; x=+2: e2=+2.7e-01 e2b=-4.5e-02 e3=-4.5e-02 D=+4.6e-03
+  PASS  R1=16 (s1 = 0.0084)  x=-2: e2=+1.5e-01 e2b=-4.2e-05 e3=+5.7e-03 D=+1.2e-02; x=-1: e2=+4.3e-02 e2b=-1.3e-03 e3=+1.2e-02 D=+4.4e-03; x=+1: e2=+9.2e-02 e2b=-1.5e-02 e3=-3.0e-02 D=-3.5e-04; x=+2: e2=+2.0e-01 e2b=-1.2e-02 e3=-5.5e-02 D=+3.4e-03
+
+ALL PASS   (71 s)

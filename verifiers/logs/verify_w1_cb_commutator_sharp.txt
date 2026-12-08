@@ -1,0 +1,46 @@
+== A. lem:fsdiv, local identity (50-digit arithmetic; lambda = 1/L)
+PASS seed 1: |R_nn|, |R_n,n+1|, |R_n,n+2| = O(lambda^3) while Q_nn is order lambda^2 : |R|/lam^3 = 0.192, 0.166, 0.164; |Q_nn|/lam^2 = 0.723, 0.724, 0.725
+PASS seed 2: |R_nn|, |R_n,n+1|, |R_n,n+2| = O(lambda^3) while Q_nn is order lambda^2 : |R|/lam^3 = 1.716, 1.707, 1.706; |Q_nn|/lam^2 = 1.911, 1.929, 1.931
+PASS seed 3: |R_nn|, |R_n,n+1|, |R_n,n+2| = O(lambda^3) while Q_nn is order lambda^2 : |R|/lam^3 = 0.910, 0.911, 0.911; |Q_nn|/lam^2 = 0.108, 0.100, 0.099
+PASS seed 4: |R_nn|, |R_n,n+1|, |R_n,n+2| = O(lambda^3) while Q_nn is order lambda^2 : |R|/lam^3 = 0.287, 0.315, 0.318; |Q_nn|/lam^2 = 0.900, 0.897, 0.896
+PASS seed 5: |R_nn|, |R_n,n+1|, |R_n,n+2| = O(lambda^3) while Q_nn is order lambda^2 : |R|/lam^3 = 4.375, 4.386, 4.387; |Q_nn|/lam^2 = 0.741, 0.786, 0.790
+PASS seed 6: |R_nn|, |R_n,n+1|, |R_n,n+2| = O(lambda^3) while Q_nn is order lambda^2 : |R|/lam^3 = 0.014, 0.008, 0.007; |Q_nn|/lam^2 = 1.114, 1.114, 1.114
+PASS Taylor coefficients of R_nn (seed 11): orders 0, 1, 2 vanish (< 1e-25), order 3 does not : coefficients lam^0..lam^3 = +0.000e+00, +0.000e+00, +0.000e+00, -1.232e-02
+PASS Taylor coefficients of R_nn (seed 12): orders 0, 1, 2 vanish (< 1e-25), order 3 does not : coefficients lam^0..lam^3 = +0.000e+00, +0.000e+00, +0.000e+00, +5.369e-02
+PASS Taylor coefficients of R_nn (seed 13): orders 0, 1, 2 vanish (< 1e-25), order 3 does not : coefficients lam^0..lam^3 = +0.000e+00, +0.000e+00, +0.000e+00, -8.846e-01
+PASS negative regression (seed 11): the explicit term omega^2 cos(pi tau) with omega -> 1.1 omega leaves an order-2 defect : lam^2 coefficient = +4.005e-01
+PASS negative regression (seed 11): weights w computed at a Fermi level shifted by 0.05 (the Fermi-surface relation w^-2 = 4 a a - B^2 broken by an order-one amount) leave an order-2 defect : lam^2 coefficient = +1.866e-02
+PASS negative regression (seed 12): the explicit term omega^2 cos(pi tau) with omega -> 1.1 omega leaves an order-2 defect : lam^2 coefficient = -2.364e-01
+PASS negative regression (seed 12): weights w computed at a Fermi level shifted by 0.05 (the Fermi-surface relation w^-2 = 4 a a - B^2 broken by an order-one amount) leave an order-2 defect : lam^2 coefficient = -2.319e-03
+== B. ||[T,P]||: sharp rate
+PASS chain S: ||[T,P]|| L^2 <= 0.5 for all L (bounded) and fitted exponent in [-2.3, -1.8] : ||[T,P]|| L^2 = 0.313, 0.181, 0.160, 0.142, 0.133; exponent -2.15
+PASS chain G: ||[T,P]|| L^2 <= 0.5 for all L (bounded) and fitted exponent in [-2.3, -1.8] : ||[T,P]|| L^2 = 0.301, 0.287, 0.285, 0.284, 0.285; exponent -2.00
+PASS chain K: ||[T,P]|| L^2 <= 0.5 for all L (bounded) and fitted exponent in [-2.3, -1.8] : ||[T,P]|| L^2 = 0.399, 0.323, 0.359, 0.391, 0.381; exponent -1.92
+PASS chain N2: ||[T,P]|| L^2 <= 0.5 for all L (bounded) and fitted exponent in [-2.3, -1.8] : ||[T,P]|| L^2 = 0.301, 0.197, 0.172, 0.135, 0.144; exponent -2.17
+PASS chain N15 (noise L^-3/2, violates (S_2) everywhere): ||[T,P]|| <= L^-2 + nu_* with C = 1 (prop:ttcomm, J empty) : ||[T,P]|| = 1.1e-04, 2.6e-05, 5.5e-06, 1.8e-06, 5.7e-07; nu_* = 5.5e-03, 1.6e-03, 5.9e-04, 1.8e-04, 6.3e-05
+== C. lem:fsdiv on the finite matrices
+PASS chain S: ||B_1|| L^2 <= 25; |R| L^3 <= 60 away from the ends/kink; |R| L^2 <= 5 on them; |R_nn - q_n| L^3 <= 60 : ||B_1||L^2 = 11.7, 12.4, 13.0, 13.2, 13.4; |R|L^3 (good) = 19.28, 9.78, 4.91, 2.46, 1.23; |R|L^2 (near ends/kink) = 0.134, 0.035, 0.009, 0.002, 0.001
+PASS chain S: |R|L^3 on the good sites does not grow (R is in fact smaller than the proof needs)
+PASS chain G: ||B_1|| L^2 <= 25; |R| L^3 <= 60 away from the ends/kink; |R| L^2 <= 5 on them; |R_nn - q_n| L^3 <= 60 : ||B_1||L^2 = 13.3, 13.7, 14.1, 14.4, 14.5; |R|L^3 (good) = 0.68, 0.48, 0.27, 0.15, 0.08; |R|L^2 (near ends/kink) = 0.178, 0.089, 0.044, 0.022, 0.011
+PASS chain G: |R|L^3 on the good sites does not grow (R is in fact smaller than the proof needs)
+PASS chain K: ||B_1|| L^2 <= 25; |R| L^3 <= 60 away from the ends/kink; |R| L^2 <= 5 on them; |R_nn - q_n| L^3 <= 60 : ||B_1||L^2 = 11.1, 11.2, 11.4, 11.5, 11.5; |R|L^3 (good) = 0.96, 0.49, 0.25, 0.12, 0.06; |R|L^2 (near ends/kink) = 1.949, 1.926, 1.916, 1.911, 1.908
+PASS chain N2: ||B_1|| L^2 <= 25; |R| L^3 <= 60 away from the ends/kink; |R| L^2 <= 5 on them; |R_nn - q_n| L^3 <= 60 : ||B_1||L^2 = 11.7, 12.4, 13.0, 13.2, 13.4; |R|L^3 (good) = 30.53, 26.06, 24.75, 26.42, 24.69; |R|L^2 (near ends/kink) = 0.136, 0.035, 0.009, 0.003, 0.001
+== D. cross-block identity, spacing facts, multiplier pieces
+PASS chain S: X_lk = M_b B_lk + M_a R_lk to rounding on the cross block (relative error <= 1e-6) : errors = 6e-11, 5e-10, 2e-09, 1e-08, 5e-08
+PASS chain S: E_(kF+1) - E_kF = omega (1 + O(1/L)); nonadjacent cross pairs have x + y >= 1.9 omega; (x + y) L >= 0.5 : s_adj/omega - 1 = -1.1e-04, -2.3e-05, -5.3e-06, -1.3e-06, -3.1e-07; min nonadj/omega = 1.998, 2.000, 2.000, 2.000, 2.000; s_min L = 7.08, 7.12, 7.14, 7.15, 7.16
+PASS chain S: L^2 ||M_b o B_1|| <= 1, L^2 ||M_a o R_1|| <= 1 (R_1 = R away from the ends/kink), L^2 ||M_a o R_2|| <= 1 (the local part: Hilbert-type bound) : pieces (B, R_1, R_2) at L=1600: 0.130, 0.007, 0.000; ||X|| L^2 = 0.133
+PASS chain G: X_lk = M_b B_lk + M_a R_lk to rounding on the cross block (relative error <= 1e-6) : errors = 4e-11, 2e-10, 1e-09, 5e-09, 3e-08
+PASS chain G: E_(kF+1) - E_kF = omega (1 + O(1/L)); nonadjacent cross pairs have x + y >= 1.9 omega; (x + y) L >= 0.5 : s_adj/omega - 1 = -9.3e-05, -2.3e-05, -5.8e-06, -1.5e-06, -3.7e-07; min nonadj/omega = 1.998, 1.999, 2.000, 2.000, 2.000; s_min L = 7.20, 7.25, 7.26, 7.27, 7.28
+PASS chain G: L^2 ||M_b o B_1|| <= 1, L^2 ||M_a o R_1|| <= 1 (R_1 = R away from the ends/kink), L^2 ||M_a o R_2|| <= 1 (the local part: Hilbert-type bound) : pieces (B, R_1, R_2) at L=1600: 0.284, 0.000, 0.003; ||X|| L^2 = 0.285
+PASS chain K: X_lk = M_b B_lk + M_a R_lk to rounding on the cross block (relative error <= 1e-6) : errors = 4e-11, 2e-10, 9e-10, 4e-09, 2e-08
+PASS chain K: E_(kF+1) - E_kF = omega (1 + O(1/L)); nonadjacent cross pairs have x + y >= 1.9 omega; (x + y) L >= 0.5 : s_adj/omega - 1 = -5.3e-04, +4.1e-04, +1.8e-04, -1.0e-04, +3.8e-05; min nonadj/omega = 1.998, 1.999, 2.000, 2.000, 2.000; s_min L = 6.73, 6.77, 6.79, 6.79, 6.80
+PASS chain K: L^2 ||M_b o B_1|| <= 1, L^2 ||M_a o R_1|| <= 1 (R_1 = R away from the ends/kink), L^2 ||M_a o R_2|| <= 1 (the local part: Hilbert-type bound) : pieces (B, R_1, R_2) at L=1600: 0.081, 0.000, 0.329; ||X|| L^2 = 0.381
+PASS chain N2: X_lk = M_b B_lk + M_a R_lk to rounding on the cross block (relative error <= 1e-6) : errors = 4e-11, 4e-10, 2e-09, 1e-08, 5e-08
+PASS chain N2: E_(kF+1) - E_kF = omega (1 + O(1/L)); nonadjacent cross pairs have x + y >= 1.9 omega; (x + y) L >= 0.5 : s_adj/omega - 1 = +1.7e-04, -7.0e-05, -2.1e-05, -8.5e-06, +5.7e-06; min nonadj/omega = 1.998, 2.000, 2.000, 2.000, 2.000; s_min L = 7.08, 7.12, 7.14, 7.15, 7.16
+PASS chain N2: L^2 ||M_b o B_1|| <= 1, L^2 ||M_a o R_1|| <= 1 (R_1 = R away from the ends/kink), L^2 ||M_a o R_2|| <= 1 (the local part: Hilbert-type bound) : pieces (B, R_1, R_2) at L=1600: 0.130, 0.031, 0.000; ||X|| L^2 = 0.144
+== E. lem:schur constants
+PASS tanh^2(u/2) = 1 - int s(t) cos(tu) dt with s >= 0, int s = 1 (Schur norm <= 2) : mass = 1.00000000; max error 2.3e-12
+PASS lem:schur (ii): int e^-1 e^{-t eta/2} dt = 2/(e eta) and int sup_{x >= eta/2} t x e^{-tx} dt = 6/(e eta) (eta = 1) : 0.735759, 2.207277
+PASS lem:schur (iii): the cut-off phi = chi(r)/(r^2-1), chi = 0 on r <= 5/4, 1 on r >= 3/2, has an integrable Fourier transform : ||phi^||_L1 = 1.102
+runtime 35.2 s
+ALL PASS

@@ -1,0 +1,418 @@
+
+\subsection{The uniform cut-to-edge crossover}\label{sec:ec}
+The orbit law holds for $d\ge L^{-2/3+\epsilon}$ for every fixed $\epsilon>0$ (Theorem~\ref{thm:mesoentropy}); the Airy law holds at fixed edge variable $u$ (Theorem~E.3).
+We extend the Airy comparison to $|u|\le L^c$ for a sufficiently small $c>0$. Choosing $\epsilon<c$ gives an overlap and uniform power-law errors across the edge (Theorem~\ref{thm:ec-cross}).
+Since both laws approximate the same chain there, their constants agree at $\Lambda=8|u|^{3/2}$ (Corollary~\ref{cor:ec-airyasym}), yielding the composite formula of Corollary~\ref{cor:ec-composite}.
+
+The spectral error at fixed $u$ improves to $O(L^{-2/3}(\log L)^{2/3}+\mathcal V)$. The proof combines midpoint quadrature, square-root decay in the forbidden tail, an $\Ai$-weighted column estimate, and the exact Langer variable and amplitude.
+Theorem~\ref{thm:ec-airy} separates the error at the Langer-corrected cut from the particle-number shift at the linear cut. The external simple-turn input is unchanged.
+
+\paragraph{Setting.} $(Y_L,\mu_L)$ satisfies the hypotheses of Theorem~E.3 at a simple turning end, which we take to be the left end of the orbit
+(the mirror image of the setting there), and $A=\{1,\dots,n_0\}$ is the side of the cut towards the turning end, which contains the forbidden region. With $t_*$, $n_*=Lt_*$, $\ell_{\rm e}$, $E_A$ and $\sigma$
+of \eqref{eq:edgescales}, put $u_L=(n_*-n_0-\frac12)/\ell_{\rm e}$ ($u_L>0$: the cut is in the forbidden region) and let $K_{\rm d}=WP_\sigma W$ on $\ell^2(A)$, $K_{L,u_L}$ its
+embedding in $L^2(u_L,\infty)$ as in Section~{E\,2}, and $K_u$ the Airy kernel on $(u,\infty)$. $\mathcal V$ is the variation term of Theorem~E.3,
+$\beta_0=\min(\frac23,\kappa_V)$ with $\mathcal V\le CL^{-\kappa_V}$. Constants $C,c$ depend only on the class. In the present orientation $s_n=(n_*-n)/\ell_{\rm e}$, $\delta s=1/\ell_{\rm e}$, so that
+$n\in A$ iff $s_n\ge u_L+\frac12\delta s$, and the cells $[s_n-\frac12\delta s,s_n+\frac12\delta s)$, $n\in A$, tile $[u_L,s_1+\frac12\delta s)$ with $s_n$ at their midpoints.
+For positive trace-class operators $K,K'$, possibly on different spaces, let $d_1(K,K')=\sum_j|\lambda_j(K)-\lambda_j(K')|$, with the eigenvalues in decreasing order and padded with zeros.
+It is the $\ell^1$ distance of the ordered spectra, so it obeys the triangle inequality; $d_1(X^*X,XX^*)=0$; and $d_1(K,K')\le\norm{K-K'}_1$ on a common space (Lidskii).
+
+\subsubsection{Airy comparison for a growing edge variable}
+\begin{lemma}[Spectrum of the Airy kernel, uniformly in $u$]\label{lem:ec-airydecay}\classP
+There are $C,c>0$ such that $s_{m+1}(\mathcal A_u)\le C\e^{-cm}$, hence $\lambda_{m+1}(K_u)\le C\e^{-2cm}$, for every $u\in\mathbb R$ and $m\ge C(1+u_-)^{3/2}$,
+with $\mathcal A_u$ as in Lemma~E.4 and $u_-=\max(-u,0)$. Moreover $\Tr K_u=\mathsf N_{\Ai}(u)\le C(1+u_-)^{3/2}$, and for $|u-u'|\le1$
+$d_1(K_u,K_{u'})=|\mathsf N_{\Ai}(u)-\mathsf N_{\Ai}(u')|\le C(1+u_-)^{1/2}\,|u-u'|$. With $U=1+u_-$: $\int_u^\infty\Ai^2\le CU^{1/2}$ and $\int_u^\infty\Ai'^2\le CU^{3/2}$.
+\end{lemma}
+\begin{proof}
+Follow the proof of Lemma~E.4 with $u_*=-u_-$, keeping the dependence on $u_*$. For $s\in[u_*,3R]$ and $|z|\le\frac43R$, $|s+z|\le|u_*|+\frac{13}3R$, so the
+interpolation error is $\le C\e^{-m}\e^{C(R+|u_*|)^{3/2}}$ there, and the bound for $s>3R$ is unchanged; the strip $s\in[u_*,3R]$ has length $\le3R+|u_*|$. For $R\ge2|u_*|$,
+$\int_{\zeta>R}\int_{s>u_*}\Ai(s+\zeta)^2\le\int_{x>R/2}(x+1)\Ai(x)^2\dd x\le C\e^{-cR^{3/2}}$. So $\norm{\mathcal A_{u_*}-\mathcal B}_2^2\le C(R+|u_*|)^2\e^{2C(3R)^{3/2}-2m}+C\e^{-cR^{3/2}}$
+for $R\ge2|u_*|$; take $(3R)^{3/2}=m/(2C)$, which is admissible when $m\ge2C(6|u_*|)^{3/2}$. The trace is \eqref{eq:Aimean} with $\mathsf N_{\Ai}(u)=\frac2{3\pi}u_-^{3/2}+O(1)$.
+For the last bound let $u<u'$. $K_{u'}$ is the compression of $K_u$ to $L^2(u',\infty)\subset L^2(u,\infty)$, so $\lambda_j(K_{u'})\le\lambda_j(K_u)$ for all $j$ (min--max) and $d_1(K_u,K_{u'})=\Tr K_u-\Tr K_{u'}=\int_u^{u'}K(s,s)\dd s\le C(1+u_-)^{1/2}|u-u'|$, since $K(s,s)=\Ai'(s)^2-s\Ai(s)^2\le C(1+s_-)^{1/2}$.
+The two integrals are $\int_u^\infty\Ai^2=K(u,u)$ and $\int_u^\infty\Ai'^2$ with $\Ai'(x)^2\le C(1+|x|)^{1/2}\e^{-\frac43x_+^{3/2}}$.
+\end{proof}
+
+\begin{lemma}[Midpoint rule for Gram operators, with its boundary term]\label{lem:ec-quad}\classP
+Let $F:[\alpha,c_m]\to\mathcal T_1$ be $C^3$ into the trace class, $\alpha=c_0<c_1<\dots<c_m$, $w_j=c_j-c_{j-1}\le w\le1$, $\xi_j\in[c_{j-1},c_j]$ and $e_j=\xi_j-\frac12(c_{j-1}+c_j)$.
+Let $W:[\alpha,c_m]\to[0,w]$ be Lipschitz with $|W'|\le\lambda w$, and $\vartheta,\lambda\in[0,1]$ with $|e_j|\le\vartheta w$ and $|w_j-W(\xi_j)|\le\vartheta w$ for all $j$.
+Put $f_k(x)=\sup_{|y-x|\le w}\norm{F^{(k)}(y)}_1$ and $I_k=\int_\alpha^{c_m}f_k$. Then
+\begin{multline*}
+ \Bigl\|\sum_jw_jF(\xi_j) \\
+   -\int_\alpha^{c_m}F\Bigr\|_1\le\tfrac1{24}\bigl(W(\alpha)^2\norm{F'(\alpha)}_1+W(c_m)^2\norm{F'(c_m)}_1\bigr) \\
+   +C\bigl[\vartheta wI_1+\lambda w^2I_1+(\vartheta+\lambda w)w^2I_2+w^3I_3\bigr].
+\end{multline*}
+\end{lemma}
+\begin{proof}
+Let $y=x-\xi_j$. Taylor's formula on the cell $I_j=[c_{j-1},c_j]$, where $|y|\le w_j$, gives $\int_{I_j}F-w_jF(\xi_j)=F'(\xi_j)\int y+\frac12F''(\xi_j)\int y^2+R_j$ with $\int_{I_j}y=-w_je_j$, $\int_{I_j}y^2=\frac{w_j^3}{12}+w_je_j^2$ and $\norm{R_j}_1\le w_j^4\sup_{I_j}\norm{F'''}_1$.
+Summing, $\sum_jw_j\norm{F'(\xi_j)}_1\le I_1$ etc., the offset terms are at most $\vartheta wI_1+\vartheta^2w^2I_2$ and $\sum\norm{R_j}_1\le w^3I_3$. What remains is $\frac1{24}\sum_jw_j^3F''(\xi_j)$. Since $\norm{\int_{I_j}F''-w_jF''(\xi_j)}_1\le w_j^2\sup_{I_j}\norm{F'''}_1$, it equals $\frac1{24}\int\tilde W^2F''$ up to $w^3I_3$, with $\tilde W=w_j$ on $I_j$.
+As $|\tilde W^2-W^2|\le2w(\vartheta w+\lambda w^2)$ on $I_j$, replacing $\tilde W$ by $W$ costs $Cw^2(\vartheta+\lambda w)I_2$, and $\int W^2F''=W(c_m)^2F'(c_m)-W(\alpha)^2F'(\alpha)-\int2WW'F'$ with $\bigl\|\int2WW'F'\bigr\|_1\le2\lambda w^2I_1$.
+\end{proof}
+\noindent For the equal cells and midpoint nodes of the quadrature in $s$ below ($\vartheta=\lambda=0$, $W=w$) the error is $\frac{w^2}{24}$ times the boundary values of $F'$, up to $Cw^3I_3$: it is the \emph{boundary} term of the Euler--Maclaurin formula, of the size $w^2\norm{F'(\alpha)}_1$, and not $w^2$ times the integral of $\norm{F''}_1$, which would be larger by the number of oscillations. Only $C^3$ is used.
+
+\begin{lemma}[Square-root decay under a margin]\label{lem:ec-sqrtmargin}\classP
+In Lemma~C.20 assume moreover $|a_i-a_{i-1}|\le\gamma$ for $p<i<q$. Then (b) holds with $\varrho=1+\min\bigl(\sqrt{c/2C},\,c/2\gamma\bigr)$.
+\end{lemma}
+\begin{proof}
+The proof of (b) there uses $\varrho$ only through $a_iw_{i+1}+a_{i-1}w_{i-1}-(a_i+a_{i-1})w_i\le cw_i$ for $w_i=\varrho^{\pm i}$. The left side is $(\varrho-1)(a_i-a_{i-1}/\varrho)w_i$ for $\varrho^i$ and
+$(\varrho-1)(a_{i-1}-a_i/\varrho)w_i$ for $\varrho^{-i}$, and both brackets are at most $\gamma+C(\varrho-1)$; with the stated $\varrho$, $(\varrho-1)\gamma\le\frac c2$ and $(\varrho-1)^2C\le\frac c2$.
+\end{proof}
+\noindent With margin $m\asymp ZE_A$ and links varying by $O(L^{-1})$ per site this is a decay rate $\asymp Z^{1/2}$ per Airy unit, the Airy rate, instead of the rate $\asymp ZL^{-1/3}$ of Lemma~C.20.
+
+\paragraph{The recessive column with an $\Ai$-sized error.} GBVA's theorem bounds the error of its Airy-type solutions by $h\mathrm M$, which is $\mathrm{Bi}$-sized on the forbidden side; Lemma~G.3
+therefore fixes a column only to $h\mathrm{Bi}$ there, which exceeds $\Ai$ beyond the Airy argument $(\frac34\log L)^{2/3}$. In Olver's continuous theory the recessive solution has an error weighted by $\mathrm M/\mathrm E$, which is
+$\Ai$-sized~\cite[\S2.8]{DLMF}. The next two lemmas prove the analogue for the chain, with a shifted Airy function as supersolution. As in Appendix~{G\,3} let $\sigma=-1$, so that on the forbidden side
+$\mathfrak L=E-Y$ has positive diagonal margin and off-diagonal entries $-a_n<0$. For $E=E_r$, $r\le r_L$, let $X(t)=L^{2/3}\zeta_E(t)$ be GBVA's Langer variable, oriented to increase towards the forbidden side,
+$x_n=X(n/L)$, $g$ the amplitude of Appendix~{G\,3}, and $\mathcal E(y)=(1+|y|)^{1/4}\e^{-\frac23y_+^{3/2}}$ as in \eqref{eq:airyfactor}.
+
+\begin{lemma}[Defect of the Langer--Airy ansatz]\label{lem:ec-defect}\classP
+Let $0\le\theta\le1$ and $F^\theta_n=g(n/L)\Ai(x_n-\theta)$. There are $C$ and $\varkappa_n\in[cL^{-2/3},CL^{-2/3}]$ such that at every site of the corridor with $|x_n|\le L^{1/10}$,
+\begin{multline*}
+ \bigl|(\mathfrak LF^\theta)_n-\theta\varkappa_nF^\theta_n\bigr| \\
+   \le C\, \\
+   g(n/L)\Bigl[L^{-4/3}\theta(1+|x_n|)\,|\Ai(y)|+L^{-4/3}|\Ai'(y)|+L^{-5/3}(1+|x_n|)^3\mathcal E(y)\Bigr]_{y=x_n-\theta}.
+\end{multline*}
+\end{lemma}
+\begin{proof}
+Put $t=n/L$, $\Delta_\pm=X(t\pm h)-X(t)$, $\gamma_\pm=g(t\pm h)/g(t)$, $y=x_n-\theta$, and $\bar A=A(t-\frac h2)$. GBVA's hypotheses (Appendix~{G\,3}) make $\zeta_E$ a $C^3$ diffeomorphism with bounds uniform in $E$, and $g$ is $C^2$, so
+$|\Delta_\pm|\le CL^{-1/3}$, $|\Delta_++\Delta_-|\le CL^{-4/3}$, $\Delta_\pm^2=(hX')^2+O(L^{-5/3})$, $\gamma_\pm=1\pm h\,g'/g+O(h^2)$; also $a_n+a_{n-1}=2\bar A+O(h^2)$, $a_n-a_{n-1}=O(h)$, and, by GBVA's definition of $\eta$,
+$E-b_n=2\bar A\cosh\eta(t)\,(1+O(h^2))$ with $\eta^2=x_n(hX'(t))^2$ (the identity $\zeta\zeta'^2=\eta^2$ defining the Langer variable; on the allowed side $\eta^2<0$ and $\cosh\eta=\cos|\eta|$).
+Expand $\Ai(y+\Delta_\pm)$ to fourth order using $\Ai''=y\Ai$, $\Ai'''=\Ai+y\Ai'$, $\Ai''''=y^2\Ai+2\Ai'$; the remainder is $O(|\Delta|^5\sup|\Ai^{(5)}|)=O(L^{-5/3}(1+|y|)^2\mathcal E(y))$, the envelope varying by bounded factors over $|\Delta|$.
+In $(\mathfrak LF^\theta)_n/g(t)=(E-b_n)\Ai(y)-a_n\gamma_+\Ai(y+\Delta_+)-a_{n-1}\gamma_-\Ai(y+\Delta_-)$ the coefficient of $\Ai(y)$ is
+\begin{multline*}
+ 2\bar A\cosh\eta-(a_n\gamma_++a_{n-1}\gamma_-) \\
+   -\tfrac y2\bigl(a_n\gamma_+\Delta_+^2+a_{n-1}\gamma_-\Delta_-^2\bigr) \\
+   -\tfrac{y^2}{24}\bigl(a_n\gamma_+\Delta_+^4+a_{n-1}\gamma_-\Delta_-^4\bigr) \\
+   -\tfrac16\bigl(a_n\gamma_+\Delta_+^3+a_{n-1}\gamma_-\Delta_-^3\bigr),
+\end{multline*}
+and with the expansions above and $y=x_n-\theta$ it equals $2\bar A(\cosh\eta-1-\frac{\eta^2}2-\frac{\eta^4}{24})+\theta\bar A(hX')^2+\frac{\bar A}{12}(2x_n\theta-\theta^2)(hX')^4+O(L^{-5/3}(1+|x_n|)^2)$.
+The first term is $O(\eta^6)=O(L^{-2}|x_n|^3)$, the third $O(L^{-4/3}\theta(1+|x_n|))$; put $\varkappa_n=\bar A(hX')^2$. The coefficient of $\Ai'(y)$ is
+$-(a_n\gamma_+\Delta_++a_{n-1}\gamma_-\Delta_-)-\frac y6(a_n\gamma_+\Delta_+^3+a_{n-1}\gamma_-\Delta_-^3)-\frac1{12}(a_n\gamma_+\Delta_+^4+a_{n-1}\gamma_-\Delta_-^4)$, and
+$a_n\gamma_+\Delta_++a_{n-1}\gamma_-\Delta_-=\bar A(\Delta_++\Delta_-)+O(|a_n-a_{n-1}|L^{-1/3}+hL^{-1/3})=O(L^{-4/3})$, the cubic sum is $O(L^{-2})$ (its leading terms cancel), and the quartic sum is $O(L^{-4/3})$.
+\end{proof}
+
+\begin{lemma}[Recessive columns, $\Ai$-weighted]\label{lem:ec-olver}\classP
+In the setting of Theorem~\ref{thm:ec-airy} below, let $X_0=(\log L)^{2/3}$. For $r\le r_L$ and every site with $x_n\in[-1,X_0+1]$,
+\[
+ \bigl|\varphi_r(n)-\kappa_rg(n/L)\Ai(x_n)\bigr|\le C\,L^{-2/3}(\log L)^{2/3}\,|\kappa_r|\,g(n/L)\Ai(x_n),
+\]
+with $\kappa_r$ the coefficient of Lemma~G.3.
+\end{lemma}
+\begin{proof}
+Let $X_2=(4\log L)^{2/3}$, $p$ the last site (towards the forbidden side) with $x_p\le-1$, $q$ the first with $x_q\ge X_2$, and $I$ the sites strictly between; $x_p\ge-1-CL^{-1/3}$. Take $\theta=(1+X_2)^{-1/2}$ and $w=F^\theta$.
+On $I\cup\{p,q\}$, $y=x_n-\theta\ge-2.2$ lies to the right of the first zero $-2.338$ of $\Ai$, so $\Ai(y)>0$ and $|\Ai'(y)|+\mathcal E(y)\le C(1+|x_n|)^{1/2}\Ai(y)$. Lemma~\ref{lem:ec-defect} gives
+$(\mathfrak Lw)_n\ge[\theta\varkappa_n-CL^{-4/3}(1+X_2)^{1/2}-CL^{-5/3}(1+X_2)^{7/2}]w_n\ge\frac12\theta\varkappa_nw_n>0$ on $I$ for $L\ge L_0$.
+Hence the restriction $\mathfrak L_I$ with Dirichlet conditions at $p,q$, a Z-matrix, maps the positive vector $w|_I$ to a vector $\ge\mathfrak Lw|_I>0$; it is a nonsingular M-matrix and $\mathfrak L_I^{-1}\ge0$ entrywise.
+Let $e=\varphi_r/\kappa_r-F^0$. On $I$, $\mathfrak Le=-\mathfrak LF^0$, and by the lemma with $\theta=0$, and $\Ai(x)\le C\Ai(x-\theta)$ for $x\ge-1.1$, $|\mathfrak Le|\le CL^{-4/3}(1+X_2)^{1/2}w\le K\,\mathfrak Lw$ with
+$K=CL^{-2/3}(1+X_2)^{1/2}/\theta=CL^{-2/3}(1+X_2)$. At $p$, Lemma~G.3 gives $|e(p)|\le Chg(p/L)\mathrm M(x_p)\le Ch\,w(p)$. At $q$, $|\varphi_r|$ is nondecreasing towards the turn from the end of the chain
+(Appendix~{G\,3}), so $|e(q)|\le|\varphi_r(n')/\kappa_r|+g\Ai(X_2)\le Cg(q/L)$ with $n'$ a site where $x_{n'}\approx1$. Let $\tilde\psi$ solve $\mathfrak L\tilde\psi=0$ on $I$ with $\tilde\psi(p)=0$, $\tilde\psi(q)=1$; then $\tilde\psi\ge0$, and
+$v=(K+Ch)w+|e(q)|\tilde\psi$ satisfies $\mathfrak L(v\mp e)\ge0$ on $I$ and $v\mp e\ge0$ at $p,q$, so $|e|\le v$ on $I$. With GBVA's exact solutions $f_1,f_2$ of Appendix~{G\,3},
+$\tilde\psi=(f_2-c_pf_1)/(f_2-c_pf_1)(q)$, $c_p=f_2(p)/f_1(p)$, where $|f_1(p)|\ge g(p/L)/4$ as $\Ai(-1)>\frac12$; so $|c_p|\le C$, and since $\mathrm{Bi}>0$ on $[-1.1,\infty)$ and $\mathrm M\le C\mathrm{Bi}$ there,
+$\tilde\psi(n)\le Cg(n/L)\mathrm{Bi}(x_n)/(g(q/L)\mathrm{Bi}(X_2))$. For $x_n\le X_0+1$: $\Ai(x_n-\theta)\le C\Ai(x_n)$ as $\theta(1+X_0+1)^{1/2}\le1$, and
+$\mathrm{Bi}(x_n)/(\Ai(x_n)\mathrm{Bi}(X_2))\le C\e^{\frac43(X_0+1)^{3/2}-\frac23X_2^{3/2}}\le CL^{\frac43-\frac83+o(1)}\le CL^{-1}$. So $|e(n)|\le C(L^{-2/3}(1+X_2)+h+L^{-1})g\Ai(x_n)$.
+\end{proof}
+
+\paragraph{The comparison kernel in Langer coordinates.} Linearising the Airy argument as $s+\zeta$ gives a bound growing as $(1+|u|)^4$: $x_n=\Psi(s_n,\zeta_r)$ differs from $s_n+\zeta_r$ by $O(L^{-2/3}(1+|s|+\zeta)^2)$, and a Hilbert--Schmidt estimate counts the entire difference.
+To separate coordinate changes from spectral changes, write $\Psi=\sigma(s)+\tau(\zeta)+\mu(s,\zeta)$. The maps $\sigma,\tau$ induce unitary changes of variable, with the cut moved to $\sigma(u_L)$, and an exact identity ties the column amplitude to $\Psi$.
+The remaining mixed term $\mu\approx\kappa_{\rm m}L^{-2/3}s\zeta$ gives, to first order, a rank-two perturbation of the Airy kernel (Lemma~\ref{lem:ec-mixed}). Its trace norm grows as $1+|u|$ on the cut side; the corresponding Gram-operator perturbation grows numerically as $(1+|u|)^{5/2}$ (Remark~\ref{rem:ec-num}[5]).
+Let $\varepsilon=L^{-2/3}$, $t(s)=t_*-\ell_{\rm e}s/L$ and $E(\zeta)=\mu_F+E_A\zeta$ (so $t(s_n)=n/L$, $E(\zeta_r)=E_r$); in the notation of Appendix~{G\,3}, $\zeta_E(t)$ is the Langer variable, oriented to increase towards the forbidden side, $g_E$ the amplitude, and
+\begin{multline*}
+ \Psi(s,\zeta)=L^{2/3}\zeta_{E(\zeta)}\bigl(t(s)\bigr),\qquad m(s,\zeta) \\
+   =g_{E(\zeta)}\bigl(t(s)\bigr)/g_*,\qquad g_*^2 \\
+   =L^{-1/3}/(\ell_{\rm e}E_A)=(A(t_*)^2|B_\sigma'(t_*)|)^{-1/3} \\
+   \quad\text{(by \eqref{eq:edgescales})},
+\end{multline*}
+so that $x_n=\Psi(s_n,\zeta_r)$ and $g(n/L)=g_*m(s_n,\zeta_r)$ for the column $r$.
+
+\begin{lemma}[Langer variable and amplitude as functions of $(s,\zeta)$]\label{lem:ec-langer}\classP
+There are $c_1,C$ such that on $D=\{|s|\le c_1\varepsilon^{-1},\,0\le\zeta\le c_1\varepsilon^{-1}\}$:
+\begin{enumerate}
+\item[(i)] $\Psi\in C^3$ and $m\in C^2$, with $|\partial_s^i\partial_\zeta^j\Psi|\le C\varepsilon^{i+j-1}$ for $i+j=2,3$ and $|\partial_s^i\partial_\zeta^jm|\le C\varepsilon^{i+j}$ for $i+j=1,2$;
+\item[(ii)] $|\partial_s\Psi-1|+|\partial_\zeta\Psi-1|+|m-1|\le C\varepsilon(1+|s|+\zeta)$ and $|\Psi-s-\zeta|\le C\varepsilon(1+|s|+\zeta)^2$; with $m_\flat(s,\zeta)=m(0,0)+\partial_sm(0,0)s+\partial_\zeta m(0,0)\zeta$, $|m-m_\flat|\le C\varepsilon^2(|s|+\zeta)^2$;
+\item[(iii)] with $\sigma(s)=\Psi(s,0)$, $\tau(\zeta)=\Psi(0,\zeta)-\Psi(0,0)$ and $\mu=\Psi-\sigma-\tau$, the maps $\sigma,\tau$ are increasing $C^3$ diffeomorphisms with $\tau(0)=0$, $|\sigma'-1|\le C\varepsilon(1+|s|)$, $|\tau'-1|\le C\varepsilon(1+\zeta)$, $|\sigma(s)-s|\le C\varepsilon(1+|s|)^2$, and, with $\kappa_{\rm m}=\varepsilon^{-1}\partial_s\partial_\zeta\Psi(0,0)$, $|\kappa_{\rm m}|\le C$,
+\[
+ |\mu|\le C\varepsilon|s|\zeta,\qquad |\partial_s\partial_\zeta\Psi-\kappa_{\rm m}\varepsilon|\le C\varepsilon^2(|s|+\zeta),\qquad|\mu-\kappa_{\rm m}\varepsilon s\zeta|\le C\varepsilon^2|s|\zeta(|s|+\zeta);
+\]
+\item[(iv)] (\emph{the amplitude identity}) $m^2=\partial_s\Psi\,\partial_\zeta\Psi+2\Psi\,\partial_s\partial_\zeta\Psi$ on $D$.
+\end{enumerate}
+Consequently, in the variables $s'=\sigma(s)$, $\zeta'=\tau(\zeta)$ (so that $\Psi=s'+\zeta'+\tilde\mu$, $\tilde\mu(s',\zeta')=\mu(s,\zeta)$), with $\tilde m_\flat=m_\flat/\sqrt{\sigma'\tau'}$, on $D'=\{(s',\zeta'):(s,\zeta)\in D,\ \varepsilon(1+|s|+\zeta)^2\le c_2\}$
+\begin{multline}
+ \bigl|\tilde m_\flat-1 \\
+   -\tfrac32\kappa_{\rm m}\varepsilon(s'+\zeta')\bigr|\le C\varepsilon^2(1+|s'|+\zeta')^2, \\
+   \quad|\tilde\mu|\le C\varepsilon(1+|s'|+\zeta')^2,\quad|\tilde\mu \\
+   -\kappa_{\rm m}\varepsilon s'\zeta'|\le C\varepsilon^2(1+|s'|+\zeta')^3.\label{eq:ec-tilde}
+\end{multline}
+\end{lemma}
+\begin{proof}
+(i) The profiles are bounded in $C^4$ (Appendix~{G\,3}). With $\bar A(t)=a(t+\frac\epsilon2,\epsilon)$ put $z(t,E)=(E-b(t))/(2\bar A(t))-1$, a $C^4$ function of $(t,E)$ with $\partial_Ez\asymp1$, so that $\cosh\eta=1+z$, whose zero set $z=0$ is the turn $t_*(E)$, simple by (O): $|\partial_tz|\asymp1$ there.
+So $t_*(E)$ is $C^4$, and $\eta^2=\operatorname{arcosh}(1+z)^2$, analytic in $z$ near $0$ ($=-\arccos(1+z)^2$ for $z<0$), is $C^4$ in $(t,E)$. With $\vartheta=t_*(E)-t$ (positive on the forbidden side), $\eta^2=\vartheta q$ with $q=-\int_0^1\partial_t\eta^2(t_*(E)-\theta\vartheta,E)\dd\theta\ge c$, a $C^3$ function of $(t,E)$. Then $\frac23\zeta_E^{3/2}=\int_t^{t_*(E)}\eta=\vartheta^{3/2}Q$ with $Q=\int_0^1\sqrt{\theta q(t_*(E)-\theta\vartheta,E)}\dd\theta$ ($C^3$ and positive; the same formula holds on the allowed side, $\vartheta<0$, with $\arccos$), so $\zeta_E(t)=(\frac32Q)^{2/3}\vartheta$ is $C^3$ in $(t,E)$.
+By the Langer identity $\zeta(\partial_t\zeta)^2=\eta^2$ and the definition of $g$, $g^{-2}=\bar A(\sinh\eta/\eta)|\partial_t\zeta_E|$, which is $C^2$ ($\sinh\eta/\eta$ is analytic in $\eta^2$). Finally $t(s)$ and $E(\zeta)$ are affine with slopes $\ell_{\rm e}/L\asymp\varepsilon$ and $E_A\asymp\varepsilon$, and $\Psi=\varepsilon^{-1}\zeta_E(t)$.
+(ii) The expansions of Appendix~{G\,3} before \eqref{eq:airyfactor} are the Taylor expansions at the origin of these smooth functions: $\Psi(0,0)=O(\varepsilon)$, $\nabla\Psi(0,0)=(1,1)+O(\varepsilon)$, $m(0,0)=1+O(\varepsilon)$ (the turn of $\mu_F$ is $t_*$ up to $O(L^{-2})$, $\partial_t\zeta_E=-(|B'_\sigma|/A)^{1/3}$ and $\partial_E\zeta_E=(|B'_\sigma|/A)^{1/3}/|B_\sigma'|$ there, and \eqref{eq:edgescales} gives the normalisation). Taylor's formula with (i) gives (ii).
+(iii) $\sigma'=\partial_s\Psi(s,0)$ and $\tau'=\partial_\zeta\Psi(0,\zeta)$ are $\ge\frac12$ by (ii). $\mu(s,\zeta)=\int_0^s\!\!\int_0^\zeta\partial_s\partial_\zeta\Psi$ with $|\partial_s\partial_\zeta\Psi|\le C\varepsilon$ and, by (i) for $i+j=3$, $|\partial_s\partial_\zeta\Psi-\kappa_{\rm m}\varepsilon|\le C\varepsilon^2(|s|+\zeta)$.
+(iv) On the forbidden side, $S(t,E)=\int_t^{t_*(E)}\eta(t',E)\dd t'=\frac23\zeta_E(t)^{3/2}$, $\partial_tS=-\eta$, and $\partial_ES=\int_t^{t_*(E)}\partial_E\eta\dd t'$ (differentiation under the integral is legitimate: $\eta(t_*)=0$ and $\partial_E\eta=1/(2\bar A\sinh\eta)=O((t_*-t')^{-1/2})$ is integrable, since $\cosh\eta=(E-b)/2\bar A$ has $\partial_E\cosh\eta=1/(2\bar A)$ with $\bar A$ independent of $E$). Hence $\partial_t\partial_ES=-\partial_E\eta(t,E)=-1/(2\bar A\sinh\eta)=-\frac12g^2\zeta_E^{-1/2}$, by $g^4=\zeta_E/(\bar A^2\sinh^2\eta)$ (the definition of $g$ in Appendix~{G\,3}). On the other hand $\partial_ES=\zeta_E^{1/2}\partial_E\zeta_E$, so $\partial_t\partial_ES=\frac12\zeta_E^{-1/2}\partial_t\zeta_E\partial_E\zeta_E+\zeta_E^{1/2}\partial_t\partial_E\zeta_E$, and
+\[
+ g^2=-\partial_t\zeta_E\,\partial_E\zeta_E-2\zeta_E\,\partial_t\partial_E\zeta_E .
+\]
+With $\zeta_E=\varepsilon\Psi$, $\partial_t=-(L/\ell_{\rm e})\partial_s$, $\partial_E=E_A^{-1}\partial_\zeta$ this is $g^2=\frac{\varepsilon^2L}{\ell_{\rm e}E_A}[\partial_s\Psi\partial_\zeta\Psi+2\Psi\partial_s\partial_\zeta\Psi]$, and $g_*^2=\varepsilon^2L/(\ell_{\rm e}E_A)$. On the allowed side the computation is the same with $\theta=\arccos\frac{E-b}{2\bar A}$ in place of $\eta$ ($\partial_E\theta=-1/(2\bar A\sin\theta)$, $S=\int_{t_*}^t\theta=\frac23(-\zeta_E)^{3/2}$, $g^4=|\zeta_E|/(\bar A^2\sin^2\theta)$) and gives the same relation $g^2=-\partial_t\zeta_E\partial_E\zeta_E-2\zeta_E\partial_t\partial_E\zeta_E$; on the turn it holds by continuity.
+\emph{Consequences.} In the new variables $\partial_{s'}=\sigma'^{-1}\partial_s$, $\partial_{\zeta'}=\tau'^{-1}\partial_\zeta$, so $\partial_s\Psi=\sigma'(1+\tilde\mu_{s'})$, $\partial_\zeta\Psi=\tau'(1+\tilde\mu_{\zeta'})$, $\partial_s\partial_\zeta\Psi=\sigma'\tau'\tilde\mu_{s'\zeta'}$, and (iv) divided by $\sigma'\tau'$ reads, for $\tilde m=m/\sqrt{\sigma'\tau'}$,
+\[
+ \tilde m^2=(1+\tilde\mu_{s'})(1+\tilde\mu_{\zeta'})+2(s'+\zeta'+\tilde\mu)\tilde\mu_{s'\zeta'}.
+\]
+By (iii), $\tilde\mu_{s'\zeta'}=\varepsilon\kappa_{\rm m}+O(\varepsilon^2(1+|s|+\zeta))$, $\tilde\mu_{s'}=\sigma'^{-1}\int_0^\zeta\partial_s\partial_\zeta\Psi=\varepsilon\kappa_{\rm m}\zeta'+O(\varepsilon^2(1+|s|+\zeta)^2)$ (as $|\zeta-\zeta'|\le C\varepsilon(1+\zeta)^2$), likewise $\tilde\mu_{\zeta'}=\varepsilon\kappa_{\rm m} s'+O(\varepsilon^2(\cdot)^2)$, and $|\tilde\mu|\le C\varepsilon(1+|s'|+\zeta')^2$; hence $\tilde m^2=1+3\kappa_{\rm m}\varepsilon(s'+\zeta')+O(\varepsilon^2(1+|s'|+\zeta')^2)$ and, as $\tilde m=1+O(\varepsilon(\cdot))$, $\tilde m=1+\frac32\kappa_{\rm m}\varepsilon(s'+\zeta')+O(\varepsilon^2(\cdot)^2)$. By (ii), $\tilde m_\flat-\tilde m=O(\varepsilon^2(\cdot)^2)$. For $\tilde\mu$: $|\tilde\mu-\kappa_{\rm m}\varepsilon s'\zeta'|\le|\mu-\kappa_{\rm m}\varepsilon s\zeta|+C\varepsilon|s\zeta-s'\zeta'|$ and $|s-s'|\le C\varepsilon(1+|s|)^2$, $|\zeta-\zeta'|\le C\varepsilon(1+\zeta)^2$.
+\end{proof}
+
+\begin{lemma}[The first-order term is rank two]\label{lem:ec-mixed}\classP
+For $u\in\mathbb R$ and $0<Z\le\infty$ let $\mathfrak A,\mathfrak D:L^2(0,Z)\to L^2(u,\infty)$ have the kernels $\Ai(s+\zeta)$ and $d(s,\zeta)=s\zeta\,\Ai'(s+\zeta)+\frac32(s+\zeta)\Ai(s+\zeta)$. Then $\mathfrak D\mathfrak A^*+\mathfrak A\mathfrak D^*$ has the kernel
+\[
+ -\tfrac12\bigl[\Ai'(x)\Ai(y)+\Ai(x)\Ai'(y)\bigr]+\varrho_Z(x,y),\qquad x,y>u,
+\]
+with $\varrho_Z=0$ for $Z=\infty$ and $\norm{\varrho_Z}_1\le C(1+Z)^2\e^{-(u+Z)^{3/2}}$ if $u+Z\ge1$. With $U=1+u_-$, $\norm{\Ai|_{(u,\infty)}}^2\le CU^{1/2}$ and $\norm{\Ai'|_{(u,\infty)}}^2\le CU^{3/2}$, so $\norm{\mathfrak D\mathfrak A^*+\mathfrak A\mathfrak D^*}_1\le CU+C(1+Z)^2\e^{-(u+Z)^{3/2}}$.
+\end{lemma}
+\begin{proof}
+The kernel at $(x,y)$ is $\int_0^Z[d(x,\zeta)g+fd(y,\zeta)]\dd\zeta$ with $f=\Ai(x+\zeta)$, $g=\Ai(y+\zeta)$, $'=\partial_\zeta$. Using $f''=(x+\zeta)f$, $f'''=f+(x+\zeta)f'$ (so $x\zeta f'=\zeta(f'''-f-\zeta f')$), and likewise for $g$, the integrand is $\zeta(f'''g+fg''')-2\zeta fg-\zeta^2(fg)'+\frac32(f''g+fg'')$, which is the derivative of
+\[
+ \Theta=\zeta\bigl(f''g+fg''-f'g'\bigr)-\zeta^2fg+\tfrac12(f'g+fg')
+\]
+(expand; $f''g+fg''=(x+y+2\zeta)fg$). So the kernel is $\Theta(Z)-\Theta(0)$, and $\Theta(0)=\frac12(\Ai'(x)\Ai(y)+\Ai(x)\Ai'(y))$. The terms of $\varrho_Z=\Theta(Z)$ are products of shifted Airy functions and their derivatives, with coefficients at most quadratic in $Z$. Their trace norms are bounded by $(1+Z)^2$ times a fixed polynomial in $a=u+Z$ times $\e^{-\frac43a^{3/2}}$; for $a\ge1$ the polynomial is absorbed by replacing the exponent $\frac43$ by $1$. The norms are those of Lemma~\ref{lem:ec-airydecay}.
+\end{proof}
+\noindent Remark~\ref{rem:ec-num}[5] compares the cut-side and Gram-side trace norms numerically.
+
+\begin{lemma}[A deformed Airy kernel]\label{lem:ec-deform}\classP
+Let $u\in\mathbb R$, $U=1+|u|$, $\varepsilon\in(0,1)$, $C_0\ge1$, $\kappa_{\rm m}\in[-C_0,C_0]$, $X_1\ge3$, $Z>0$ with $u+Z\ge1$, and $x=s+\zeta$. Let $\mathfrak B,\mathfrak A:L^2(0,Z)\to L^2(u,\infty)$ have the kernels $b=\chi\,m\,\Ai(x+\mu)$ and $\Ai(x)$, where $0\le\chi\le1$, $\chi=1$ for $x\le X_1-2$, $\chi=0$ for $x\ge X_1+1$, and for $s>u$, $0<\zeta<Z$, $x\le X_1+1$,
+\begin{align*}
+ \bigl|m-1-\tfrac32\kappa_{\rm m}\varepsilon(s+\zeta)\bigr|&\le C_0\varepsilon^2(1+|s|+\zeta)^2,\\
+ |\mu|&\le C_0\varepsilon(1+|s|+\zeta)^2\le\tfrac12,\\
+ |\mu-\kappa_{\rm m}\varepsilon s\zeta|&\le C_0\varepsilon^2(1+|s|+\zeta)^3 .
+\end{align*}
+If $\varepsilon^2U^{13/2}\le1$ and $\varrho:=U^4(1+X_1)^3\e^{-\frac23(X_1-2)^{3/2}}\le1$, then $\norm{\mathfrak B\mathfrak B^*-\mathfrak A\mathfrak A^*}_1\le C\bigl(\varepsilon U+\varepsilon^2U^{13/2}+\varrho+(1+Z)^2\e^{-(u+Z)^{3/2}}\bigr)$, with $C$ depending only on $C_0$. The explicit factor $(1+X_1)^3$ in $\varrho$ controls the polynomial prefactors in the cutoff tail; it is polylogarithmic in $L$ where the lemma is used.
+\end{lemma}
+\begin{proof}
+Use $|\Ai|\le C\mathcal A$, $|\Ai'|\le C\mathcal E$, $|\Ai''|=|x\Ai|\le C(1+|x|)\mathcal A$ with $\mathcal A(x)=(1+|x|)^{-1/4}\e^{-\frac23x_+^{3/2}}$ ($\mathcal E$ of \eqref{eq:airyfactor}). For shifted arguments $x+v$, $|v|\le\frac12$, use the same polynomial weights with $\e^{-\frac23(x-1/2)_+^{3/2}}$ in place of $\e^{-\frac23x_+^{3/2}}$; the ratio of the original exponential envelopes need not be bounded.
+On the strip $s>u$, $\zeta>0$ the line $s+\zeta=x$ has length $\le x-u$ and $1+|s|+\zeta\le C(U+|x|)$, so for $k\ge0$, $q\ge-\frac12$
+\begin{equation}
+ \iint(1+|s|+\zeta)^k(1+|x|)^q\e^{-\frac43x_+^{3/2}}\dd s\dd\zeta\le C\int_u^\infty(x-u)(U+|x|)^k(1+|x|)^q\e^{-\frac43x_+^{3/2}}\dd x\le CU^{k+q+2}.\label{eq:ec-strip}
+\end{equation}
+The same integral bound holds with $(x-1/2)_+$ in place of $x_+$, since the positive tail remains integrable with every fixed polynomial weight.
+Write $m=1+\frac32\kappa_{\rm m}\varepsilon(s+\zeta)+m_2$ and $d=s\zeta\Ai'(x)+\frac32(s+\zeta)\Ai(x)$ (the kernel of $\mathfrak D$ of Lemma~\ref{lem:ec-mixed}). Then
+$b-\Ai=\kappa_{\rm m}\varepsilon d+\mathfrak r$, with $\mathfrak r=w_1+w_2+q_1+q_2+t$ the kernels
+$w_2=\chi m_2\Ai(x+\mu)$, $w_1=\chi\frac32\kappa_{\rm m}\varepsilon(s+\zeta)[\Ai(x+\mu)-\Ai(x)]$, $q_1=\chi(\mu-\kappa_{\rm m}\varepsilon s\zeta)\Ai'(x)$, $q_2=\chi[\Ai(x+\mu)-\Ai(x)-\mu\Ai'(x)]$ and $t=-(1-\chi)[\Ai(x)+\kappa_{\rm m}\varepsilon d]$ (supported in $x\ge X_1-2$).
+By \eqref{eq:ec-strip} and Taylor's formula ($|\mu|\le\frac12$): $\norm{\mathfrak A}_2^2=\Tr K_u\le CU^{3/2}$; $\norm{w_2}_2^2\le C\varepsilon^4U^{11/2}$ ($k=4$, $q=-\frac12$); $\norm{w_1}_2^2\le C\varepsilon^4U^{17/2}$ ($|w_1|\le C\varepsilon(1+|s|+\zeta)|\mu|\sup|\Ai'|$; $k=6$, $q=\frac12$); $\norm{q_1}_2^2\le C\varepsilon^4U^{17/2}$; $\norm{q_2}_2^2\le C\varepsilon^4U^{23/2}$ ($k=8$, $q=\frac32$);
+$\norm t_2^2\le CU^6(1+X_1)^6\e^{-\frac43(X_1-2)^{3/2}}$; and $\norm{\mathfrak D}_2^2\le C\iint[s^2\zeta^2\Ai'^2+(s+\zeta)^2\Ai^2]\le CU^{13/2}$ (the line $s+\zeta=x$ has length $x-u$ and $|s|\zeta\le(x-u)^2$). With $\mathfrak E=\mathfrak B-\mathfrak A=\kappa_{\rm m}\varepsilon\mathfrak D+\mathfrak r$,
+$\mathfrak B\mathfrak B^*-\mathfrak A\mathfrak A^*=\kappa_{\rm m}\varepsilon(\mathfrak D\mathfrak A^*+\mathfrak A\mathfrak D^*)+(\mathfrak r\mathfrak A^*+\mathfrak A\mathfrak r^*)+\mathfrak E\mathfrak E^*$, so by Lemma~\ref{lem:ec-mixed}
+\[
+ \norm{\mathfrak B\mathfrak B^*-\mathfrak A\mathfrak A^*}_1\le C\varepsilon\bigl(U+(1+Z)^2\e^{-(u+Z)^{3/2}}\bigr)+2\norm{\mathfrak A}_2\norm{\mathfrak r}_2+\norm{\mathfrak E}_2^2,
+\]
+\[
+ \norm{\mathfrak r}_2\le C\bigl(\varepsilon^2U^{11/4}+\varepsilon^2U^{17/4}+\varepsilon^2U^{23/4}+U^3(1+X_1)^3\e^{-\frac23(X_1-2)^{3/2}}\bigr).
+\]
+Now $\norm{\mathfrak A}_2\norm{\mathfrak r}_2\le C(\varepsilon^2U^{7/2}+\varepsilon^2U^5+\varepsilon^2U^{13/2}+\varrho)$ and $\norm{\mathfrak E}_2^2\le C(\varepsilon^2U^{13/2}+\norm{\mathfrak r}_2^2)$ with $\norm{\mathfrak r}_2^2\le C(\varepsilon^4U^{23/2}+\varrho)$ by $\varrho\le1$; under $\varepsilon^2U^{13/2}\le1$ every term is at most $\varepsilon^2U^{13/2}+\varrho$ (for example $\varepsilon^4U^{23/2}=\varepsilon^2U^{13/2}\cdot\varepsilon^2U^5$).
+\end{proof}
+
+\begin{theorem}[Airy edge, uniform in the edge variable]\label{thm:ec-airy}\classP\ (inputs: Theorem~E.3 and Appendix~{G\,3}; external input (G) as there)
+In the setting above put $\varepsilon=L^{-2/3}$, $\varepsilon_0=\varepsilon(\log L)^{2/3}+\mathcal V$, $U=1+|u_L|$, and let $u_L'=\Psi(u_L,0)=L^{2/3}\zeta_{\mu_F}\bigl(t(u_L)\bigr)$ be the Langer variable of the cut link at the Fermi level (Lemma~\ref{lem:ec-langer}), so that $|u_L'-u_L|\le C\varepsilon U^2$.
+There are $C,L_0$ such that for $L\ge L_0$ and every cut with $\varepsilon^2U^{13/2}\le1$ (that is, $U\le L^{8/39}$)
+\begin{align}
+ d_1(K_{\rm d},K_{u_L'})&\le\delta_*:=C\bigl[\varepsilon_0U^{3/2}+\varepsilon^2U^{13/2}\bigr],\label{eq:ec-delta*}\\
+ d_1(K_{\rm d},K_{u_L})&\le\delta_L:=C\bigl[\varepsilon_0U^{3/2}+\varepsilon U^{5/2}+\varepsilon^2U^{13/2}\bigr].\label{eq:ec-delta}
+\end{align}
+For $|u_L|\le L^{1/6}$ the last term is dominated: $\delta_L\le C(\varepsilon(\log L)^{2/3}+\mathcal V)U^{5/2}$. At fixed $u_L$ the spectral rate $L^{-1/3}+\mathcal V$ of Theorem~E.3 improves to $L^{-2/3}(\log L)^{2/3}+\mathcal V$. Corollary~\ref{cor:ec-quant} transfers this bound to the observables, with the stated continuity losses for entropies of index at most one.
+The growth $U^{5/2}$ in \eqref{eq:ec-delta} is that of the particle-number shift between $u_L$ and $u_L'$ and cannot be improved for $d_1$ (Remark~\ref{rem:ec-scope}); at the Langer-corrected cut the growth is $U^{3/2}$.
+For every cut with $u_L\ge C_0$, $\Tr K_{\rm d}\le L^C\e^{-c\min(u_L^{3/2},L)}$ and $\Tr K_{u_L}\le C\e^{-\frac43u_L^{3/2}}$.
+\end{theorem}
+\begin{proof}
+\emph{Inputs.} The proof of Theorem~E.3 (Appendix~{G\,3}) is used with the energy cut-off $M_L=|u_L|+A_0(\log L)^{2/3}$ instead of $A_0(\log L)^{2/3}$, and $\mu'=\frac12(E_{r_L}+E_{r_L+1})$ with $r\le r_L$ iff $\zeta_r\le M_L$. The condition $\varepsilon^2U^{13/2}\le1$ gives $U\le L^{8/39}$ and $\varepsilon(U+(\log L)^{2/3})^2\le L^{-10/39+o(1)}$.
+The turn of $\mu'$ lies $\ell_{\rm e}M_L(1+O(\varepsilon M_L))$ sites inside $n_*$, so every site of $A$ is at least $\frac12A_0(\log L)^{2/3}$ Airy units beyond it, and \eqref{eq:Agmon} gives $\Tr T_L\le L^{-2}$ as before.
+All energies used satisfy $|E-\mu_F|\le(M_L+1)E_A\le C\varepsilon(U+(\log L)^{2/3})$, inside the window $\delta_1$ of the column estimates, and all sites used with $s_n+\zeta_r\le X_2:=(4\log L)^{2/3}$ satisfy $|s_n|\le U+X_2$, inside the corridor
+on which GBVA's error is uniform and Lemma~\ref{lem:ec-langer} holds ($D$ contains $|s|,\zeta\le C(U+X_2)$); so Lemma~G.3, the derivation of \eqref{eq:airyfactor} and Lemma~\ref{lem:ec-olver} hold for $r\le r_L$ with the same constants.
+Let $X_0=(\log L)^{2/3}$ and $\mathcal A(x)=(1+|x|)^{-1/4}\e^{-\frac23x_+^{3/2}}$. In the derivation of \eqref{eq:airyfactor} the error $h\mathrm M$ comes only from
+Lemma~G.3; replacing it by Lemma~\ref{lem:ec-olver} where $x_n\ge-1$, using $\mathrm M\le C\mathcal A$ where $x_n<-1$, and keeping the Langer variable and the amplitude unexpanded, gives for $s_n+\zeta_r\le X_0+\frac12$ (then $|x_n-s_n-\zeta_r|\le\frac12$ by Lemma~\ref{lem:ec-langer}(ii), so $x_n\le X_0+1$)
+\begin{equation}
+ \Bigl|\frac{\varphi_r(n)}{\sqrt{\delta s\,\delta\zeta_r}}-m_\flat(s_n,\zeta_r)\,\Ai(x_n)\Bigr|\le C\bigl[\varepsilon_0+\varepsilon^2(1+|s_n|+\zeta_r)^2\bigr]\mathcal A(x_n),\qquad x_n=\Psi(s_n,\zeta_r).   \label{eq:ec-col}
+\end{equation}
+Indeed $\varphi_r=\kappa_rg[\Ai(x_n)+r']$ with $|r'|\le C\varepsilon_0\Ai(x_n)$ on $x_n\in[-1,X_0+1]$ (Lemma~\ref{lem:ec-olver}) and $|r'|\le Ch\mathcal A(x_n)$ for $x_n<-1$ (Lemma~G.3, $h=L^{-1}$);
+$\kappa_rg(n/L)=\sqrt{\delta s\,\delta\zeta_r}\,m(s_n,\zeta_r)(1+O(L^{-1}+\mathcal V))$, because by Appendix~{G\,3}, $\kappa_r^2=\pi L^{1/3}\mathcal N(1+O(h))$, $1=\mathcal N[\mathcal T(E_r)+O(1)](1+O(L^{-1}+\mathcal V))$ and $\delta\zeta_r=\pi/(\mathcal T(E_r)E_A)\,(1+O(L^{-1}+\mathcal V))$ with $\mathcal T\asymp L$, so $\kappa_r^2=L^{1/3}E_A\,\delta\zeta_r(1+O(L^{-1}+\mathcal V))$, while $L^{1/3}g_*^2E_A\ell_{\rm e}=1$, $\delta s=1/\ell_{\rm e}$, $g=g_*m$; and $|m-m_\flat|\le C\varepsilon^2(1+|s|+\zeta)^2$ by Lemma~\ref{lem:ec-langer}(ii).
+Below, sums over sites and levels are bounded by $C$ times the integrals of the same envelopes, which vary by bounded factors on cells ($\delta s,\delta\zeta_r\le CL^{-1/3}$, arguments $\le CL^{2/3}$), and we use
+$\e^{\frac43X_0^{3/2}}=L^{4/3}$ and the strip integral \eqref{eq:ec-strip}.
+
+\emph{The comparison kernel.} Let $\chi(x)=\chi_0(x-X_2)$ with $\chi_0$ a fixed smooth function, $\chi_0=1$ on $(-\infty,-1]$ and $0$ on $[0,\infty)$, and
+\[
+ b(s,\zeta)=\chi(s+\zeta)\,m_\flat(s,\zeta)\,\Ai\bigl(\Psi(s,\zeta)\bigr)\qquad(s\ge u_L,\ 0\le\zeta\le M_L+1),
+\]
+which vanishes for $s+\zeta\ge X_2$, hence outside the domain $D$ of Lemma~\ref{lem:ec-langer}, and is $C^3$ with $|\partial_s^i\partial_\zeta^jb|\le C\sum_{k\le i+j}|\Ai^{(k)}(s+\zeta)|\mathbb 1_{s+\zeta\le X_2+1}$ for $i+j\le3$, by Lemma~\ref{lem:ec-langer}(i),(ii) ($m_\flat$ is a polynomial, which is why it replaces the amplitude $m$, of class $C^2$ only). Here $\Psi$ may be replaced by $x=s+\zeta$ in the envelopes: on the positive part of the support, $|\Psi-x|(1+x)^{1/2}\le C\varepsilon(U+X_2)^2(1+X_2)^{1/2}=o(1)$, and on the negative part a bounded shift changes the polynomial envelope by a bounded factor.
+Let $R=\{1,\dots,r_L\}$, $\Phi:\ell^2(R)\to\ell^2(A)$ with columns $\varphi_r|_A$, so that $K_{\rm d}=\Phi\Phi^*+T_L$; let $B:\ell^2(R)\to\ell^2(A)$ have entries $B_{nr}=\sqrt{\delta s\,\delta\zeta_r}\,b(s_n,\zeta_r)$, and
+$\mathcal C:\ell^2(R)\to L^2(u_L,\infty)$, $\mathcal Ce_r=\sqrt{\delta\zeta_r}\,b(\cdot,\zeta_r)$. Let $\mathfrak B:L^2(0,Z)\to L^2(u_L,\infty)$, $Z=\zeta_{r_L+1/2}\in[M_L-1,M_L+1]$, have the kernel $b$; then $\mathfrak B\mathfrak B^*=\int_0^Za(\zeta)a(\zeta)^*\dd\zeta$ with $a(\zeta)=b(\cdot,\zeta)$. By the properties of $d_1$ ($\Phi\Phi^*$ and $\Phi^*\Phi$, $\mathcal C^*\mathcal C$ and $\mathcal C\mathcal C^*$ having the same nonzero spectrum),
+\[
+ d_1(K_{\rm d},K_{u_L'})\le\Tr T_L+\norm{\Phi^*\Phi-B^*B}_1+\norm{B^*B-\mathcal C^*\mathcal C}_1+\norm{\mathcal C\mathcal C^*-\mathfrak B\mathfrak B^*}_1+d_1(\mathfrak B\mathfrak B^*,K_{u_L'}) .
+\]
+\emph{(a) Columns, near sites} $R_1=\{(n,r):s_n+\zeta_r\le X_0\}$. There $b=m_\flat\Ai(\Psi)$, and by \eqref{eq:ec-col} and \eqref{eq:ec-strip} ($k=0,4$; $q=-\frac12$),
+\[
+ \norm{(\Phi-B)\Id_{R_1}}_2^2\le C\iint\bigl[\varepsilon_0^2+\varepsilon^4(1+|s|+\zeta)^4\bigr]\mathcal A(s+\zeta)^2\le C\varepsilon_0^2U^{3/2}+C\varepsilon^4U^{11/2}.
+\]
+\emph{(b) Columns, forbidden tail} $R_2=\{(n,r):s_n+\zeta_r>X_0\}$. Fix $r$; let $p$ be the site of the chain (not necessarily of $A$) nearest the turn with $s_p+\zeta_r>X_0$, so that every site of $A$ in $R_2$ lies between $p$ and the end of the chain, and $q$ the site with $n/L=t_*-\frac\delta2$ (beyond $p$, at the edge of the corridor).
+Between $p$ and $q$ the margin of $E_r$ is at least $cX_0L^{-2/3}$ (the margin estimate before Lemma~G.3) and the links $a_n=A(n/L)$ vary by $\le C/L$ per site, so Lemma~\ref{lem:ec-sqrtmargin} applies with
+$\varrho-1\ge cX_0^{1/2}L^{-1/3}$. As $|\varphi_r|$ is nondecreasing towards the turn from the end of the chain, $|\varphi_r(q)|\le|\varphi_r(p)|$, and Lemma~C.20(b) in the form of Lemma~\ref{lem:ec-sqrtmargin} gives
+$|\varphi_r(n)|\le|\varphi_r(p)|(\varrho^{-|n-p|}+\varrho^{-|q-n|})$ between them; at the midpoint of $[p,q]$ this is $\le2|\varphi_r(p)|\e^{-cL^{2/3}}$, which by monotonicity bounds $|\varphi_r|$ on the $\le N$ sites beyond $q$. So
+$\sum_{s_n>X_0-\zeta_r}\varphi_r(n)^2\le C\varphi_r(p)^2/(\varrho-1)$. By \eqref{eq:ec-col} at $p$ ($x_p\in[X_0-\frac12,X_0+1]$), $\varphi_r(p)^2\le C\delta s\,\delta\zeta_r\mathcal A(X_0)^2\le C\delta s\,\delta\zeta_rL^{-4/3}$.
+Summing over $r\le r_L$ ($\sum_r\delta\zeta_r\le2M_L$, $\delta s\,L^{1/3}\le C$): $\norm{\Phi\Id_{R_2}}_2^2\le C\varepsilon^2M_L$; and $\norm{B\Id_{R_2}}_2^2\le C\iint_{x>X_0}\mathcal A(x)^2\le C(U+1)\varepsilon^2$.
+Together with (a), $\norm{\Phi-B}_2\le C\varepsilon_0U^{3/4}+C\varepsilon^2U^{11/4}+C\varepsilon(U+(\log L)^{2/3})^{1/2}$, and $\norm B_2^2\le CU^{3/2}$ by \eqref{eq:ec-strip}, so, as $\varepsilon^2U^{13/2}\le1$ and $\varepsilon_0\le1$,
+\begin{multline*}
+ \norm{\Phi^*\Phi-B^*B}_1\le\norm{\Phi-B}_2\bigl(2\norm B_2+\norm{\Phi-B}_2\bigr)\le C\varepsilon_0U^{3/2} \\
+   +C\varepsilon^2U^{7/2}+C\varepsilon U^{5/4} \\
+   +C\varepsilon(\log L)^{1/3}U^{3/4}\le C\varepsilon_0U^{3/2}.
+\end{multline*}
+\emph{(c) Quadrature in $s$.} $B^*B=\sum_{n\in A}\delta s\,\beta(s_n)\beta(s_n)^*$ and $\mathcal C^*\mathcal C=\int_{u_L}^\infty\beta\beta^*\dd s$ with $\beta(s)=(\sqrt{\delta\zeta_r}\,b(s,\zeta_r))_{r\in R}$. The cells $[s_n-\frac12\delta s,s_n+\frac12\delta s)$, $n\in A$, tile $[u_L,s_1+\frac12\delta s)$ with the nodes at their midpoints, and $\beta=0$ beyond $s_1$. Moreover
+$\norm{\beta^{(j)}(s)}^2\le C\int_0^{2M_L+1}\sum_{k\le j}|\Ai^{(k)}(s+\zeta)|^2\dd\zeta\le C(1+s_-)^{j+1/2}\e^{-cs_+^{3/2}}$ for $j=0,\dots,3$ ($\Ai''(x)=x\Ai(x)$), so with $F=\beta\beta^*$:
+$\norm{F'(u_L)}_1\le2\norm{\beta(u_L)}\norm{\beta'(u_L)}\le CU$, and $\norm{F'''}_1\le C(\norm\beta\norm{\beta'''}+\norm{\beta'}\norm{\beta''})\le C(1+s_-)^2\e^{-cs_+^{3/2}}$, whose integral is $\le CU^3$.
+Lemma~\ref{lem:ec-quad} ($\vartheta=\lambda=0$, $W=\delta s$, $\delta s^2\le C\varepsilon$) gives $\norm{B^*B-\mathcal C^*\mathcal C}_1\le C\varepsilon U+C\varepsilon^{3/2}U^3$.
+\emph{(d) Quadrature in $\zeta$.} $\mathcal C\mathcal C^*=\sum_{r\le r_L}\delta\zeta_r\,a(\zeta_r)a(\zeta_r)^*$ and $\mathfrak B\mathfrak B^*=\int_0^Za(\zeta)a(\zeta)^*\dd\zeta$ on $L^2(u_L,\infty)$; the cells $I_r=[\zeta_{r-1/2},\zeta_{r+1/2})$ tile $[0,Z)$
+from $\zeta_{1/2}=0$. As in (c), with $F=aa^*$: $\norm{F'(0)}_1\le2\norm{a(0)}\norm{a'(0)}\le CU$ ($\norm{a(0)}^2\le\int_{u_L}^\infty\Ai^2$, $\norm{a'(0)}^2\le\int_{u_L}^\infty\Ai'^2$ up to constants, Lemma~\ref{lem:ec-airydecay}), $\norm{F'(Z)}_1\le L^{-2}$,
+$I_1\le C\int_0^\infty(1+(u_L+\zeta)_-)\e^{-c(u_L+\zeta)_+^{3/2}}\dd\zeta\le CU^2$, $I_2\le CU^{5/2}$, $I_3\le CU^3$.
+The offsets are $e_r=\zeta_r-\frac12(\zeta_{r-1/2}+\zeta_{r+1/2})=-\frac14(\zeta_{r+1}-2\zeta_r+\zeta_{r-1})$; by Lemma~C.5(i), $\zeta_{r+1}-\zeta_r=\pi(\mathcal T(E_r)E_A)^{-1}(1+O(L^{-1}+\mathcal V))$, and $\mathcal T(E)/L$ is
+Lipschitz with $\mathcal T\asymp L$ and $E_{r}-E_{r-1}\asymp L^{-1}$. So the hypotheses of Lemma~\ref{lem:ec-quad} hold with $w=CL^{-1/3}$, $\vartheta=C(L^{-1}+\mathcal V)$ ($|e_r|\le C(L^{-1}+\mathcal V)L^{-1/3}$, and $\varepsilon w\le CL^{-1}$ accounts for the change of the spacing between neighbours), $W(\zeta)=\pi/(\mathcal T(E(\zeta))E_A)$, $\lambda=C\varepsilon$ ($|W'|\le CE_AW$). It gives
+$\norm{\mathcal C\mathcal C^*-\mathfrak B\mathfrak B^*}_1\le C\varepsilon U+C(L^{-1}+\mathcal V)L^{-1/3}U^2+C\varepsilon^{3/2}U^3+C\varepsilon^2U^2+C(L^{-1}+\mathcal V)\varepsilon U^{5/2}+L^{-2}$.
+\emph{(e) The deformed Airy kernel.} Let $\sigma,\tau,\mu$ be those of Lemma~\ref{lem:ec-langer}(iii), $s'=\sigma(s)$, $\zeta'=\tau(\zeta)$, $u'=\sigma(u_L)=u_L'$, $\tilde Z=\tau(Z)$, extend $\sigma$ as an increasing $C^3$ diffeomorphism beyond the support of $b$, and let $V_\sigma:L^2(u_L,\infty)\to L^2(u',\infty)$, $V_\tau:L^2(0,Z)\to L^2(0,\tilde Z)$ be the unitary changes of variable $(V_\sigma f)(s')=f(s)\sigma'(s)^{-1/2}$, and the same for $\tau$.
+Then $\tilde{\mathfrak B}=V_\sigma\mathfrak BV_\tau^{-1}$ has the kernel $\tilde b(s',\zeta')=b(s,\zeta)/\sqrt{\sigma'(s)\tau'(\zeta)}=\tilde\chi\,\tilde m_\flat\,\Ai(s'+\zeta'+\tilde\mu)$ with $\tilde\chi=\chi(s+\zeta)$, because $\Psi=\sigma+\tau+\mu$, and $\tilde{\mathfrak B}\tilde{\mathfrak B}^*=V_\sigma\mathfrak B\mathfrak B^*V_\sigma^{-1}$.
+By \eqref{eq:ec-tilde}, on $s'+\zeta'\le X_2+1$ (where $|s|,\zeta\le U+X_2+2$), the hypotheses of Lemma~\ref{lem:ec-deform} hold with $\kappa_{\rm m}$ of Lemma~\ref{lem:ec-langer}(iii) ($|\tilde\mu|\le C\varepsilon(1+|s'|+\zeta')^2\le\frac12$ as $\varepsilon(U+X_2)^2\le L^{-10/39+o(1)}$); also $\tilde\chi=1$ for $s'+\zeta'\le X_2-2$ and $0$ for $s'+\zeta'\ge X_2+1$, and $1+|u'|\le CU$.
+Lemma~\ref{lem:ec-deform} (with $X_1=X_2$; $\varrho\le L^{-3/2}\ll\varepsilon$ since $\frac23(X_2-2)^{3/2}\ge\frac83\log L-o(\log L)$ and $U\le L^{8/39}$; $u'+\tilde Z\ge\frac12A_0(\log L)^{2/3}$) gives, for $\tilde{\mathfrak A}:L^2(0,\tilde Z)\to L^2(u',\infty)$ with kernel $\Ai(s'+\zeta')$,
+$\norm{\tilde{\mathfrak B}\tilde{\mathfrak B}^*-\tilde{\mathfrak A}\tilde{\mathfrak A}^*}_1\le C(\varepsilon U+\varepsilon^2U^{13/2})+L^{-2}$. As $\tilde{\mathfrak A}\tilde{\mathfrak A}^*\le K_{u'}$ with
+$\Tr K_{u'}-\Tr\tilde{\mathfrak A}\tilde{\mathfrak A}^*=\int_{\tilde Z}^\infty\!\int_{u'}^\infty\Ai(s+\zeta)^2\le\e^{-c(M_L-|u'|-C)^{3/2}}\le L^{-2}$,
+$d_1(\mathfrak B\mathfrak B^*,K_{u'})\le C(\varepsilon U+\varepsilon^2U^{13/2})+2L^{-2}$. The geometric meaning of $u'=\sigma(u_L)=L^{2/3}\zeta_{\mu_F}(t(u_L))$ is the Langer variable of the cut at the Fermi level; its first-order effect on $K_{\rm d}$ is a shift of the cut, the mixed term $\mu$ and the amplitude contribute the rank-two term of Lemma~\ref{lem:ec-mixed}.
+\emph{Sum for \eqref{eq:ec-delta*}.} Every term of (a)--(e) is at most $C[\varepsilon_0U^{3/2}+\varepsilon^2U^{13/2}]$: $\varepsilon^{3/2}U^3\le\varepsilon U^{3/2}\cdot\varepsilon^{1/2}U^{3/2}\le\varepsilon U^{3/2}$ and $L^{-1/3}U^{1/2}\le1$ for $U\le L^{8/39}$, $\varepsilon U\le\varepsilon U^{3/2}$.
+\emph{(f) The cut.} For $u_L$ itself, $d_1(K_{u'},K_{u_L})=|\mathsf N_{\Ai}(u')-\mathsf N_{\Ai}(u_L)|\le CU^{1/2}|u'-u_L|\le C\varepsilon U^{5/2}$ by Lemma~\ref{lem:ec-airydecay} and $|\sigma(u_L)-u_L|\le C\varepsilon U^2$; this gives \eqref{eq:ec-delta}.
+For $u_L\ge C_0$: $\Tr K_{\rm d}$ is at most the trace in \eqref{eq:Agmon} with $\mu'=\mu_F$ and $S=u_L-1$ (with $P_\sigma=\Id_{\{Y\ge\mu_F\}}$ after the reduction to $\sigma=-1$ of Appendix~{G\,3}; beyond the layer, $d_n\ge\delta_0$, the weight $\phi$ of that estimate grows linearly, which gives $\e^{-cL}$ there), and
+$\Tr K_u=\mathsf N_{\Ai}(u)\le C\e^{-\frac43u^{3/2}}$.
+\end{proof}
+
+\begin{proposition}[Spectral tails of $K_{\rm d}$, uniformly in $u$]\label{prop:ec-Kdecay}\classP
+There are $C,c>0$ such that for $L\ge L_0$, every cut with $\varepsilon^2U^{13/2}\le1$ ($\varepsilon=L^{-2/3}$, $U=1+|u_L|$) and every $m\ge C[(1+|u_L|)^{3/2}+\log L]$, $\lambda_{m+1}(K_{\rm d})\le\e^{-cm}$.
+\end{proposition}
+\begin{proof}
+The proof of Proposition~G.4, steps (a)--(c), uses $|u_L|\le U$ only through $Z\ge\max(1,4U)$ (and $4U\le c_6L^{2/3}$, which holds for $U\le L^{8/39}$): then the distance from the cut to $n_1$ is $\ell_{\rm e}(K_1Z+|u_L|)\le C\ell_{\rm e}Z$ (step (b)),
+and the turn of $\mu_F+ZE_A$ lies $\ge c\ell_{\rm e}Z$ sites inside the cut (step (c)). So for $Z\in[\max(1,4|u_L|),c_6L^{2/3}]$ and every $k$,
+$\lambda_{k+2}(K_{\rm d})\le L^C\e^{CZ^{3/2}-2k}+L^C\e^{-cZ^{3/2}}$. Take $Z=\min((k/2C)^{2/3},c_6L^{2/3})$; it is $\ge4|u_L|$ when $k\ge2C(4|u_L|)^{3/2}$. Then
+$\lambda_{k+2}\le L^C\e^{-k}+L^C\e^{-c\min(k/2C,\,c_6^{3/2}L)}$, and $c_6^{3/2}L\ge c'k$ since $k\le N\le CL$; both terms are $\le\e^{-c''k}$ once $k\ge C'\log L$.
+\end{proof}
+
+\begin{corollary}[Entanglement quantities near the edge]\label{cor:ec-quant}\classP
+Let $\varepsilon^2U^{13/2}\le1$, $\delta=\delta_L(u_L)\le1$ of \eqref{eq:ec-delta} (or $\delta=\delta_*\le1$ of \eqref{eq:ec-delta*} and $u_L'$ in place of $u_L$ throughout), $J=C[(1+|u_L|)^{3/2}+\log L]$ with $C$ at least that of Proposition~\ref{prop:ec-Kdecay} and Lemma~\ref{lem:ec-airydecay} and so large that $J\e^{-cJ}\le L^{-1}$, and $\eta>0$, $|\theta|\le\pi-\eta$. Then
+\begin{enumerate}
+\item[(i)] $|\Tr K_{\rm d}-\mathsf N_{\Ai}(u_L)|\le\delta$ and $|\Tr K_{\rm d}(1-K_{\rm d})-\Tr K_{u_L}(1-K_{u_L})|\le\delta$;
+\item[(ii)] with the principal logarithm of each factor, $|\log\det[1+(\e^{\mathrm i\theta}-1)K_{\rm d}]-\log\det[1+(\e^{\mathrm i\theta}-1)K_{u_L}]|\le C_\eta\delta$;
+\item[(iii)] $|\Tr H_\alpha(K_{\rm d})-\Tr H_\alpha(K_{u_L})|\le C_\alpha\delta$ for $\alpha>1$; $\le2\delta\log(\e J/\delta)+CJ\e^{-cJ}$ for $\alpha=1$; and
+$\le C_\alpha(J^{1-\alpha}\delta^\alpha+\e^{-c\alpha J})$ for $0<\alpha<1$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The intermediate eigenvalues of $C$ are those of $K_{\rm d}$ or one minus them (Section~{E\,2}), so $S^{(\alpha)}=\Tr H_\alpha(K_{\rm d})$ and the variance and the centred counting statistics of
+$N_A$ are those of $K_{\rm d}$, the latter at $\pm\theta$. Order the eigenvalues of both operators decreasingly, padded with zeros, and put $\Delta_j=|\lambda_j(K_{\rm d})-\lambda_j(K_{u_L})|$, so that $\sum_j\Delta_j\le\delta$ by
+Theorem~\ref{thm:ec-airy}. Every quantity is $\sum_jf(\lambda_j)$ for an $f$ on $[0,1]$ with $f(0)=0$.
+(i) and $\alpha>1$: $f(t)=t$, $t(1-t)$ and $H_\alpha$, $\alpha>1$, are Lipschitz on $[0,1]$.
+(ii) $f(t)=\log(1+zt)$, $z=\e^{\mathrm i\theta}-1$, has $|f'(t)|=|z|/|1+zt|\le C_\eta$ on $[0,1]$.
+(iii) For $j\le J$: $H_1$ has the concave modulus of continuity
+$\omega(t)=2t\log(\e/t)$ on $[0,1]$, so $\sum_{j\le J}\omega(\Delta_j)\le J\omega(\delta/J)$; and $H_\alpha$, $0<\alpha<1$, is $\alpha$-H\"older, so by H\"older's inequality
+$\sum_{j\le J}|\Delta_j|^\alpha\le J^{1-\alpha}\delta^\alpha$. For $j>J$, both spectra are $\le\e^{-cj}$ (Proposition~\ref{prop:ec-Kdecay}, Lemma~\ref{lem:ec-airydecay}), and $H_\alpha(t)\le C_\alpha t^{\min(\alpha,1)}$ for $\alpha\ne1$, while $H_1(t)\le Ct\log(\e/t)$.
+\end{proof}
+
+\subsubsection{The crossover}
+Write $Q$ for one of the following functionals of $C=WPW$ on $A$: the variance $V=\Tr C(1-C)$; the centred counting statistics $\log\chi(\theta)-\mathrm i\theta\Tr C$ for a fixed $\theta$ with
+$|\theta|\le\pi-\eta$; the R\'enyi entropy $S^{(\alpha)}$ for a fixed $\alpha>0$ (von Neumann at $\alpha=1$). Its \emph{Airy value} $Q_{\Ai}(u)$ is the same functional of $K_u$, with $\theta$ replaced by
+$\sigma\theta$, and its \emph{orbit value} at scale $\Lambda$ is
+\begin{align*}
+ V_{\rm orb}(\Lambda)&=\frac{\log\Lambda+1+\gamma_E}{2\pi^2},\\
+ \log\chi_{\rm orb}(\theta;\Lambda)&=-\frac{\theta^2}{4\pi^2}\log\Lambda+\log\Bigl[G\Bigl(1+\frac\theta{2\pi}\Bigr)G\Bigl(1-\frac\theta{2\pi}\Bigr)\Bigr],\\
+ S^{(\alpha)}_{\rm orb}(\Lambda)&=\frac{1+\alpha^{-1}}{12}\log\Lambda+\mathcal E_\alpha,
+\end{align*}
+the constants of Corollary~C.17 and Theorems~B.18, B.19. At a cut on the allowed side, $\Lambda=LF$ is the curved length \eqref{eq:ttphase} at the cut link
+(the $\Lambda$ of Section~\ref{sec:meso}).
+
+\begin{theorem}[Uniform cut-to-edge crossover]\label{thm:ec-cross}\classP\ (inputs: Theorem~\ref{thm:ec-airy}, Corollary~\ref{cor:ec-quant}, Theorem~\ref{thm:mesoentropy}, and Result~5(ii) for cuts in the orbit bulk)
+In the setting above assume also the second-difference condition of Theorem~\ref{thm:mesoentropy}, and fix $\kappa>0$. Fix $Q$ and $c$ with
+\[
+ 0<c<\min\Bigl(\tfrac8{39},\ \tfrac{2\beta_0}3\Bigr),\qquad \beta_\delta:=\min\bigl(\beta_0-\tfrac32c,\ \tfrac23-\tfrac52c,\ \tfrac43-\tfrac{13}2c\bigr),
+\]
+and for a R\'enyi entropy with $\alpha<1$ also $\alpha\beta_\delta>\frac32c(1-\alpha)$ (every small $c$ qualifies), and put $Q_{\rm pred}=Q_{\Ai}(u_L)$ if $u_L\ge-L^c$ and $Q_{\rm pred}=Q_{\rm orb}(LF)$ if $u_L<-L^c$.
+Then there are $\beta>0$ and $C$ such that for $L\ge L_0$ and every cut with $(n_0+\frac12)/L\le t_+-\kappa$, where $t_+$ is the other end of the orbit (thus the cut stays on the side facing the chosen left turn),
+\[
+ |Q-Q_{\rm pred}|\le CL^{-\beta}.
+\]
+\end{theorem}
+\begin{proof}
+\emph{Cuts with $u_L>L^{c}$.} The trace bounds of Theorem~\ref{thm:ec-airy} give
+$\Tr K_{\rm d},\Tr K_{u_L}\le L^C\e^{-cL^{3c/2}}$. For an entropy choose $0<p<\min(\alpha,1)$; then $H_\alpha(t)\le C_{\alpha,p}t^p$ on $[0,1]$ and, for any $M$ eigenvalues,
+$\sum_{j\le M}H_\alpha(\lambda_j)\le C_{\alpha,p}M^{1-p}(\sum_{j\le M}\lambda_j)^p$.
+For $K_{\rm d}$ take $M=N\le CL$. For $K_{u_L}$ take $M=\lceil CL\rceil$; Lemma~\ref{lem:ec-airydecay} bounds the remaining entropy tail by $C_{\alpha,p}\e^{-cpM}$, since $u_L>0$.
+Both entropies are therefore smaller than every negative power of $L$. The variance and centred log counting statistics satisfy $|Q|\le C_\eta\Tr K$ and obey the same conclusion.
+\emph{Cuts with $|u_L|\le L^c$.} By Theorem~\ref{thm:ec-airy} with $U\le2L^c$ (so $\varepsilon^2U^{13/2}\le1$ for $L\ge L_0$), $\delta\le C(\log L)^{2/3}L^{-\beta_\delta}$, and $J\le CL^{3c/2}$, so Corollary~\ref{cor:ec-quant} gives $|Q-Q_{\Ai}(u_L)|\le CL^{-\beta_1}$ with
+any $\beta_1<\beta_\delta$, and for $\alpha<1$ any $\beta_1<\alpha\beta_\delta-\frac32c(1-\alpha)$, positive by the choice of $c$.
+\emph{Cuts with $u_L<-L^c$.} Then $d=(n_0+\frac12)/L-t_*$ satisfies $d=|u_L|\ell_{\rm e}/L+O(L^{-1})\ge L^{-2/3+c/2}$ for $L\ge L_0$. If $d\le d_0$, Theorem~\ref{thm:mesoentropy} with $\epsilon=c/2$ applies:
+by its parts (c), (d), $|Q-Q_{\rm orb}(\Lambda)|\le C\Lambda^{-b}$ with $b>0$ depending on $Q$ (and on $\epsilon$), and $\Lambda\asymp|u_L|^{3/2}\ge cL^{3c/2}$ by Corollary~\ref{cor:matching}.
+If $d>d_0$ the cut satisfies condition (C) with $\kappa'=\min(d_0,\kappa)$, and Result~5(ii) gives $|Q-Q_{\rm orb}(LF)|\le CL^{-b}$.
+Take $\beta=\min(\beta_1,\frac32cb,b)$, decreased slightly at $\alpha=1$ to absorb $\log L$.
+\end{proof}
+
+\noindent Both laws hold on $L^\epsilon\le|u_L|\le L^c$; the switching point is free within the stated range.
+
+\begin{corollary}[The Airy constants at large $|u|$]\label{cor:ec-airyasym}\classP
+For each $Q$ above there are $\beta'>0$ and $C$ such that for $u\le-1$
+\[
+ |Q_{\Ai}(u)-Q_{\rm orb}(8|u|^{3/2})|\le C|u|^{-\beta'}.
+\]
+In particular $\Tr K_u(1-K_u)=(\frac32\log|u|+\log8+1+\gamma_E)/2\pi^2+O(|u|^{-\beta'})$, $\log\det[1+(\e^{\mathrm i\theta}-1)K_u]-\mathrm i\theta\mathsf N_{\Ai}(u)=-\frac{\theta^2}{4\pi^2}\log(8|u|^{3/2})+\log[G(1+\frac\theta{2\pi})G(1-\frac\theta{2\pi})]+O(|u|^{-\beta'})$
+for $|\theta|\le\pi-\eta$ (its value at $-\theta$ is the complex conjugate of its value at $\theta$, and the right side is real and even, so $\sigma\theta$ may be replaced by $\theta$), and $\Tr H_\alpha(K_u)=\frac{1+\alpha^{-1}}{12}\log(8|u|^{3/2})+\mathcal E_\alpha+O(|u|^{-\beta'})$ for every $\alpha>0$.
+\end{corollary}
+\begin{proof}
+$Q_{\Ai}(u)$ does not depend on any chain, so it suffices to evaluate one chain at a well-chosen size. Take the lattice trap $a_n=1$, $b_n=4(2n/N-1)^2$ at Fermi level $0$, $L=N$: it satisfies the hypotheses
+of Theorem~\ref{thm:ec-cross} with $\mathcal V\le C/L$, $\beta_0=\frac23$ (Section~{E\,2}, Instances; its coefficients are polynomials in $n/N$). Fix $c$ as in Theorem~\ref{thm:ec-cross}, for $\alpha<1$ also $c<2\alpha/(3(3-2\alpha))$, and $c'\in(\frac c2,c)$,
+let $|u|$ be large, $L=\lceil|u|^{1/c'}\rceil$, and choose the cut $n_0$ with $|u_L-u|\le\ell_{\rm e}^{-1}\le CL^{-1/3}$. Then $L^{c/2}\le|u_L|\le L^c$ for $|u|$ large, so the cut lies in the overlap: Corollary~\ref{cor:ec-quant} and
+Theorem~\ref{thm:mesoentropy} (with $\epsilon=c/2$) both apply at it, and
+\[
+ |Q_{\Ai}(u_L)-Q_{\rm orb}(\Lambda)|\le|Q_{\Ai}(u_L)-Q|+|Q-Q_{\rm orb}(\Lambda)|\le CL^{-\beta_1}+C\Lambda^{-b}\le C|u|^{-\beta_1/c'}+C|u|^{-3b/2}.
+\]
+By Corollary~\ref{cor:matching}, $\log\Lambda=\log(8|u_L|^{3/2})+O(d+(Ld)^{-1})$ with $d\asymp|u|L^{-2/3}\le C|u|^{1-2/(3c')}$ and $(Ld)^{-1}\le C|u|^{-1}$ (cor:matching uses the zero of $D$ for $t_*$; the site-centred $t_*$ of
+\eqref{eq:edgescales} differs from it by $O(L^{-1})$, which moves $u$ by $O(L^{-1/3})$ and $\log\Lambda$ by $O((Ld)^{-1})$); and $|\log(8|u_L|^{3/2})-\log(8|u|^{3/2})|\le C|u|^{-1}L^{-1/3}$. Every $Q_{\rm orb}$ is affine in $\log\Lambda$.
+Finally $|Q_{\Ai}(u_L)-Q_{\Ai}(u)|$ is bounded as in Corollary~\ref{cor:ec-quant} with $\delta=C|u|^{1/2}L^{-1/3}\le C|u|^{\frac12-1/(3c')}$ (Lemma~\ref{lem:ec-airydecay}, last bound; $d_1(K_{u_L},K_u)\le\delta$) and $J=C|u|^{3/2}$; since $c'<c<\frac8{39}<\frac23$ every
+term is a negative power of $|u|$ (for $\alpha<1$: $J^{1-\alpha}\delta^\alpha\le C|u|^{\frac32(1-\alpha)+\alpha(\frac12-1/(3c'))}$, negative because $c'<2\alpha/(3(3-2\alpha))$). Bounded $|u|$ is absorbed in $C$.
+\end{proof}
+
+\noindent The entropy constants $\mathcal E_\alpha$ of the half-line Airy kernel are the orbit constants of Theorem~B.19: the edge of a Fermi gas has the same
+ultraviolet constant as a bulk cut, at the scale $\Lambda=8|u|^{3/2}=12\pi\cdot\frac2{3\pi}|u|^{3/2}$, twelve $\pi$ times the semiclassical number of fermions beyond the cut (Remark~\ref{rem:meso-count}).
+
+\begin{corollary}[A single formula across the edge]\label{cor:ec-composite}\classP
+In the setting of Theorem~\ref{thm:ec-cross}, let $\Lambda_+(u)=8u_-^{3/2}$ and define the composite
+\[
+ Q_{\rm comp}=Q_{\Ai}(u_L)+Q_{\rm orb}(LF)-Q_{\rm orb}(\Lambda_+(u_L))\quad(u_L\le-1),\qquad Q_{\rm comp}=Q_{\Ai}(u_L)\quad(u_L>-1),
+\]
+with $LF$ the curved length at the cut link. Then $|Q-Q_{\rm comp}|\le CL^{-\beta''}$ for some $\beta''>0$, uniformly over the cuts of Theorem~\ref{thm:ec-cross}.
+\end{corollary}
+\begin{proof}
+For $u_L<-L^c$, $Q_{\rm comp}-Q_{\rm pred}=Q_{\Ai}(u_L)-Q_{\rm orb}(8|u_L|^{3/2})=O(L^{-c\beta'})$ by Corollary~\ref{cor:ec-airyasym}. For $-L^c\le u_L\le-1$, $Q_{\rm comp}-Q_{\rm pred}$ is affine in
+$\log(LF/8|u_L|^{3/2})=O(d+(Ld)^{-1})$ (Corollary~\ref{cor:matching}, and $LF$, $8|u_L|^{3/2}$ are both of order $|u_L|^{3/2}$), which is $O(L^{c-2/3}+L^{-1/3})$ there. Otherwise $Q_{\rm comp}=Q_{\rm pred}$. Use Theorem~\ref{thm:ec-cross}.
+\end{proof}
+
+\begin{remark}[Relation to the Langer composite and scope]\label{rem:ec-scope}
+Corollary~\ref{cor:ec-composite} proves the uniform $o(1)$ form of the Langer-composite conjecture.
+It uses $u_L$ rather than the action variable $u_L'=\Psi(u_L,0)$: their difference $O(L^{-2/3}u^2)$ changes the observables by a negative power of $L$ on sufficiently small power windows, by Lemma~\ref{lem:ec-airydecay} and Corollary~\ref{cor:ec-quant}. The continuum and lattice values of $LF$ differ by $1+O((Ld)^{-1})$.
+
+The exponent $\frac52$ at $u_L$ is sharp for families with a uniformly nonzero quadratic Langer coefficient: assume $|c_\sigma|\ge c_0>0$ for $c_\sigma:=\varepsilon^{-1}\partial_s^2\Psi(0,0)$ (for the trap $c_\sigma\approx0.084$): then $|\sigma(u_L)-u_L|\ge\frac14|c_\sigma|\varepsilon u_L^2$ for $u_L\le-C$ and $|u_L|\le L^{1/6}$, and $d_1(K_{\rm d},K_{u_L})\ge|\Tr K_{\rm d}-\mathsf N_{\Ai}(u_L)|\ge|\mathsf N_{\Ai}(u_L')-\mathsf N_{\Ai}(u_L)|-\delta_*\ge c\varepsilon U^{5/2}-\delta_*$,
+as $\mathsf N_{\Ai}'(s)=-K(s,s)\le-c(1+s_-)^{1/2}$ for $s\le-C$ (for $s>0$, $K(s,s)$ is exponentially small, so there is no such bound); here $\delta_*\le C(\varepsilon_0U^{3/2}+\varepsilon^2U^{13/2})$, and $\delta_*\le\frac c2\varepsilon U^{5/2}$ once $C(\log L)^{2/3}\le U\le c'L^{1/6}$ with $c'$ small (at $U=L^{1/6}$ the term $\varepsilon^2U^{13/2}$ equals $\varepsilon U^{5/2}$) and $\mathcal V\le C/L$.
+
+The remaining loss at the corrected cut is the relative column error of Lemma~\ref{lem:ec-olver}, multiplied by $\norm B_2^2\asymp U^{3/2}$; the quadrature and first-order mixed terms cost only $\varepsilon U$.
+Sharp growth in $U$, the observed composite rate $O(L^{-2/3})$, and the orbit rate $O(\Lambda^{-1})$ remain open.
+The crossover requires both the edge hypotheses and the mesoscopic second-difference condition. Resonant doublets are a separate problem.
+\end{remark}
+
+\begin{remark}[Numerical checks]\label{rem:ec-num}\classN
+The committed verifier and log give the following finite checks; they do not establish the asymptotic bounds.
+
+[1] Airy-kernel quadrature at $u=-4,-8,\dots,-128$ supports the constants at $\Lambda=8|u|^{3/2}$, with a decaying, sometimes oscillating remainder.
+
+[2] For the lattice trap at $N=2000,16000$, the observable errors at $u_L\approx2,\dots,-64$ lie below one quarter of the first two terms of \eqref{eq:ec-delta} and scale approximately as $N^{-2/3}|u_L|$ (fixed-$u$ exponents $0.66$--$0.68$).
+Many sampled cuts lie outside $U\le L^{8/39}$; those points probe scaling beyond the proved window.
+
+[3] At $N=16000$ the composite errors range from $1.2\cdot10^{-3}$ for the variance to $1.5\cdot10^{-2}$ for $S^{(2)}$. Their maxima decrease with $N$ for $V,S^{(1)},S^{(1/2)}$; oscillating corrections make the maxima for $S^{(2)}$ and counting statistics nonmonotone on this grid.
+
+[4] After normalisation near $x=-1$, columns $r=1,5,20$ agree with the Langer--Airy shape to relative error below $10^{-6}$ on $[-1,(\log N)^{2/3}]$. The external $h\mathrm{Bi}/\Ai$ error scale reaches $26$ and $52$ at the two sizes.
+
+[5] The rank-two identity and amplitude identity agree with quadrature and finite differences to $10^{-9}$ and $10^{-6}$, respectively.
+The first-order trace norms scale numerically as $0.18U$ on the cut side and $0.3U^{5/2}$ on the Gram side.
+For $u_L\le-2$, the lattice spectral distances divided by $L^{-2/3}U^{5/2}$ at $u_L$, and by $L^{-2/3}U$ at $u_L'$, are approximately $0.01$--$0.02$ and $0.06$--$0.14$.
+For $|u|\ge8$ the former agrees with the particle-number shift to the printed precision. The exact comparison kernel at $N=16000$ gives corrected-cut ratios $0.02$--$0.05$, consistent with Lemma~\ref{lem:ec-deform}.
+\end{remark}

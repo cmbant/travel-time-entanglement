@@ -1,0 +1,28 @@
+PASS S1a G0*S0 = I
+PASS S1b m*=w/a fixed point
+PASS S1c Im G0(E+i0) closed form
+PASS S1d det Im G0 = 1/(4a^2)
+PASS S2 J^T m J = adj m
+PASS S3 shell integral
+PASS S4 Q-form one-step identity
+PASS S5a moment p=1 constant : 1/(2*pi**2)
+PASS S5b entropy integral = pi^2/3 : 3.28986813369645287294483033329
+PASS F1 Loewner identity
+PASS F1b Tr C(1-C) = ||B||_2^2
+PASS F2 Pruefer/CD identity : 1.292324e+09 vs 1.292324e+09
+PASS F3 local law L=400 eta=L^-0.5 : ||Gc-G0||=1.577e-04, times L*eta=0.003
+PASS F3 local law L=400 eta=L^-0.7 : ||Gc-G0||=6.253e-03, times L*eta=0.038
+PASS F4 near-block Zolotarev bound L=400 : 0.138 <= 10.511
+PASS F3 local law L=1600 eta=L^-0.5 : ||Gc-G0||=3.939e-05, times L*eta=0.002
+PASS F3 local law L=1600 eta=L^-0.7 : ||Gc-G0||=4.614e-04, times L*eta=0.004
+PASS F4 near-block Zolotarev bound L=1600 : 0.163 <= 10.956
+     bulk: V_L = [0.39626 0.43252 0.46941 0.50411], dyadic slopes [0.0523 0.0532 0.0501]; 1/(2pi^2)=0.0507
+PASS F5 bulk last slope within 10% of 1/(2pi^2)
+     trap: V_L = [0.38892 0.4247  0.46121 0.49651], dyadic slopes [0.0516 0.0527 0.0509]; 1/(2pi^2)=0.0507
+PASS F5 trap last slope within 10% of 1/(2pi^2)
+PASS F6a P' is a projection
+PASS F6b variance shift = K/4 : 1.500000000000
+PASS F6c kernel near the cut unchanged
+PASS F6d eigenvalue 1/2 multiplicity K > 2 (NN bound is 2) : 6, NN chain: 0
+PASS F6e NN chain: no singular value of multiplicity 3
+ALL PASS

@@ -1,0 +1,33 @@
+PASS [1] pi^2||Z||^2 - kappa_r = 1.7e-16;  max|F - (cosh k - sinh k t_X t_Y)| = 1.5e-13 (7 real/complex pairs; kappa_r = 0.2446)
+  x = 0.0: error of d alpha_n/dx at n = [50, 100, 200, 400, 800, 1600]: +9.3e-03 +5.2e-03 +2.5e-03 +1.3e-03 +6.3e-04 +3.1e-04
+  x = 1.0: error of d alpha_n/dx at n = [50, 100, 200, 400, 800, 1600]: +6.4e-04 +4.5e-05 +4.6e-05 -2.0e-05 -1.8e-05 -7.9e-06
+  x = 3.0: error of d alpha_n/dx at n = [50, 100, 200, 400, 800, 1600]: -2.5e-02 -1.1e-02 -5.3e-03 -2.5e-03 -1.3e-03 -6.4e-04
+  x = 6.0: error of d alpha_n/dx at n = [50, 100, 200, 400, 800, 1600]: -6.0e-02 -2.7e-02 -1.4e-02 -6.4e-03 -3.2e-03 -1.6e-03
+PASS [2] lem:ip-slope: |d alpha_n/dx - (log(2 n sin phi) - Re psi(1/2+ix))| decreases with n (n = 100 -> 1600), |x| <= 6
+  Dirichlet, size 400: 14 modes |x|<4, max error 1.53e-03 (max |pred| 0.49)
+  Dirichlet, size 800: 16 modes |x|<4, max error 7.54e-04 (max |pred| 0.45)
+  Dirichlet, size 1600: 17 modes |x|<4, max error 3.39e-04 (max |pred| 0.46)
+  Dirichlet, size 3200: 20 modes |x|<4, max error 1.76e-04 (max |pred| 0.41)
+PASS [3] lem:ip-overlap, Dirichlet chain: error decreases with the size (1.5e-03 -> 1.8e-04)
+  turning ends, size 400: 13 modes |x|<4, max error 5.33e-03 (max |pred| 0.44)
+  turning ends, size 800: 16 modes |x|<4, max error 3.67e-04 (max |pred| 0.38)
+  turning ends, size 1600: 17 modes |x|<4, max error 2.21e-04 (max |pred| 0.39)
+PASS [3] lem:ip-overlap, turning ends chain: error decreases with the size (5.3e-03 -> 2.2e-04)
+  N = 800, cos(pi N_X) = +0.079: normalised error at eps = .3, .1, .03: 5.1e-02 (|tan w| = 2.5), 6.5e-03 (|tan w| = 6.4), 1.3e-03 (|tan w| = 11.3)
+PASS [4] lem:ip-calib(2), N = 800: error decreases with eps (5.1e-02 -> 1.3e-03), resonant filling
+  N = 3200, cos(pi N_X) = -0.110: normalised error at eps = .3, .1, .03: 5.3e-02 (|tan w| = 2.2), 7.7e-03 (|tan w| = 5.2), 7.5e-04 (|tan w| = 8.3)
+PASS [4] lem:ip-calib(2), N = 3200: error decreases with eps (5.3e-02 -> 7.5e-04), resonant filling
+  Dirichlet, size 400: 30 fillings, min|cos pi N_i| = 0.018; max rel. error 5.64e-03; complement identity <1e-13; max miss without r-branch 0.66, wrong sign 1.33, scales without r 0.34
+  Dirichlet, size 800: 30 fillings, min|cos pi N_i| = 0.030; max rel. error 2.51e-03; complement identity <1e-13; max miss without r-branch 0.66, wrong sign 1.33, scales without r 0.37
+  Dirichlet, size 1600: 30 fillings, min|cos pi N_i| = 0.028; max rel. error 1.41e-03; complement identity <1e-13; max miss without r-branch 0.66, wrong sign 1.33, scales without r 0.35
+  Dirichlet, size 3200: 12 fillings, min|cos pi N_i| = 0.063; max rel. error 6.02e-04; complement identity <1e-13; max miss without r-branch 0.66, wrong sign 1.33, scales without r 0.36
+PASS [5] thm:ip-parity, Dirichlet chain: max error over fillings decreases with the size (5.6e-03 -> 6.0e-04)
+PASS [5] lem:ip-compl(1): det(1-2C_A) = (-1)^nF det(1-2C_(X u Y)) to <1e-13
+PASS [5] negative controls, Dirichlet: without the r-branch, with the wrong sign, or with the scales without r, the error is order one at the largest size (0.66, 1.33, 0.36) and does not decrease
+  turning ends, size 400: 10 fillings, min|cos pi N_i| = 0.076; max rel. error 6.41e-03; complement identity <1e-13; max miss without r-branch 0.53, wrong sign 1.07, scales without r 0.54
+  turning ends, size 800: 10 fillings, min|cos pi N_i| = 0.026; max rel. error 3.14e-03; complement identity <1e-13; max miss without r-branch 0.54, wrong sign 1.07, scales without r 0.47
+  turning ends, size 1600: 8 fillings, min|cos pi N_i| = 0.043; max rel. error 1.55e-03; complement identity <1e-13; max miss without r-branch 0.53, wrong sign 1.06, scales without r 0.39
+PASS [5] thm:ip-parity, turning ends chain: max error over fillings decreases with the size (6.4e-03 -> 1.6e-03)
+PASS [5] lem:ip-compl(1): det(1-2C_A) = (-1)^nF det(1-2C_(X u Y)) to <1e-13
+PASS [5] negative controls, turning ends: without the r-branch, with the wrong sign, or with the scales without r, the error is order one at the largest size (0.53, 1.06, 0.39) and does not decrease
+RESULT=PASS

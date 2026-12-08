@@ -1,0 +1,73 @@
+== Part A: smooth double well, sweep of the detuning ==
+L=140: doublet at 0.65707; tau = 6.376e-07, kappa = 1.3578, u = 6.853e-04; next level at distance 0.116; dDelta/ddelta = -0.7581
+PASS A delta=0: mirror symmetry gives Delta = 0 (prop e) : |Delta|/tau = <1e-06
+s=-10 (delta = s tau/slope): split = 6.502e-06, lambda_* = 0.009710, two-level prediction = 0.009710, bare formula = 0.0053
+PASS A s=-10: exact identity h(E_-)(a_L,b_R) = E_-(a_L,b_R), |E_- - lambda_low(h(E_-))| : residual/tau = <1e-06, <1e-06
+PASS A s=-10: normalisation defect 1 - a_L^2 - b_R^2 = 4.6e-07 in [0, 1e-5]
+PASS A s=-10: E_+ - E_- = sqrt(Delta^2 + 4 tau^2) (rel. <1e-06)
+PASS A s=-10: exactly one eigenvalue of C_A in (1e-6, 1-1e-6), equal to the prediction and to ||1_A psi_-||^2 : |lambda_* - pred| = 2.7e-07
+PASS A s=-10: Tr f(C_A) = f(lambda_pred) for f = t(1-t), H_1, H_2, FCS(2) : var:3.1e-07 S1:2.0e-06 S2:6.2e-07 fcs:-4.4e-07
+s= -3 (delta = s tau/slope): split = 2.299e-06, lambda_* = 0.083976, two-level prediction = 0.083976, bare formula = 0.0512
+PASS A s=-3: exact identity h(E_-)(a_L,b_R) = E_-(a_L,b_R), |E_- - lambda_low(h(E_-))| : residual/tau = <1e-06, <1e-06
+PASS A s=-3: normalisation defect 1 - a_L^2 - b_R^2 = 5.8e-07 in [0, 1e-5]
+PASS A s=-3: E_+ - E_- = sqrt(Delta^2 + 4 tau^2) (rel. <1e-06)
+PASS A s=-3: exactly one eigenvalue of C_A in (1e-6, 1-1e-6), equal to the prediction and to ||1_A psi_-||^2 : |lambda_* - pred| = 1.8e-07
+PASS A s=-3: Tr f(C_A) = f(lambda_pred) for f = t(1-t), H_1, H_2, FCS(2) : var:1.8e-07 S1:1.1e-06 S2:4.2e-07 fcs:-3.2e-07
+s= -1 (delta = s tau/slope): split = 1.426e-06, lambda_* = 0.276394, two-level prediction = 0.276394, bare formula = 0.2192
+PASS A s=-1: exact identity h(E_-)(a_L,b_R) = E_-(a_L,b_R), |E_- - lambda_low(h(E_-))| : residual/tau = <1e-06, <1e-06
+PASS A s=-1: normalisation defect 1 - a_L^2 - b_R^2 = 6.9e-07 in [0, 1e-5]
+PASS A s=-1: E_+ - E_- = sqrt(Delta^2 + 4 tau^2) (rel. <1e-06)
+PASS A s=-1: exactly one eigenvalue of C_A in (1e-6, 1-1e-6), equal to the prediction and to ||1_A psi_-||^2 : |lambda_* - pred| = 8.2e-08
+PASS A s=-1: Tr f(C_A) = f(lambda_pred) for f = t(1-t), H_1, H_2, FCS(2) : var:<1e-07 S1:7.6e-07 S2:1.9e-07 fcs:-1.7e-07
+PASS A s=-1: control, the bare formula (kappa = 1, no self-energies) misses lambda_* by > 0.03 : miss = 0.057
+s= +0 (delta = s tau/slope): split = 1.275e-06, lambda_* = 0.500000, two-level prediction = 0.500000, bare formula = 0.5000
+PASS A s=+0: exact identity h(E_-)(a_L,b_R) = E_-(a_L,b_R), |E_- - lambda_low(h(E_-))| : residual/tau = <1e-06, <1e-06
+PASS A s=+0: normalisation defect 1 - a_L^2 - b_R^2 = 7.2e-07 in [0, 1e-5]
+PASS A s=+0: E_+ - E_- = sqrt(Delta^2 + 4 tau^2) (rel. <1e-06)
+PASS A s=+0: exactly one eigenvalue of C_A in (1e-6, 1-1e-6), equal to the prediction and to ||1_A psi_-||^2 : |lambda_* - pred| = <1e-08
+PASS A s=+0: Tr f(C_A) = f(lambda_pred) for f = t(1-t), H_1, H_2, FCS(2) : var:<1e-07 S1:6.8e-07 S2:<1e-07 fcs:<1e-07
+PASS A s=0: lambda_* = 1/2 (mirror symmetric pair) : |lambda_* - 1/2| = <1e-09
+s= +1 (delta = s tau/slope): split = 1.426e-06, lambda_* = 0.723606, two-level prediction = 0.723606, bare formula = 0.7808
+PASS A s=+1: exact identity h(E_-)(a_L,b_R) = E_-(a_L,b_R), |E_- - lambda_low(h(E_-))| : residual/tau = <1e-06, <1e-06
+PASS A s=+1: normalisation defect 1 - a_L^2 - b_R^2 = 6.9e-07 in [0, 1e-5]
+PASS A s=+1: E_+ - E_- = sqrt(Delta^2 + 4 tau^2) (rel. <1e-06)
+PASS A s=+1: exactly one eigenvalue of C_A in (1e-6, 1-1e-6), equal to the prediction and to ||1_A psi_-||^2 : |lambda_* - pred| = 1.4e-07
+PASS A s=+1: Tr f(C_A) = f(lambda_pred) for f = t(1-t), H_1, H_2, FCS(2) : var:<1e-07 S1:8.2e-07 S2:2.8e-07 fcs:-2.6e-07
+PASS A s=+1: control, the bare formula (kappa = 1, no self-energies) misses lambda_* by > 0.03 : miss = 0.057
+s= +3 (delta = s tau/slope): split = 2.299e-06, lambda_* = 0.916024, two-level prediction = 0.916024, bare formula = 0.9488
+PASS A s=+3: exact identity h(E_-)(a_L,b_R) = E_-(a_L,b_R), |E_- - lambda_low(h(E_-))| : residual/tau = <1e-06, <1e-06
+PASS A s=+3: normalisation defect 1 - a_L^2 - b_R^2 = 5.8e-07 in [0, 1e-5]
+PASS A s=+3: E_+ - E_- = sqrt(Delta^2 + 4 tau^2) (rel. <1e-06)
+PASS A s=+3: exactly one eigenvalue of C_A in (1e-6, 1-1e-6), equal to the prediction and to ||1_A psi_-||^2 : |lambda_* - pred| = 3.0e-07
+PASS A s=+3: Tr f(C_A) = f(lambda_pred) for f = t(1-t), H_1, H_2, FCS(2) : var:2.9e-07 S1:1.4e-06 S2:6.7e-07 fcs:-5.1e-07
+s=+10 (delta = s tau/slope): split = 6.502e-06, lambda_* = 0.990290, two-level prediction = 0.990290, bare formula = 0.9947
+PASS A s=+10: exact identity h(E_-)(a_L,b_R) = E_-(a_L,b_R), |E_- - lambda_low(h(E_-))| : residual/tau = <1e-06, <1e-06
+PASS A s=+10: normalisation defect 1 - a_L^2 - b_R^2 = 4.6e-07 in [0, 1e-5]
+PASS A s=+10: E_+ - E_- = sqrt(Delta^2 + 4 tau^2) (rel. <1e-06)
+PASS A s=+10: exactly one eigenvalue of C_A in (1e-6, 1-1e-6), equal to the prediction and to ||1_A psi_-||^2 : |lambda_* - pred| = 3.4e-07
+PASS A s=+10: Tr f(C_A) = f(lambda_pred) for f = t(1-t), H_1, H_2, FCS(2) : var:3.7e-07 S1:2.2e-06 S2:7.4e-07 fcs:-5.3e-07
+PASS A sweep: lambda_* runs monotonically from < 0.02 to > 0.98 across |s| <= 10
+== Part B: resonant pair O_1, O_2 and a third orbit O_3 carrying a cut ==
+L=200: orbits (t) [0.038 0.158 0.238 0.348 0.568 0.932]; resonance at delta0 = -0.11245, level 0.21410; tau = 6.508e-07, kappa = 1.2560; barrier margins 0.672, 4.694
+PASS B setting: three orbits, cuts n0/L on O_3 and n1/L on O_1 at distance >= 0.04 from their ends; other orbit-chain levels >= 0.02 away : distance of the other levels = 0.029
+PASS B s=-5 straddle: spec C_A = spec C^(3)_A3 + {lambda_pred} : padded deviation <1e-05; |var|:<5e-06 |S1|:<5e-05 |S2|:<5e-06 |fcs|:<5e-06; shifts var 0.032854 vs 0.032853, S1 0.148417
+PASS B s=-5 both filled: spec C_A = spec C^(3)_A3 (no extra level) : padded deviation <1e-05; |var|:<5e-06 |S1|:<5e-05 |S2|:<5e-06 |fcs|:<5e-06
+PASS B s=-5 both empty: spec C_A = spec C^(3)_A3 (no extra level) : padded deviation <1e-05; |var|:<5e-06 |S1|:<5e-05 |S2|:<5e-06 |fcs|:<5e-06
+PASS B s=-5 cut on O_1: spec C_A = spec of the mixture (alpha^2 = 0.0340) : deviation 7.9e-07; from empty 0.012, from filled 0.345
+PASS B s=-1 straddle: spec C_A = spec C^(3)_A3 + {lambda_pred} : padded deviation <1e-05; |var|:<5e-06 |S1|:<5e-05 |S2|:<5e-06 |fcs|:<5e-06; shifts var 0.188552 vs 0.188552, S1 0.564645
+PASS B s=-1 both filled: spec C_A = spec C^(3)_A3 (no extra level) : padded deviation <1e-05; |var|:<5e-06 |S1|:<5e-05 |S2|:<5e-06 |fcs|:<5e-06
+PASS B s=-1 both empty: spec C_A = spec C^(3)_A3 (no extra level) : padded deviation <1e-05; |var|:<5e-06 |S1|:<5e-05 |S2|:<5e-06 |fcs|:<5e-06
+PASS B s=-1 cut on O_1: spec C_A = spec of the mixture (alpha^2 = 0.2521), differs from both fillings : deviation 2.4e-06; from empty 0.096, from filled 0.261
+PASS B s=+0 straddle: spec C_A = spec C^(3)_A3 + {lambda_pred} : padded deviation <1e-05; |var|:<5e-06 |S1|:<5e-05 |S2|:<5e-06 |fcs|:<5e-06; shifts var 0.248751 vs 0.248751, S1 0.690647
+PASS B s=+0 both filled: spec C_A = spec C^(3)_A3 (no extra level) : padded deviation <1e-05; |var|:<5e-06 |S1|:<5e-05 |S2|:<5e-06 |fcs|:<5e-06
+PASS B s=+0 both empty: spec C_A = spec C^(3)_A3 (no extra level) : padded deviation <1e-05; |var|:<5e-06 |S1|:<5e-05 |S2|:<5e-06 |fcs|:<5e-06
+PASS B s=+0 cut on O_1: spec C_A = spec of the mixture (alpha^2 = 0.4647), differs from both fillings : deviation 3.1e-06; from empty 0.179, from filled 0.179
+PASS B s=+1 straddle: spec C_A = spec C^(3)_A3 + {lambda_pred} : padded deviation <1e-05; |var|:<5e-06 |S1|:<5e-05 |S2|:<5e-06 |fcs|:<5e-06; shifts var 0.211122 vs 0.211122, S1 0.613239
+PASS B s=+1 both filled: spec C_A = spec C^(3)_A3 (no extra level) : padded deviation <1e-05; |var|:<5e-06 |S1|:<5e-05 |S2|:<5e-06 |fcs|:<5e-06
+PASS B s=+1 both empty: spec C_A = spec C^(3)_A3 (no extra level) : padded deviation <1e-05; |var|:<5e-06 |S1|:<5e-05 |S2|:<5e-06 |fcs|:<5e-06
+PASS B s=+1 cut on O_1: spec C_A = spec of the mixture (alpha^2 = 0.6972), differs from both fillings : deviation 3.3e-06; from empty 0.263, from filled 0.094
+PASS B s=+5 straddle: spec C_A = spec C^(3)_A3 + {lambda_pred} : padded deviation <1e-05; |var|:<5e-06 |S1|:<5e-05 |S2|:<5e-06 |fcs|:<5e-06; shifts var 0.036230 vs 0.036230, S1 0.160393
+PASS B s=+5 both filled: spec C_A = spec C^(3)_A3 (no extra level) : padded deviation <1e-05; |var|:<5e-06 |S1|:<5e-05 |S2|:<5e-06 |fcs|:<5e-06
+PASS B s=+5 both empty: spec C_A = spec C^(3)_A3 (no extra level) : padded deviation <1e-05; |var|:<5e-06 |S1|:<5e-05 |S2|:<5e-06 |fcs|:<5e-06
+PASS B s=+5 cut on O_1: spec C_A = spec of the mixture (alpha^2 = 0.9624) : deviation 2.3e-06; from empty 0.347, from filled 0.011
+RESULT=PASS

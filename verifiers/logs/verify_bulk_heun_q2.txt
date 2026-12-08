@@ -1,0 +1,12 @@
+symbolic_exact_centered_heun_series=PASS
+symbolic_boosted_principal_J0_minus_2K1=PASS
+symbolic_first_resonant_q1=PASS
+symbolic_first_homological_generator=PASS
+symbolic_second_resonant_q2=PASS
+symbolic_recorded_cubic_q2_identity=PASS
+symbolic_q2_cut_exchange_self_duality=PASS
+symbolic_midpoint_coordinate_q2_is_odd=PASS
+symbolic_L_coordinate_even_q2_terms_are_coordinate_drift=PASS
+quotient_relation=alpha^2+beta^2+Delta-1
+scope=GENERIC_ACTIVE_FORMAL_ALGEBRA
+RESULT=PASS

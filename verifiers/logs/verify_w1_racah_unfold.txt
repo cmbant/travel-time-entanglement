@@ -1,0 +1,21 @@
+[1] parity split and the reflection identity
+  PASS  L=400: even sector of Y_u = folded chain (rel <1e-12); P = P_u + reflected (max <1e-12)
+    L=400 N=8: ||chi(P-Parc)chi|| L/N^2 = 0.132   ||reflected|| L/N = 0.926
+    L=400 N=32: ||chi(P-Parc)chi|| L/N^2 = 0.072   ||reflected|| L/N = 0.988
+  PASS  L=400: S([-Q,Q]) = S(folded) + S(odd) exactly (diff <1e-12)
+    L=400: S(folded) = 1.11895, S(odd) = 1.12777, difference -8.82e-03
+  PASS  L=800: even sector of Y_u = folded chain (rel <1e-12); P = P_u + reflected (max <1e-12)
+    L=800 N=8: ||chi(P-Parc)chi|| L/N^2 = 0.122   ||reflected|| L/N = 0.895
+    L=800 N=32: ||chi(P-Parc)chi|| L/N^2 = 0.079   ||reflected|| L/N = 0.894
+  PASS  L=800: S([-Q,Q]) = S(folded) + S(odd) exactly (diff <1e-12)
+    L=800: S(folded) = 1.23622, S(odd) = 1.23615, difference +6.18e-05
+  PASS  L=1600: even sector of Y_u = folded chain (rel <1e-12); P = P_u + reflected (max <1e-12)
+    L=1600 N=8: ||chi(P-Parc)chi|| L/N^2 = 0.133   ||reflected|| L/N = 0.902
+    L=1600 N=32: ||chi(P-Parc)chi|| L/N^2 = 0.077   ||reflected|| L/N = 0.809
+  PASS  L=1600: S([-Q,Q]) = S(folded) + S(odd) exactly (diff 1.7e-12)
+    L=1600: S(folded) = 1.35110, S(odd) = 1.35358, difference -2.48e-03
+  PASS  corner comparison: ||chi_N(P-P_arc)chi_N|| <= 0.5 N^2/L on every row
+  PASS  reflected block: norm <= 1.5 N/L on every row
+  PASS  equal scales: |S(folded) - S(odd)| < 0.02 (oscillating corrections)
+
+ALL PASS

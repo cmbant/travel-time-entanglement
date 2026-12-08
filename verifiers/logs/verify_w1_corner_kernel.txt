@@ -1,0 +1,15 @@
+PASS [1] bulk: max L||.||/(M(M+log L)) = 0.090 (<=0.5), max L||.||/M^2 = 0.602 (<=2.5)
+PASS [1] bulk: L||.|| at fixed M in (1,2,4) is flat in L = 400..3200 (max/min = 1.25 <= 2.5)
+PASS [1] harm: max L||.||/(M(M+log L)) = 0.133 (<=0.5), max L||.||/M^2 = 0.924 (<=2.5)
+PASS [1] harm: L||.|| at fixed M in (1,2,4) is flat in L = 400..3200 (max/min = 1.64 <= 2.5)
+PASS [1] halfT: max L||.||/(M(M+log L)) = 0.187 (<=0.5), max L||.||/M^2 = 1.382 (<=2.5)
+PASS [1] halfT: L||.|| at fixed M in (1,2,4) is flat in L = 400..3200 (max/min = 2.39 <= 2.5)
+PASS [1] harm L=3200: d log||.|| / d log M = 1.86 in [1.5, 2.1], min L||.||/M^2 = 0.103 >= 0.05 (M^2 attained, no saturation at M/L)
+PASS [2] telescoping identity of Step 5 holds to rounding (max error 6.0e-15)
+PASS [2] max |omega| L y = 0.12 (<=3), max |Delta_r| L = 1.06 (<=4)
+PASS [2] max |G - G_WKB| L /(1/y + M) = 0.123 (<=0.5), y >= 4 log L/L, M <= L/20
+PASS [3] max L|I_nm|/M = 0.453 (<=1.5), L = 800, M = 5, 20, 40
+PASS [4] NEG wrong angle phi + 3 L^-1/2: L||.||/(M(M+log L)) = 1.96 exceeds 0.5 (detected)
+PASS [4] NEG threshold 0.01 M^2/L on harm L=3200 M=160 (ratio 0.103) fails (detected)
+PASS [4] NEG cut-frozen G^0 instead of G_WKB (harm, L=1600, M=80, y=0.05): error is 94.4x the site-local one (>=3, detected)
+ALL PASS

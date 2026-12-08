@@ -1,0 +1,188 @@
+
+\subsection{Higher far weights $\|\tilde B\hat A^k\|$ and the exponents of the constants: checked statements}\label{sec:farhigher}
+
+\paragraph{Claim classes.}
+\emph{Proved} (Lemmas~\ref{lem:normalorder}--\ref{lem:profile}, Theorems~\ref{thm:higherfar}, \ref{thm:higherfar-turn}, Corollaries~\ref{cor:farblock}, \ref{cor:exponents}, Lemmas~\ref{lem:strip}, \ref{lem:pyth}):
+the hypotheses are stated with each result; all but Theorem~\ref{thm:higherfar-turn} assume \emph{two Dirichlet ends} (the turning-end exponents are Corollary~\ref{cor:tcexp} of \NF{calibration_turning}); the exponents of Corollary~\ref{cor:exponents} also need (S$_2$) and $\mu_F$ mid-gap (they use the calibration $L^{-1}$ of Theorem~\ref{thm:calone}, \NF{calibration}, and the sharp phase of Theorem~\ref{thm:sharpS2}, \NF{sharp_phase}).
+\emph{Exact-symbolic} (integer arithmetic): the expansion of $D_{k,i}$ into words, $k\le6$; the rational optima of the exponents.
+\emph{Numerical evidence} (floating point, $L\le1600$): the growth of $\|\tilde B\hat A^4\|$ at Dirichlet ends (hence the $k=4$ Dirichlet row of the exponent table), the sharpness of (S$_2$) and of the junction condition, the sharpness of the rate in Lemma~\ref{lem:strip}.
+\emph{Open}: chains with only (S$_1$), the far weights of order $k\ge4$ at a Dirichlet end with $A'(0)$ or $B'(0)\ne0$ (Remark~\ref{rem:k4}).
+
+\paragraph{Setting and recalled results.}
+Global class of Definition~C.1 with \emph{no turning end}: both ends are Dirichlet ends ($n_-=0$, $n_+=N+1$, no layers), so $\rho\equiv1$ in Lemma~C.9.
+$H=Y-\mu_F$, $P=\Id(H\le0)$, $W=\Id_{\{1,\dots,n_0\}}$, $C=WPW$, $\tilde B=(1-W)PW$, $T=gH+Hg$, $\hat A=\Omega_T^{-1}WTW$ (Definition~C.2); $\operatorname{ad}(X)=[H,X]$, $F_i(E)=E^i\Id(E\le0)$, $\Delta$ the forward difference.
+(S$_s$) denotes $|\Delta^ma_n|+|\Delta^mb_n|\le C_0L^{-m}$ for $1\le m\le s$ (so (S$_1$) is part of the class and (S$_2$) implies (V) with $\kappa_V=1$). Recalled, with the paper's labels:
+\begin{itemize}
+\item[(R1)] (Lemma~C.3) $[T,W]=0$, $c\le L\Omega_T\le C$; and $g_{n_0}+g_{n_0+1}=0$, $|\Delta g_n|\le C/L$, so $|g_n|\le C(1+|n-n_0-\frac12|)/L$ (proof of Proposition~C.12).
+\item[(R2)] (Lemma~C.9) $|F_i(H)(n,m)|\le C_i(1+|n-m|)^{-i-1}$ for every $i\ge0$.
+\item[(R3)] (Theorems~C.4, C.11, C.13) $X_L=L^{c_*}$; consecutive eigenvalues of $\hat A$ in $[-2X_L,2X_L]$ are $\ge c/\log L$ apart; the phase has exponent $b_{\rm ph}=\min(\frac13-4c_*,\kappa_V)$ (window $c_*<\frac1{12}$), and under (S$_2$) with $\mu_F$ mid-gap $b_{\rm ph}=1-2c_*$ and the spacing holds on $c_*<\frac12$ (Theorem~\ref{thm:sharpS2}, Corollary~\ref{cor:spacing2}, \NF{sharp_phase}); the calibration holds for every $a_0<m_V-\frac32c_*$, $m_V=\min(\frac14,\kappa_V)$, and under (S$_2$) with the error of Theorem~\ref{thm:calone} on $c_*<\frac12$ (Corollary~\ref{cor:c1window} for its sum over the window); $\epsilon=\|[\hat A,C]\|\le CL^{-\kappa_V}$.
+\end{itemize}
+
+\subsubsection*{Exact normal ordering}
+\begin{lemma}[Normal ordering of $PT^k$]\label{lem:normalorder}\classP
+Let $H$ be a Jacobi matrix, $g$ diagonal, $T=gH+Hg$, $P=F_0(H)$. Put $D_{0,0}=\Id$, $D_{k,i}=0$ for $i\notin[0,k]$ and
+\begin{equation}\label{eq:Drec}
+ D_{k+1,i}=2D_{k,i-1}\,g-2\operatorname{ad}(D_{k,i})\,g-D_{k,i}\operatorname{ad}(g).
+\end{equation}
+Then (i) $PT^k=\sum_{i=0}^kF_i(H)D_{k,i}$. (ii) $D_{k,i}$ is a linear combination of products $\operatorname{ad}^{m_1}(g)\cdots\operatorname{ad}^{m_k}(g)$ with $\sum_rm_r=k-i$, hence with $\#\{r:m_r=0\}=i+\sum_{m_r\ge1}(m_r-1)\ge i$, and has bandwidth $\le k-i$. (iii)
+\begin{align*}
+ &k=1:\ D_{1,1}=2g,\quad D_{1,0}=-\operatorname{ad}(g);\\
+ &k=2:\ D_{2,2}=4g^2,\quad D_{2,1}=-6\operatorname{ad}(g)g-2g\operatorname{ad}(g),\quad D_{2,0}=2\operatorname{ad}^2(g)g+\operatorname{ad}(g)^2;\\
+ &k=3:\ D_{3,3}=8g^3,\quad D_{3,2}=-20\operatorname{ad}(g)g^2-12\,g\operatorname{ad}(g)g-4g^2\operatorname{ad}(g),\\
+ &\phantom{k=3:\ }D_{3,1}=16\operatorname{ad}^2(g)g^2+4g\operatorname{ad}^2(g)g+18\operatorname{ad}(g)^2g\\
+ &\phantom{k=3:\ D_{3,1}=}+6\operatorname{ad}(g)g\operatorname{ad}(g)+2g\operatorname{ad}(g)^2,\\
+ &\phantom{k=3:\ }D_{3,0}=-4\operatorname{ad}^3(g)g^2-6\operatorname{ad}^2(g)\operatorname{ad}(g)g-2\operatorname{ad}(g)\operatorname{ad}^2(g)g\\
+ &\phantom{k=3:\ D_{3,0}=}-2\operatorname{ad}^2(g)g\operatorname{ad}(g)-\operatorname{ad}(g)^3 .
+\end{align*}
+In the global class, by (R1), $\tilde B\hat A^k=\Omega_T^{-k}(1-W)PT^kW=\Omega_T^{-k}\sum_{i=0}^k(1-W)F_i(H)D_{k,i}W$; for $k=1$ this is the identity in the proof of Proposition~C.12.
+\end{lemma}
+\begin{proof}
+$T=2Hg-\operatorname{ad}(g)$ and $XH=HX-\operatorname{ad}(X)$ give $D_{k,i}T=H(2D_{k,i}g)-2\operatorname{ad}(D_{k,i})g-D_{k,i}\operatorname{ad}(g)$. Multiply by $F_i(H)$, use $F_i(H)H=F_{i+1}(H)$ and sum: this is (i) for $k+1$. For (ii), $\operatorname{ad}$ is a derivation with $\operatorname{ad}(\operatorname{ad}^mg)=\operatorname{ad}^{m+1}g$. Take a word of $D_{k,i}$ (length $k$, $\sum m_r=k-i$). The three terms of \eqref{eq:Drec} produce words of length $k+1$: $2D_{k,i-1}g$ appends $g$ to a word of $D_{k,i-1}$ (sum $k-i+1$); $-2\operatorname{ad}(D_{k,i})g$ raises one $m_r$ by one and appends $g$ (sum $k-i+1$); $-D_{k,i}\operatorname{ad}(g)$ appends $\operatorname{ad}(g)$ (sum $k-i+1$). In all cases the sum is $(k+1)-i$, as claimed. $\operatorname{ad}^m(g)$ has bandwidth $\le m$. (iii) is \eqref{eq:Drec} applied for $k=0,1,2$. All coefficients were checked in integer arithmetic on words, and the matrix identity to $3\cdot10^{-14}$ (relative) for $k\le4$ on random Jacobi matrices.
+\end{proof}
+
+\subsubsection*{Difference counting and the profile near the Dirichlet node}
+\begin{lemma}[Difference counting]\label{lem:diffcount}\classP
+Let $H$ be a Jacobi matrix on $\mathbb Z$ with off-diagonal $a_n$ and diagonal $B_n$, $g$ diagonal. Every entry $(\operatorname{ad}^m g)_{p,p+d}$, $m\ge1$, is a finite sum, with coefficients depending only on $m,d$, of products
+$\prod_i\Delta^{s_i}c_i(\cdot)\;\Delta^{s_0}g(\cdot)\;\times$(undifferenced $a$'s, $B$'s), $c_i\in\{a,B\}$, evaluated within distance $m$ of $p$, with $s_0\ge1$ and $s_0+\sum_is_i=m$.
+\end{lemma}
+\begin{proof}
+For $X$ banded write $X^{(f)}(r)=X_{r,r+f}$ and $h_e(r)=H_{r,r+e}$, $e\in\{-1,0,1\}$. Then
+$(\operatorname{ad}X)^{(d)}(p)=\sum_eh_e(p)\bigl[X^{(d-e)}(p+e)-X^{(d-e)}(p)\bigr]+\sum_eX^{(d-e)}(p)\bigl[h_e(p)-h_e(p+d-e)\bigr]$.
+Both brackets are finite sums of unit differences. By the Leibniz rule for differences, each step therefore raises the total difference order by exactly one, either on an existing factor or by a new factor $\Delta^1h_e$, and never removes a difference from $g$. The start is $(\operatorname{ad}g)^{(\pm1)}(p)=h_{\pm1}(p)[g_{p\pm1}-g_p]$.
+\end{proof}
+Consequently, if $|\Delta^sc|\le K_sL^{-s}$ and $|\Delta^sg|\le K_s'L^{-s}$ for the orders that occur ($s_i\le m-1$, $s_0\le m$), then $|(\operatorname{ad}^mg)_{p,q}|\le CL^{-m}\Id_{|p-q|\le m}$.
+
+\begin{lemma}[Profile and images]\label{lem:profile}\classP
+Two Dirichlet ends, no layers, (S$_{k-1}$), $k\in\{2,3\}$. Let $Z=\sum_{r\le N+1}\varpi_r\asymp L$, $\tau_n=Z^{-1}\sum_{r\le n}\varpi_r$ (odd about the node $n=0$, $\tau_{-n}=-\tau_n$), $g_n=\cos\pi\tau_n-\frac12(\cos\pi\tau_{n_0}+\cos\pi\tau_{n_0+1})$ extended evenly, $g_{-n}=g_n$. Extend $b_{-n}=b_n$, $a_{-n-1}=a_n$ ($n\ge1$), $a_{-1}=a_0:=a_1$, $b_0:=b_1$.
+\begin{enumerate}
+\item[(i)] (images) $\iota\psi=(\ldots,-\psi_2,-\psi_1,0,\psi_1,\psi_2,\ldots)$ intertwines $H$, $g$ with $H_{\rm ext}$, $g_{\rm ext}$, so for $p,q\ge1$: $(\operatorname{ad}^mg)_{p,q}=E_{p,q}-E_{p,-q}$ with $E=\operatorname{ad}^m_{H_{\rm ext}}(g_{\rm ext})$; the second term vanishes for $p>m$.
+\item[(ii)] (bulk) $|\Delta^sg_n|\le CL^{-s}$ for $1\le s\le k$ and $1\le n\le n_0+k$.
+\item[(iii)] (node) for $|n|\le4k$: $|\Delta g_n|\le CL^{-2}$, $|\Delta^2g_n|\le CL^{-2}$, $|\Delta^3g_n|\le CL^{-3}$ (the last for $k=3$), while $|\Delta^sa_{\rm ext}|+|\Delta^sb_{\rm ext}|\le CL^{-1}$ for $s=1,2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) $H_{\rm ext}\iota=\iota H$ because $\psi_0=0$ and $a_{-1}=a_0$ make $(H_{\rm ext}\iota\psi)_0=0$ whatever $b_0$ is; $g_{\rm ext}$ preserves odd vectors. Restrict $E\iota=\iota\,\operatorname{ad}^m_H(g)$ to $q\ge1$. $E$ has bandwidth $m$.
+(ii), (iii) Put $q_n=\Delta\tau_n=\varpi_{n+1}/Z$ ($n\ge0$), $q_{-1-n}=q_n$. By (S$_{k-1}$) and (F$_g$), $w$ is a smooth function of $(a_n,a_{n-1},b_n)$ with $|\Delta^jw|\le CL^{-j}$, so $|\Delta^jq|\le CL^{-1-j}$ ($j\le k-1$) away from the node. At the node $q$ is symmetric about $-\frac12$: $q_{-1}=q_0$, and $\Delta^jq$ ($j\ge1$) is $O(L^{-2})$ there (this is the defect: $\tau_{\rm ext}$ has a jump of $\Delta^2\tau$, of size $L^{-2}$ if $A'(0)$ or $B'(0)\neq0$). Now $g_n=G(\tau_n)-\mathrm{const}$ with $G=\cos\pi\,\cdot$, $G'(\tau)=-\pi\sin\pi\tau$ and $|\tau_n|\le C|n|/L$ near the node: this is the cancellation $G'(0)=0$, and $|G'(\tau_n)|\le C|n|/L$. By Faà di Bruno, $\Delta g=G'q+\dots=O(|n|L^{-2})$; $\Delta^2g=O(G''q^2+G'\Delta q)=O(L^{-2})$; $\Delta^3g=O(G'''q^3+G''q\Delta q+G'\Delta^2q)=O(L^{-3})$, the last term because $|G'|\le C|n|/L$ multiplies the defect $L^{-2}$. Away from the node all $q$-differences are regular and the same expansion gives $L^{-s}$. The coefficient bounds near the node follow from $a_{\rm ext}=a_{|n|}$ and $|\Delta a|\le C/L$.
+\end{proof}
+
+\subsubsection*{The weights}
+\begin{theorem}[$\|\tilde B\hat A^k\|$ for $k=2,3$]\label{thm:higherfar}\classP
+In the global class with two Dirichlet ends and no layers: for $k=2$ (under (S$_1$), i.e.\ in the whole class), and for $k=3$ under (S$_2$) \emph{without any condition on $A'(0)$, $B'(0)$},
+\[
+ |(\tilde B\hat A^k)(n',n)|\le\frac{C_k}{n'-n},\qquad \|\tilde B\hat A^k\|\le C_k,\qquad \|\tilde B\hat A^k\|_{\rm HS}^2\le C_k\log L\qquad(n\le n_0<n').
+\]
+\end{theorem}
+\begin{proof}
+\emph{Step 1: entries of $\operatorname{ad}^m(g)$.} For $1\le m\le k$ and all $p,q\ge1$, $|(\operatorname{ad}^mg)_{p,q}|\le CL^{-m}\Id_{|p-q|\le m}$. For $p>m$ no image enters and Lemma~\ref{lem:diffcount} with the bulk bounds (S$_{k-1}$) and Lemma~\ref{lem:profile}(ii) gives it. For $p\le m$ use (i) of Lemma~\ref{lem:profile} and count with (iii): a term with $s_0=1$ has $|\Delta g|\le L^{-2}$ and coefficient orders summing to $m-1\le2$, at most $L^{-1}$ (one $\Delta^2c$) or $L^{-2}$; so it is $\le L^{-3}$; a term with $s_0=2$ is $\le L^{-2}\cdot L^{-1}$ if $m=3$ and $L^{-2}$ if $m=2$; $s_0=3$ gives $L^{-3}$; $m=1$ gives $L^{-2}$. This is $L^{-m}$ in every case. (For $m=3$ the individually $L^{-2}$ terms of the finite chain with $a_0=0$ cancel; with the even extension they are not present.)
+
+\emph{Step 2: monomials.} By Lemma~\ref{lem:normalorder}(ii), a monomial $M$ of $D_{k,i}$ has $\ge i$ undifferentiated factors $g$, each $\le C(1+j)/L$ at the sites involved ($j=n_0-n$, (R1)), the others $\le C$, and the factors with $m_r\ge1$ give $\prod L^{-m_r}=L^{-(k-i)}$. So for $n\le n_0$,
+$|(D_{k,i}W)_{p,n}|\le C(1+j)^iL^{-k}\,\Id_{|p-n|\le k-i}$.
+
+\emph{Step 3: kernel.} For $|p-n|\le k$, $1+|n'-p|\ge(1+n'-n)/(k+1)$, so by (R2), (R1) and $\Omega_T^{-k}\le CL^k$,
+\[
+ |(\tilde B\hat A^k)(n',n)|\le C\sum_{i=0}^k\frac{(1+j)^i}{(2+j+j')^{i+1}}\le\frac C{n'-n},\qquad j=n_0-n,\ j'=n'-n_0-1 .
+\]
+Hilbert's inequality gives $\|\tilde B\hat A^k\|\le C\pi$, and $\|\tilde B\hat A^k\|_{\rm HS}^2\le C\sum_{j<n_0}\sum_{j'\ge0}(2+j+j')^{-2}\le C\sum_{j<n_0}(1+j)^{-1}\le C\log L$ since $n_0\le CL$.
+\end{proof}
+
+\begin{remark}[$k=4$ and the sharpness of the hypotheses]\label{rem:k4}
+(1) \classN\ On a chain with $A'(0),B'(0)\ne0$ the near-end entries of $\operatorname{ad}^4(g)$ are $\asymp L^{-3}$ (not $L^{-4}$) and $\|\tilde B\hat A^4\|$ grows, by $\times2.8$ from $L=100$ to $800$ ($\sim L^{1/2}$, as predicted by $L^4\cdot L^{-3}\cdot L^{-1/2}$); for $k=2,3$ it is flat there. The reason is that $\Delta^4g_{\rm ext}$ has a defect $L^{-3}$ (from $G''q\,\Delta^2q$). When $A'(0)=B'(0)=0$ the defect of $q$ is $O(L^{-3})$, the argument above goes through with $k=4$ under (S$_3$), and $\|\tilde B\hat A^4\|$ is flat \classN; this is stated as a remark, not written out. (2) \classN\ (S$_2$) cannot be dropped at $k=3$: a chain with an interior kink ((S$_1$) holds) has $\|\tilde B\hat A^2\|$ flat and $\|\tilde B\hat A^3\|$ growing, $0.043\to0.070$ for $L=100\to800$ (cf.\ Proposition~C.12 and the remark after it). (3) Turning ends. \classP\ For a cut inside a turning layer, at distance $d\in[L^{-2/3},d_0]$ from the turning point, the argument is carried out in \NF{mesoscopic_cuts}, Remark~\ref{rem:meso-weight}: $\|\tilde B\hat A^k\|_{\rm HS}^2\le C_ks^{-2k}d^{-1}(1+\log L)$ for $k\le3$ ($s\asymp\sqrt d$; Lemma~C.9 carries $\rho$, the profile is $\mathcal G$ of Definition~C.2), which at fixed $d$ is the Hilbert--Schmidt part of Theorem~\ref{thm:higherfar} and its norm part up to a factor $\sqrt{\log L}$. A cut in the bulk with a turning end is Theorem~\ref{thm:higherfar-turn}; \classO\ the norm bound without $\sqrt{\log L}$ inside the layer is not written.
+\end{remark}
+
+\subsubsection*{Turning ends}
+\begin{theorem}[$\|\tilde B\hat A^k\|$ at turning ends]\label{thm:higherfar-turn}\classP
+Let the chain be in the global class with at least one simple turning end, the cut in the orbit bulk, $\rho$ the envelope of Lemma~C.5 and $g$, $\hat A$ as in Definition~C.2. Then
+\[
+ |(\tilde B\hat A^k)(n',n)|\le C_k\frac{\sqrt{\rho_{n'}\rho_n}}{n'-n},\qquad \|\tilde B\hat A^k\|\le C_k,\qquad \|\tilde B\hat A^k\|_{\rm HS}^2\le C_k\log L\qquad(n\le n_0<n'),
+\]
+for $k=2$ under (S$_1$); for $k=3$ under (S$_2$) if, in addition, $|\Delta^3g_n|\le CL^{-3}$ on the block side up to $n_0+3$ (this holds if no junction $n_\pm$ of a layer with the discrete weights lies on the block side, for instance with a single layer, $A,B\in C^4([0,\ell_0])$, Lemma~C.19; numerically a junction there makes $\|\tilde B\hat A^3\|$ grow, Remark~\ref{rem:junction}); and for $k=4$ if the block-side end is a turning end, (S$_3$) holds, and there is a single layer with $A,B\in C^5([0,\ell_0])$.
+\end{theorem}
+\begin{proof}
+$(\tilde B\hat A^k)(n',n)=\Omega_T^{-k}\sum_{i\le k}\allowbreak \sum_{|p-n|\le k-i}F_i(H)(n',p)(D_{k,i}W)_{p,n}$, by Lemma~C.3 and Lemma~\ref{lem:normalorder}(i) (the polynomial part of $F_i$ only enters for $n'-p\le i$, as in Theorem~\ref{thm:higherfar}). Only sites $p\le n_0+k$ of the block side enter $D_{k,i}W$; the far side, whatever its end, enters only through $F_i(H)(n',p)$, which Lemma~C.9 bounds by $C_i\sqrt{\rho_{n'}\rho_p}(1+|n'-p|)^{-i-1}$ on the whole global class.
+\emph{Block-side Dirichlet end.} Steps 1 and 2 of the proof of Theorem~\ref{thm:higherfar} involve only $p\le n_0+k$, where $g$ and the coefficients are as there (Lemma~\ref{lem:profile}; the normalisation of $\tau$ by the orbit is a constant factor); Step 3 with Lemma~C.9 in place of (R2) gives the entrywise bound, $\rho_n\asymp1$ on the block side.
+\emph{Block-side turning end $t_-$.} Put $n_{\rm fz}=\lfloor L(t_--\frac12\delta_0)\rfloor$. (1) \emph{Deep forbidden columns} $n\le n_{\rm fz}$: $|(D_{k,i}W)_{p,n}|\le C_k$, and for $p\le n_{\rm fz}+k$ and $n'>n_0$ one has $n'-p\ge cL>i$, so $F_i(H)(n',p)=\pm(H^i\Id_\mp)(n',p)$ with $\Id_-=P$, $\Id_+=1-P$ chosen by the sign $\sigma$ of the margin (O) there; by Lemma~C.20(a), as in Step 1 of the proof of Proposition~C.8, $\|\Id_\mp e_p\|\le C\sqrt L\e^{-cL}$. So these columns contribute $\le C_kL^{k+1/2}\e^{-cL}$, whatever $g$ does there (the far-zone freezing of Definition~C.2 included). (2) \emph{Columns} $n_{\rm fz}<n\le n_0$: all $p$ with $|p-n|\le k$ lie in the layer or the bulk, away from the far zone, where Lemma~C.19 gives $|\Delta^sg|\le CL^{-s}$ for $s\le2$ at every site and for $s\le3$ on the layer, and the hypothesis of the theorem gives the remaining orders ($s=3$ across a junction; $s=4$ for $k=4$, since $\mathcal G=\Phi(\omega_0^2(t-t_-)H_-^2)$ with $H_-\in C^4$ for $A,B\in C^5$). Lemma~\ref{lem:diffcount} with (S$_{k-1}$) then gives $|(\operatorname{ad}^mg)_{p,q}|\le CL^{-m}\Id_{|p-q|\le m}$, $m\le k$, with no image term (there is no node: this is why $k=4$ needs no condition on $A'$, $B'$ here, unlike Remark~\ref{rem:k4}(1)). Steps 2 and 3 of Theorem~\ref{thm:higherfar} follow verbatim with $\rho_p\asymp\rho_n$ for $|p-n|\le k$ ($\rho$ varies on the scale $L^{1/3}$).
+\emph{Norms.} Pairs with both $t_n,t_{n'}$ at distance $\ge\frac\kappa2$ from the turning points have $\rho\le C$: Hilbert's inequality and $\sum(n'-n)^{-2}\le C\log L$ as in Theorem~\ref{thm:higherfar}. Every other pair has $n'-n\ge\frac\kappa2L$ (the cut is at distance $\ge\kappa$ from the turns), and $\sum_m\rho_m\le CL$ (Lemma~C.5), so these entries have $\sum|\cdot|^2\le CL^{-2}(\sum\rho)^2\le C$, which bounds their operator norm too.
+\end{proof}
+\noindent\classN\ Without the weight $\sqrt{\rho_{n'}\rho_n}$ the entry ratio $(n'-n)|(\tilde B\hat A^3)(n',n)|$ grows like $L^{1/6}$ on the traps ($0.27\to0.39$, $0.28\to0.41$ for $L=400\to3200$).
+\begin{remark}[The layer junction at $k=3$]\label{rem:junction}
+\classN\ \emph{(Heuristic: a rank-one size count, not a proof; the numerical evidence is below.)} The junction condition for $k=3$ is needed for the layered profile of Definition~C.2. At a junction $n_\pm$ the increments of $\tau$ on the two sides agree only to relative $O(L^{-1})$ (proof of Lemma~C.19), so $\Delta^3g=O(L^{-2})$ at $O(1)$ sites there. By \eqref{eq:Drec}, $D_{3,0}=-4\operatorname{ad}^3(g)g^2-6\operatorname{ad}^2(g)\operatorname{ad}(g)g-2\operatorname{ad}(g)\operatorname{ad}^2(g)g-2\operatorname{ad}^2(g)g\operatorname{ad}(g)-\operatorname{ad}(g)^3$, and $\Delta^3g$ enters only through the word $\operatorname{ad}^3(g)g^2$. At a junction on the block side, at distance $\asymp L$ from the cut, $g=O(1)$, so this word puts into $\tilde B\hat A^3$ a rank-one piece whose column $n'\mapsto L\,P(n',n_\pm)$ ($n'>n_0$) has entries $\asymp1$ and norm $\asymp\sqrt L$, so $\|\tilde B\hat A^3\|$ is unbounded unless another word cancels it (numerically none does). A junction beyond the cut does not enter $D_{k,i}W$, and $k=2$ never sees $\Delta^3g$. What matters is the consistency of $g$ with the chain to third order, not $\Delta^3g$ alone: at a kink of the coefficients with $g$ the travel-time profile of the chain itself, $\Delta^3g$ is also $O(L^{-2})$ there, but $g$ then solves the discretised \eqref{eq:trapode} across the kink, and numerically $\|\tilde B\hat A^3\|$ stays bounded.
+\classN\ With a relative jump $4/L$ of the increments of $\tau$ at $n_0-0.1L$, $\|\tilde B\hat A^3\|$ grows ($0.11\to0.55$ and $0.09\to0.30$ for $L=400\to3200$ on two traps) while $\|\tilde B\hat A^2\|$ stays flat, and the same jump at $n_0+0.1L$ changes nothing; with a kink of $B$ at $t=0.44$ (cut at $0.45$) $\|\tilde B\hat A^3\|$ stays flat. So with layers, $k=3$ at a block-side turning end needs a single layer (smooth coefficients) or a junction matched to relative $O(L^{-2})$.
+\end{remark}
+
+\subsubsection*{The far block}
+\begin{corollary}[Far weight of order $k$]\label{cor:farblock}\classP
+In the setting of Theorem~\ref{thm:higherfar}, or of Theorem~\ref{thm:higherfar-turn} with the spacing of Theorem~\ref{thm:sharpturn} of \NF{sharp_phase_turning} (Corollary~\ref{cor:tcexp} of \NF{calibration_turning}), let $X\in[X_L/4,X_L/2]$ satisfy $\operatorname{dist}(\{\pm X\},\operatorname{spec}\hat A)\ge c/\log L$ by the excluded-interval argument of Theorem~C.13, $\Pi=\Id_{[-X,X]}(\hat A)$, $\Pi'=1-\Pi$, $C'=\Pi'C\Pi'$, $\epsilon=\|[\hat A,C]\|$. Then
+\begin{enumerate}
+\item[(i)] $\|\tilde B\Pi'\|^2_{\rm HS}\le C_kX^{-2k}\log L$ and $\|\tilde B\Pi'\|\le C_kX^{-k}$;
+\item[(ii)] $\|\Pi'C\Pi\|_{\rm HS}^2\le C\epsilon^2(\log L)^2$;
+\item[(iii)] $\Tr C'(1-C')=\|\tilde B\Pi'\|^2_{\rm HS}+\|\Pi'C\Pi\|^2_{\rm HS}\le C_kX^{-2k}\log L+C\epsilon^2(\log L)^2$ (replacing $n_X(\pi\epsilon/\gamma_L)^2$ of \eqref{eq:farbound}), and $\|C'(1-C')\|\le C_k^2X^{-2k}+(\pi\epsilon/\gamma_L)^2$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(i) $\tilde B\Pi'=(\tilde B\hat A^k)(\hat A^{-k}\Pi')$ and $\|\hat A^{-k}\Pi'\|\le X^{-k}$. (iii) first equality: $C'(1-C')=\Pi'\tilde B^*\tilde B\Pi'+\Pi'C\Pi C\Pi'$ as in the proof of Theorem~C.13. (ii) Let $\{u_s\}$ be the eigenbasis of $\hat A$, $C_{sr}=\langle u_s,Cu_r\rangle$, so $(x_s-x_r)C_{sr}=\langle u_s,[\hat A,C]u_r\rangle$. For fixed $s$ with $|x_s|>X$, Bessel's inequality on the orthonormal $\{u_r\}_{|x_r|\le X}$ gives $\sum_{|x_r|\le X}|C_{sr}|^2\le\epsilon^2/(|x_s|-X)^2$. For $X<|x_s|\le2X_L$ the $m$-th eigenvalue on either side is at distance $\ge(m-\frac12)c/\log L$ from $\pm X$ (R3), so these $s$ contribute $\le C\epsilon^2(\log L)^2$. For $|x_s|>2X_L$ Bessel with the spacing is not available; instead $(\hat A-x_r)\,\Pi_{\rm far}Cu_r=\Pi_{\rm far}[\hat A,C]u_r$, so $\|\Pi_{\rm far}Cu_r\|\le\epsilon/(2X_L-X)$ and these $s$ contribute $\le n_X\epsilon^2/X_L^2\le C\epsilon^2(\log L)/X_L$. The norm bound in (iii) is (i) plus the Bhatia--Davis--McIntosh bound $\|\Pi'C\Pi\|\le\pi\epsilon/\gamma_L$ of the paper.
+\end{proof}
+
+\subsubsection*{The contour strip and the window identity}
+\begin{lemma}[Strip $y_0<\frac12$ in Lemma~B.6]\label{lem:strip}\classP
+In Lemma~B.6 with $\varkappa=1$ let $0<y_0<\min(\delta,\frac12)$ and $J_k^\pm=\int_{-X}^X\varphi\,\e^{\pm2\mathrm ikG}\dd s$ ($\e^{\pm2\pi\mathrm ik\tau_0}$ with $\pi\tau_0=G$). Then
+$\sum_{k\ge1}(|J_k^+|+|J_k^-|)/k\le C(y_0)\bigl[(LF)^{-2y_0}+\e^{-\kappa X}\bigr]$. Hence (i)--(iii) of Lemma~B.6, and Proposition~B.7 and Lemma~B.9, hold with $b_1<\min(b,2\delta,1)$ in place of $\min(b,\delta,\frac14)$ (for $\varphi=h,w$, $\delta\uparrow\frac12$: every $b_1<\min(b,1)$).
+\end{lemma}
+\begin{proof}
+$G$ is analytic in $|\operatorname{Im}s|<\frac12$ and real on $\mathbb R$. For $0\le y\le y_0$, $|u|\le X+1$, $\operatorname{Im}G(u+\mathrm iy)=\int_0^y[\log(LF)-\operatorname{Re}\psi(\frac12-y'+\mathrm iu)]\dd y'\ge y[\log(LF)-\log(1+|u|)-C]$, because $\operatorname{Re}\psi(z)\le\log(1+|z|)+C$ for $\operatorname{Re}z\ge\frac12-y_0>0$. Shift $J_k^+$ to $\operatorname{Im}s=y_0$ (and $J_k^-$ to $-y_0$): $|\e^{\pm2\mathrm ikG}|\le[C_1(1+|u|)/LF]^{2ky_0}$ there; the vertical sides are $\le C\e^{-\kappa X}/k$. For $k\le K_L:=\lfloor L^{c_*}\rfloor$ the horizontal side is $\le C(C_2k/LF)^{2ky_0}$ (use $\int_0^\infty\e^{-\kappa u}(1+u)^p\dd u\le(C(1+p))^p$); with $\bar\rho=(C_2L^{c_*}/LF)^{2y_0}$, $\sum_{k\le K_L}$ is $\le C(LF)^{-2y_0}+2\bar\rho^2$ and $\bar\rho^2\le(LF)^{-2y_0}$ since $c_*<\frac12$. For $k>K_L$ keep $|u|\le X\le L^{c_*}$: the side is $\le C(CL^{-(1-c_*)})^{2ky_0}$, and the sum over $k>K_L$ is $\le\e^{-cL^{c_*}\log L}$. For the consequences: (i) of Lemma~B.6 used $\sum_k|J_k^\pm|/k\le C(L^{-y_0}+\e^{-\kappa X})$ with $y_0\le\frac14$, and (ii) applies (i) to $\varphi'$ on a strip $\delta'<\delta$; (iii) applies (i) to $w$.
+\end{proof}
+\noindent\classN\ For $h(s)=[4\cosh^2\pi s]^{-1}$ and $G=\theta_0+s\log(LF)-\arg\Gamma(\frac12+\mathrm is)$ (so $\Theta=G$), $\int h(\{G/\pi\}-\frac12)\dd s=-\sin(2\theta_0)/(2\pi^2LF)\,(1+O((LF)^{-2}))$ to $10^{-4}$ relative for $LF=100$--$3000$, $\theta_0=0.3,1.1,2.0$, log-log slope $-1.000$: the rate $(LF)^{-1}$ of the lemma is sharp (the residue of $h\,\e^{2\mathrm iG}$ at $s=\frac{\mathrm i}2$, where $1/\Gamma(\frac12+\mathrm is)$ vanishes), and not improvable by moving the contour.
+
+\begin{lemma}[Pythagorean window identity]\label{lem:pyth}\classP
+Let $\Pi=\Id_{[-X,X]}(\hat A)$, $\Pi'=W-\Pi$, $C'=\Pi'C\Pi'$, $D=\sum_{|x_r|\le X}\lambda_r|u_r\rangle\langle u_r|$, $\lambda_r=\langle u_r,Cu_r\rangle$. Then
+\[
+ \Tr C(1-C)=\sum_{|x_r|\le X}\lambda_r(1-\lambda_r)+\Tr C'(1-C')-\|\Pi C\Pi-D\|_{\rm HS}^2-2\|\Pi'C\Pi\|_{\rm HS}^2,
+\]
+and $\|\Pi C\Pi-D\|^2_{\rm HS}+2\|\Pi'C\Pi\|^2_{\rm HS}\le CX\epsilon^2(\log L)^3$.
+\end{lemma}
+\begin{proof}
+$\Tr C=\Tr\Pi C\Pi+\Tr C'$, $\Tr C^2=\Tr(\Pi C\Pi)^2+2\|\Pi'C\Pi\|^2_{\rm HS}+\Tr C'^2$; $D$ is the diagonal of $\Pi C\Pi$ in the eigenbasis of $\Pi$, so $\Tr D=\Tr\Pi C\Pi$ and $\Tr(\Pi C\Pi)^2=\Tr D^2+\|\Pi C\Pi-D\|^2_{\rm HS}$. For the bound, $|C_{sr}|\le\epsilon/|x_s-x_r|$ and the spacing (R3) give $\sum_{s\ne r,|x_s|\le X}|C_{sr}|^2\le C\epsilon^2(\log L)^2$ for each of the $n_X\le CX\log L$ indices $r$; add Corollary~\ref{cor:farblock}(ii).
+\end{proof}
+\noindent The identity holds to $3\cdot10^{-14}$ at $L=200,800$. It is not binding for the exponents below (it replaces $L^{c_*-\kappa_V}(\log L)^2$ of Lemma~C.14 by $L^{c_*-2\kappa_V}(\log L)^3$).
+
+\subsubsection*{Exponents of the constants}
+\begin{corollary}[Exponents]\label{cor:exponents}\classP
+Global class with two Dirichlet ends, no layers, (S$_2$) (so $\kappa_V=1$) and $\mu_F$ mid-gap, and $k\in\{1,2,3\}$ ($k=1$: Proposition~C.12; $k=2,3$: Theorem~\ref{thm:higherfar}). For every $0<c_*<\frac12$, the second statement of Corollary~C.17 (for $c<b$), Theorem~C.16 (the offset), Proposition~C.15 and Proposition~B.21 hold for every
+\[
+ b<\min\bigl(1-\tfrac72c_*,\ 2kc_*,\ b_{\rm ph},\ 1-c_*\bigr)=\min\bigl(1-\tfrac72c_*,\ 2kc_*\bigr),\qquad b_{\rm ph}=1-2c_*,
+\]
+with $b_{\rm ph}$ the phase exponent of Theorem~\ref{thm:sharpS2} of \NF{sharp_phase}, relative to the paper's $LF$. The phase line never binds ($1-2c_*>1-\frac72c_*$). The variance itself (the first statement of Corollary~C.17, and the variance constant of Proposition~C.15) has on this class the better rate $O(L^{-1}\log L)$, directly from the chord kernel: Theorem~\ref{thm:cv} of \NF{chord_variance} with $K=1$; the exponents $b_k$ below are those of the other statements. Optimising over $c_*$ (exact rationals):
+\[
+ c_*=\frac2{4k+7}\ (\le\tfrac2{11}<\tfrac12),\qquad b_k=\frac{4k}{4k+7}\quad\bigl(b_1=\tfrac4{11},\ b_2=\tfrac8{15},\ b_3=\tfrac{12}{19}\bigr),
+\]
+attained inside the window, with phase slack $1-2c_*-b_k=\frac3{4k+7}$. The oscillating R\'enyi term $(LF)^{-1/n}$ is the leading correction for $n>1/b_k=1+\frac7{4k}$ ($k=1$: $\frac{11}4$; $k=2$: $\frac{15}8$; $k=3$: $\frac{19}{12}$).
+\end{corollary}
+\begin{proof}
+Run the proofs of those results with Corollary~\ref{cor:farblock}(iii) in place of \eqref{eq:farbound} (the far weight enters only through $\Tr C'(1-C')$ and $\|C'(1-C')\|$), with Theorem~\ref{thm:calone} in place of Theorem~C.11, with Theorem~\ref{thm:sharpS2} for the phase and Corollary~\ref{cor:spacing2} for the spacing. The calibration error enters Lemma~B.9(i) ($t(1-t)$ is $1$-Lipschitz), Proposition~B.7 ($\mathfrak t-S$) and (TC) (the occupation comparison \eqref{eq:calibratedblock} used by Lemma~B.20 for the Lipschitz weights of Proposition~B.21 and Theorem~B.24) only through $\sum_{|x_r|\le X}|\lambda_r-\nu(2\pi x_r)|$, which Corollary~\ref{cor:c1window} bounds; the logit counting of the second statement of Corollary~C.17 needs the calibration only for $|x|\le c\log L$, where Theorem~\ref{thm:calone} gives $C(\log L)^3/L$. The errors, for a window $X\asymp L^{c_*}$, are
+(a) $\|C-D-C'\|_1\le CL^{c_*-1}(\log L)^2$ (unchanged, $\kappa_V=1$);
+(b) $L^{-b_1}$ with $b_1<\min(b_{\rm ph},2\delta,1)$ (Lemma~B.9(i), Proposition~B.7), the cap $\frac14$ of Lemma~B.6 removed by Lemma~\ref{lem:strip}. The phase enters Lemma~B.6 only through $|\Theta-G|\le L^{-b_{\rm ph}}$ on $[-2X_L,2X_L]$ with the paper's $G$; Theorem~\ref{thm:sharpS2}(c) gives $b_{\rm ph}=1-2c_*$ with that $G$ (the absolute phase $\Theta(0)$ is fixed as before, Proposition~B.7);
+(c) $\sum_{|x_r|\le X}|\lambda_r-\nu(2\pi x_r)|\le L^{\frac72c_*-1+o(1)}$ (Corollary~\ref{cor:c1window}: $CL^{-1}[X^{7/2}\log L+X^3(\log L)^2+X(\log L)^{5/2}]$; the $\le CX\log L$ eigenvalues in the window multiply the sup bound of Theorem~\ref{thm:calone});
+(d) $\Tr C'(1-C')\le C_kL^{-2kc_*}\log L+CL^{c_*-2}(\log L)^3$.
+Hence the displayed condition. The increasing line $2kc_*$ and the decreasing line $1-\frac72c_*$ cross at $c_*=\frac2{4k+7}$ with value $\frac{4k}{4k+7}$, and there $1-2c_*-b_k=\frac3{4k+7}>0$ and $1-c_*>b_k$. The window is not binding: $\frac2{4k+7}\le\frac2{11}<\frac12$. The window conditions of the theorems used are $c_*<\frac12$: $c_*<\frac12\kappa_V$ in Corollary~C.17 and Lemma~C.14, $c_*<\frac12$ in Lemma~B.6 and Lemma~\ref{lem:strip}, and Theorems~\ref{thm:calone}, \ref{thm:sharpS2}, Corollary~\ref{cor:spacing2} (on the class of this corollary). The optima are checked in exact rational arithmetic.
+\end{proof}
+\begin{center}
+\begin{tabular}{lccc>{\raggedright\arraybackslash}p{0.34\textwidth}}
+\hline
+$k$ & $c_*$ & $b<$ & R\'enyi $n>$ & binding lines, status\\
+\hline
+$1$ & $\frac2{11}$ & $\frac4{11}=0.364$ & $\frac{11}4$ & far weight, calibration; Proposition~C.12\\
+$2$ & $\frac2{15}$ & $\frac8{15}=0.533$ & $\frac{15}8$ & far weight, calibration; Theorem~\ref{thm:higherfar}\\
+$3$ & $\frac2{19}$ & $\frac{12}{19}=0.632$ & $\frac{19}{12}$ & far weight, calibration; Theorem~\ref{thm:higherfar}, (S$_2$)\\
+$4$ (Dirichlet ends) & $\frac2{23}$ & $\frac{16}{23}=0.696$ & $\frac{23}{16}$ & as $k=3$; not proved, rests on Remark~\ref{rem:k4} \classN\\
+$4$ (block-side turning end) & $\frac2{23}$ & $\frac{16}{23}=0.696$ & $\frac{23}{16}$ & far weight (Theorem~\ref{thm:higherfar-turn}, single $C^5$ layer, (S$_3$)), calibration; proved given (G): Corollary~\ref{cor:tcexp} of \NF{calibration_turning}, Corollary~\ref{cor:exp}(ii) of \NF{sharp_phase_turning}\\
+\hline
+\end{tabular}
+\end{center}
+\begin{remark}[The phase line and the other classes]\label{rem:pphase}
+(1) If the phase error on $|x|\le M\le2X_L$ is $O(L^{-1}(1+M)^p)$, then $b_{\rm ph}=1-pc_*$, and at the optimum $c_*=\frac2{4k+7}$ the phase line exceeds $b_k$ by $\frac{7-2p}{4k+7}$ for every $k$: it is non-binding iff $p<\frac72$. Theorem~\ref{thm:sharpS2} has $p=2$ (up to a logarithm; slack $\frac3{4k+7}$). The sharp power of $(1+|x|)$ therefore does not matter for the exponents unless it is $\ge\frac72$.
+(2) As $k\to\infty$ the formula gives $b\to1$ (the cap of Lemma~\ref{lem:strip}); beyond $k=3$ at Dirichlet ends one needs far weights of higher order (Remark~\ref{rem:k4}; at a block-side turning end $k=4$ is proved, see the table), not the phase, and the binding inputs are the calibration window sum $L^{-1}X^{7/2}\log L$ and the far weight. The calibration line is set by the far zone of the calibration proof; the conditional route in which it improves to $1-3c_*$ and $b_k=\frac{2k}{2k+3}$ is stated, but not entered here, in \NF{calibration}, ``What remains'' \classO.
+(3) With the paper's phase $b_{\rm ph}=\frac13-4c_*$ of Theorem~C.4 alone the same proof would give $\frac k{3k+6}$ ($\frac15$ at $k=3$, R\'enyi $n>5$). These values are not claimed: Theorem~\ref{thm:sharpS2} holds on the whole class of Corollary~\ref{cor:exponents}, which is also the class of Theorem~\ref{thm:calone}. At turning ends the exponents $b_k$, $k\le3$, are Corollary~\ref{cor:tcexp} of \NF{calibration_turning} (under (S$_2$), $C^5$ layers and $\mu_F$ mid-gap, given (G); at $k=3$ with the junction condition of Theorem~\ref{thm:higherfar-turn}). Under (S$_1$) alone the far weight is proved for $k\le2$, but neither Theorem~\ref{thm:calone} nor the sharp phase is available, and the rates are those of the paper's Theorems~C.4 and C.11.
+\end{remark}
+
+\subsubsection*{Not entered}
+Not covered: exponential far weights, the far weights of order $k\ge4$ at a Dirichlet end (Remark~\ref{rem:k4}), and the norm bound without $\sqrt{\log L}$ for a cut inside a turning layer (\NF{mesoscopic_cuts}, Remark~\ref{rem:meso-weight}, Remark~\ref{rem:k4}(3)); a cut in the bulk with turning ends is Theorem~\ref{thm:higherfar-turn}. The norm $\|\tilde B\hat A^p\|$ grows for $p\ge3$ under independent perturbations and for $p=4$ with a kink at the reflected end site (the remark after Proposition~C.12); for $p=3$ it is bounded under (S$_2$).
+

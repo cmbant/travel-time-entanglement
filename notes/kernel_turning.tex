@@ -1,0 +1,290 @@
+
+\subsection{The orbit kernel through a turning end at all separations}\label{sec:kt}
+
+\paragraph{Claim classes.}
+\emph{Proved given (G)} (given GBVA's Theorem~3.8, Section~\ref{sec:fkt}): Theorem~\ref{thm:kt}: for a chain of the global class with at least one simple turning end, using the real-energy connection formula (C) of Section~\ref{sec:fkt} at each turning end (which holds given the Airy form (G), Lemma~\ref{lem:fkt2-rec}), $|P(m,n)-K_{\rm orb}(m,n)|\le C/(L(m-n))$ for all pairs $n<m$ of the elliptic stretch (distance $\ge\delta L$ from every turning point; all the way to a Dirichlet end).
+This is hypothesis (K$_t'$) (Dirichlet block end, turning far end) and hypothesis (K$_t$) (turning end on the block side) of \NF{calibration_turning}, in every combination of ends.
+\emph{Proved}: Lemmas~\ref{lem:kt-LG}, \ref{lem:kt-green}, \ref{lem:kt-phase}, \ref{lem:kt-two} (no use of (C)). Lemmas~\ref{lem:kt-real}, \ref{lem:kt-quant}, \ref{lem:kt-strip} and the theorem use (C) only through the real-axis forms of Lemma~\ref{lem:kt-real} (and Lemma~\ref{lem:fkt-eig}(i)).
+\emph{Recalled, not re-proved}: Lemmas~\ref{lem:K-elem}, \ref{lem:K-res}, \ref{lem:K-LG}, \ref{lem:K-res-int}, Proposition~\ref{prop:K-ibp} and Lemma~\ref{lem:K-image} of \NF{chord_kernel} (proved there), Lemma~\ref{lem:fkt-eig}(i) and the form \eqref{eq:fkt-left} (proved there under (C)).
+\emph{Numerical evidence}: negative controls for the theorem (Section~\ref{sec:kt-num}).
+\emph{Proved given (G)} also: Lemma~\ref{lem:kt-forb}, the kernel between the elliptic bulk and the deep forbidden side of a turning end, $|P(m,n)|\le C(L^{-1/2}\e^{-\frac23x_n^{3/2}}+L^{-1}\log^{2/3}L)$, by the spectral sum over real-energy eigenvectors.
+\emph{Proved given (G)} also: Lemma~\ref{lem:kt-airy}, the kernel between the elliptic bulk and the whole Langer region of a turning end in uniform Airy form, $|P-K_{\rm Ai}|\le C\mathrm M(x_n)[(\log L)^4L^{-11/6}+(\log L)^{11/3}L^{-3/2}\mathbf 1_{x_n\ge0}]$, by the same spectral sum. With Lemma~\ref{lem:kt-forb} this is the kernel input of ($\Lambda$) of \NF{calibration_turning}.
+\emph{Open}: pairs with both sites within $o(L)$ of a turning point; ($\Lambda$) itself is proved for $|x|\le L^{c_1}$, $c_1<\frac13$ (Lemma~\ref{lem:tcSigma} of \NF{calibration_turning}), and open for $L^{c_1}<|x|\le X_L$.
+
+\paragraph{Setting.}
+The setting (T1)--(T3) of Section~\ref{sec:fkt}: global class, (S$_2$) on the orbit bulk $\mathfrak B$, $\mu_F$ mid-gap, $P=\Id(Y\le\mu_F)$, \emph{at least one simple turning end}; (C) at every turning end (a Dirichlet end needs no input). Let $t_{\rm l}<t_{\rm r}$ be the turning points of the orbit at $\mu_F$ (only those that exist), $\delta\in(0,\frac12\delta_c]$, and
+\begin{multline*}
+ N_-:=1\ (\text{left end Dirichlet}),\ \ \lceil L(t_{\rm l}+\delta)\rceil\ (\text{turning});\\
+   \qquad N_+:=N\ (\text{right end Dirichlet}),\ \ \lfloor L(t_{\rm r}-\delta)\rfloor\ (\text{turning}).
+\end{multline*}
+Constants $C,c$ depend on $\delta$ and on the data of (T1)--(T3), (C); $L\ge L_0$. The \emph{pairs} are $N_-\le n<m\le N_+$.
+
+\begin{theorem}[The orbit kernel through a turning end, all separations]\label{thm:kt}\classP\ (given (G))
+For all pairs $N_-\le n<m\le N_+$,
+\[
+ |P(m,n)-K_{\rm orb}(m,n)|\le\frac C{L(m-n)},
+\]
+$K_{\rm orb}$ of Definition~\ref{def:fkt-data}: the phase from the left end ($\frac\pi2$ at a Dirichlet end, the Maslov phase $\beta_L=\frac\pi4-\frac{\theta_{\rm t}}2$ at a turning end) and $\tau,c$ of the whole orbit, including the turning layers.
+\end{theorem}
+In particular: with a Dirichlet left end and a turning right end this is (K$_t'$) for all pairs $1\le n<m\le n_0$, $n_0\le L(t_{\rm r}-\delta)$; with the turning end on the block side it is (K$_t$) (rows $m=n_0-j$, columns $n=n_0-k$, $K<k\le J'$ of \NF{calibration_turning}, $\delta=\delta_1$).
+The case right end Dirichlet, left end turning is the mirror image $n\mapsto N+1-n$ of the case left Dirichlet, right turning (Remark~\ref{rem:kt-mirror}), so \emph{in the proof the left end is Dirichlet or turning, the right end is turning}.
+
+\paragraph{Notation: the stretch.}
+Put $k_+:=\lfloor L(t_{\rm r}-\frac\delta2)\rfloor$ and $k_-:=0$ (left Dirichlet) or $k_-:=\lceil L(t_{\rm l}+\frac\delta2)\rceil$ (left turning). The sites $k_-,\dots,k_++1$ lie in $\mathfrak B$, satisfy (H3) with a margin $\eta=\eta(\delta)$, and (S$_2$); with the conventions of Section~\ref{sec:chordK} at $0$ if $k_-=0$ (at $k_->0$ all sites are genuine, interior). So the WKB quantities of Section~\ref{sec:chordK} ($\Delta,w,\theta,\vartheta_r,\varpi_r$, the set $\mathcal Z$) and Lemmas~\ref{lem:K-elem}, \ref{lem:K-res} hold at these sites, for $z\in\mathcal Z$. Measured from $k_-$:
+\[
+ \Phi_k(z)=\sum_{k_-<r\le k}\vartheta_r(z),\quad S_k(z)=\sum_{k_-<r\le k}\varpi_r(z),\quad f_\pm(j)=\sqrt{w_j}\,\e^{\pm\mathrm i\Phi_j},\qquad k_-\le j\le k_++1 .
+\]
+At real $E$ with $|E-\mu_F|\le\delta_1$ let $\Phi^{\rm orb}_{k_-}(E),S^{\rm orb}_{k_-}(E)$ be the phase and travel time from the left end of the orbit to $k_-$ (Definition~\ref{def:fkt-data}; $0$ at a Dirichlet end) and $\Phi^{\rm R}_{k_+}(E),S^{\rm R}_{k_+}(E)$ those from the right end to $k_+$ (mirror formulas). Put
+\begin{multline*}
+ A(E)=\beta_L-\Phi^{\rm orb}_{k_-}(E),\quad B(E)=\beta_R-\Phi^{\rm R}_{k_+}(E) \\
+   -\Phi_{k_+}(E),\quad \sigma_\beta=A'=S^{\rm orb}_{k_-},\quad \sigma_q \\
+   =B'=S^{\rm R}_{k_+}+S_{k_+},\quad\mathcal T(E)=\sigma_\beta+\sigma_q ,
+\end{multline*}
+with $\beta_L=\frac\pi2$, $A\equiv\frac\pi2$ at a Dirichlet left end. So $\mathcal T(E)$ is the travel time across the orbit, $\Phi_T:=\beta_L+\beta_R-A-B$ is the total phase, $\Phi_T'=-\mathcal T$, and $\mathcal T=\mathcal T(\mu_F)$ is that of Definition~\ref{def:fkt-data}. Orbit data at $\mu_F$: $\tilde S_n:=\sigma_\beta+S_n$ ($=S_n^{\rm orb}$), $\tau_n=\tilde S_n/\mathcal T$, $c_n=w_n/\mathcal T$, $\alpha_n=A(\mu_F)-\Phi_n(\mu_F)$.
+
+\paragraph{The exact solutions and the reflection functions.}
+Let $\psi_L$ ($\psi_L(0)=0$) and $\psi_R$ ($\psi_R(N+1)=0$) be the solutions of $(Y-z)\psi=0$ on the rows $1,\dots,N$; $G(n,m;z)=\psi_L(n)\psi_R(m)/W[\psi_L,\psi_R]$ for $n\le m$ (Wronskian $W[u,v]=a_j(u_jv_{j+1}-u_{j+1}v_j)$). For $z\in\mathcal Z_+:=\{z\in\mathcal Z:\operatorname{Im}z\ge0\}$ let $u_+$ solve the recurrence on the rows $k_-<j\le k_+$ with $(u_+(k_-),u_+(k_-+1))=(f_+(k_-),f_+(k_-+1))$, and $u_-$ with $(u_-(k_+),u_-(k_++1))=(f_-(k_+),f_-(k_++1))$ (so $u_\pm$ are exact solutions on the stretch, with Liouville--Green data at its two ends).
+
+\begin{lemma}[Liouville--Green on the stretch]\label{lem:kt-LG}
+For $z\in\mathcal Z_+$ and $k_-\le j\le k_++1$: $u_\pm(j)=f_\pm(j)(1+\epsilon_\pm(j))$, $|\epsilon_\pm(j)|\le C/L$, and $W[u_+,u_-]=-\mathrm i(1+O(L^{-1}))$.
+\end{lemma}
+\begin{proof}
+The proof of Lemma~\ref{lem:K-LG} (variation of parameters; $\operatorname{Im}z\ge0$ makes all $e_j\le1$, so no growth factor) uses the residual bound Lemma~\ref{lem:K-res} on the rows of the stretch and the initial data of $f_\pm$ at one end; for $u_-$ it is run from $k_+$ leftwards (the reflected stretch). If $k_->0$ every row is interior, $\varepsilon_j=L^{-2}$, and $\sum_j\mu_j\le C(k_+-k_-)L^{-2}\le C/L$. The Wronskian is evaluated at $j=k_-$: $u_+=f_+$ there, $u_-=f_-(1+O(L^{-1}))$, and $a_j(f_+(j)f_-(j+1)-f_+(j+1)f_-(j))=-2\mathrm ia_j\sqrt{w_jw_{j+1}}\sin\vartheta_{j+1}=-\mathrm i(1+O(L^{-1}))$ since $w=(2\bar a\sin\theta)^{-1}$, $\bar a_j\bar a_{j+1}=a_j^2(1+O(L^{-2}))$ and $\sin\vartheta_{j+1}=\sin\theta_j(1+O(L^{-1}))$.
+\end{proof}
+
+\begin{lemma}[Reflection functions and the Green function]\label{lem:kt-green}\classP\ (given Lemmas~\ref{lem:K-elem}, \ref{lem:K-LG})
+If $k_-=0$ replace $u_-$ by $\beta_0^{\rm D}u_-$, $\beta_0^{\rm D}:=u_+(0)/u_-(0)=(1+\epsilon_-(0))^{-1}$ (again $f_-(1+O(L^{-1}))$, so Lemma~\ref{lem:kt-LG} still holds; $u_-$ is still an exact solution, now with $u_+(0)=u_-(0)$); the reflection function $q$ below is then the original one divided by $\beta_0^{\rm D}$, and $\beta\equiv1$. For $z\in\mathcal Z_+$ there are $\beta(z),q(z)\in\mathbb C$ and $c_L,c_R\ne0$ with $\psi_L=c_L(u_+-\beta u_-)$, $\psi_R=c_R(u_--qu_+)$ on $[k_-,k_++1]$; $\beta,q$ are continuous on $\mathcal Z_+$ and analytic for $\operatorname{Im}z>0$ (in fact meromorphic functions of $z$ without poles on $\mathcal Z_+$). Moreover
+\begin{enumerate}
+\item[(i)] $|\beta(z)|\le C$ and $|q(z)\,\e^{2\mathrm i\Phi_{k_+}(z)}|\le C$; if $k_-=0$ then $\beta\equiv1$.
+\item[(ii)] For $k_-\le n\le m\le k_+$ and $z\in\mathcal Z_+$ with $1-\beta q\ne0$,
+\begin{multline*}
+ G(n,m;z) \\
+   =\frac{(u_+(n)-\beta u_-(n))(u_-(m)-qu_+(m))}{(1-\beta q)W[u_+,u_-]},\qquad |G \\
+   -G^{\rm main}|\le\frac{C|g|}{L|1-\beta q|}\Bigl(|\e^{-\mathrm iX_1}|+|\beta\e^{-\mathrm iX_2}|+|q\e^{\mathrm iX_2}|+|\beta q\,\e^{\mathrm iX_1}|\Bigr),
+\end{multline*}
+where $g=\sqrt{w_nw_m}$, $X_1=\Phi_m-\Phi_n$, $X_2=\Phi_m+\Phi_n$ and $G^{\rm main}:=\dfrac{\mathrm ig}{1-\beta q}\bigl(\e^{-\mathrm iX_1}+\beta q\,\e^{\mathrm iX_1}-\beta\e^{-\mathrm iX_2}-q\,\e^{\mathrm iX_2}\bigr)=\dfrac{\mathrm i}{1-\beta q}(f_+(n)-\beta f_-(n))(f_-(m)-qf_+(m))$.
+\item[(iii)] A real $E$ is an eigenvalue of $Y$ iff $\beta(E)q(E)=1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Weyl quotients.} Put $M_R=\psi_R(k_++1)/\psi_R(k_+)$. Multiplying the rows $j>k_+$ of $(Y-z)\psi_R=0$ by $\bar\psi_R(j)$, summing to $N$ and taking the imaginary part (the terms $a_j(\bar\psi_j\psi_{j+1}+\bar\psi_{j+1}\psi_j)$ are real, $\psi_R(N+1)=0$),
+$\operatorname{Im}(a_{k_+}\bar\psi_R(k_++1)\psi_R(k_+))=\operatorname{Im}z\sum_{j>k_+}|\psi_R(j)|^2$, hence $\operatorname{Im}M_R\le0$ for $\operatorname{Im}z\ge0$ ($M_R$ real or $\infty$ on the real axis). Likewise $M_L=\psi_L(k_-+1)/\psi_L(k_-)$ has $\operatorname{Im}M_L\ge0$ (for $k_->0$: the rows $\le k_-$ and $\psi_L(0)=0$). Write $\rho_\pm=u_\pm(k_++1)/u_\pm(k_+)=\frac{f_\pm(k_++1)}{f_\pm(k_+)}(1+O(L^{-1}))$: $\rho_+=\sqrt{w_{k_++1}/w_{k_+}}\,\e^{\mathrm i\vartheta_{k_++1}}(1+O(L^{-1}))$, and by Lemma~\ref{lem:K-elem}(b) $\operatorname{Im}\rho_+\ge c|\rho_+|\ge c$ and $\operatorname{Im}\rho_-\le-c|\rho_-|\le-c$ on $\mathcal Z_+$ (as $\operatorname{Im}\vartheta\le0$, $|\e^{\mathrm i\vartheta}|\ge1$, $\arg\e^{\mathrm i\vartheta}=\operatorname{Re}\vartheta$, and $\cos\operatorname{Re}\theta=\operatorname{Re}\zeta/\cosh\operatorname{Im}\theta$ with $|\operatorname{Re}\zeta|\le1-\eta$, so $\operatorname{Re}\vartheta\in[\eta',\pi-\eta']$). Solving $\psi_R(k_+)=c_R(u_-(k_+)-qu_+(k_+))$, $\psi_R(k_++1)=c_R(\dots)$ for $q$ gives
+\[
+ q=\frac{u_-(k_+)}{u_+(k_+)}\cdot\frac{\rho_--M_R}{\rho_+-M_R}=\frac{u_-(k_+)}{u_+(k_+)}\Bigl(1+\frac{\rho_--\rho_+}{\rho_+-M_R}\Bigr),\qquad|\rho_+-M_R|\ge\operatorname{Im}\rho_+\ge c,
+\]
+so $q$ is finite, a meromorphic function of $z$ (the quotient $M_R$ is rational in $z$) without poles on $\mathcal Z_+$, and $|q|\le C|u_-(k_+)/u_+(k_+)|=C|\e^{-2\mathrm i\Phi_{k_+}}|(1+O(L^{-1}))$ by Lemma~\ref{lem:kt-LG}. The same for $\beta=\frac{u_+(k_-)}{u_-(k_-)}\frac{\rho'_+-M_L}{\rho'_--M_L}$ with $\rho'_\pm=u_\pm(k_-+1)/u_\pm(k_-)$, where $u_+(k_-)/u_-(k_-)=1+O(L^{-1})$ (as $\Phi_{k_-}=0$) gives $|\beta|\le C$; for $k_-=0$, $\psi_L(0)=0$ and $u_+(0)=u_-(0)$ give $\psi_L=c_L(u_+-u_-)$, i.e. $\beta=1$.
+\emph{Green function.} $W[\psi_L,\psi_R]=c_Lc_R(1-\beta q)W[u_+,u_-]$, so the first formula follows. Inserting $u_\pm=f_\pm(1+\epsilon_\pm)$ (Lemma~\ref{lem:kt-LG}), $1/W[u_+,u_-]=\mathrm i(1+O(L^{-1}))$, bounding the errors by the absolute values of the four terms, and $f_+(n)f_-(m)=g\e^{-\mathrm iX_1}$, $f_-(n)f_-(m)=g\e^{-\mathrm iX_2}$, $f_+(n)f_+(m)=g\e^{\mathrm iX_2}$, $f_-(n)f_+(m)=g\e^{\mathrm iX_1}$, gives (ii). (iii): $\psi_L\propto\psi_R$ iff the coefficient matrix $\bigl(\begin{smallmatrix}1&-\beta\\-q&1\end{smallmatrix}\bigr)$ is singular.
+\end{proof}
+
+\paragraph{Decay of the four terms.}
+On the half-line $z=\mu_F+\mathrm it$, $t\ge0$, Lemma~\ref{lem:K-elem}(d) gives $\operatorname{Im}\vartheta_r\le-c\log(1+t)$, hence (the exponent of each term has non-negative integer coefficients $k_r$ of the $\vartheta_r$, $k_-<r\le k_+$, of total mass $K$)
+\begin{multline}\label{eq:kt-env}
+ |g|\le\frac C{1+t},\quad|\e^{-\mathrm iX_1}|\le(1+t)^{-c(m-n)}, \\
+   \quad|\beta\e^{-\mathrm iX_2}| \\
+   \le C(1+t)^{-c(m+n-2k_-)},\quad|q\e^{\mathrm iX_2}|\le C(1+t)^{-c(2k_+-m-n)}, \\
+   \quad|\beta q\e^{\mathrm iX_1}|\le C(1+t)^{-c(2k_+-m+n)},
+\end{multline}
+using $|q\e^{2\mathrm i\Phi_{k_+}}|\le C$ (Lemma~\ref{lem:kt-green}(i)) and $2\Phi_{k_+}-X_2=\sum_rk_r\vartheta_r$, $2\Phi_{k_+}-X_1=\sum_rk_r'\vartheta_r$, $k_r,k_r'\ge0$ of masses $2k_+-m-n\ge\delta L$ and $2k_+-m+n\ge\delta L$. Also, for $z=\mu_F+x+\mathrm iy$, $|x|\le\delta_1$, $0\le y\le\delta_1$, by Taylor's formula and $|\partial_z^j\vartheta_r|\le C$, $S_k'=O(k-k_-)$,
+\begin{equation}\label{eq:kt-ImPhi}
+ \operatorname{Im}\Phi_k(z)=-y\,S_k(\mu_F+x)+O(Ly^3),\qquad S_k(\mu_F+x)=S_k(\mu_F)+O(L|x|),\qquad S_k(\mu_F)\ge c(k-k_-).
+\end{equation}
+
+\subsubsection*{The real axis: the connection input}
+\begin{lemma}[Real-axis form of $\beta$ and $q$]\label{lem:kt-real}\classP\ (given (G))
+For real $E$, $|E-\mu_F|\le\delta_1$ (small),
+\[
+ q(E)=-\e^{2\mathrm iB(E)}(1+\epsilon_q(E)),\qquad \beta(E)=-\e^{2\mathrm iA(E)}(1+\epsilon_\beta(E)),\qquad|\epsilon_q|,|\epsilon_\beta|\le C/L
+\]
+(for a Dirichlet left end $A\equiv\frac\pi2$ and $\beta\equiv1=-\e^{2\mathrm iA}$).
+\end{lemma}
+\begin{proof}
+By \eqref{eq:fkt-left} (the mirror statement for the right solution $v=\psi_R$; $\bar w=w$ in the bulk), for the sites $k_+,k_++1$ ($d\ge\frac\delta2$, so the error term is $\le CL^{-1}$)
+$\psi_R(n)=R\sqrt{w_n}[\cos(\beta_R-\Phi^{\rm R}_n(E))+\eta_n]$, $|\eta_n|\le C/L$, with $\Phi^{\rm R}_n=\Phi^{\rm R}_{k_+}+\Phi_{k_+}-\Phi_n$ there. Hence $\cos(\beta_R-\Phi^{\rm R}_n)=\frac12(\e^{\mathrm iB}\e^{\mathrm i\Phi_n}+\e^{-\mathrm iB}\e^{-\mathrm i\Phi_n})$ and $\psi_R(n)=\frac R2[\e^{\mathrm iB}f_+(n)+\e^{-\mathrm iB}f_-(n)]+O(R|f|L^{-1})$ at $n=k_+,k_++1$. With Lemma~\ref{lem:kt-LG} and $\psi_R=c_R(u_--qu_+)$ at the same two sites: the matrix $(u_-(n),u_+(n))_{n=k_+,k_++1}$ has $|\det|=|W|/a\ge c$ and entries $\le C$ (real $E$: $|f_\pm|=\sqrt w$), hence $c_R=\frac R2\e^{-\mathrm iB}+O(R/L)$ and $-c_Rq=\frac R2\e^{\mathrm iB}+O(R/L)$, i.e. $q=-\e^{2\mathrm iB}(1+O(L^{-1}))$ (for a Dirichlet left end $q$ is the normalised one of Lemma~\ref{lem:kt-green}; the factor $1+O(L^{-1})$ is absorbed). For $\beta$ ($k_->0$) the same with the left solution $u=\psi_L$ in the form (C), $\cos(\beta_L-\Phi^{\rm orb}_n)$, $\Phi^{\rm orb}_n=\Phi^{\rm orb}_{k_-}+\Phi_n$ at $n=k_-,k_-+1$ ($s_n\in[\frac\delta2,\delta_c]$): $\cos(A-\Phi_n)=\frac12(\e^{\mathrm iA}\e^{-\mathrm i\Phi_n}+\e^{-\mathrm iA}\e^{\mathrm i\Phi_n})$, so $\psi_L\propto f_++\e^{2\mathrm iA}f_-$ up to $O(L^{-1})$ and $\beta=-\e^{2\mathrm iA}(1+O(L^{-1}))$.
+\end{proof}
+
+\begin{lemma}[Regularity of the phases]\label{lem:kt-phase}\classP
+$A,B\in C^3$ on $|E-\mu_F|\le\delta_1$, with $cL\le\sigma_q\le CL$ and $|\sigma_q'|+|\sigma_q''|\le CL$; if the left end is turning, $c\delta L\le\sigma_\beta\le CL$ with the same derivative bounds; $\mathcal T\in[cL,CL]$.
+\end{lemma}
+\begin{proof}
+$\sigma_q=S_{k_+}(E)+S^{\rm R}_{k_+}(E)$; the bulk sums are sums of $\varpi_r(E)=\frac12(w_{r-1}+w_r)$ with $\partial_E^jw=O(1)$ per site (Lemma~\ref{lem:K-elem}(c)), so their $E$-derivatives of any order are $O(L)$, and $\ge cL$ for the travel time by $\varpi_r\ge c$. The layer part of $S^{\rm R}$ is $L\int_{x_0}^{t_*(E)}\bar D_E^{-1/2}\dd t$ with $\bar D_E\in C^4$ (T1) and $t_*(E)\in C^4$ the simple zero ($\partial_t\bar D\ne0$). Put $t=t_*(E)-\sigma$: $\bar D_E(t_*-\sigma)=\sigma e(\sigma,E)$, $e=\int_0^1(-\partial_t\bar D)(t_*-s\sigma,E)\dd s\in C^3$, $e\ge c$. Then the layer travel time is $L\int_0^{t_*(E)-x_0}\sigma^{-1/2}e^{-1/2}\dd\sigma$, whose first and second $E$-derivatives (under the integral and from the upper limit) are $O(L)$. The same for $\sigma_\beta$ (mirror).
+\end{proof}
+
+\begin{lemma}[Quantisation]\label{lem:kt-quant}\classP\ (given (G))
+Put $\beta_0=-\e^{2\mathrm iA(\mu_F)}$ ($=1$ for a Dirichlet left end), $q_0=-\e^{2\mathrm iB(\mu_F)}$, $b_0=\beta_0q_0$. Then $|b_0|=1$ and $|b_0+1|\le C/L$.
+\end{lemma}
+\begin{proof}
+At an eigenvalue $E$ near $\mu_F$, $\beta(E)q(E)=1$ (Lemma~\ref{lem:kt-green}(iii)), so by Lemma~\ref{lem:kt-real} $\e^{2\mathrm i(A+B)(E)}=1+O(L^{-1})$, i.e. $(A+B)(E)\in\pi\mathbb Z+O(L^{-1})$. By Lemma~\ref{lem:fkt-eig}(i) at $k=0$ there is an eigenvalue $E_{(0)}<\mu_F$ with $|(\mu_F-E_{(0)})\mathcal T-\frac\pi2|\le C/L$, $\mu_F-E_{(0)}\le C/L$. Since $(A+B)'=\mathcal T$ and $|(A+B)''|\le CL$ (Lemma~\ref{lem:kt-phase}), $(A+B)(\mu_F)=(A+B)(E_{(0)})+\mathcal T(\mu_F-E_{(0)})+O(L^{-1})\in\pi\mathbb Z+\frac\pi2+O(L^{-1})$ and $b_0=\e^{2\mathrm i(A+B)(\mu_F)}$.
+\end{proof}
+
+\subsubsection*{From the real axis into the strip: a two-constants lemma}
+\begin{lemma}[Two constants on a thin rectangle]\label{lem:kt-two}\classP
+Let $\rho'\le\rho$ and $R=\{x+\mathrm iy:|x|<\rho,0<y<\rho'\}$; $\epsilon$ analytic in $R$ and continuous on $\bar R$, $|\epsilon|\le a$ on the bottom edge, $|\epsilon|\le M$ on the rest of $\partial R$, $0<a\le M$. Then for $0\le y\le\rho'$
+\[
+ \log|\epsilon(\mathrm iy)|\le\log a+\bigl(\tfrac y{\rho'}+4\e^{-\pi\rho/(3\rho')}\bigr)\log\tfrac Ma .
+\]
+\end{lemma}
+\begin{proof}
+With $\alpha=\pi/(3\rho')$, $h(x,y)=\log a+\log\frac Ma\bigl[\frac y{\rho'}+\frac{2\cosh\alpha x\,\cos\alpha y}{\cosh\alpha\rho}\bigr]$ is harmonic; on $\bar R$, $\cos\alpha y\ge\frac12$, so $h\ge\log a$ on the bottom edge, $h\ge\log M$ on the top ($y=\rho'$) and on the sides ($\cosh\alpha\rho\cos\alpha y\ge\frac12\cosh\alpha\rho$). $\log|\epsilon|$ is subharmonic, so $\log|\epsilon|\le h$ in $R$ (maximum principle), and at $x=0$, $\frac{2\cos\alpha y}{\cosh\alpha\rho}\le4\e^{-\alpha\rho}$.
+\end{proof}
+
+Fix $c_*\in(0,\delta_1]$ with $c_*\le$ the radius on which Lemma~\ref{lem:kt-real} holds, and $\rho=c_*L^{-2/3}$, $\rho'=\rho/(12\log L)$, $\lambda_L=L^{2/3}(\log L)^3$. For an entire function use the \emph{Taylor models}
+\[
+ q_T(z)=q_0\,\e^{2\mathrm i[\sigma_q(z-\mu_F)+\frac12\sigma_q'(z-\mu_F)^2]},\qquad \beta_T(z)=\beta_0\,\e^{2\mathrm i[\sigma_\beta(z-\mu_F)+\frac12\sigma_\beta'(z-\mu_F)^2]}\quad(\text{derivatives at }\mu_F),
+\]
+and $q_l=q_0\e^{2\mathrm i\sigma_q(z-\mu_F)}$, $\beta_l=\beta_0\e^{2\mathrm i\sigma_\beta(z-\mu_F)}$ (for a Dirichlet left end $\beta_l=\beta_T=1$): $|q_l(\mu_F+\mathrm iy)|=\e^{-2\sigma_qy}$, $|\beta_l|=\e^{-2\sigma_\beta y}$, $b_l:=\beta_lq_l=b_0\e^{2\mathrm i\mathcal T(z-\mu_F)}$.
+
+\begin{lemma}[The reflection functions on the strip]\label{lem:kt-strip}\classP\ (given (G))
+For $0\le y\le\rho'$ and $z=\mu_F+\mathrm iy$, with $\kappa_q=S^{\rm R}_{k_+}(\mu_F)$, $\kappa_\beta=\sigma_\beta$ (left turning),
+\[
+ |q-q_T|\le\frac CL|q_T|\,\e^{(2\kappa_q+\lambda_L)y},\qquad |\beta-\beta_T|\le\frac CL|\beta_T|\,\e^{(2\kappa_\beta+\lambda_L)y}\ (\text{left turning}).
+\]
+Consequently $|q-q_l|\le C\bigl(L^{-1}\e^{-(2S_{k_+}(\mu_F)-\lambda_L)y}+Ly^2\e^{-2\sigma_qy}\bigr)$ and, for a left turning end, $|\beta-\beta_l|\le C(L^{-1}\e^{\lambda_Ly}+Ly^2\e^{-2\sigma_\beta y})$; for a Dirichlet left end $\beta=\beta_l=1$.
+\end{lemma}
+\begin{proof}
+Let $r=q$, $r_T=q_T$ (the case $\beta$ is identical), $\epsilon=r/r_T-1$: analytic in $R$ (Lemma~\ref{lem:kt-green}: $q$ is analytic for $\operatorname{Im}z>0$ and continuous up to the real axis; $q_T$ is entire without zeros). \emph{Bottom edge:} by Lemma~\ref{lem:kt-real}, $q(E)/q_T(E)=\e^{2\mathrm i[B(E)-B(\mu_F)-\sigma_qx-\frac12\sigma_q'x^2]}(1+\epsilon_q)$, $x=E-\mu_F$, and $|B'''|=|\sigma_q''|\le CL$ (Lemma~\ref{lem:kt-phase}) gives $|\epsilon|\le CL\rho^3+C/L\le C_1/L=:a$. \emph{Other edges:} for $z=\mu_F+x+\mathrm iy'$, $|x|\le\rho$, $0\le y'\le\rho'$, Lemma~\ref{lem:kt-green}(i) and \eqref{eq:kt-ImPhi} give $\log|q|\le C-2y'S_{k_+}(\mu_F)+CL\rho y'+CL y'^3$, while $\log|q_T|=-2\sigma_qy'-2\sigma_q'xy'$; so $\log|q/q_T|\le C+2y'(\sigma_q-S_{k_+}(\mu_F))+CL\rho y'+CLy'^3$, with $\sigma_q-S_{k_+}(\mu_F)=\kappa_q$. Hence $\log M\le C+2\kappa_q\rho'+CL\rho\rho'$ for $M=1+\sup|q/q_T|$. Lemma~\ref{lem:kt-two} at $x=0$ (note $4\e^{-\pi\rho/(3\rho')}=4L^{-4\pi}$, negligible):
+$\log|\epsilon(\mathrm iy)|\le\log a+\frac y{\rho'}\bigl(\log L+C+2\kappa_q\rho'+CL\rho\rho'\bigr)+O(L^{-10})\le\log a+(2\kappa_q+\lambda_L)y$, since $(\log L)/\rho'=12(\log L)^2L^{2/3}/c_*$ and $L\rho=c_*L^{1/3}$. For the consequences: $|q_T-q_l|=|q_l||\e^{\mathrm i\sigma_q'(\mathrm iy)^2}-1|\le|q_l|CLy^2$, and $|q_T|\e^{2\kappa_qy}=\e^{-2(\sigma_q-\kappa_q)y}=\e^{-2S_{k_+}(\mu_F)y}$.
+\end{proof}
+
+\subsubsection*{Proof of Theorem~\ref{thm:kt}}
+Fix a pair $N_-\le n<m\le N_+$; for $k_->0$ both $n,m\ge k_-+\frac\delta2L-1$, and always $m,n\le k_+-\frac\delta2L+1$. Lemma~\ref{lem:K-elem}(a) ($\varpi_r\ge c$) gives
+\begin{multline}\label{eq:kt-gaps}
+ 2\mathcal T-\tilde S_m-\tilde S_n=2\sigma_q-S_m-S_n\ \ge\ 2S_{k_+} \\
+   -S_m-S_n\ \ge\ c\delta L,\qquad\text{and, for a left turning end, }S_m,S_n\ge c\delta L .
+\end{multline}
+By Lemma~\ref{lem:K-res-int}, $P(m,n)=-\frac1\pi\operatorname{Re}\int_0^\infty G(n,m;\mu_F+\mathrm it)\dd t$ ($\mu_F\notin\operatorname{spec}Y$). Let $\mathcal J=\{(1,0)\}$ for a turning left end and $\mathcal J=\{(1,0),(3,0)\}$ for a Dirichlet left end (these are the terms $(i,p)$ of Proposition~\ref{prop:K-ibp}: the direct term, and at a Dirichlet end the left image), and
+\[
+ G^{\rm d}:=\mathrm ig\,\e^{-\mathrm iX_1}\ \ (\text{left turning}),\qquad G^{\rm d}:=\mathrm ig\,(\e^{-\mathrm iX_1}-\e^{-\mathrm iX_2})\ \ (\text{left Dirichlet}),
+\]
+$F(\beta,q):=(f_+(n)-\beta f_-(n))(f_-(m)-qf_+(m))/(1-\beta q)$, so $G^{\rm main}=\mathrm iF(\beta,q)$, and $G^{\rm q}:=\mathrm iF(\beta,q)-G^{\rm d}$ (every term of $G^{\rm q}$ carries a factor $q$, or $\beta$, resp.\ $\beta q$).
+
+\emph{Step 1: $|1-\beta q|\ge\frac12$, and $G\to G^{\rm main}$.} For $t\ge\rho'$: $|\beta q|\le C(1+t)^{-c(k_+-k_-)}\le C\e^{-cL\rho'}<\frac12$ ($L\rho'\ge L^{1/3}/\log L$). For $0\le t\le\rho'$: Lemma~\ref{lem:kt-strip} gives $|q-q_l|\le C/L$ (as $L y^2\e^{-cLy}\le C/L$ and $\e^{\lambda_Ly}\e^{-2S_{k_+}y}\le1$) and $|q_l||\beta-\beta_l|\le C/L$ (as $|q_l|=\e^{-2\sigma_qy}$, $\lambda_L\ll L$), so $|\beta q-b_l|\le C/L$, while $b_l=b_0\e^{-2\mathcal Tt}$ with $b_0=-\e^{\mathrm i\vartheta_b}$, $|\vartheta_b|\le C/L$ (Lemma~\ref{lem:kt-quant}), so $|1-b_l|\ge1$. By Lemma~\ref{lem:kt-green}(ii) and \eqref{eq:kt-env},
+\[
+ \int_0^\infty|G-G^{\rm main}|\dd t\le\frac CL\int_0^\infty\bigl[(1+t)^{-1-c(m-n)}+(1+t)^{-1-c(m+n-2k_-)}+(1+t)^{-1-c\delta L}\bigr]\dd t\le\frac C{L(m-n)} .
+\]
+
+\emph{Step 2: the direct part.} $P^{\rm d}:=-\frac1\pi\operatorname{Re}\int_0^\infty G^{\rm d}\dd t=B^{(1)}+R_1$, with
+$B^{(1)}:=\frac g\pi\bigl[-\frac{\sin X_1}{D_1}+\mathbf 1_{\rm D}\frac{\sin X_2}{D_3}\bigr]$ (at $\mu_F$; $\mathbf 1_{\rm D}=1$ for a Dirichlet left end, $0$ otherwise; $D_1=S_m-S_n$, $D_3=S_m+S_n$) and $|R_1|\le C/(L(m-n))$. This is the integration by parts of the terms $(1,0)$ and $(3,0)$ in the proof of Proposition~\ref{prop:K-ibp} ($\frac{\dd}{\dd z}\e^{-\mathrm i\Psi}=\mathrm iD\,\e^{-\mathrm i\Psi}$; remainders $\le CV/K^2$ with $V\le C(m-n)/L$, $K=m-n$, resp.\ $V\le Cm/L$, $K=m+n$, and $\frac m{L(m+n)^2}\le\frac1{L(m-n)}$); it uses only the Liouville--Green quantities at the sites $n,\dots,m$ (resp.\ $0,\dots,m$) and the envelope \eqref{eq:kt-env}, not the far end.
+
+\emph{Step 3: from the true reflection functions to the linear model.} Let $G^{\rm lin}:=\mathrm iF(\beta_l,q_l)$ and $G^{\rm q,lin}:=G^{\rm lin}-G^{\rm d}$ on $0\le t\le\rho'$, so $G^{\rm main}-G^{\rm lin}=G^{\rm q}-G^{\rm q,lin}$. Now $\partial_\beta F=-\frac{(f_-(n)-qf_+(n))(f_-(m)-qf_+(m))}{(1-\beta q)^2}$ and $\partial_qF=-\frac{(f_+(n)-\beta f_-(n))(f_+(m)-\beta f_-(m))}{(1-\beta q)^2}$. On the segment from $(\beta_l,q_l)$ to $(\beta,q)$ the product $\beta_sq_s$ stays within $C/L$ of $b_l$ (Step 1), so $|1-\beta_sq_s|\ge\frac12$. By \eqref{eq:kt-ImPhi}, $|f_\pm(j)|\le C\e^{\pm S_j(\mu_F)y+O(Ly^3)}$; $|q_s|\le C\e^{-2S_{k_+}y}$, $|\beta_s|\le C$. With Lemma~\ref{lem:kt-strip} and \eqref{eq:kt-gaps} ($\lambda_L\ll L$):
+\begin{itemize}
+\item $|q-q_l|\,|f_+(n)f_+(m)|\le C(L^{-1}\e^{-(2S_{k_+}-S_m-S_n-\lambda_L)y}+Ly^2\e^{-(2\sigma_q-S_m-S_n)y})\le C(L^{-1}+Ly^2)\e^{-c\delta Ly}$; the mixed products in $\partial_qF\,(q-q_l)$ and in $\partial_\beta F\,(\beta-\beta_l)$ carry an extra factor $|q_s|$ or $|\beta_s|\le C$ and are bounded likewise;
+\item for a left turning end $|\beta-\beta_l|\,|f_-(n)f_-(m)|\le C(L^{-1}\e^{\lambda_Ly}+Ly^2\e^{-2\sigma_\beta y})\e^{-(S_m+S_n)y}\le C(L^{-1}+Ly^2)\e^{-c\delta Ly}$ (here $S_m,S_n\ge c\delta L$); for a Dirichlet left end $\beta=\beta_l=1$.
+\end{itemize}
+Since $|g|\le C$ and $\int_0^\infty(L^{-1}+Ly^2)\e^{-c\delta Ly}\dd y\le CL^{-2}$: $\int_0^{\rho'}|G^{\rm q}-G^{\rm q,lin}|\dd t\le CL^{-2}$. For $t\ge\rho'$ every term of $G^{\rm q}$ is bounded by $C(1+t)^{-c\delta L}$ (\eqref{eq:kt-env}; $m+n-2k_-\ge\delta L$ for a left turning end) and $|1-\beta q|\ge\frac12$, so $\int_{\rho'}^\infty|G^{\rm q}|\dd t\le L^{-10}$. Hence, with $P^{\rm q,lin}:=-\frac1\pi\operatorname{Re}\int_0^{\rho'}G^{\rm q,lin}\dd t$ and $P^{\rm q}:=-\frac1\pi\operatorname{Re}\int_0^\infty G^{\rm q}\dd t$,
+\[
+ |P^{\rm q}-P^{\rm q,lin}|\le CL^{-2}.
+\]
+
+\emph{Step 4: the linear model is explicit.} On $0<t\le\rho'$, $|b_l|<1$, and expanding $1/(1-b_l)=\sum_pb_l^p$,
+$G^{\rm q,lin}=\mathrm ig\sum_{(i,p)\notin\mathcal J}\epsilon_i\e^{-\mathrm i\Psi_{i,p}}$, $(\epsilon_1,\dots,\epsilon_4)=(1,1,-1,-1)$, $p\ge0$, where, with $\beta_0\e^{-\mathrm iX_2}=\e^{-\mathrm i\tilde X_2}$, $\tilde X_2:=X_2+2\gamma_0$, $\e^{-2\mathrm i\gamma_0}:=\beta_0$ (so $q_0\beta_0^{-1}\e^{\mathrm iX_2}=b_0\e^{\mathrm i\tilde X_2}$; $\gamma_0=0$ for a Dirichlet left end),
+\[
+ \Psi_{1,p}'=-(D_1+2p\mathcal T),\ \ \Psi_{2,p}'=-(2(p+1)\mathcal T-D_1),\ \ \Psi_{3,p}'=-(\tilde D_3+2p\mathcal T),\ \ \Psi_{4,p}'=-(2(p+1)\mathcal T-\tilde D_3),
+\]
+$D_1(z)=S_m(z)-S_n(z)$, $\tilde D_3(z)=S_m(z)+S_n(z)+2\sigma_\beta$, and $\Psi_{i,p}$ is real at $\mu_F$ ($b_0,\beta_0,q_0$ are unimodular). Integrate each term by parts, $\frac{\dd}{\dd t}\e^{-\mathrm i\Psi}=-D\,\e^{-\mathrm i\Psi}$:
+$\int_0^{\rho'}g\e^{-\mathrm i\Psi}\dd t=\bigl[\frac gD\e^{-\mathrm i\Psi}\bigr]_{t=0}-\bigl[\frac gD\e^{-\mathrm i\Psi}\bigr]_{t=\rho'}+\int_0^{\rho'}\e^{-\mathrm i\Psi}\frac{\dd}{\dd t}\frac gD\dd t$. On $[0,\rho']$, $\operatorname{Re}D_{i,p}\ge c\delta L(p+1)$ (by \eqref{eq:kt-gaps}, $D_1\le\mathcal T$, and $|D_1(z)-D_1(\mu_F)|\le CL\rho'$, $|\partial_zD_1|,|\partial_z\tilde D_3|\le CL$; for $\mathcal J$ excluded), $|g'|\le C$ (Lemma~\ref{lem:K-elem}(c)), so $|(g/D_{i,p})'|\le C/(L(p+1))$, and $|\e^{-\mathrm i\Psi_{i,p}}|\le\e^{-c\delta L(p+1)t}$: the remainders sum to $\le C\sum_p(L(p+1))^{-2}\le CL^{-2}$ and the boundary terms at $t=\rho'$ to $\le C\e^{-cL\rho'}$. At $t=0$, with $\operatorname{Re}(\mathrm i\epsilon I)=-\epsilon\operatorname{Im}I$ and $\sum_pb_0^p/(D+2p\mathcal T)=\mathcal I(b_0,D,\mathcal T)$,
+\[
+ P^{\rm q,lin}=B(b_0)-B^{(1)}+O(L^{-2}),\qquad B(b):=\frac g\pi\sum_{i=1}^4\epsilon_i\operatorname{Im}\bigl(\e^{-\mathrm i\Psi_i}\,\mathcal I(b,D_i,\mathcal T)\bigr),
+\]
+$\e^{-\mathrm i\Psi_1}=\e^{-\mathrm iX_1}$, $\e^{-\mathrm i\Psi_2}=b\,\e^{\mathrm iX_1}$, $\e^{-\mathrm i\Psi_3}=\e^{-\mathrm i\tilde X_2}$, $\e^{-\mathrm i\Psi_4}=b\,\e^{\mathrm i\tilde X_2}$, $D_2=2\mathcal T-D_1$, $D_3=\tilde D_3$, $D_4=2\mathcal T-\tilde D_3$, all at $\mu_F$ (the terms of $\mathcal J$ are the $p=0$ terms of $i=1$, resp.\ $i=1,3$, whose sum is $B^{(1)}$, as in the proof of Proposition~\ref{prop:K-ibp}; for a Dirichlet left end $\tilde X_2=X_2$, $\tilde D_3=D_3$).
+
+\emph{Step 5: the kernel.} $B(b)$ is the function $B(q_0)$ of Proposition~\ref{prop:K-ibp} with $X_2\to\tilde X_2$, $D_3\to\tilde D_3$, $T\to\mathcal T$, $q_0\to b$. Lemma~\ref{lem:K-image} is an identity between the numbers $g,X_1,\tilde X_2,D_1,\tilde D_3,\mathcal T$ and $|b|=1$ (its proof does not use how they arose; here $D_1,\tilde D_3\in(0,2\mathcal T)$ with $2\mathcal T-\tilde D_3\ge c\delta L$ by \eqref{eq:kt-gaps}); it gives
+$B(-1)=\frac12\sqrt{c_mc_n}\bigl[-\frac{\sin(\tilde\alpha_n-\tilde\alpha_m)}{\sin\frac{\pi(\tau_m-\tau_n)}2}+\frac{\sin(\tilde\alpha_n+\tilde\alpha_m)}{\sin\frac{\pi(\tau_m+\tau_n)}2}\bigr]$, $\tilde\alpha_n=\frac\pi2-\Phi_n(\mu_F)-\gamma_0$, $\tau_n=\tilde S_n/\mathcal T$, $c_n=w_n/\mathcal T$, and $|B(b_0)-B(-1)|\le\frac g\pi|b_0+1|\bigl(\frac\pi{\mathcal T}+\frac1{D_2}+\frac1{D_4}\bigr)\le CL^{-2}$ (Lemma~\ref{lem:kt-quant}, \eqref{eq:kt-gaps}). Finally $\e^{-2\mathrm i\gamma_0}=\beta_0=-\e^{2\mathrm iA(\mu_F)}$ gives $\gamma_0\equiv-A(\mu_F)-\frac\pi2\pmod\pi$, so $\tilde\alpha_n\equiv A(\mu_F)-\Phi_n(\mu_F)=\alpha_n\pmod\pi$ with the \emph{same} multiple of $\pi$ for all $n$, and the kernel is unchanged by a common shift of all $\alpha_n$ by a multiple of $\pi$ ($\sin(\alpha_n-\alpha_m)$ is unchanged, $\sin(\alpha_n+\alpha_m)$ changes by a multiple of $2\pi$): $B(-1)=K_{\rm orb}(m,n)$. Collecting Steps 1--5,
+\begin{multline*}
+ |P-K_{\rm orb}|\le|P-P^{\rm main}|+|P^{\rm d}-B^{(1)}|+|P^{\rm q}-P^{\rm q,lin}| \\
+   +|P^{\rm q,lin}-(B(b_0)-B^{(1)})|+|B(b_0)-B(-1)|\le\frac C{L(m-n)}+\frac C{L^2},
+\end{multline*}
+where $P^{\rm main}=P^{\rm d}+P^{\rm q}$, and $L^{-2}\le C/(L(m-n))$ since $m-n\le CL$. \qed
+
+\begin{remark}[The mirror case and what the far end contributes]\label{rem:kt-mirror}
+(1) \emph{Where the far end enters.} Only through $q$: its crude bound (a Möbius transform of a Herglotz quotient, Lemma~\ref{lem:kt-green}), its real-axis form (C), and, through Lemma~\ref{lem:kt-quant}, the mid-gap condition. For a Dirichlet far end $q=\e^{-2\mathrm i\Phi_T}(1+O(L^{-1}))$ at all $z$ (Lemma~\ref{lem:K-LG}) and the proof is that of Theorem~\ref{thm:chordK}.
+(2) \emph{Left turning, right Dirichlet.} The reflection $n\mapsto N+1-n$ maps this chain to one with a Dirichlet left and a turning right end and $P(m,n)\mapsto P(N+1-m,N+1-n)$. The kernel built with the phase from the right (Dirichlet) end equals $K_{\rm orb}$ built with the Maslov phase from the left end up to $O(L^{-2}/\sin\frac{\pi(\tau_m+\tau_n)}2)$: with $\alpha^{\rm R}_n=\beta_R-\Phi_T+\Phi^{\rm orb}_n$, $\tau^{\rm R}=1-\tau$, the first term of the kernel is unchanged and the second has $\sin(\alpha^{\rm R}_m+\alpha^{\rm R}_n)=\sin(\alpha_m+\alpha_n+2\delta)$ with $\delta=\Phi_T(\mu_F)-\beta_L-\beta_R-\frac\pi2\pmod\pi$, $|\delta|\le C/L$ by Lemma~\ref{lem:kt-quant}; the error $\le CL^{-2}(N+1-n+N+1-m)^{-1}L\le C/(L(m-n))$.
+(3) \emph{What of (C) is used.} Only the $E$-uniform real-axis forms of Lemma~\ref{lem:kt-real}. For a Dirichlet left end the constant $\beta_R$ cancels ($b_0=-1+O(L^{-1})$ comes from the quantisation, Lemma~\ref{lem:fkt-eig}(i)), so only the energy-uniformity of the Pr\"ufer offset (Lemma~\ref{lem:fkt2-off}: $\gamma_L(E)-\gamma_L(E')=O(L^{-1})$) is needed, not its value; at a turning left end the value $\beta_L$ enters $K_{\rm orb}$.
+(4) \emph{Not used.} Liouville--Green across a turning layer at complex energy, the Airy form beyond (C), hypothesis (M) of Remark~\ref{rem:fkt-M}, and any envelope bound of Remark~\ref{rem:fkt2-obs}: the layer enters through the real-axis form of one analytic function, and the two-constants lemma carries it $L^{-2/3}/\log L$ into the upper half plane, which is far more than the scale $L^{-1}$ on which the image part lives.
+\end{remark}
+
+\begin{lemma}[The Fermi kernel on the forbidden side of a turning end]\label{lem:kt-forb}\classP\ (given (G); the sum (b) given (G), $C^5$ layer)
+In the setting above let the left end be a simple turning end, $t_*:=t_{\rm l}$, $x_n:=x_n(\mu_F)$ the Airy variable of Lemma~\ref{lem:fkt2-rec} ($x_n>0$ on the forbidden side $n<Lt_*$), $X_0=(\frac34\log L)^{2/3}$, and let $m$ be a site at distance $\ge\delta L$ from every turning point.
+\begin{enumerate}
+\item[(a)] For every site $n$ with $x_n\ge0$ and $|t_n-t_*|\le\frac12\delta_c$,
+\[
+ |P(m,n)|\le C\Bigl[L^{-1/2}\e^{-\frac23x_n^{3/2}}+(1+X_0)L^{-1}\e^{-cX_0^{1/2}(x_n-X_0)_+}\Bigr],
+\]
+and $|P(m,n)|\le C\e^{-cL^{2/3}}$ for $t_n\le t_*-\frac12\delta_c$.
+\item[(b)] Let $\tilde u$ be the reversed block eigenvector of Corollary~\ref{cor:GB} ($(T-x\Omega_T)\tilde u=0$, $\tilde u_0=0$, $|x|\le L^{c_1}$ for a fixed $c_1<\frac13$, flux $\mathcal N\asymp\mathfrak a^2/L$) and $X_c=(\frac38\log L)^{2/3}$. Then
+\[
+ \sum_{n:\,x_n\ge X_c}|P(m,n)|\,|\tilde u_n|\le C\mathfrak a\,(\log L)^{2/3}L^{-1}.
+\]
+\end{enumerate}
+This is the deep-forbidden part (F) of the layer sum of ($\Lambda$) (\NF{calibration_turning}); the threshold $X_c$ is where $\e^{-\frac43X_c^{3/2}}=L^{-1/2}$.
+\end{lemma}
+\begin{proof}
+\emph{Reduction to one side of $\mu_F$.} Let $\Pi=P$ if the turn is at the bottom of the local band ($\mu_F<b_n-2\bar a_n$ on the forbidden side) and $\Pi=\Id-P$ if it is at the top; $|P(m,n)|=|\Pi(m,n)|$ for $m\ne n$, and $\Pi=\sum_{k\in S}\varphi_k\varphi_k^{\mathsf T}$, where $S$ is the set of levels $E_k$ on the far side of $\mu_F$ from the local band ($E_k<\mu_F$ resp.\ $E_k>\mu_F$). With $\sigma=+1$ resp.\ $-1$ and the margins $m_i(E)=\sigma(b_i-E)-a_i-a_{i-1}$ of Lemma~C.21, $m_i(E_k)=m_i(\mu_F)+|E_k-\mu_F|$ for $k\in S$: every level of $S$ is at least as forbidden at $n$ as $\mu_F$.
+
+\emph{Far levels} ($k\in S$, $|E_k-\mu_F|>\delta_1$). By continuity $m_i(\mu_F)\ge-\frac12\delta_1$ for $t_i\le t_*+c'\delta_1$, so $m_i(E_k)\ge\frac12\delta_1$ for $1\le i\le q_1:=\lfloor L(t_*+c'\delta_1)\rfloor$, and Lemma~C.21(a) with $\mu_i=\frac12\delta_1$ gives $|\varphi_k(i+1)|\ge(1+c\sqrt{\delta_1})|\varphi_k(i)|$ for $i<q_1$. As $|\varphi_k(q_1)|\le1$ and $q_1-n\ge c'\delta_1L$, $|\varphi_k(n)|\le\e^{-cL}$; the at most $N\le CL$ far levels contribute $\le CL\e^{-cL}$.
+
+\emph{Near levels} ($k\in S$, $|E_k-\mu_F|\le\delta_1$). Write $x^{(k)}:=x_n(E_k)$. (i) $\zeta_E(t)$ is $C^1$ in $(t,E)$ and the turning point moves with $E$ at a speed $\asymp1$ (the turn is simple), so $x^{(k)}\ge x_n+cL^{2/3}|E_k-\mu_F|$; in fact $\partial_Ex_n(E)\asymp L^{2/3}$ two-sided on $|E-\mu_F|\le\delta_1$, because $\partial_E\zeta_E\asymp1$ at a simple turn. The levels in $[\mu_F-\delta_1,\mu_F+\delta_1]$ are $\ge c/L$ apart (Lemma~C.5(i)), hence (by the lower bound on $\partial_Ex_n$) consecutive $x^{(k)}$ are $\ge cL^{-1/3}$ apart and $\#\{k:x^{(k)}\in[y,y+1)\}\le CL^{1/3}$ for every $y$. (ii) The amplitude of $\varphi_k$ on the elliptic stretch is $\mathcal N_k\le C/L$ ($\|\varphi_k\|=1$ and Lemma~C.22), so $|\varphi_k(m)|\le CL^{-1/2}$ (transport of the amplitude, Lemma~G.1), and $\kappa_k^2=\pi L^{1/3}\mathcal N_k(1+O(L^{-1}))\le CL^{-2/3}$ in Lemma~\ref{lem:fkt2-rec} at $E=E_k$; there $g\le C$. (iii) By Lemma~\ref{lem:fkt2-rec}, for $0\le x^{(k)}\le X_0$, $|\varphi_k(n)|\le CL^{-1/3}(\mathrm{Ai}(x^{(k)})+L^{-1}\mathrm M(x^{(k)}))\le CL^{-1/3}(\e^{-\frac23(x^{(k)})^{3/2}}+L^{-1/2})$, as $\mathrm M\le\sqrt2\,\mathrm{Bi}$ on $x\ge0$ and $\mathrm{Bi}(X_0)\le C\e^{\frac23X_0^{3/2}}=CL^{1/2}$. For $x^{(k)}>X_0$ take the site $n_b$ with $x_{n_b}(E_k)\in[X_0,X_0+CL^{-1/3}]$ (the spacing of $x$ is $O(L^{-1/3})$); then $|\varphi_k(n_b)|\le CL^{-5/6}$ by (iii), and Lemma~C.21(b) with $q=n_b$ ($d_q\asymp X_0L^{-2/3}$, each factor $\le\e^{-cX_0^{1/2}L^{-1/3}}$, and $x$ changes by $\asymp L^{-1/3}$ per site) gives $|\varphi_k(n)|\le CL^{-5/6}\e^{-cX_0^{1/2}(x^{(k)}-X_0)}$. So $|\varphi_k(n)|\le CL^{-1/3}\psi(x^{(k)})$ with the nonincreasing envelope
+\[
+ \psi(y):=\e^{-\frac23y^{3/2}}+L^{-1/2}\e^{-cX_0^{1/2}(y-X_0)_+}\qquad(y\ge0).
+\]
+(iv) Summing over the near levels with (i), (ii):
+$\sum|\varphi_k(m)||\varphi_k(n)|\le CL^{-5/6}\sum_{j\ge0}CL^{1/3}\psi(x_n+j)\le C\bigl[L^{-1/2}\e^{-\frac23x_n^{3/2}}+L^{-1}(1+X_0)\e^{-cX_0^{1/2}(x_n-X_0)_+}\bigr]$, since $\sum_j\e^{-\frac23(x+j)^{3/2}}\le C\e^{-\frac23x^{3/2}}$, and $\sum_j\e^{-cX_0^{1/2}(x+j-X_0)_+}$ is $\le X_0+C$ for $x\le X_0$ and $\le C\e^{-cX_0^{1/2}(x-X_0)}$ for $x>X_0$. This is (a) on $|t_n-t_*|\le\frac12\delta_c$. For $t_n\le t_*-\frac12\delta_c$ the same Agmon step from $n_b$ crosses $\ge cL$ sites with factors $\le\e^{-cX_0^{1/2}L^{-1/3}}$, so $|\varphi_k(n)|\le\e^{-cL^{2/3}}$.
+
+(b) $\tilde u$ solves a Jacobi recurrence with $\tilde u_0=0$ at the energy $x\Omega_T$, and (G$_T$) holds given (G) for $C^5$ layers (paragraph \emph{The input (G$_T$)} of \NF{sharp_phase_turning}), so (iii) applies to $\tilde u$ with $\kappa^2=\pi L^{1/3}\mathcal N\le C\mathfrak a^2L^{-2/3}$ (the proof of Lemma~\ref{lem:fkt2-rec} uses only (G) and Lemma~C.21 for the chain at hand; for $T$ the margins on the forbidden side are $2g_n(1+O(h))$ times those of the chain plus $O(h+|x|\Omega_T)$, as in Corollary~\ref{cor:GB}(c)): $|\tilde u_n|\le C\mathfrak aL^{-1/3}\psi(x^T_n)$. The turning points of $T$ at $0$ and of the chain at $\mu_F$ differ by $O(h^2)$ (Corollary~\ref{cor:GB}(a)) and the energy $x\Omega_T$ moves that of $T$ by $O(|x|/L)$, so $|x^T_n-x_n|\le C(1+|x|)L^{-1/3}$ and $\psi(x^T_n)\le C\psi(x_n)$ for $x_n\le CX_0$, $|x|\le L^{c_1}$: on $[0,CX_0+1]$, $|(\log\psi)'|\le C(1+X_0)^{1/2}\le C(\log L)^{1/3}$, and $(1+|x|)L^{-1/3}(\log L)^{1/3}\to0$ (and both are $\le CL^{-1}$ beyond). The summand of (b) is then $\le C\mathfrak aL^{-1/3}f(x_n)$ with $f$ the product of the two nonincreasing envelopes, and the sites with $x_n\in[y,y+1)$ number $\le CL^{1/3}$, so the sum is $\le C\mathfrak aL^{-1/3}[f(X_c)+L^{1/3}\int_{X_c}^\infty f]$. The four products in $f$ integrate to: $L^{-1/2}\int_{X_c}^\infty\e^{-\frac43y^{3/2}}\le CL^{-1/2}\e^{-\frac43X_c^{3/2}}=CL^{-1}$; $L^{-1/2}\cdot L^{-1/2}\int_{X_c}^\infty\e^{-\frac23y^{3/2}}\le CL^{-1}$; $(1+X_0)L^{-1}\int\e^{-\frac23y^{3/2}}\le C(1+X_0)L^{-1}$; $(1+X_0)L^{-3/2}\int_{X_c}^\infty\e^{-cX_0^{1/2}(y-X_0)_+}\le C(1+X_0)^2L^{-3/2}$. Hence the sum is $\le C\mathfrak a(1+X_0)L^{-1}\le C\mathfrak a(\log L)^{2/3}L^{-1}$; the sites with $t_n\le t_*-\frac12\delta_c$ add $\le CL\e^{-cL^{2/3}}\sum|\tilde u|$, negligible by the envelope of Corollary~\ref{cor:GB}.
+\end{proof}
+
+\begin{lemma}[The Fermi kernel across a turning layer in Airy form]\label{lem:kt-airy}\classP\ (given (G))
+In the setting of Lemma~\ref{lem:kt-forb} (left simple turning end, band-edge momentum $\theta_{\rm t}$, $\beta_L=\frac\pi4-\frac{\theta_{\rm t}}2$), let $m$ be a site at distance $\ge\delta L$ from both ends of the orbit and with $t_m-t_*\ge2\delta_c$. Write $y_n:=-x_n=L^{2/3}\zeta(t_n)$, $\zeta=\zeta_{\mu_F}$ ($y>0$ allowed), $g_0=(4|\zeta|/|\bar D_{\mu_F}|)^{1/4}$, $\tilde\tau(t)=\frac L{\mathcal T}\int_{t_*}^t\bar D_{\mu_F}^{-1/2}$ for $t\ge t_*$ ($=\tau_n$ at $t=t_n$, Definition~\ref{def:fkt-data}) and $\tilde\tau=0$ for $t<t_*$, $\chi:=-\cos\theta_{\rm t}\,\frac L{\mathcal T}\,\partial_E\zeta_E|_{E=\mu_F}$ (so $\chi=\tilde\tau/\zeta^{1/2}$ for $t>t_*$, and $\chi\in C^2$, $\chi\asymp1$),
+\begin{multline*}
+ D_\pm(m,t):=\tfrac12\Bigl[\csc\tfrac{\pi(\tau_m-\tilde\tau(t))}2\pm\csc\tfrac{\pi(\tau_m+\tilde\tau(t))}2\Bigr], \\
+   \qquad D_{\rm e}:=D_+, \\
+   \quad D_{\rm o}:=D_-/\tilde\tau\ \ (D_{\rm o}:=\tfrac\pi2\cos\tfrac{\pi\tau_m}2\csc^2\tfrac{\pi\tau_m}2\text{ at }\tilde\tau=0),
+\end{multline*}
+and define the \emph{uniform Airy kernel}
+\begin{multline*}
+ K_{\rm Ai}(m,n):=\sqrt{\tfrac{\pi}{2\mathcal T}}\,L^{1/6}\sqrt{c_m}\,g_0(t_n)\cos(\theta_{\rm t}n)\Bigl[\sin\alpha_m\,D_{\rm e}(m,t_n)\,\mathrm{Ai}(x_n)\\
+   +\cos\theta_{\rm t}\,L^{-1/3}\cos\alpha_m\,\chi(t_n)D_{\rm o}(m,t_n)\,\mathrm{Ai}'(x_n)\Bigr].
+\end{multline*}
+Then for every $n$ with $|t_n-t_*|\le\delta_c$ and $x_n\le X_0$,
+\[
+ |P(m,n)-K_{\rm Ai}(m,n)|\le C\,\mathrm M(x_n)\bigl[(\log L)^4L^{-11/6}+(\log L)^{11/3}L^{-3/2}\mathbf 1_{x_n\ge0}\bigr].
+\]
+On $y_n\ge1$, $K_{\rm Ai}(m,n)=K_{\rm orb}(m,n)+O(\sqrt{c_mc_n}\,y_n^{-3/2})$. Consequently, for the reversed block eigenvector $\tilde u$ of Lemma~\ref{lem:kt-forb}(b) (given (G), $C^5$ layer),
+\[
+ \sum_{n:\,|t_n-t_*|\le\delta_c,\ x_n\le X_c}|P(m,n)-K_{\rm Ai}(m,n)|\,|\tilde u_n|\le C\mathfrak a\,(\log L)^{13/3}L^{-3/2}.
+\]
+So, with Lemma~\ref{lem:kt-forb}(b) on $x_n\ge X_c$ and Theorem~\ref{thm:kt} on $t_n-t_*\ge\delta_c$, the layer sum of ($\Lambda$) is $F^{\rm lay}_j=\sum_{n<m_-}K(m,n)\tilde u_n+O(\mathfrak a(\log L)^{2/3}L^{-1})$, $K=K_{\rm Ai}$ on the Langer region and $K_{\rm orb}$ beyond it.
+\end{lemma}
+\begin{proof}
+Reduce to a band-top turn by $u_n\mapsto(-1)^nu_n$, $b_n-E\mapsto E-b_n$, where needed (this is the factor $\cos(\theta_{\rm t}n)$ and the sign $\cos\theta_{\rm t}$ of $\chi$). Write $k'=k+\frac12$.
+
+\emph{Thermal split.} Take $\beta=L/(A\log L)$ in \eqref{eq:fkt-split}, $A$ large, and $b=\pi\beta/\mathcal T\asymp(A\log L)^{-1}$. As $|m-n|\ge\delta_cL$, $|f_\beta(Y)(m,n)|\le L^{-5}$ (Lemma~C.54); levels with $|E-\mu_F|>\delta_1$ or $|k'|>K_L:=C'A(\log L)^2$ have $|r_\beta|\le L^{-6}$ (Lemma~\ref{lem:fkt-eig}(i), spacing $\ge c/L$), and $|\varphi(m)\varphi(n)|\le1$. So $P(m,n)=\sum_{|k'|\le K_L}r_\beta(E_{(k)})\varphi_{(k)}(m)\varphi_{(k)}(n)+O(L^{-5})$, $|r_\beta(E_{(k)})|\le\e^{-b|k'|}$.
+
+\emph{One level.} Fix $|k'|\le K_L$, $E=E_{(k)}$ (real, $|E-\mu_F|\le C(\log L)^2/L$), and let $u$ be the left solution ($u_0=0$ or recessive at the turning end). Then $\varphi_{(k)}(m)\varphi_{(k)}(n)=u_mu_n/\|u\|^2$, a product in which the normalisation of $u$ cancels. By \eqref{eq:fkt-left} and the linearisation in the proof of Lemma~\ref{lem:fkt-eig}(ii) ($d_m\ge\delta_c$), $u_m=R\sqrt{\mathcal Tc_m}[\cos(\alpha_m-\pi k'\tau_m)+O((1+k^2)L^{-1})]$; by Lemma~\ref{lem:fkt2-rec} at $E$ (its range covers $x_n(E)\le X_0+3$), $u_n=\kappa\cos(\theta_{\rm t}n)g_E(t_n)[\mathrm{Ai}(x_n(E))+O(L^{-1}\mathrm M(x_n(E)))]$, with $R=\kappa\sqrt{2/\pi}L^{-1/6}$ (the proof of Lemma~\ref{lem:fkt2-rec}, where (C) is derived with this $R$) and $\kappa^2=\pi L^{1/3}\mathcal N_u(1+O(L^{-1}))$; and $\|u\|^2=\mathcal N_u[\mathcal T(E)+O(1)]$ (Theorem~\ref{thm:fkt2-M}), $\mathcal T(E)=\mathcal T(1+O(|k|/L))$. Hence $R\kappa/\|u\|^2=\sqrt{2\pi}L^{1/6}\mathcal T^{-1}(1+O((1+|k|)L^{-1}))$, $\kappa(E)$ and $\mathcal N_u(E)$ cancelling at the real level, and with $g_E=g_0(1+O((1+|k|)L^{-1}))$ ($g\in C^3$ in $(t,E)$)
+\begin{multline*}
+ \varphi_{(k)}(m)\varphi_{(k)}(n) \\
+   =\Pi_{mn}\cos(\theta_{\rm t}n)\bigl[\cos(\alpha_m-\pi k'\tau_m)\mathrm{Ai}(x_n(E))+O\bigl((1+k^2)L^{-1}\mathrm M(x_n)\bigr)\bigr], \\
+   \\
+   \qquad\Pi_{mn}:=\sqrt{2\pi}L^{1/6}\mathcal T^{-1/2}\sqrt{c_m}\,g_0(t_n) \\
+   \le CL^{-5/6},
+\end{multline*}
+using $\mathrm M(x_n(E))\le2\mathrm M(x_n)$: $|x_n(E)-x_n|\le C(\log L)^2L^{-1/3}$ and $|(\log\mathrm M)'(x)|\le C(1+|x|_+)^{1/2}\le C(\log L)^{1/3}$ on $x\le X_0+3$.
+
+\emph{The Airy argument.} $\zeta_E(t)$ is $C^2$ in $E$ on the Langer region (Lemma~C.19), and $(E-\mu_F)\mathcal T=-\pi k'+O((1+k^2)L^{-1})$ (Lemma~\ref{lem:fkt-eig}(i)), so $x_n(E)=x_n+\delta+\rho$ with $\delta:=-\cos\theta_{\rm t}L^{-1/3}\chi(t_n)\pi k'$ and $|\rho|\le C(1+k^2)L^{-4/3}$. Since $|\mathrm{Ai}'(x)|\le C(1+|x|)^{1/4}\mathrm M(x)$ and $1+|x_n|\le CL^{2/3}$, dropping $\rho$ costs $C(1+k^2)L^{-7/6}\mathrm M(x_n)$. Let $Y(s)=\mathrm{Ai}(x_n+s)$. For $x_n<0$ compare with $Y_0(s)=\cos(y_n^{1/2}s)\mathrm{Ai}(x_n)+y_n^{-1/2}\sin(y_n^{1/2}s)\mathrm{Ai}'(x_n)$, the solution of $Y_0''+y_nY_0=0$ with the same data at $0$: $(Y-Y_0)''+y_n(Y-Y_0)=sY$, so by Duhamel and $|\sin u|\le|u|$, $|Y(\delta)-Y_0(\delta)|\le\frac{|\delta|^3}6\sup_{|s|\le|\delta|}|\mathrm{Ai}(x_n+s)|\le C(1+|k'|)^3L^{-1}\mathrm M(x_n)$. For $0\le x_n\le X_0$ use $Y_0(s)=\mathrm{Ai}(x_n)+s\mathrm{Ai}'(x_n)$: by Taylor, $|Y(\delta)-Y_0(\delta)|\le\frac{\delta^2}2\sup|\xi\mathrm{Ai}(\xi)|\le C(1+k^2)L^{-2/3}(\log L)^{2/3}\mathrm M(x_n)$. As $y_n^{1/2}\delta=-\cos\theta_{\rm t}\pi k'\tilde\tau(t_n)$ for $x_n<0$, in both cases
+\begin{multline*}
+ Y_0(\delta)=\cos(\pi k'\tilde\tau_n)\mathrm{Ai}(x_n) \\
+   -\cos\theta_{\rm t}L^{-1/3}\chi(t_n)\, \\
+   \frac{\sin(\pi k'\tilde\tau_n)}{\tilde\tau_n}\,\mathrm{Ai}'(x_n) \\
+   \qquad(\tilde\tau_n=\tilde\tau(t_n);\ \tfrac{\sin(\pi k'\tilde\tau)}{\tilde\tau}=\pi k'\text{ at }\tilde\tau=0).
+\end{multline*}
+
+\emph{Summation over levels.} By Lemma~\ref{lem:fkt-eig}(i), $|r_\beta(E_{(k)})-\tilde r_{k'}|\le Cb(1+k^2)L^{-1}\e^{-b|k'|/2}$, $\tilde r$ as in Lemma~C.55 (step (d) of the proof of Theorem~C.56); extending to all $k'$ costs $O(L^{-5})$. As $\tilde r$ is odd in $k'$, only the odd parts in $k'$ survive: of $\cos(\alpha_m-\pi k'\tau_m)\cos(\pi k'\tilde\tau)$ it is $\frac12\sin\alpha_m[\sin\pi k'(\tau_m-\tilde\tau)+\sin\pi k'(\tau_m+\tilde\tau)]$, and of $-\cos(\alpha_m-\pi k'\tau_m)\sin(\pi k'\tilde\tau)/\tilde\tau$ it is $\frac12\cos\alpha_m[\sin\pi k'(\tau_m-\tilde\tau)-\sin\pi k'(\tau_m+\tilde\tau)]/\tilde\tau$ (at $\tilde\tau=0$: $-\pi k'\cos\alpha_m\cos(\pi k'\tau_m)$, the $\tau_m$-derivative). Since $\tau_m\pm\tilde\tau_n\in[c,2-c]$ ($t_m-t_*\ge2\delta_c$, $m$ away from the right end), Lemma~C.55 (and its $u$-derivative, from the explicit remainder) gives $\sum_{k'}\tilde r_{k'}\sin(\pi k'u)=\frac1{2\sin(\pi u/2)}+O(L^{-5})$, hence the two sums are $\frac12\sin\alpha_mD_{\rm e}(m,t_n)$ and $\frac12\cos\alpha_mD_{\rm o}(m,t_n)$ up to $O(L^{-5})$. With $\Pi_{mn}/2=\sqrt{\pi/(2\mathcal T)}L^{1/6}\sqrt{c_m}g_0$ this is $K_{\rm Ai}(m,n)$. The errors, each $\Pi_{mn}\mathrm M(x_n)$ times: $(1+k^2)L^{-1}$, $(1+k^2)L^{-7/6}$, $(1+|k'|)^3L^{-1}$, $(1+k^2)L^{-2/3}(\log L)^{2/3}\mathbf 1_{x_n\ge0}$, weighted by $\e^{-b|k'|}$ and summed ($\sum_{k'}\e^{-b|k'|}(1+|k'|)^j\le Cb^{-j-1}$), and $Cb(1+k^2)L^{-1}\e^{-b|k'|/2}$ summed: in all $\Pi_{mn}\mathrm M(x_n)[C(\log L)^4L^{-1}+C(\log L)^{11/3}L^{-2/3}\mathbf 1_{x_n\ge0}]$, which is the bound.
+
+\emph{Comparison with $K_{\rm orb}$.} On $y_n\ge1$, $\sqrt\pi y^{1/4}\mathrm{Ai}(-y)=\cos\phi+O(y^{-3/2})$ and $\sqrt\pi y^{-1/4}\mathrm{Ai}'(-y)=\sin\phi+O(y^{-3/2})$, $\phi=\frac23y^{3/2}-\frac\pi4$ (DLMF 9.7.9--10); $g_0=\sqrt2L^{-1/6}y^{1/4}\bar D^{-1/4}$ and $\sqrt{\mathcal Tc_n}=\bar D^{-1/4}$; $L^{-1/3}\chi D_{\rm o}=\frac1{2y^{1/2}}(\csc_--\csc_+)$; and by Definition~\ref{def:fkt-data} ($\Phi_n=\theta_{\rm t}n+\cos\theta_{\rm t}\frac23y_n^{3/2}$ on the layer, as $\bar\theta-\theta_{\rm t}$ has the sign of $\cos\theta_{\rm t}$) $\cos\alpha_n=\cos(\theta_{\rm t}n)\cos\phi_n$, $\sin\alpha_n=-\cos\theta_{\rm t}\cos(\theta_{\rm t}n)\sin\phi_n$; the two signs together are why the $\mathrm{Ai}'$ channel carries $\cos\theta_{\rm t}$. Inserting, the main terms are $\sqrt{c_mc_n}[\sin\alpha_m\cos\alpha_n\,D_{\rm e}-\cos\alpha_m\sin\alpha_n\,D_-]$, which is $K_{\rm orb}(m,n)$ (expand $\sin(\alpha_n\pm\alpha_m)$ in Definition~\ref{def:fkt-data}); the remainders are $O(\sqrt{c_mc_n}y_n^{-3/2})$ since $D_{\rm e},D_-\le C$.
+
+\emph{The sum.} By the proof of Lemma~\ref{lem:kt-forb}(b), $|\tilde u_n|\le C\mathfrak aL^{-1/3}\psi(x^T_n)$ with $\psi(x^T_n)\le C\psi(x_n)$, so $\mathrm M(x_n)|\tilde u_n|\le C\mathfrak aL^{-1/3}$ for $0\le x_n\le X_c$; on the allowed side $\mathrm M(x_n)|\tilde u_n|\le C\mathfrak aL^{-1/3}(1+y_n)^{-1/2}$ (Corollary~\ref{cor:GB}(c)). The sites with $y\in[s,s+1)$ number $\le CL^{1/3}$. Hence the forbidden part ($0\le x_n\le X_c$) is $\le CL^{1/3}X_c\cdot(\log L)^{11/3}L^{-3/2}\cdot\mathfrak aL^{-1/3}\le C\mathfrak a(\log L)^{13/3}L^{-3/2}$, and the allowed part is $\le C\mathfrak a(\log L)^4L^{-11/6}L^{-1/3}L^{1/3}\int_0^{CL^{2/3}}(1+y)^{-1/2}\dd y\le C\mathfrak a(\log L)^4L^{-11/6}L^{1/3}=C\mathfrak a(\log L)^4L^{-3/2}$; the sum is $\le C\mathfrak a(\log L)^{13/3}L^{-3/2}$. For the last sentence: on $t_n-t_*\ge\delta_c$, $|P-K_{\rm orb}|\le C/(L(m-n))\le CL^{-2}$ (Theorem~\ref{thm:kt} with $\delta=\frac12\delta_c$, $m-n\ge\delta_cL$) and $|\tilde u_n|\le C\mathfrak aL^{-1/2}$, $\le CL$ sites.
+\end{proof}
+The Airy form holds on the whole Langer region, so no explicit-$d$ form of Theorem~\ref{thm:kt} on $L^{-1/2}\lesssim d\le\delta_c$ is needed for ($\Lambda$), because the real-energy thermal split needs only the real-level forms and the Duhamel comparison is uniform in $y_n$.
+
+\subsubsection*{Negative controls}\label{sec:kt-num}\classN\
+Chains: Dirichlet left end and turning right end (case DT), and two turning ends (case TT); $L=200,\dots,1600$.
+In floating point, $L(m-n)\max|P-K_{\rm orb}|$ over the pairs of the elliptic stretch is flat in $L$ ($0.30$ in case DT, $\le1.4$ in case TT), whereas it grows like $L$ if the travel time of the elliptic part only is used ($4.9\to40$, case DT), if the Dirichlet phase is used at a turning end (case TT), or if the reflection function of the proof is given the wrong constant $q_0=-\e^{0.5\mathrm i}$ (the image identity error $5\to118$): each ingredient of the theorem is needed.

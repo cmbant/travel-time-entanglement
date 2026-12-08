@@ -1,0 +1,27 @@
+PASS S1 second-order Duhamel identities (polynomial n<=8 and resolvent), relative error  1.6e-14
+PASS S2a fixed-partition Legendre expansion reproduces Pi(u,u') (26 terms)  max error 9.4e-16
+PASS S2b sum |a|_BV |b|_BV bounded as an arc of Y~ shrinks 1e-1 -> 1e-4  sums 36.4, 32.8, 32.8
+PASS S3 ||Pi g||_4 / ||g||_4 <= sqrt(2) on random trigonometric polynomials plus a jump  max 0.798
+PASS S4a ||(z-T_S)^{-1} f||_p <= (1+8N) w^2 ||f||_p, 5 arcs (two of length 1e-3), 5 real z and 12 complex lens z  max ratio 0.013
+PASS S4b tail ||Q_{>K} u_z|| <= 2 C_m (1+8N) w^3 K^{-a} |f|_BV  max ratio 1.24e-05
+     measured tail slopes in K (proved bound -1/4): -0.47, -0.47, -0.46, -0.46, -0.46
+PASS S5a trap in-bulk defect ||1_B(Jbar e_k - s_k phi_{N-1-k})|| <= 3(1+k^2)/(N delta^{3/2}), s_k=(-1)^{N-1-k}, delta=0.05, k<=8  max ratio 0.01
+PASS S5b off-bulk mass ||1_{B^c} phi_{N-1-k}||^2 <= 2 delta^{1/2}  max ratio 0.95
+     (N, in-bulk defect k=0, k=4, k=8): (100, 7.50e-03, 5.77e-02, 2.46e-01); (400, 1.78e-03, 1.44e-02, 5.14e-02); (1600, 4.42e-04, 3.60e-03, 1.24e-02)
+     chain t^3-t  RMS residuals 5.66e-04 3.26e-04 1.85e-04 1.03e-04   fitted exponent -0.82
+PASS S6 chain t^3-t: residual decays (fitted exponent < -0.1)  -0.82
+     chain g_1.2  RMS residuals 7.25e-04 5.01e-04 3.44e-04 2.34e-04   fitted exponent -0.54
+PASS S6 chain g_1.2: residual decays (fitted exponent < -0.1)  -0.54
+     chain H1     RMS residuals 1.40e-03 7.04e-04 3.54e-04 1.78e-04   fitted exponent -0.99
+PASS S6 chain H1: residual decays (fitted exponent < -0.1)  -0.99
+     chain H2     RMS residuals 3.89e-03 2.93e-03 2.18e-03 1.60e-03   fitted exponent -0.43
+PASS S6 chain H2: residual decays (fitted exponent < -0.1)  -0.43
+     trap  t^3-t  RMS residuals 1.50e-03 5.24e-04 7.07e-04 4.71e-05   fitted exponent -1.46
+PASS S6 trap t^3-t: residual decays (fitted exponent < -0.1)  -1.46
+     trap  g_1.2  RMS residuals 1.84e-03 7.82e-04 1.20e-03 6.59e-04   fitted exponent -0.38
+PASS S6 trap g_1.2: residual decays (fitted exponent < -0.1)  -0.38
+     trap  H1     RMS residuals 2.81e-03 1.24e-03 7.20e-04 4.98e-04   fitted exponent -0.83
+PASS S6 trap H1: residual decays (fitted exponent < -0.1)  -0.83
+     trap  H2     RMS residuals 9.38e-03 5.33e-03 4.63e-03 5.44e-03   fitted exponent -0.26
+PASS S6 trap H2: residual decays (fitted exponent < -0.1)  -0.26
+ALL CHECKS PASSED

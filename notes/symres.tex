@@ -1,0 +1,57 @@
+\subsection{Proof of the symmetry-resolved entropies}\label{sec:symres-proof}
+The statement and the far-field bound \eqref{eq:farfield} are in the paper (Theorem~B.25); the full proof is given below.
+\begin{proof}[Proof of Theorem~B.25]
+\emph{Far fields.} For one occupation $t$ and $p_0=(1-t)^n$, $p_1=t^n$,
+$|p_0+\e^{i\theta}p_1|^2=(p_0+p_1)^2[1-2(1-\cos\theta)u_n(t)]$ with $u_n=p_0p_1/(p_0+p_1)^2$, so
+\eqref{eq:farfield}.
+Since $\partial_\theta^2k_{n,\theta}|_{\theta=0}=-u_n$, $\int u_n(\nu(x))\dd x=\frac1n$ (as in the proof of \eqref{eq:kintegral}), and $u_n(\nu(2\pi s))=[4\cosh^2(\pi ns)]^{-1}$ makes $u_n$ $(\min(n,1),\frac1{4n},\pi\min(n,1))$-admissible (remark after Definition~B.11), Theorem~B.12 gives $\Tr u_n(C_L)=\frac\ell{2\pi^2n}-\mathcal B_n''(0)+O(L^{-b})=s_n^2+O(L^{-b})$. Hence
+$|Z_{n,L}(\theta)|\le CZ_{n,L}(0)(LF)^{-1/(2\pi^2n)}$ for $\frac\pi2\le|\theta|\le\pi$.
+
+\emph{Central fields.} Put $\hat Z(\theta)=\e^{-i\theta N_{\rm eff}}Z_{n,L}(\theta)/Z_{n,L}(0)$, so that
+$\mathcal Z_{n,L}(q)/Z_{n,L}(0)=\frac1{2\pi}\int_{-\pi}^\pi\allowbreak \e^{-i\theta(q-N_{\rm eff})}\hat Z(\theta)\dd\theta$. By Theorem~B.16 with $\eta=\frac\pi2$,
+$\hat Z(\theta)=E_n(\theta)(1+O(L^{-b}))$ on $|\theta|\le\frac\pi2$, with $E_n(\theta)=\exp[-\theta^2\ell/(4\pi^2n)+\mathcal B_n(\theta)-\mathcal B_n(0)]$.
+The function $\mathcal B_n$ is real, even and real-analytic on $(-\pi,\pi)$: by $k_{n,\theta}(1-t)=k_{n,-\theta}(t)=\overline{k_{n,\theta}(t)}$
+and $f(-\xi)=1-f(\xi)$, as in the proof of Theorem~B.17, and by differentiation under the integral. So $|E_n|\le C\e^{-\theta^2\ell/(4\pi^2n)}$,
+and (i) follows with $\beta_n=\min(b_{n,\pi/2},\frac1{2\pi^2n})$.
+
+\emph{Gaussian form.} $\mathcal B_n(\theta)-\mathcal B_n(0)=-\frac{c_n\theta^2}{4\pi^2n}+r_n(\theta)$ with $|r_n|\le C\theta^4$ on $|\theta|\le\frac\pi2$,
+so $E_n=\e^{-s_n^2\theta^2/2}(1+O(\theta^4))$. With $\int_\mathbb R\theta^{2k}\e^{-s^2\theta^2/2}\dd\theta=O(s^{-2k-1})$, the Gaussian tail beyond
+$\frac\pi2$ of order $\e^{-s_n^2\pi^2/8}$, and the Fourier transform of the Gaussian, (i) gives (ii).
+
+\emph{Charge-resolved R\'enyi entropies.} For $|q-N_{\rm eff}|\le A\sqrt\ell$, $y_n=(q-N_{\rm eff})/s_n$ is bounded, so (ii) gives
+$\log[\mathcal Z_{n,L}(q)/Z_{n,L}(0)]=-\frac12\log(2\pi s_n^2)-\frac{(q-N_{\rm eff})^2}{2s_n^2}+O_A(\ell^{-2})$, also for $n=1$, where $Z_{1,L}(0)=1$.
+Since $\log Z_{n,L}(0)=(1-n)S_n$, \eqref{eq:symresn} follows.
+
+\emph{Von Neumann.} On $\operatorname{Ran}\Pi_q$, $\log\rho_q=\log\rho_A-\log p_L(q)$, so
+$S_1(q)=\log p_L(q)-p_L(q)^{-1}\frac1{2\pi}\int_{-\pi}^\pi\e^{-i\theta q}Y(\theta)\dd\theta$ with $Y(\theta)=\Tr(\rho_A\log\rho_A\,\e^{i\theta N_A})$.
+By the mode factorization, with $\hbar_\theta(t)=(1-t)\log(1-t)+\e^{i\theta}t\log t$,
+\[
+ Y(\theta)=\sum_j\hbar_\theta(\lambda_j)\prod_{i\ne j}[1+(\e^{i\theta}-1)\lambda_i]=\chi_L(\theta)\Tr h_\theta(C_L),\qquad
+ h_\theta=\frac{\hbar_\theta(t)}{1+(\e^{i\theta}-1)t}\quad(|\theta|<\pi).
+\]
+Since $\frac1{2\pi}\int\e^{-i\theta q}\chi_L(\theta)\dd\theta=p_L(q)$,
+$S_1(q)=\log p_L(q)+S_1-p_L(q)^{-1}\frac1{2\pi}\int_{-\pi}^\pi\e^{-i\theta q}[Y(\theta)+S_1\chi_L(\theta)]\dd\theta$. For $\frac\pi2\le|\theta|\le\pi$,
+$|\hbar_\theta|\le H_1$ and the single-mode bound behind \eqref{eq:farfield} (with $u_1=t(1-t)$) give
+$|Y|+S_1|\chi_L|\le3S_1\exp[-\Tr C_L(1-C_L)]=O(\ell(LF)^{-1/(2\pi^2)})$. For $|\theta|\le\frac\pi2$, $h_\theta=\partial_nk_{n,\theta}|_{n=1}$ is
+$(1,\frac18,\pi)$-admissible uniformly in $\theta$: in the logit,
+$h_\theta(\nu(x))=[\e^x(x-\log(1+\e^x))-\e^{i\theta}\log(1+\e^x)]/(\e^x+\e^{i\theta})$, which for $x=2\pi s$ is analytic in $|\operatorname{Im}s|\le\frac18$ and $O((1+|\operatorname{Re}s|)\e^{-2\pi|\operatorname{Re}s|})$. Its model
+integral is $\partial_n$ of \eqref{eq:kintegral} at $n=1$ (differentiating under the integral, as there: $\partial_nk_{n,\theta}(\nu(x))=O((1+|x|)\e^{-\min(n,1)|x|})$ locally uniformly in $n$), namely $-\frac{\pi^2}3+\frac{\theta^2}2$, so by Theorem~B.12,
+\eqref{eq:entropy} at $n=1$, and $\mathcal D(\theta):=\partial_n\mathcal B_n(\theta)|_{n=1}=-\frac1{2\pi}\int h_\theta(f(\xi))\operatorname{Re}\psi(\frac12+\frac{i\xi}2)\dd\xi$,
+\[
+ \Tr h_\theta(C_L)+S_1=\frac{\theta^2\ell}{4\pi^2}+\mathcal D(\theta)-\mathcal D(0)+O(L^{-b}).
+\]
+$\mathcal D$ is even and real-analytic like $\mathcal B_n$, and $\mathcal D''(0)=\partial_n\mathcal B_n''(0)|_{n=1}=\partial_n[-c_n/(2\pi^2n)]_{n=1}=(c_1-\frac12)/(2\pi^2)$. So
+$\Tr h_\theta(C_L)+S_1=(\ell+\frac12+\gamma_E)\theta^2/(4\pi^2)+O(\theta^4)+O(L^{-b})$. Multiplying by $\chi_L(\theta)$, of the form (ii) for $n=1$, and using
+$\frac1{2\pi}\int_\mathbb R\theta^2\e^{-s^2\theta^2/2-i\theta(q-N_{\rm eff})}\dd\theta=(2\pi s^2)^{-1/2}\e^{-y^2/2}(1-y^2)/s^2$, $y=(q-N_{\rm eff})/s$, gives
+\[
+ S_1(q)=S_1+\log p_L(q)-\frac{\ell+\frac12+\gamma_E}{4\pi^2s_1^2}\bigl(1-y_1^2\bigr)+O_A(\ell^{-2}).
+\]
+With $4\pi^2s_1^2=2(\ell+1+\gamma_E)$ and $\log p_L(q)=-\frac12\log(2\pi s_1^2)-\frac12y_1^2+O_A(\ell^{-2})$ this is \eqref{eq:symres1}.
+
+\emph{The constants.} $\mathcal B_n''(0)=\frac1{2\pi}\int u_n(f(\xi))\operatorname{Re}\psi(\frac12+\frac{i\xi}2)\dd\xi$ with
+$u_n(f(\xi))=[4\cosh^2(n\pi\xi/2)]^{-1}$. Letting $\theta\to0$ in \eqref{eq:sechFT} and rescaling $\xi$ gives
+$\int_\mathbb R\cos(s\xi)[4\cosh^2(n\pi\xi/2)]^{-1}\dd\xi=s/(\pi n^2\sinh(s/n))$; inserting the digamma integral of the proof of
+Theorem~B.17 as there gives \eqref{eq:cn}. For $n=1$ the integrand of \eqref{eq:cn} is $\frac{\dd}{\dd t}\frac t{\e^t-1}$, so $c_1=1+\gamma_E$. Differentiating \eqref{eq:cn} at $n=1$ and putting $t=2u$,
+$\frac{\dd c_n}{\dd n}|_{n=1}=\int_0^\infty\frac{u(u\cosh u-\sinh u)}{\sinh^3u}\dd u=\Bigl[-\frac{u^2}{2\sinh^2u}\Bigr]_0^\infty=\frac12$, since the integrand is the derivative of $-u^2/(2\sinh^2u)$. For integer $n$, $\mathcal B_n=\sum_m\mathcal B(\theta_m)$ and \eqref{eq:BGpsi} give
+$\mathcal B''(\theta)=\frac1{4\pi^2}[\psi(1+b)+\psi(1-b)-2+b(\psi'(1+b)-\psi'(1-b))]$, hence \eqref{eq:cnBarnes}.
+\end{proof}

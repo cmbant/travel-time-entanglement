@@ -1,0 +1,94 @@
+[0] Airy facts and the Racah row-edge bound
+  x= -5.0 |u1|/M=1.000000000000 |u2|/M=1.000e+00
+  x= -1.0 |u1|/M=1.000000000000 |u2|/M=1.000e+00
+  x=  0.5 |u1|/M=1.000000000000 |u2|/M=5.235e-01 |u2|/(2Ai)=1.000000000000 M/Ai=3.82e+00
+  x=  3.0 |u1|/M=1.000000000000 |u2|/M=9.391e-04 |u2|/(2Ai)=1.000000000000 M/Ai=2.13e+03
+  x=  6.0 |u1|/M=1.000000000000 |u2|/M=3.044e-09 |u2|/(2Ai)=1.000000000000 M/Ai=6.57e+08
+  int_(-inf)^1 Ai(-s)^2 - (X Ai^2+Ai'^2) = 0.0e+00
+  int_(-inf)^5 Ai(-s)^2 - (X Ai^2+Ai'^2) = -1.3e-26
+  int_(-inf)^12 Ai(-s)^2 - (X Ai^2+Ai'^2) = -2.6e-26
+  max_(1<=X<=144) X^(5/2)|G(X)+cos(4X^(3/2)/3)/(2X)| = 0.403
+  rowedge L=20: rows violating [20], excess/L 0.2232; max excess over q<=L-2: -0.003
+  rowedge L=100: rows violating [100], excess/L 0.2103; max excess over q<=L-2: -0.000
+  rowedge L=1000: rows violating [1000], excess/L 0.2074; max excess over q<=L-2: -0.000
+[a] transport: per shell d in [2^-j,2^-j+1), j=2..8: max L d^1.5|phase err| ; max L d^1.5|N_i/N_m-1|
+  trap      N=  200: phase 0.103  amplitude 0.158
+  trap      N=  400: phase 0.091  amplitude 0.180
+  trap      N=  800: phase 0.105  amplitude 0.129
+  trap      N= 1600: phase 0.075  amplitude 0.201
+  trap      N= 3200: phase 0.064  amplitude 0.207
+  nonquad   N=  200: phase 0.070  amplitude 0.192
+  nonquad   N=  400: phase 0.072  amplitude 0.193
+  nonquad   N=  800: phase 0.074  amplitude 0.195
+  nonquad   N= 1600: phase 0.075  amplitude 0.196
+  nonquad   N= 3200: phase 0.066  amplitude 0.198
+  halftrapR N=  200: phase 0.107  amplitude 0.287
+  halftrapR N=  400: phase 0.147  amplitude 0.180
+  halftrapR N=  800: phase 0.113  amplitude 0.307
+  halftrapR N= 1600: phase 0.159  amplitude 0.210
+  halftrapR N= 3200: phase 0.148  amplitude 0.311
+  dE formula vs finite differences (trap, N=800, 4 sites): max relative difference 2.5e-09
+[b] mass defect: Delta = sum_{i<=m}u^2/N_m - S_m(E) (E=mu_F, levels |k|<=3, t_m=t*+0.25,0.30); full 1/N^phi - T(E) at the levels
+  trap      N=  200 L^(2/3)=  34.2: Delta in [-0.031,+0.541]  max|full| 0.001
+  trap      N=  400 L^(2/3)=  54.3: Delta in [-0.029,+0.488]  max|full| 0.000
+  trap      N=  800 L^(2/3)=  86.2: Delta in [-0.018,+0.529]  max|full| 0.000
+  trap      N= 1600 L^(2/3)= 136.8: Delta in [-0.029,+0.518]  max|full| 0.000
+  trap      N= 3200 L^(2/3)= 217.2: Delta in [-0.017,+0.513]  max|full| 0.000
+  nonquad   N=  200 L^(2/3)=  34.2: Delta in [+0.006,+0.437]  max|full| 0.133
+  nonquad   N=  400 L^(2/3)=  54.3: Delta in [-0.002,+0.436]  max|full| 0.084
+  nonquad   N=  800 L^(2/3)=  86.2: Delta in [-0.002,+0.437]  max|full| 0.115
+  nonquad   N= 1600 L^(2/3)= 136.8: Delta in [+0.004,+0.446]  max|full| 0.042
+  nonquad   N= 3200 L^(2/3)= 217.2: Delta in [+0.002,+0.422]  max|full| 0.073
+  halftrapR N=  200 L^(2/3)=  34.2: Delta in [-0.044,+0.370]  max|full| 0.405
+  halftrapR N=  400 L^(2/3)=  54.3: Delta in [-0.033,+0.532]  max|full| 0.391
+  halftrapR N=  800 L^(2/3)=  86.2: Delta in [-0.041,+0.529]  max|full| 0.318
+  halftrapR N= 1600 L^(2/3)= 136.8: Delta in [-0.035,+0.543]  max|full| 0.157
+  halftrapR N= 3200 L^(2/3)= 217.2: Delta in [-0.046,+0.525]  max|full| 0.400
+[c] dictionary: N(gamma_L-beta_L) mean/spread; N^2 max|P-K| with gamma_L and with the exact Pruefer phase (delta=0.1, kappa=0.2); shells max N d^1.5|eigvec err| (|k|<=3); max_k ||1_B(phi-approx)|| for delta=0.01
+  trap      N=  200: N(gamma-beta) +0.137 (spread 3.30) | K^gamma 1.88, Pruefer 5.01 | shells 6.19 | bulk norm 0.0418
+  trap      N=  400: N(gamma-beta) +0.161 (spread 3.46) | K^gamma 1.90, Pruefer 5.31 | shells 7.40 | bulk norm 0.0234
+  trap      N=  800: N(gamma-beta) +0.159 (spread 3.66) | K^gamma 2.17, Pruefer 5.98 | shells 7.21 | bulk norm 0.0097
+  trap      N= 1600: N(gamma-beta) +0.152 (spread 3.80) | K^gamma 2.46, Pruefer 5.59 | shells 7.63 | bulk norm 0.0053
+  trap      N= 3200: N(gamma-beta) +0.156 (spread 3.87) | K^gamma 2.68, Pruefer 7.18 | shells 8.11 | bulk norm 0.0027
+  nonquad   N=  200: N(gamma-beta) +0.302 (spread 2.92) | K^gamma 2.69, Pruefer 5.34 | shells 17.16 | bulk norm 0.0676
+  nonquad   N=  400: N(gamma-beta) +0.294 (spread 3.43) | K^gamma 2.65, Pruefer 6.95 | shells 14.32 | bulk norm 0.0330
+  nonquad   N=  800: N(gamma-beta) +0.300 (spread 3.68) | K^gamma 2.58, Pruefer 6.82 | shells 14.82 | bulk norm 0.0167
+  nonquad   N= 1600: N(gamma-beta) +0.298 (spread 3.67) | K^gamma 2.76, Pruefer 6.91 | shells 14.98 | bulk norm 0.0077
+  nonquad   N= 3200: N(gamma-beta) +0.298 (spread 3.76) | K^gamma 2.70, Pruefer 7.03 | shells 15.13 | bulk norm 0.0039
+  halftrapR N=  200: N(gamma-beta) +0.230 (spread 3.58) | K^gamma 2.61, Pruefer 3.60 | shells 1.54 | bulk norm 0.1075
+  halftrapR N=  400: N(gamma-beta) +0.223 (spread 3.81) | K^gamma 2.89, Pruefer 3.33 | shells 1.50 | bulk norm 0.0548
+  halftrapR N=  800: N(gamma-beta) +0.220 (spread 3.96) | K^gamma 3.05, Pruefer 3.32 | shells 1.48 | bulk norm 0.0283
+  halftrapR N= 1600: N(gamma-beta) +0.218 (spread 3.79) | K^gamma 3.12, Pruefer 3.62 | shells 1.47 | bulk norm 0.0121
+  halftrapR N= 3200: N(gamma-beta) +0.218 (spread 3.93) | K^gamma 3.24, Pruefer 3.54 | shells 1.47 | bulk norm 0.0063
+[d] Airy form of the physical solution: L max|r'|/M on the allowed corridor and on the forbidden side up to X0+1; max |r'|/Ai there
+  trap      N=  200: allowed 0.016, forbidden 0.001; |r'|/Ai 1.2e-05 (M/Ai up to 4e+03)
+  trap      N=  400: allowed 0.019, forbidden 0.001; |r'|/Ai 5.6e-06 (M/Ai up to 1e+04)
+  trap      N=  800: allowed 0.019, forbidden 0.000; |r'|/Ai 2.5e-06 (M/Ai up to 5e+04)
+  trap      N= 1600: allowed 0.018, forbidden 0.000; |r'|/Ai 1.1e-06 (M/Ai up to 7e+04)
+  trap      N= 3200: allowed 0.020, forbidden 0.000; |r'|/Ai 4.6e-07 (M/Ai up to 2e+05)
+  nonquad   N=  200: allowed 0.302, forbidden 0.039; |r'|/Ai 9.5e-04 (M/Ai up to 4e+03)
+  nonquad   N=  400: allowed 0.324, forbidden 0.031; |r'|/Ai 4.6e-04 (M/Ai up to 2e+04)
+  nonquad   N=  800: allowed 0.318, forbidden 0.026; |r'|/Ai 1.9e-04 (M/Ai up to 3e+04)
+  nonquad   N= 1600: allowed 0.332, forbidden 0.021; |r'|/Ai 7.7e-05 (M/Ai up to 9e+04)
+  nonquad   N= 3200: allowed 0.331, forbidden 0.017; |r'|/Ai 3.2e-05 (M/Ai up to 3e+05)
+  halftrapR N=  200: allowed 0.001, forbidden 0.000; |r'|/Ai 2.3e-06 (M/Ai up to 1e+04)
+  halftrapR N=  400: allowed 0.000, forbidden 0.000; |r'|/Ai 2.4e-07 (M/Ai up to 2e+04)
+  halftrapR N=  800: allowed 0.000, forbidden 0.000; |r'|/Ai 1.5e-07 (M/Ai up to 4e+04)
+  halftrapR N= 1600: allowed 0.000, forbidden 0.000; |r'|/Ai 5.0e-08 (M/Ai up to 1e+05)
+  halftrapR N= 3200: allowed 0.000, forbidden 0.000; |r'|/Ai 2.2e-08 (M/Ai up to 3e+05)
+[e] corridor (K=4,8): max_corr W^2/(N L^1/3), max u^2/(N L^1/3) on corridor+forbidden, (corridor+forbidden mass)/(N L^2/3)
+  trap      N=  200: W^2 11.65  u^2 0.412  mass 1.017
+  trap      N=  400: W^2 11.58  u^2 0.408  mass 0.941
+  trap      N=  800: W^2 10.70  u^2 0.405  mass 0.898
+  trap      N= 1600: W^2 10.59  u^2 0.404  mass 0.876
+  trap      N= 3200: W^2 10.45  u^2 0.403  mass 0.864
+  nonquad   N=  200: W^2 10.98  u^2 0.402  mass 0.956
+  nonquad   N=  400: W^2 11.32  u^2 0.400  mass 0.920
+  nonquad   N=  800: W^2 10.48  u^2 0.398  mass 0.898
+  nonquad   N= 1600: W^2 10.60  u^2 0.397  mass 0.882
+  nonquad   N= 3200: W^2 10.13  u^2 0.397  mass 0.873
+  halftrapR N=  200: W^2 9.14  u^2 0.459  mass 1.186
+  halftrapR N=  400: W^2 8.41  u^2 0.454  mass 1.134
+  halftrapR N=  800: W^2 8.40  u^2 0.454  mass 1.109
+  halftrapR N= 1600: W^2 8.19  u^2 0.453  mass 1.097
+  halftrapR N= 3200: W^2 7.97  u^2 0.452  mass 1.088

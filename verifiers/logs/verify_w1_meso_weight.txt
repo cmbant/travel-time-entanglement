@@ -1,0 +1,47 @@
+[1] kernel identity B Ahat = Omega_T^{-1} (1-W)(2 F_1 g - F_0 ad_H(g)) W
+  harm N=1000 Lambda~100 n0=172: max|BA|=3.127e-02  rel. error of the identity <1e-11; flipped sign 2.65; shifted constant (T no longer commutes with W) 4.8e+00
+  harm N=2000 Lambda~100 n0=325: max|BA|=2.611e-02  rel. error of the identity <1e-11; flipped sign 2.49; shifted constant (T no longer commutes with W) 5.9e+00
+  harm N=2000 Lambda~400 n0=379: max|BA|=3.334e-02  rel. error of the identity <1e-11; flipped sign 3.01; shifted constant (T no longer commutes with W) 4.9e+00
+  nonq N=1500 Lambda~100 n0=136: max|BA|=2.561e-02  rel. error of the identity <1e-11; flipped sign 2.50; shifted constant (T no longer commutes with W) 6.0e+00
+  nonq N=3000 Lambda~400 n0=312: max|BA|=2.901e-02  rel. error of the identity <1e-11; flipped sign 2.66; shifted constant (T no longer commutes with W) 5.6e+00
+PASS kernel identity holds to rounding on all chains (rel. error <= <1e-11)
+PASS negative control: flipping the sign of the ad_H(g) term changes the kernel by >= 2.49 (relative)
+PASS negative control: shifting the constant of g (g_n0 + g_n0+1 != 0, so [T,W] != 0) breaks the identity by >= 4.8 (relative)
+[2] the sums of the proof on a model orbit (turning ends at 0.30 and 0.70)
+  L=1e+04: S sqrt(d)/(1+log L)  d=2.5e-03: 0.59; d=5.4e-03: 0.72; d=3.4e-02: 0.90; d=1.0e-01: 0.86
+  L=1e+05: S sqrt(d)/(1+log L)  d=5.7e-04: 0.57; d=1.5e-03: 0.70; d=1.5e-02: 0.90; d=1.0e-01: 0.89
+  L=1e+06: S sqrt(d)/(1+log L)  d=1.3e-04: 0.54; d=4.0e-04: 0.67; d=6.3e-03: 0.88; d=1.0e-01: 0.91
+  L=1e+07: S sqrt(d)/(1+log L)  d=3.0e-05: 0.52; d=1.1e-04: 0.65; d=2.7e-03: 0.86; d=1.0e-01: 0.92
+PASS S = sum_j rho_(n0-j)/(1+j) <= 0.92 d^(-1/2) (1+log L) uniformly in L, d (step 3 of the proof)
+PASS sum_n rho_n <= 3.96 L (lem:ttwkb(ii))
+[3] range of the corollary: gamma_max(kappa) = 2 kappa/(2+3 kappa)
+  kappa=1/20: gamma_max=2/43 = 0.0465
+  kappa=1/10: gamma_max=2/23 = 0.0870
+  kappa=1/5: gamma_max=2/13 = 0.1538
+  kappa=1/4: gamma_max=2/11 = 0.1818
+PASS g < kappa (1 - 3g/2) iff g < 2 kappa/(2+3 kappa), tested on both sides of the threshold
+PASS sup over kappa < 1/4 of gamma_max is 2/11
+[4] chains: weight, HS^2, pointwise and HS majorants of step 2, block split of the HS^2
+  harm N= 1000 Lambda= 101.5 s=0.511 d=0.0262 N_d=  26: ||BA||=0.0967 HS2=0.0259 (near 0.0119, cols>N_d/2 0.0074, rows>N_d/2 0.0066)  C_pointwise=0.251  majorant M=8.271  M s^2 d/(1+log L)=0.007
+  harm N= 1000 Lambda= 400.1 s=0.783 d=0.0752 N_d=  75: ||BA||=0.1059 HS2=0.0287 (near 0.0162, cols>N_d/2 0.0069, rows>N_d/2 0.0056)  C_pointwise=0.474  majorant M=1.308  M s^2 d/(1+log L)=0.008
+  harm N= 2000 Lambda= 102.8 s=0.411 d=0.0162 N_d=  32: ||BA||=0.0993 HS2=0.0257 (near 0.0117, cols>N_d/2 0.0075, rows>N_d/2 0.0065)  C_pointwise=0.190  majorant M=22.881  M s^2 d/(1+log L)=0.007
+  harm N= 2000 Lambda= 400.5 s=0.636 d=0.0432 N_d=  86: ||BA||=0.1030 HS2=0.0292 (near 0.0162, cols>N_d/2 0.0071, rows>N_d/2 0.0059)  C_pointwise=0.338  majorant M=4.066  M s^2 d/(1+log L)=0.008
+  harm N= 4000 Lambda= 102.1 s=0.327 d=0.0100 N_d=  39: ||BA||=0.1048 HS2=0.0248 (near 0.0109, cols>N_d/2 0.0077, rows>N_d/2 0.0062)  C_pointwise=0.142  majorant M=63.448  M s^2 d/(1+log L)=0.007
+  harm N= 4000 Lambda= 402.5 s=0.512 d=0.0260 N_d= 103: ||BA||=0.0923 HS2=0.0299 (near 0.0165, cols>N_d/2 0.0074, rows>N_d/2 0.0060)  C_pointwise=0.254  majorant M=11.697  M s^2 d/(1+log L)=0.009
+  nonq N= 1500 Lambda= 100.8 s=0.407 d=0.0212 N_d=  31: ||BA||=0.1046 HS2=0.0250 (near 0.0110, cols>N_d/2 0.0077, rows>N_d/2 0.0062)  C_pointwise=0.197  majorant M=16.838  M s^2 d/(1+log L)=0.007
+  nonq N= 1500 Lambda= 404.0 s=0.627 d=0.0579 N_d=  86: ||BA||=0.1036 HS2=0.0292 (near 0.0161, cols>N_d/2 0.0071, rows>N_d/2 0.0059)  C_pointwise=0.345  majorant M=2.901  M s^2 d/(1+log L)=0.008
+  nonq N= 3000 Lambda= 102.4 s=0.327 d=0.0132 N_d=  39: ||BA||=0.1052 HS2=0.0247 (near 0.0109, cols>N_d/2 0.0077, rows>N_d/2 0.0061)  C_pointwise=0.151  majorant M=45.670  M s^2 d/(1+log L)=0.007
+  nonq N= 3000 Lambda= 404.2 s=0.509 d=0.0346 N_d= 103: ||BA||=0.0948 HS2=0.0298 (near 0.0164, cols>N_d/2 0.0074, rows>N_d/2 0.0060)  C_pointwise=0.263  majorant M=8.376  M s^2 d/(1+log L)=0.008
+PASS measured weight ||B Ahat|| in [0.092,0.106] and HS^2 <= 0.0299: flat in s (s from 0.78 to 0.33), no loss d^(-1)
+PASS pointwise majorant of step 2 holds on the pairs n'-n <= L/10 with constant <= 0.474
+PASS HS majorant M >= measured HS^2 (min ratio 45.6) and M s^2 d/(1+log L) <= 0.01: the proved loss is s^-2 d^-1 = O(d^-2)
+PASS each block of the HS^2 is O(1) (largest 0.0165), also for the smallest s
+PASS negative control: the proved majorant grows by 49 as s falls from 0.78 to 0.33 while the measured HS^2 changes by 0.86 (the loss is in the method, not in the weight)
+[5] operator identity behind the local-velocity lemma (rem:meso-audit (3)): -[H,X]^2 = D(X) - H^2 + (b H + H b) + O(1/L), exact for constant a
+  harm N=1000: max interior |-V^2 - (D - H^2 + bH + Hb)| = < 1e-12 (x N = 0.00); without the bH+Hb term: 31.20
+  nonq N=1000: max interior |-V^2 - (D - H^2 + bH + Hb)| = 4.9e-06 (x N = 0.00); without the bH+Hb term: 36.14
+  nonq N=2000: max interior |-V^2 - (D - H^2 + bH + Hb)| = 1.2e-06 (x N = 0.00); without the bH+Hb term: 36.57
+PASS identity exact (rounding) for the chain with constant hopping
+PASS for variable hopping the error is O(1/L)
+PASS negative control: dropping the (bH+Hb) term gives an O(1) error
+all checks passed

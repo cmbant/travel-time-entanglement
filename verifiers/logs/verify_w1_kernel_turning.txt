@@ -1,0 +1,21 @@
+[1] half chain (Dirichlet left, turning right): all pairs 1<=n<m<=0.4L, L(m-n)|P-K_orb|; control: T of the elliptic part only
+PASS half: L(m-n)|P-K_orb| = [0.3   0.296 0.306 0.305] over all pairs <= n_0 (case DT)
+PASS half control: T without the turning layer: [ 4.91  9.41 19.34 39.68] (grows ~ L)
+[2] two turning ends (case TT): all pairs in [zl+d, zr-d] L, d=0.12, Maslov phase at the left end; control: Dirichlet phase pi/2
+PASS ho: L(m-n)|P-K_orb| = [1.125 1.288 1.224 1.277]; Dirichlet-phase control [ 74.6 155.  311.6 627.1]
+PASS ntrap: L(m-n)|P-K_orb| = [1.333 1.297 1.337 1.351]; Dirichlet-phase control [ 78.8 152.1 314.6 626.1]
+[3] reflection function q at complex energy, half chain, stretch [0, 0.55 L]
+PASS L=200: |q0|-1=2.1e-04, L|q0+1|=1.244, L|q(mu+iA/L)/(q0 e^{-2TA/L})-1| (A=.25,.5,1,2,4) = [0.01  0.018 0.045 0.176 0.735], slope 1.1T control 19.8
+PASS L=400: |q0|-1=1.3e-04, L|q0+1|=1.233, L|q(mu+iA/L)/(q0 e^{-2TA/L})-1| (A=.25,.5,1,2,4) = [0.009 0.017 0.044 0.176 0.737], slope 1.1T control 39.6
+PASS L=800: |q0|-1=5.9e-05, L|q0+1|=1.227, L|q(mu+iA/L)/(q0 e^{-2TA/L})-1| (A=.25,.5,1,2,4) = [0.01  0.019 0.047 0.179 0.74 ], slope 1.1T control 79.1
+PASS L=1600: |q0|-1=3.0e-05, L|q0+1|=1.226, L|q(mu+iA/L)/(q0 e^{-2TA/L})-1| (A=.25,.5,1,2,4) = [0.01  0.019 0.048 0.182 0.748], slope 1.1T control 158.3
+[4] G versus G^main (exact Green function against the LG form with the true q), L max |G-Gmain| / (sum of the four terms / |1-q|)
+PASS L=200: L|G-G^main|/(...) <= 0.235
+PASS L=400: L|G-G^main|/(...) <= 0.201
+PASS L=800: L|G-G^main|/(...) <= 0.210
+PASS L=1600: L|G-G^main|/(...) <= 0.216
+[5] image identity: P^{q,lin} (LG phases at complex energy, q_l=q_0 exp(-2Tt)) against K_orb - B^(1)
+PASS L=200: L^2|P^{q,lin}-(K_orb-B^(1))| = [0.0208 0.0018 0.02   0.0032 0.0037]; control q_0=-e^{0.5i}: [26.82 21.16 23.01  5.48  6.41]
+PASS L=400: L^2|P^{q,lin}-(K_orb-B^(1))| = [0.0121 0.0009 0.0199 0.0091 0.0084]; control q_0=-e^{0.5i}: [31.23 33.67 45.92 26.45 31.14]
+PASS L=800: L^2|P^{q,lin}-(K_orb-B^(1))| = [0.0133 0.0012 0.0197 0.0208 0.0145]; control q_0=-e^{0.5i}: [ 71.37  38.52  91.59 117.54 108.23]
+ALL PASS

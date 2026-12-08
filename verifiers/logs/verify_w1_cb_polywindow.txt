@@ -1,0 +1,27 @@
+== lem:polycorner Step 2: the invariant form (exact symbolic)
+PASS Phi(B psi) = Phi(psi) for B = [[q,-s],[1/s,0]], det B = 1 : difference = 0
+== lem:polycorner Step 2: Meixner--Pollaczek transfer beyond the forbidden indices
+PASS phi=0.8: sup_(m>=m_a) log||T|| <= log(4 sqrt(1+x)) and grows like x^0.29 : x=5..160: ||T|| = 7.2, 8.4, 10.0, 12.7, 15.4, 19.5
+PASS phi=0.8: transfer from the corner index 1 is exponential, log||T|| >= 0.4 x at x=160 and increasing in x : log||T_(n<-1)|| / x = 1.62, 1.86, 2.04, 2.16, 2.24, 2.28
+PASS phi=1.571: sup_(m>=m_a) log||T|| <= log(4 sqrt(1+x)) and grows like x^0.24 : x=5..160: ||T|| = 4.8, 5.3, 6.1, 7.2, 8.7, 10.7
+PASS phi=1.571: transfer from the corner index 1 is exponential, log||T|| >= 0.4 x at x=160 and increasing in x : log||T_(n<-1)|| / x = 0.71, 1.01, 1.22, 1.37, 1.45, 1.50
+PASS phi=2.5: sup_(m>=m_a) log||T|| <= log(4 sqrt(1+x)) and grows like x^0.17 : x=5..160: ||T|| = 3.0, 3.6, 4.4, 4.1, 5.0, 5.6
+PASS phi=2.5: transfer from the corner index 1 is exponential, log||T|| >= 0.4 x at x=160 and increasing in x : log||T_(n<-1)|| / x = 0.15, 0.19, 0.34, 0.46, 0.53, 0.58
+== lem:polycorner (polycompare): relative unit-flux error of the exact corner solution
+PASS relative error <= 3 (N+1)(N+1+x)/L for x <= 48, N <= 24 with (N+1)(N+1+x)/L <= 0.6 (kinked and rough chain, L=3200) : max ratio error/((N+1)(N+1+x)/L) = 0.62
+== lem:polycorner (polycompare) for large x: synthetic coefficients with the allowed errors C (j+1)^2 / L
+PASS x = 10, 50, 200 and N up to 6 x cot(phi/2) (through the turning layer): error/((N+1)(N+1+x)/L) <= 3, no growth in x : max ratio 1.69; smooth-perturbation ratios by x at phi=0.8: 1.69, 1.66, 0.49
+== thm:ttphase, thm:ttcal, thm:cbglobal on a window far beyond |e| < 6
+PASS chain A L=800 : #x in [-12,12] = 40; max|<u,Cu>-nu| = 6.6e-06; min gap * log L = 2.42; #logits(|e|<20) = 14 = 14; max|e-2 pi x| = 1.7e-03
+PASS chain A L=1600 : #x in [-12,12] = 46; max|<u,Cu>-nu| = 3.4e-06; min gap * log L = 2.47; #logits(|e|<20) = 14 = 14; max|e-2 pi x| = 6.3e-04
+PASS chain B L=800 : #x in [-12,12] = 41; max|<u,Cu>-nu| = 1.6e-04; min gap * log L = 2.43; #logits(|e|<20) = 13 = 13; max|e-2 pi x| = 2.7e-02
+PASS chain B L=1600 : #x in [-12,12] = 46; max|<u,Cu>-nu| = 8.3e-05; min gap * log L = 2.45; #logits(|e|<20) = 15 = 15; max|e-2 pi x| = 1.3e-02
+PASS chain R L=800 : #x in [-12,12] = 41; max|<u,Cu>-nu| = 1.6e-04; min gap * log L = 2.43; #logits(|e|<20) = 13 = 13; max|e-2 pi x| = 2.7e-02
+PASS chain R L=1600 : #x in [-12,12] = 46; max|<u,Cu>-nu| = 8.2e-05; min gap * log L = 2.45; #logits(|e|<20) = 15 = 15; max|e-2 pi x| = 1.3e-02
+== prop:ttfar: weights p <= 3 and the Hilbert--Schmidt bound; p = 4, 5 fail under (S_2) alone
+PASS chain A: S_1..S_3 and ||B A^3||_HS^2/log L bounded in L : S_3 = 0.043, 0.043, 0.043; HS^2/log L = 0.001, 0.001, 0.001
+PASS chain B: S_1..S_3 and ||B A^3||_HS^2/log L bounded in L : S_3 = 0.043, 0.042, 0.043; HS^2/log L = 0.001, 0.001, 0.001
+PASS chain R: S_1..S_3 and ||B A^3||_HS^2/log L bounded in L : S_3 = 0.043, 0.042, 0.043; HS^2/log L = 0.001, 0.001, 0.001
+PASS chain R: S_4, S_5 grow (about L^1, L^2): the polynomial weight stops at p = 3 under (S_2) : S_4 = 0.22, 0.38, 0.84; S_5 = 14.4, 48.6, 226.5
+PASS chain B (kinked end): S_4 grows (about L^(1/2)) : S_4 = 0.085, 0.118, 0.166
+RESULT=PASS

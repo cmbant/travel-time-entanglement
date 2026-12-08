@@ -1,0 +1,145 @@
+
+\subsection{Every admissible weight: the logit lens}\label{sec:sr-lens}
+Section~{C\,9} of the paper proves the separation of cuts with a power-law rate for weights analytic on a neighbourhood of $[0,1]$ slit along the real axis outside $[0,1]$
+(Theorem~C.64(ii), Theorem~C.72); its proof uses resolvents $(z-T_S)^{-1}$ at real $z$ only. Here the rate is extended to every admissible weight
+(Definition~B.11), including weights analytic only in a logit strip, such as smooth cut-offs, whose continuation to the complex $t$-plane exists only in a lens about $(0,1)$.
+Their bulk part needs resolvents at complex $z$ near $(0,1)$. For complex $z$ the Toeplitz symbol $1-z^{-1}\Id_S$ jumps in argument as well as in modulus, and the Wiener--Hopf
+factors acquire unbounded Fisher--Hartwig powers; an arc-independent weighted Riesz bound (Lemma~\ref{lem:sr-wriesz}) controls them. Notation is that of Section~{C\,9} of the paper;
+in addition, for $z\in\mathbb C\setminus[0,1]$ put $\beta_z=\frac1{2\pi}\arg\frac{z-1}z\in(-\frac12,\frac12)$ (principal argument; $\frac{z-1}z\notin(-\infty,0]$ off $[0,1]$, and $\beta_z=0$ for real $z$),
+and let $\mathcal H_S$ be the conjugate function of $\Id_S$ (Lemma~\ref{lem:sr-wriesz}).
+
+\begin{theorem}[Separation of cuts for every admissible weight]\label{thm:sr-adm}\classP
+Under the hypotheses of Theorem~C.64, let $h$ be $(\sigma,\delta_h,\kappa_h)$-admissible with constant $C_h$, and put $\delta_0=\min(\delta_h,\frac14)$, $a=\delta_0/4$, $\bar\kappa=\min(\kappa_h,2\pi)$ and
+$\gamma_h=\bar\kappa/(24\pi-\bar\kappa)\in(0,\frac1{11}]$. If $\tilde\varepsilon_a<1$, then
+\[
+ \Tr h(C_{X\cup Y})=\Tr h(C_X)+\Tr h(C_Y)-2\langle h\rangle\|Z\|_2^2+R(h),\qquad|R(h)|\le C\,\tilde\varepsilon_a^{\,\gamma_h}\log L,
+\]
+with $C$ depending only on $M$, $\delta$, the constants of (G1)--(G4) and the admissibility constants of $h$. For the chain (Theorem~C.64(iii): $\tilde\varepsilon_a\le CL^{-2a/19}$, or $CL^{-a/3}$ with two Dirichlet ends),
+$|R(h)|\le CL^{-b}\log L$ with $b=\gamma_h\delta_0/38$ ($b=\gamma_h\delta_0/12$ with two Dirichlet ends), uniformly over chains, separated pairs and $h$ with given constants.
+\end{theorem}
+The chain statement is the first one with the bounds on $\tilde\varepsilon_a$ of Theorem~C.64(iii), $\tilde\varepsilon_a^{\gamma_h}=L^{-2a\gamma_h/19}$ and $a=\delta_0/4$. The rest of this section proves the first statement.
+
+\begin{lemma}[Arc-independent weighted Riesz bound]\label{lem:sr-wriesz}\classP
+Let $S=\bigcup_j(a_j,b_j)\subset\Gamma$ be a finite union of arcs and $\mathcal H_S=-\mathrm i\sum_{j\ne0}\operatorname{sgn}(j)\widehat{(\Id_S)}_j\e^{\mathrm i\pi ju}=\frac1\pi\sum_j\log\bigl|\frac{\sin\frac\pi2(u-a_j)}{\sin\frac\pi2(u-b_j)}\bigr|$
+the conjugate function of $\Id_S$ (real, in every $L^q$, $q<\infty$). For $\beta\in(-\frac12,\frac12)$ put $W_\beta=\e^{\pi\beta\mathcal H_S}=\prod_j\bigl|\frac{\sin\frac\pi2(u-a_j)}{\sin\frac\pi2(u-b_j)}\bigr|^{\beta}$ and
+$X_\beta g=W_\beta\Pi_+(W_\beta^{-1}g)$. Whatever the number, lengths and spacing of the arcs:
+\begin{enumerate}
+\item[(i)] $\|X_\beta g\|_2\le(\cos\pi\beta)^{-1}\|g\|_2$;
+\item[(ii)] if $2<p<4$ and $(1+2|\beta|)p<4$, then with $\vartheta=\frac4p-1\in(0,1)$ and $\beta_1=|\beta|/\vartheta<\frac12$,
+$\|X_\beta g\|_p\le N_p(\beta)\|g\|_p$, $N_p(\beta)=c_4^{1-\vartheta}(\cos\pi\beta_1)^{-\vartheta}$; and $\|X_0g\|_4\le N_4(0)\|g\|_4$, $N_4(0)=c_4$.
+\end{enumerate}
+($W_\beta^{\pm1}\in L^q$ for $q<1/|\beta|$ and $1/|\beta|>2$, so for $g\in L^p$, $p\ge2$, $W_\beta^{-1}g\in L^s$ for some $s>1$ and $\Pi_+$ acts on it.)
+\end{lemma}
+\begin{proof}
+(i) Let $F=(\Id_S-\frac12)+\mathrm i\mathcal H_S=\widehat{(\Id_S)}_0-\frac12+2\sum_{j\ge1}\widehat{(\Id_S)}_j\e^{\mathrm i\pi ju}$, the boundary value of a function analytic in the disc $\zeta=\e^{\mathrm i\pi u}$, and
+$E=\e^{-\mathrm i\gamma F}$, $\gamma=2\pi\beta$. Then $|E|=\e^{\gamma\mathcal H_S}=W_\beta^2$, and since $\Id_S-\frac12=\pm\frac12$ almost everywhere,
+\[
+ \operatorname{Re}E=\cos\bigl(\gamma(\Id_S-\tfrac12)\bigr)|E|=\cos(\pi\beta)\,W_\beta^2 .
+\]
+$E\in H^q$ for $q<\pi/|\gamma|$ ($\int\e^{q\gamma\mathcal H_S}<\infty$ for $|q\gamma|<\pi$ by the product formula, and $|E(\rho\zeta)|^q\le\mathcal P_\rho[\e^{q\gamma\mathcal H_S}]$ by Jensen's inequality for the Poisson integral $\mathcal P_\rho$); since
+$|\gamma|<\pi$ we may take $q>1$. Let $f$ be a trigonometric polynomial, $f_+=\Pi_+f$, $f_-=f-f_+$. The function $f_+\overline{f_-}E$ is in $H^q$ and vanishes at $\zeta=0$ ($f_+\overline{f_-}$ has only frequencies $\ge1$), so $\int_\Gamma f_+\overline{f_-}E\dd u=0$ and
+$\int|f_+|^2E=\int f_+\bar fE$. Taking real parts and using Cauchy--Schwarz,
+\begin{multline*}
+ \cos(\pi\beta)\int|f_+|^2W_\beta^2 =\operatorname{Re}\int f_+\bar fE\le\int|f_+||f|W_\beta^2\le\|W_\beta f_+\|_2\|W_\beta f\|_2, \\
+   \qquad\text{so}\qquad\|W_\beta\Pi_+f\|_2\le(\cos\pi\beta)^{-1}\|W_\beta f\|_2 .
+\end{multline*}
+Trigonometric polynomials are dense in $L^2(W_\beta^2\dd u)$ ($W_\beta^2\dd u$ is a finite measure), and $f_n\to f$ there implies $f_n\to f$ in $L^s$, hence $\Pi_+f_n\to\Pi_+f$ in $L^s$ and a subsequence of $W_\beta\Pi_+f_n$ converges a.e.\ to
+$W_\beta\Pi_+f$; so the inequality holds for all $f$ with $W_\beta f\in L^2$, which is (i) with $f=W_\beta^{-1}g$.
+
+(ii) For $\beta=0$, $X_0=\Pi_+$ and $\|\Pi_+\|_{4\to4}=c_4$. Let $\beta\ne0$. The density argument above extends any $L^p$ bound for bounded $g$ to all of $L^p$. (Precisely: for $g\in L^p$ take bounded $g_n\to g$ in $L^p$; then $W_\beta^{-1}g_n\to W_\beta^{-1}g$ in some $L^s$, $s>1$, so a subsequence of $X_\beta g_n$ converges a.e.\ to $X_\beta g$, and Fatou's lemma transfers the bound.) For $\zeta$ in the closed strip between $0$ and $\operatorname{sgn}(\beta)\beta_1$ and bounded $g$ let
+$T_\zeta g=\e^{\pi\zeta\mathcal H_S}\Pi_+(\e^{-\pi\zeta\mathcal H_S}g)$. For bounded $h$, $\langle T_\zeta g,h\rangle$ is analytic in $\zeta$ and bounded by $C_q\|W_x^{-1}\|_q\|W_x\|_q\|g\|_\infty\|h\|_\infty$, $x=\operatorname{Re}\zeta$, for any $q\in[2,1/\beta_1)$,
+uniformly in $\operatorname{Im}\zeta$ (the moduli of $\e^{\pm\pi\zeta\mathcal H_S}$ are $W_x^{\pm1}$), and continuous up to the boundary of the strip by dominated convergence ($W_{\beta_1}^{\pm1}\in L^q$ for $2\le q<1/\beta_1$): an analytic family of admissible growth. For $\zeta=x+\mathrm iy$, $T_\zeta=\e^{\mathrm i\pi y\mathcal H_S}X_x\e^{-\mathrm i\pi y\mathcal H_S}$, and these phases are isometries of every $L^p$ ($\mathcal H_S$ is real), so
+$\|T_{x+\mathrm iy}\|_{p\to p}=\|X_x\|_{p\to p}$. On $\operatorname{Re}\zeta=0$ this is $\|\Pi_+\|_{4\to4}=c_4$ on $L^4$; on $\operatorname{Re}\zeta=\pm\beta_1$ it is at most $(\cos\pi\beta_1)^{-1}$ on $L^2$, by (i). Stein's interpolation theorem~\cite{SteinInterp} at
+$\operatorname{Re}\zeta=\vartheta\beta_1=|\beta|$, where $\frac1p=\frac{1-\vartheta}4+\frac\vartheta2$, gives (ii).
+\end{proof}
+
+\begin{lemma}[Resolvents at complex $z$: $L^p$ bound and tails]\label{lem:sr-tailcz}\classP
+Let $S$ be a union of at most $m$ arcs, $f\in{\rm BV}$, $C_m$ as in Lemma~C.70 of the paper, $z\in\mathbb C\setminus[0,1]$ and $2<p\le4$ with $(1+2|\beta_z|)p<4$, or $p=4$ and $z$ real; $N=N_p(\beta_z)$ of Lemma~\ref{lem:sr-wriesz}, $a=\frac12-\frac1p$. Then $\|(z-T_S)^{-1}g\|_p\le(1+8N)\omega_z^2\|g\|_p$
+for $g\in L^2\cap L^p$, and $u_z=(z-T_S)^{-1}f$ has tail constant $2C_m(1+8N)\omega_z^3\|f\|_{\rm BV}$ of exponent $a$. (For real $z$, $N=c_4$, $a=\frac14$; Lemma~C.70(d) of the paper gives the stronger bound $C/d_z$ there.)
+\end{lemma}
+\begin{proof}
+\emph{Resolvent through a Toeplitz operator.} Conjugating by $\e^{\mathrm i\pi u/2}$ (an isometry of every $L^p$ commuting with $\Id_S$) we may replace $\Pi$ by $\Pi_+$. With $B=\Id_S\Pi_+$, $T_S=BB^*$ and
+$(z-BB^*)^{-1}=z^{-1}+z^{-1}B(z-B^*B)^{-1}B^*$ (multiply out). $B^*$ maps into $H^2=\Pi_+L^2$, on which $z-B^*B=zT(\phi)$, $T(\phi)=\Pi_+\phi|_{H^2}$ the Toeplitz operator with symbol
+\[
+ \phi=1-z^{-1}\Id_S=\e^{\lambda\Id_S},\qquad\lambda=\log\tfrac{z-1}z=\alpha+2\pi\mathrm i\beta\quad(\text{principal branch},\ \beta=\beta_z);
+\]
+$T(\phi)=1-z^{-1}B^*B$ is invertible on $H^2$ because $B^*B$ is self-adjoint with spectrum in $[0,1]$. So
+\begin{equation}\label{eq:sr-resolvent-cz}
+ (z-T_S)^{-1}=z^{-1}+z^{-2}B\,T(\phi)^{-1}B^*.
+\end{equation}
+\emph{The inverse of $T(\phi)$.} Let $\sigma_\pm=\frac12(\Id_S\pm\mathrm i\mathcal H_S)$ (boundary values of analytic, resp.\ anti-analytic functions; $\mathcal H_S$ of Lemma~\ref{lem:sr-wriesz}), $\phi_\pm=\e^{\lambda\sigma_\pm}$, so $\phi=\phi_-\phi_+$. With
+$W=W_\beta$, $\chi=\e^{\mathrm i\alpha\mathcal H_S/2}$ (unimodular) and $\mu=\e^{-(\alpha/2+\mathrm i\pi\beta)\Id_S}$, expanding $-\lambda\sigma_\pm$ gives
+\[
+ \phi_+^{-1}=\mu\bar\chi W,\qquad\phi_-^{-1}=\mu\chi W^{-1}.
+\]
+(For complex $z$ these are the Fisher--Hartwig powers $|u-u_j|^{\pm\beta}$; for real $z$, $\beta=0$ and $W\equiv1$.) Put $Sg=\phi_+^{-1}\Pi_+(\phi_-^{-1}g)=\mu\bar\chi\,X_\beta\,\chi\mu g$. By Lemma~\ref{lem:sr-wriesz} and $|\chi|=1$,
+$\|Sg\|_p\le\|\mu\|_\infty^2N\|g\|_p$, $\|\mu\|_\infty^2=\e^{\max(-\alpha,0)}$. For an analytic polynomial $g$, $k=\Pi_+(\phi_-^{-1}g)=\phi_-^{-1}g-k_-$ with $k_-$ anti-analytic of zero mean, so
+$\Pi_+(\phi\,Sg)=\Pi_+(\phi_-k)=\Pi_+(g-\phi_-k_-)=g$, since $\phi_-k_-$ has only negative frequencies (each product is of two functions in $L^q$, $q\in(2,1/|\beta|)$, as $\phi_\pm^{\pm1}\in L^q$ for $q<1/|\beta|$); and $Sg$ is analytic and in $L^p$, so in $H^p\subset H^2$.
+Hence $T(\phi)^{-1}g=Sg$ for polynomials $g$; Fej\'er means converge in $L^2$ and in $L^p$, so $\|T(\phi)^{-1}g\|_p\le\e^{\max(-\alpha,0)}N\|g\|_p$ for $g\in H^2\cap H^p$.
+\emph{The bound.} Insert in \eqref{eq:sr-resolvent-cz}, with $\|B\|_{p\to p},\|B^*\|_{p\to p}\le c_p\le c_4$: $\|(z-T_S)^{-1}\|_{p\to p}\le|z|^{-1}+2N|z|^{-2}\e^{\max(-\alpha,0)}$. Here $|z|^{-1}\le d_z^{-1}\le\omega_z$. If $\operatorname{Re}z\ge\frac12$ then $|z-1|\le|z|$, so $\alpha\le0$,
+$\e^{-\alpha}=|z|/|z-1|\le1+d_z^{-1}\le\omega_z$, and $|z|^{-2}\le4$; if $\operatorname{Re}z<\frac12$ then $\alpha>0$ and $|z|^{-2}\le\omega_z^2$. In both cases $|z|^{-2}\e^{\max(-\alpha,0)}\le4\omega_z^2$, which gives the first claim ($\omega_z\le\omega_z^2$).
+\emph{Tail.} $(z-T_S)(\tau_hu_z-u_z)=\tau_hf-f+[\tau_h,T_S]u_z$ and $\|(z-T_S)^{-1}\|_{2\to2}\le d_z^{-1}\le\omega_z$ ($T_S$ is self-adjoint with spectrum in $[0,1]$), so by Lemma~C.70(a), (b) of the paper and $\|u_z\|_p\le\sqrt2(1+8N)\omega_z^2\|f\|_{\rm BV}$,
+for $|h|\le1/K\le1$, $\|\tau_hu_z-u_z\|_2\le\omega_z\bigl[(2/K)^{1/2}+(1+c_4)(4m/K)^{a}\sqrt2(1+8N)\omega_z^2\bigr]\|f\|_{\rm BV}\le\sqrt2C_m(1+8N)\omega_z^3K^{-a}\|f\|_{\rm BV}$, and $\|u_z\|_2\le2\omega_z\|f\|_{\rm BV}$; use Lemma~C.70(a).
+\end{proof}
+For real $z$ the symbol $1-z^{-1}\Id_S$ jumps in modulus only and the factors of the Wiener--Hopf factorisation are bounded. For complex $z$ it also jumps in argument, and the factors acquire the unbounded Fisher--Hartwig powers $W^{\mp1}$; the content of Lemma~\ref{lem:sr-wriesz} is that this costs a constant
+$(\cos\pi\beta_1)^{-\vartheta}$ independent of the arc configuration as long as $|\beta_z|<\frac12$, with a tail exponent $a$ of the order of $\frac12-|\beta_z|$ (Lemma~\ref{lem:sr-cz}). The powers of $\omega_z$ used below are upper bounds (they are not optimised, Remark~\ref{rem:sr-open}).
+
+\begin{lemma}[Resolvents at complex spectral parameter]\label{lem:sr-cz}\classP
+Under the hypotheses of Theorem~C.64 (on a ring: for the ring dictionary, Lemma~\ref{lem:sr-ring}(d), with $\tilde\varepsilon_a=\varepsilon_L+\eta_{{\rm ring},a}$), let $0<\delta_0\le\frac14$, $p=\frac4{2-\delta_0}$ and $a=\frac12-\frac1p=\frac{\delta_0}4$. For every $z\in\mathbb C\setminus[0,1]$ with $|\beta_z|\le\frac12-\delta_0$ and
+$r_z(t)=(z-t)^{-1}-z^{-1}$,
+\[
+ |R(r_z)|\le C\,\omega_z^7\,\tilde\varepsilon_a,
+\]
+with $C$ depending only on $\delta_0$, $M$, the separation and the constants of the class.
+\end{lemma}
+\begin{proof}
+\emph{The Riesz constant is uniform.} $(1+2|\beta_z|)p\le\frac{4(2-2\delta_0)}{2-\delta_0}<4$, so Lemma~\ref{lem:sr-tailcz} applies with this $p$; $\vartheta=\frac4p-1=1-\delta_0$, $\beta_1=|\beta_z|/\vartheta\le\frac12-\frac{\delta_0}{2(1-\delta_0)}$, so $\cos\pi\beta_1\ge\sin\frac{\pi\delta_0}2$ and
+$N_p(\beta_z)\le N_*:=\sqrt2/\sin\frac{\pi\delta_0}2$. Hence for $f\in{\rm BV}$ with $\|f\|_{\rm BV}\le1$ the vectors $u=(z-T_S)^{-1}f$ and $\tilde u=(\bar z-T_S)^{-1}f$ ($\beta_{\bar z}=-\beta_z$, $\omega_{\bar z}=\omega_z$) have tail constants
+$A=C_*\omega_z^3$ of exponent $a$, $C_*=2C_{2M}(1+8N_*)$ (the sets $\tilde S$ have at most $2M$ arcs).
+
+\emph{(m2$'$): matrix elements.} Let $S\in\{X,Y,X\cup Y\}$, $T=T_{\tilde S}$, $f,g$ BV, supported in $\tilde S$, of norm $\le1$, $u_g=(z-T)^{-1}g$, $\tilde u_f=(\bar z-T)^{-1}f$. $C_S$ is self-adjoint with spectrum in $[0,1]$, so $\|(z-C_S)^{-1}\|\le\omega_z$, and as in step (m2) of the proof of Theorem~C.72 in the paper,
+$e_g:=(z-C_S)^{-1}\bar Jg-\bar Ju_g=(z-C_S)^{-1}\Id_S(P\bar J-\bar J\Pi)u_g$; by Lemma~C.68, $\|e_g\|\le6\omega_z\eta_aA\le C\omega_z^4\eta_a$, and the same for $e_f:=(\bar z-C_S)^{-1}\bar Jf-\bar J\tilde u_f$. Hence, with Lemma~C.68 once more,
+\[
+ |\langle\bar Jf,(z-C_S)^{-1}\bar Jg\rangle-\langle f,u_g\rangle|\le C\omega_z^4\eta_a,
+\]
+and, from $\langle\bar Jf,(z-C_S)^{-2}\bar Jg\rangle=\langle(\bar z-C_S)^{-1}\bar Jf,(z-C_S)^{-1}\bar Jg\rangle$, $\langle f,(z-T)^{-2}g\rangle=\langle\tilde u_f,u_g\rangle$ and $\|e_f\|\|(z-C_S)^{-1}\bar Jg\|+\|\bar J\tilde u_f\|\|e_g\|+|\langle\bar J\tilde u_f,\bar Ju_g\rangle-\langle\tilde u_f,u_g\rangle|\le C\omega_z^5\eta_a+10\eta_aA^2$,
+\[
+ |\langle\bar Jf,(z-C_S)^{-2}\bar Jg\rangle-\langle f,(z-T)^{-2}g\rangle|\le C\omega_z^6\eta_a .
+\]
+\emph{Assembly.} Exactly as in the proof of Theorem~C.72(c) (Duhamel identity of Lemma~C.71 for $r_z$; replacement of $Z$ by $Z'$ at cost $C\omega_z^3\varepsilon_L$; expansion over the BV form of Lemma~C.69) with (m2$'$) in place of (m2),
+each term of the double sum is a product $xy$ of a one-resolvent and a two-resolvent matrix element, to be compared with the continuum product $x'y'$ ($|x'|\le\omega_z\|b\|_2\|b'\|_2$, $|y|\le4\omega_z^2\|a\|_2\|a'\|_2$), with $|x-x'|\le C\omega_z^4\eta_a$, $|y-y'|\le C\omega_z^6\eta_a$ (times the BV norms), so $|xy-x'y'|\le C\omega_z^7\eta_a$
+and $|D_L(r_z)-D_c(r_z)|\le C\omega_z^7\tilde\varepsilon_a$.
+Finally $r_z\in C^1[0,1]$, $r_z(0)=0$, $\sup|r_z'|\le\omega_z^2$, so by continuity of $D_c$ and $\langle\cdot\rangle$ in the norm $\sup|f'|$ (complex-linear extension) and Lemma~C.46, $D_c(r_z)=-2\langle r_z\rangle\|Z_{c,L}\|_2^2$ with $|\langle r_z\rangle|\le3\omega_z^2$
+($g=r_z-r_z(1)t$ vanishes at $0,1$ and $|g|\le2\omega_z^2\min(t,1-t)$, $\int|g(\nu(e))|\dd e\le4\log2\,\omega_z^2$); so $R(r_z)=[D_L-D_c](r_z)+2\langle r_z\rangle(\|Z\|_2^2-\|Z_{c,L}\|_2^2)$ and Theorem~C.64(i) gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sr-adm}]
+Let $h$, $\delta_0$, $a$, $\bar\kappa$, $\gamma_h$ be as there ($h$ complex valued; for $h$ with $|h(\nu(2\pi s))|\le C(1+|\operatorname{Re}s|)\e^{-2\pi\sigma|\operatorname{Re}s|}$ in the strip, $\bar\kappa=\pi\sigma$ and $\gamma_h=\sigma/(24-\sigma)$).
+\emph{Lens integral.} Put $g(s)=h(\nu(2\pi s))$, analytic in $|\operatorname{Im}s|\le\delta_h$, $z(s)=\nu(2\pi s)=(1+\e^{2\pi s})^{-1}$, $\frac{\dd z}{\dd s}=-2\pi z(1-z)$; $z$ is injective on $|\operatorname{Im}s|<\frac12$ and maps the strip $|\operatorname{Im}s|<\delta_0$ onto a
+lens $\Omega\ni(0,1)$ bounded by the curves $z_\pm(x)=\nu(2\pi(x\pm\mathrm i\delta_0))$, $x\in\mathbb R$, from $1$ to $0$. For $t\in(0,1)$ put $k_z(t)=\frac{t(1-t)}{z-t}=t+z(1-z)r_z(t)$ (partial fractions). Cauchy's formula for $h(z)/(z(1-z))$ on the image of $\{|\operatorname{Re}s|<M'\}$, pulled back to the strip
+($\frac{\dd z}{z(1-z)}=-2\pi\dd s$, orientation preserved), is
+$h(t)=\mathrm i\oint g(s)k_{z(s)}(t)\dd s$ over the boundary of the rectangle; the vertical sides contribute $O(\e^{-\kappa_h M'})\to0$ ($|g|\le C_h\e^{-\kappa_h|\operatorname{Re}s|}$, and $|k_z(t)|\le C_t$ there), so
+\begin{equation}\label{eq:sr-lens}
+ h(t)=\mathrm i\int_{\mathbb R}\Bigl[g(x-\mathrm i\delta_0)\,k_{z_-(x)}(t)-g(x+\mathrm i\delta_0)\,k_{z_+(x)}(t)\Bigr]\dd x,\qquad0<t<1.
+\end{equation}
+\emph{Lens estimates} (for $z=z_\pm(x)$, $E=\e^{2\pi x}$, $w=E\e^{\pm2\pi\mathrm i\delta_0}$, $z=(1+w)^{-1}$, $\frac{z-1}z=-w$).
+(L1) $-w=\e^{2\pi x}\e^{\mp\mathrm i(\pi-2\pi\delta_0)}$ for $z=z_\pm(x)$, so $\beta_z=\mp(\frac12-\delta_0)$: $|\beta_z|=\frac12-\delta_0$ for every $x$ (principal argument).
+(L2) $|1+w|^2\ge1+E^2$ ($\delta_0\le\frac14$), so $|z(1-z)|=E/|1+w|^2\le\e^{-2\pi|x|}$.
+(L3) $|1+w|\le1+E\le2\max(1,E)$, so $d_z\ge|\operatorname{Im}z|=E\sin(2\pi\delta_0)/|1+w|^2\ge\frac14\sin(2\pi\delta_0)\e^{-2\pi|x|}$ and $\omega_z\le5\e^{2\pi|x|}/\sin2\pi\delta_0$.
+(L4) For $x\ge0$: $\tan\arg(1+w)=E\sin2\pi\delta_0/(1+E\cos2\pi\delta_0)$ is increasing in $E$ and equals $\tan\pi\delta_0$ at $E=1$, so $\psi=|\arg z|\in[\pi\delta_0,\frac\pi2]$; minimising $(r^2+1-2r\cos\psi)/(r+1)^2$ over $r=|z|/t$ gives
+$|z-t|\ge\sin\frac\psi2(|z|+t)\ge s_0(|z|+t)$, $s_0=\sin\frac{\pi\delta_0}2$. With $|z|+t\ge|z|^\varpi t^{1-\varpi}$ ($0<\varpi\le\frac12$) and $|z|\ge\frac12\e^{-2\pi x}$ (from $|1+w|\le2E$),
+\[
+ |k_z(t)|\le s_0^{-1}t^\varpi(1-t)|z|^{-\varpi}\le\tfrac2{s_0}[t(1-t)]^\varpi\e^{2\pi\varpi|x|}\qquad(t\in[0,1]),
+\]
+and for $x<0$ the same by $z_\pm(-x)=1-z_\mp(x)$, $k_{1-z}(1-t)=-k_z(t)$.
+
+\emph{Splitting.} For $X_0>0$ let $h=h_\le+h_>$ with $h_\le$ the integral \eqref{eq:sr-lens} over $|x|\le X_0$. By admissibility (a), $h$ is continuous with $|h|\le C\,[t(1-t)]^{\sigma/2}$, so $R(h)$ is defined and linear; so are $R(h_\le)$, $R(h_>)$.
+\emph{Central part.} $x\mapsto g(x\mp\mathrm i\delta_0)k_{z_\mp(x)}$ is continuous into $C^1[0,1]$ with values vanishing at $0,1$, and $R$ is continuous in $\sup|f'|$ (proof of Theorem~C.72(b); complex-linearly extended), so $R$ passes through the integral and, since $R(t)=0$, $R(k_z)=z(1-z)R(r_z)$. By (L1) Lemma~\ref{lem:sr-cz}
+applies (with this $\delta_0$), and by (L2), (L3), $|R(k_{z_\pm(x)})|\le\e^{-2\pi|x|}C\omega_z^7\tilde\varepsilon_a\le C_1\e^{12\pi|x|}\tilde\varepsilon_a$. With $|g(x\pm\mathrm i\delta_0)|\le C_h\e^{-\bar\kappa|x|}$,
+$|R(h_\le)|\le2C_hC_1\tilde\varepsilon_a\int_{-X_0}^{X_0}\e^{(12\pi-\bar\kappa)|x|}\dd x\le C_2\,\tilde\varepsilon_a\,\e^{(12\pi-\bar\kappa)X_0}$.
+\emph{Tail.} Take $\varpi=\bar\kappa/4\pi\in(0,\frac12]$ in (L4): $|h_>(t)|\le C_3[t(1-t)]^\varpi\int_{|x|>X_0}\e^{-\bar\kappa|x|+\bar\kappa|x|/2}\dd x=C_3'\,\e^{-\bar\kappa X_0/2}[t(1-t)]^\varpi$, a continuous function vanishing at $0,1$. As in the proof of
+Theorem~C.72(d), (G4) with exponent $\varpi$ and $\int[\nu(1-\nu)]^\varpi\dd e=B(\varpi,\varpi)$ give $|R(h_>)|\le C_4\e^{-\bar\kappa X_0/2}\log L$.
+\emph{Choice of $X_0$.} $\e^{(12\pi-\bar\kappa/2)X_0}=1/\tilde\varepsilon_a$ makes both bounds $\le C\,\e^{-\bar\kappa X_0/2}\log L=C\,\tilde\varepsilon_a^{\bar\kappa/(24\pi-\bar\kappa)}\log L$.
+\end{proof}
+Theorem~\ref{thm:sr-adm} applies to every $g_\theta$, $|\theta|\le\pi-\eta$, and every $H_n$ (admissible, proof of Theorem~C.35), with a smaller exponent than Theorem~C.72(b), (d); its point is that nothing is assumed beyond analyticity in a logit strip, so that
+weights whose continuation to the complex $t$-plane exists only in a lens about $(0,1)$ (smooth cut-offs, oscillating logit profiles with poles $s=n\pm\mathrm ic$, $n\in\mathbb Z$, which accumulate at the endpoints of $[0,1]$) are included. The exponent $a=\frac{\delta_0}4$ is the tail exponent of Lemma~\ref{lem:sr-tailcz} at $|\beta|=\frac12-\delta_0$. On a ring, Proposition~\ref{prop:sr-ring} gives $\tilde\varepsilon_a\le CL^{-a/(5/2+a)}$, so $|R(h)|\le CL^{-\gamma_h\delta_0/(10+\delta_0)}\log L$ (the proof above is unchanged: it uses Lemma~\ref{lem:sr-cz}, Theorem~C.72(a) and (G4) only).

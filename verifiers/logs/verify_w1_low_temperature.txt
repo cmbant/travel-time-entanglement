@@ -1,0 +1,42 @@
+[1] eps_1 e^{x} and N e^{x} (||[T,P_beta]|| - ||[T,P]||), x = beta gamma_0; both bounded => the two bounds of prop:lowT
+    chain S N=  400 x=  2:  eps1 e^x = 1.799   N e^x dcomm = 6.162   N||[T,P_b]|| = 8.343e-01
+    chain S N=  400 x=  4:  eps1 e^x = 1.965   N e^x dcomm = 6.988   N||[T,P_b]|| = 1.284e-01
+    chain S N=  400 x=  8:  eps1 e^x = 1.999   N e^x dcomm = 6.049   N||[T,P_b]|| = 2.429e-03
+    chain S N=  400 x= 12:  eps1 e^x = 2.000   N e^x dcomm = 0.407   N||[T,P_b]|| = 4.026e-04
+    chain S N=  800 x=  2:  eps1 e^x = 1.799   N e^x dcomm = 6.172   N||[T,P_b]|| = 8.354e-01
+    chain S N=  800 x=  4:  eps1 e^x = 1.965   N e^x dcomm = 7.010   N||[T,P_b]|| = 1.286e-01
+    chain S N=  800 x=  8:  eps1 e^x = 1.999   N e^x dcomm = 6.641   N||[T,P_b]|| = 2.405e-03
+    chain S N=  800 x= 12:  eps1 e^x = 2.000   N e^x dcomm = 0.901   N||[T,P_b]|| = 1.825e-04
+    chain S N= 1600 x=  2:  eps1 e^x = 1.799   N e^x dcomm = 6.177   N||[T,P_b]|| = 8.360e-01
+    chain S N= 1600 x=  4:  eps1 e^x = 1.965   N e^x dcomm = 7.020   N||[T,P_b]|| = 1.287e-01
+    chain S N= 1600 x=  8:  eps1 e^x = 1.999   N e^x dcomm = 6.909   N||[T,P_b]|| = 2.401e-03
+    chain S N= 1600 x= 12:  eps1 e^x = 2.000   N e^x dcomm = 1.799   N||[T,P_b]|| = 9.439e-05
+    chain G N=  400 x=  2:  eps1 e^x = 1.799   N e^x dcomm = 6.267   N||[T,P_b]|| = 8.488e-01
+    chain G N=  400 x=  4:  eps1 e^x = 1.965   N e^x dcomm = 7.094   N||[T,P_b]|| = 1.306e-01
+    chain G N=  400 x=  8:  eps1 e^x = 1.999   N e^x dcomm = 5.463   N||[T,P_b]|| = 2.544e-03
+    chain G N=  400 x= 12:  eps1 e^x = 2.000   N e^x dcomm = 0.226   N||[T,P_b]|| = 7.128e-04
+    chain G N=  800 x=  2:  eps1 e^x = 1.799   N e^x dcomm = 6.278   N||[T,P_b]|| = 8.499e-01
+    chain G N=  800 x=  4:  eps1 e^x = 1.965   N e^x dcomm = 7.122   N||[T,P_b]|| = 1.308e-01
+    chain G N=  800 x=  8:  eps1 e^x = 1.999   N e^x dcomm = 6.295   N||[T,P_b]|| = 2.467e-03
+    chain G N=  800 x= 12:  eps1 e^x = 2.000   N e^x dcomm = 0.449   N||[T,P_b]|| = 3.577e-04
+    chain G N= 1600 x=  2:  eps1 e^x = 1.799   N e^x dcomm = 6.283   N||[T,P_b]|| = 8.504e-01
+    chain G N= 1600 x=  4:  eps1 e^x = 1.965   N e^x dcomm = 7.136   N||[T,P_b]|| = 1.309e-01
+    chain G N= 1600 x=  8:  eps1 e^x = 1.999   N e^x dcomm = 6.767   N||[T,P_b]|| = 2.448e-03
+    chain G N= 1600 x= 12:  eps1 e^x = 2.000   N e^x dcomm = 0.886   N||[T,P_b]|| = 1.833e-04
+  PASS  eps_1 <= C e^{-beta gamma_0} with C <= 3 on every row
+  PASS  ||[T,P_beta]|| - ||[T,P]|| <= C L^{-1} e^{-beta gamma_0} with C <= 20 on every row
+[2] exact inequalities: Lidskii, Var, S_2 (sup|H_2'| = 2), von Neumann (Fannes-type)
+  PASS  Lidskii: sum |lambda_j(C_beta) - lambda_j(C)| <= eps_1 on every row
+  PASS  |Delta Var| <= eps_1 on every row
+  PASS  |Delta S_2| <= 2 eps_1 on every row
+  PASS  |Delta S_1| <= eps_1 (1 + log(N/eps_1)) on every row
+[3] negative control: linear profile, N ||[T,P_beta]|| at x = 12
+    chain S N=  400:  linear 5.930e-01   cos(pi tau) 4.026e-04
+    chain S N=  800:  linear 6.215e-01   cos(pi tau) 1.825e-04
+    chain S N= 1600:  linear 6.453e-01   cos(pi tau) 9.439e-05
+    chain G N=  400:  linear 6.557e-01   cos(pi tau) 7.128e-04
+    chain G N=  800:  linear 6.926e-01   cos(pi tau) 3.577e-04
+    chain G N= 1600:  linear 7.240e-01   cos(pi tau) 1.833e-04
+  PASS  the linear profile's commutator exceeds the travel-time one by > 100x at x = 12
+
+ALL PASS  (23 s)

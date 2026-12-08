@@ -1,0 +1,70 @@
+   p=1 slopes per log M (M=500..4000): 0.02533028 0.02533029 0.02533029  A_p=<h_p>/4pi^2=0.02533030
+   p=2 slopes per log M (M=500..4000): 0.00419429 0.00420672 0.00421358  A_p=<h_p>/4pi^2=0.00422172
+   p=3 slopes per log M (M=500..4000): 0.00079766 0.00081472 0.00082584  A_p=<h_p>/4pi^2=0.00084434
+   p=4 slopes per log M (M=500..4000): 0.00015073 0.00015952 0.00016605  A_p=<h_p>/4pi^2=0.00018093
+PASS [10] Lemma mo-dilate: slope of Tr(H_M/2pi)^{2p} in log M -> A_p = <h_p>/4pi^2 (p=1 to 1e-5, p=2 to 5e-3, p=3,4 increasing towards it)
+   p=1  <h_p>=1.0000000000  c(h_p)=0.0799026790  slope <h_p>/2pi^2=0.0506605918
+   p=2  <h_p>=0.1666666667  c(h_p)=0.0148596500  slope <h_p>/2pi^2=0.0084434320
+   p=3  <h_p>=0.0333333333  c(h_p)=0.0030827622  slope <h_p>/2pi^2=0.0016886864
+   p=4  <h_p>=0.0071428571  c(h_p)=0.0006727801  slope <h_p>/2pi^2=0.0003618614
+   p=5  <h_p>=0.0015873016  c(h_p)=0.0001511534  slope <h_p>/2pi^2=0.0000804136
+   p=6  <h_p>=0.0003607504  c(h_p)=0.0000346045  slope <h_p>/2pi^2=0.0000182758
+PASS [1] <h_p> = B(p,p) by quadrature (max err 0.0e+00); c(h_1) = (1+gamma_E)/2pi^2 (err 0.0e+00)
+PASS [2] eq:mkscaleI = charge form on the doubled circle, max |difference| 1.8e-15
+PASS [3] K_B = J_A M J_Ac^* and diag(J^*J) = 1 to 4.2e-16; Tr[(M G M^* G)^p] = Tr(K_B K_B^*)^p (p<=4) to 2.2e-16
+   profile A N= 200 done (19 s)
+   profile A N= 400 done (19 s)
+   profile A N= 800 done (19 s)
+   profile A N=1600 done (21 s)
+   profile A N=3200 done (23 s)
+   profile B N= 200 done (24 s)
+   profile B N= 400 done (24 s)
+   profile B N= 800 done (24 s)
+   profile B N=1600 done (26 s)
+   profile B N=3200 done (28 s)
+PASS [4] Lemma mo-red: N|Tr(BB*)^p - Tr(K_B K_B^*)^p|/log N <= 0.002 (p=1..4, both profiles, 6 configs, N<=1600)
+   N*res_p / (log N)^(2p-1), max over profiles A, B and the configurations with K cuts:
+     K=1 p=1: scaled 0.2386 0.2152 0.2117 0.2001 0.1987 | raw N|res| 1.264 1.289 1.415 1.476 1.604
+     K=1 p=2: scaled 0.0110 0.0095 0.0090 0.0086 0.0080 | raw N|res| 1.642 2.045 2.692 3.462 4.230
+     K=1 p=3: scaled 0.0002 0.0001 0.0001 0.0001 0.0001 | raw N|res| 0.769 1.093 1.632 2.442 3.264
+     K=1 p=4: scaled 0.0000 0.0000 0.0000 0.0000 0.0000 | raw N|res| 0.255 0.396 0.642 1.065 1.516
+     K=2 p=1: scaled 0.4426 0.3302 0.3336 0.1792 0.4303 | raw N|res| 2.345 1.979 2.230 1.322 3.473
+     K=2 p=2: scaled 0.0172 0.0125 0.0123 0.0064 0.0157 | raw N|res| 2.561 2.688 3.662 2.578 8.237
+     K=2 p=3: scaled 0.0003 0.0002 0.0002 0.0001 0.0002 | raw N|res| 1.082 1.309 2.003 1.589 5.865
+     K=2 p=4: scaled 0.0000 0.0000 0.0000 0.0000 0.0000 | raw N|res| 0.339 0.454 0.736 0.633 2.577
+     K=3 p=1: scaled 0.5111 0.3427 0.3815 0.6867 0.5766 | raw N|res| 2.708 2.053 2.550 5.067 4.654
+     K=3 p=2: scaled 0.0188 0.0131 0.0131 0.0236 0.0197 | raw N|res| 2.791 2.827 3.927 9.492 10.362
+     K=3 p=3: scaled 0.0003 0.0002 0.0002 0.0003 0.0002 | raw N|res| 1.145 1.345 2.065 5.696 7.036
+     K=3 p=4: scaled 0.0000 0.0000 0.0000 0.0000 0.0000 | raw N|res| 0.354 0.440 0.745 2.231 2.989
+PASS [5] Theorem mo-main: N|Tr(BB*)^p - sum_i T_{h_p}(ell_i)| <= 0.05 (log N)^{2p-1} for p=2,3,4, K=1,2,3, profiles A,B, N=[200, 400, 800, 1600, 3200] (max ratio 0.0236)
+PASS [9] control: slope <h_1>=1 in place of <h_2>: N|miss| >= 1074 vs N|res| <= 10.4 (N=3200)
+PASS [9] control: K>=2 scales without the chord factors (p=2): mean N|miss| = 45.0 vs mean N|res| = 6.4 at N=3200; the miss does not decay (|miss(3200)|/|miss(400)| >= 0.32)
+   split: profile A N= 200 done (28 s)
+   split: profile A N= 400 done (29 s)
+   split: profile A N= 800 done (30 s)
+   split: profile A N=1600 done (43 s)
+   split: profile B N= 200 done (43 s)
+   split: profile B N= 400 done (44 s)
+   split: profile B N= 800 done (45 s)
+   split: profile B N=1600 done (62 s)
+   n_p (p=2,3,4) = -0.0038565 -0.0014530 -0.0004399; spread of the extrapolations 6.0e-08; max N|value - n_p| = 0.017
+PASS [6] Prop mo-N: (N_p - <h_p>N_1)/2K is universal: extrapolations agree to 6.0e-08 over profiles/configs/K, N|value - n_p| <= 0.02
+   omega_p = c(h_p) - <h_p> c(h_1) - 2 n_p = 0.009255 0.003325 0.000982; mean of (O_p - <h_p>O_1)/K over N=800,1600: 0.009051 0.003155 0.000903; max deviation 0.0030
+PASS [7] Prop mo-O: (O_p - <h_p>O_1)/K oscillates about omega_p (mean error 2.0e-04; it is phi-independent across profiles A, B)
+PASS [9] control: N-part constant 0 (N_2 = <h_2> N_1 exactly): N|miss| >= 6.2 vs 0.02
+   A cut 0.35 N= 800 ell=6.853 cos(2piTrC)=-0.849  N*R_p (p=1..6): 2.5 20.7 52.7 85.8 113.9 135.8  |res-pred|/(2R_p): 0.001 0.001 0.001 0.003 0.006 0.011
+   A cut 0.35 N=1600 ell=7.546 cos(2piTrC)=-0.949  N*R_p (p=1..6): 2.8 26.7 76.6 135.5 190.2 236.1  |res-pred|/(2R_p): 0.000 0.000 0.001 0.002 0.006 0.011
+   A cut 0.35 N=3200 ell=8.238 cos(2piTrC)=+0.830  N*R_p (p=1..6): 3.0 33.8 109.0 209.1 311.0 402.5  |res-pred|/(2R_p): 0.000 0.000 0.000 0.001 0.002 0.003
+   A cut 0.50 N= 800 ell=6.963 cos(2piTrC)=-0.956  N*R_p (p=1..6): 2.3 19.3 50.2 82.8 110.8 133.0  |res-pred|/(2R_p): 0.000 0.000 0.002 0.004 0.010 0.018
+   A cut 0.50 N=1600 ell=7.655 cos(2piTrC)=-0.756  N*R_p (p=1..6): 2.5 24.9 72.7 130.2 184.5 230.5  |res-pred|/(2R_p): 0.000 0.000 0.001 0.001 0.001 0.002
+   A cut 0.50 N=3200 ell=8.348 cos(2piTrC)=+0.201  N*R_p (p=1..6): 2.7 31.4 103.0 200.3 300.7 391.8  |res-pred|/(2R_p): 0.000 0.000 0.000 0.001 0.003 0.006
+   H cut 0.35 N= 800 ell=6.801 cos(2piTrC)=-0.349  N*R_p (p=1..6): 2.7 21.4 53.9 87.3 115.3 137.1  |res-pred|/(2R_p): 0.002 0.002 0.001 0.003 0.008 0.017
+   H cut 0.35 N=1600 ell=7.493 cos(2piTrC)=+0.964  N*R_p (p=1..6): 2.9 27.6 78.6 138.0 192.9 238.8  |res-pred|/(2R_p): 0.000 0.000 0.001 0.003 0.006 0.013
+   H cut 0.35 N=3200 ell=8.186 cos(2piTrC)=-0.936  N*R_p (p=1..6): 3.2 35.0 111.9 213.4 316.0 407.7  |res-pred|/(2R_p): 0.000 0.000 0.000 0.001 0.003 0.006
+   H cut 0.50 N= 800 ell=6.916 cos(2piTrC)=+1.000  N*R_p (p=1..6): 2.4 19.9 51.2 84.1 112.1 134.2  |res-pred|/(2R_p): 0.000 0.000 0.002 0.005 0.012 0.023
+   H cut 0.50 N=1600 ell=7.608 cos(2piTrC)=-1.000  N*R_p (p=1..6): 2.6 25.6 74.4 132.5 186.9 232.9  |res-pred|/(2R_p): 0.000 0.000 0.001 0.003 0.007 0.013
+   H cut 0.50 N=3200 ell=8.301 cos(2piTrC)=-1.000  N*R_p (p=1..6): 2.9 32.4 105.5 204.0 305.0 396.4  |res-pred|/(2R_p): 0.000 0.000 0.000 0.001 0.004 0.008
+PASS [8] (class N) K=1: Tr(4BB*)^p - 4^p T = -2cos(2pi Tr C_A) R_p(ell) up to 0.023 |2R_p| (p=1..6; R_p real), and N R_p grows like (log N)^{2p-1}
+PASS [9] control: a 1/L law without log growth (amplitude frozen at N=800) misses the N=3200 remainder by >= 59% for p=4..6
+runtime 68 s
+RESULT: PASS

@@ -1,0 +1,46 @@
+== def:globalclass: no turning point at the Fermi level
+PASS (F_g) chain H : max |mu_F - b_n|/(2 abar_n) = 0.151
+PASS (F_g) chain A : max |mu_F - b_n|/(2 abar_n) = 0.051
+PASS (F_g) chain B : max |mu_F - b_n|/(2 abar_n) = 0.179
+== lem:ttdecouple: exact block decoupling
+PASS [T,W]=0, chain H : |T_(n0,n0+1)| = 0.0e+00, min A link = 3.92e-03
+PASS [T,W]=0, chain A : |T_(n0,n0+1)| = 0.0e+00, min A link = 4.47e-03
+PASS [T,W]=0, chain B : |T_(n0,n0+1)| = 3.7e-17, min A link = 4.99e-03
+== prop:ttcomm: ||[T,P]|| <= C L^(-6/5)
+PASS homogeneous chain: T is an exact commutant (tau_n = n/(N+1)) : ||[T,P]|| = <1e-12, <1e-12, <1e-12
+PASS commutator rate, chain A : ||[T,P]|| = 1.00e-06, 2.21e-07, 5.21e-08; fitted exponent -2.13
+PASS commutator rate, chain B : ||[T,P]|| = 3.17e-06, 7.78e-07, 1.94e-07; fitted exponent -2.02
+== lem:ttwkb: near-Fermi matrix elements of g are the shift model up to O(L^(2kappa-1))
+PASS g_lk - shift model, chain A : max dev = 9.94e-04, 5.98e-04, 3.50e-04 (|k-k_F| <= 3 L^(1/5))
+PASS g_lk - shift model, chain B : max dev = 6.04e-03, 3.48e-03, 1.99e-03 (|k-k_F| <= 3 L^(1/5))
+== lem:ttblock: corner estimate (H) of the normalised block
+PASS (H) constant, chain A : max_j<=20 err/((j+1)^2/L) = 0.196, 0.136, 0.102
+PASS (H) constant, chain B : max_j<=20 err/((j+1)^2/L) = 0.551, 0.537, 0.529
+== lem:kd: kernel decay |F_i(H)(n,m)| <= C_i (1+|n-m|)^-(i+1)
+PASS KD constants bounded in L, chain A : C_0..C_3 at L=1600: 1.14, 2.57, 22.51, 276.66
+PASS KD constants bounded in L, chain B : C_0..C_3 at L=1600: 1.08, 3.09, 28.61, 389.39
+== lem:ttkc: corner kernel comparison ||chi_N (C - P_arc) chi_N||
+PASS kernel comparison N=10, chain A : err = 8.83e-03, 4.88e-03, 2.49e-03
+PASS kernel comparison N=10, chain B : err = 1.28e-02, 6.42e-03, 3.53e-03
+== prop:ttfar: far bound S_p = ||(1-W) P W Ahat^p||
+PASS S_1..S_3 bounded in L, chain A : S_p at L=400: 0.105, 0.049, 0.043, 0.047; at L=1600: 0.099, 0.052, 0.043, 0.048
+PASS S_1..S_3 bounded in L, chain B : S_p at L=400: 0.106, 0.050, 0.043, 0.085; at L=1600: 0.102, 0.053, 0.043, 0.166
+PASS S_4 bounded for the even-smooth far end (chain A)
+PASS S_4 grows ~ L^(1/2) for the kinked far end (chain B): p <= 3 is the general range : 0.085 -> 0.166
+== def:tt remark: the site-centred variant (tau odd about n=1/2, not about the node)
+PASS site-centred: commutator 10-30 times larger and S_3 growing, chain A : ratio 23.9, 31.2; S_3 0.212, 0.424
+PASS site-centred: commutator 10-30 times larger and S_3 growing, chain B : ratio 9.4, 10.5; S_3 0.153, 0.300
+== thm:ttphase, thm:ttcal, thm:cbglobal: logits of C = 2 pi x_r, spacing law
+PASS chain H L=400 : #logits(|e|<6)=5=5; max|e-2pi x|=5.4e-05; calib 2.3e-06; spacing vs phase law 5.4e-03
+PASS chain H L=800 : #logits(|e|<6)=4=4; max|e-2pi x|=1.1e-05; calib 7.2e-07; spacing vs phase law 9.5e-03
+PASS chain H L=1600 : #logits(|e|<6)=5=5; max|e-2pi x|=3.1e-06; calib 1.7e-07; spacing vs phase law 4.3e-03
+PASS chain A L=400 : #logits(|e|<6)=5=5; max|e-2pi x|=3.3e-04; calib 1.3e-05; spacing vs phase law 5.7e-03
+PASS chain A L=800 : #logits(|e|<6)=4=4; max|e-2pi x|=6.7e-05; calib 6.6e-06; spacing vs phase law 9.8e-03
+PASS chain A L=1600 : #logits(|e|<6)=6=6; max|e-2pi x|=7.7e-05; calib 3.4e-06; spacing vs phase law 7.8e-03
+PASS chain B L=400 : #logits(|e|<6)=5=5; max|e-2pi x|=1.1e-02; calib 2.9e-04; spacing vs phase law 7.2e-03
+PASS chain B L=800 : #logits(|e|<6)=5=5; max|e-2pi x|=5.2e-03; calib 1.6e-04; spacing vs phase law 6.9e-03
+PASS chain B L=1600 : #logits(|e|<6)=5=5; max|e-2pi x|=1.7e-03; calib 8.3e-05; spacing vs phase law 7.7e-03
+== negative regression prop:cbtrap: weak satellite bonds (a_n >= c_0 and (N+) fail)
+PASS satellite chain L=400: commutator not small, eigenvalue 1/2, logit gap < 1/(2 a_L) : ||[T,P]|| = 3.9e-03; Fermi gap 2.0e-06; min logit gap = 0.37/a_L
+PASS satellite chain L=800: commutator not small, eigenvalue 1/2, logit gap < 1/(2 a_L) : ||[T,P]|| = 3.3e-03; Fermi gap 2.0e-06; min logit gap = 0.38/a_L
+RESULT=PASS

@@ -1,0 +1,14 @@
+CLOSED FORM: Re g(f) = log[(cosh pi xi+cos th)/(cosh pi xi+1)]/2, Im g(f) odd; max dev 3.89e-33
+FOURIER: int cos(s xi)/(cosh pi xi+cos th) = 2 sinh(th s/pi)/(sin th sinh s); max dev 1.23e-32
+DERIVATIVE: dB/db = 2[-gamma b + t-integral] = b[psi(1+b)+psi(1-b)-2] = (log GG)'; max dev 1.54e-33
+PRODUCT: log G(1+b)G(1-b) = -(1+gamma)b^2 + sum_k[k log(1-b^2/k^2)+b^2/k]; max dev 2.31e-33
+BG: theta=  0.3  B(theta)=-0.003598748294765007852772991  log G(1+b)G(1-b)=-0.003598748294765007852772991  dev=9.63e-34
+BG: theta=  1.0  B(theta)=-0.04034269719891830570945715  log G(1+b)G(1-b)=-0.04034269719891830570945715  dev=3.85e-34
+BG: theta=  2.0  B(theta)=-0.1663639346725883136014836  log G(1+b)G(1-b)=-0.1663639346725883136014836  dev=9.63e-34
+BG: theta=  2.5  B(theta)=-0.2663125077889383543502311  log G(1+b)G(1-b)=-0.2663125077889383543502311  dev=7.7e-34
+BG: theta=  3.0  B(theta)=-0.3957270538437748553596366  log G(1+b)G(1-b)=-0.3957270538437748553596366  dev=3.85e-34
+BG: theta= -1.7  B(theta)=-0.1188235091273466486300974  log G(1+b)G(1-b)=-0.1188235091273466486300974  dev=2.31e-33
+ENTROPY: n=2  E_n=0.2020243600186381385180497  Barnes sum=0.2020243600186381385180497
+ENTROPY: n=3  E_n=0.1831825845892293751945919  Barnes sum=0.1831825845892293751945919
+ENTROPY: n=4  E_n=0.1730305747073299089749277  Barnes sum=0.1730305747073299089749277
+ALL CHECKS PASSED

@@ -1,0 +1,21 @@
+     beta=0.1: bound 1/cos=1.0515; worst of 25 random multi-arc S: 1.0387; one arc, N=12,50,200: 1.0318 1.0366 1.0400
+PASS W1 beta=0.1: Riesz norm on L^2(W^2) <= 1/cos(pi beta) (25 random S, 1..6 arcs; quadrature tolerance 1e-2)
+PASS W1 beta=0.1: one arc, norm increases with N and exceeds 0.85/cos(pi beta) at N=200
+     beta=0.2: bound 1/cos=1.2361; worst of 25 random multi-arc S: 1.1700; one arc, N=12,50,200: 1.1399 1.1621 1.1775
+PASS W1 beta=0.2: Riesz norm on L^2(W^2) <= 1/cos(pi beta) (25 random S, 1..6 arcs; quadrature tolerance 1e-2)
+PASS W1 beta=0.2: one arc, norm increases with N and exceeds 0.85/cos(pi beta) at N=200
+     beta=0.3: bound 1/cos=1.7013; worst of 25 random multi-arc S: 1.4678; one arc, N=12,50,200: 1.3809 1.4441 1.4903
+PASS W1 beta=0.3: Riesz norm on L^2(W^2) <= 1/cos(pi beta) (25 random S, 1..6 arcs; quadrature tolerance 1e-2)
+PASS W1 beta=0.3: one arc, norm increases with N and exceeds 0.85/cos(pi beta) at N=200
+PASS W2 z=(1.5+0.3j): beta=0.055; phi_+^{-1}P_+ phi_-^{-1} g = T(phi)^{-1}g (rel err 6.1e-04 < 1e-2); |phi_+^-1| = e^(-alpha 1_S/2)W, |phi_-^-1| = e^(-alpha 1_S/2)/W (err 1e-15)
+PASS W2 z=(-0.4+0.2j): beta=0.051; phi_+^{-1}P_+ phi_-^{-1} g = T(phi)^{-1}g (rel err 8.2e-04 < 1e-2); |phi_+^-1| = e^(-alpha 1_S/2)W, |phi_-^-1| = e^(-alpha 1_S/2)/W (err 6e-16)
+PASS W2 z=(0.5+0.5j): beta=0.250; phi_+^{-1}P_+ phi_-^{-1} g = T(phi)^{-1}g (rel err 1.7e-03 < 1e-2); |phi_+^-1| = e^(-alpha 1_S/2)W, |phi_-^-1| = e^(-alpha 1_S/2)/W (err 2e-15)
+PASS W2 ||T(phi)^{-1}|| = |z|/dist(z,[0,1]) <= max(1,e^{-alpha})/cos(pi beta) for 2e5 random z; max ratio (1 = equality attained)  1.000000000000
+PASS W3 |beta| = 1/2 - d0 on the lens contour nu(2 pi (x +- i d0)), d0 in {.05,.1,.2,.25}, max deviation  1.7e-09
+PASS W3 |z(1-z)| e^{2 pi|x|} <= 1 on the contour, max  1.0000
+PASS W3 omega_z sin(2 pi d0) / (5 e^{2 pi|x|}) <= 1 on the contour, max  0.8422
+PASS W3 |k_z(t)| <= 2 [t(1-t)]^w e^{2 pi w |x|}/sin(pi d0/2), w=1/4, max ratio  0.1751
+PASS W3 Cauchy lens integral h(t) = i int [g(x-i d0) k_{z_-(x)}(t) - g(x+i d0) k_{z_+(x)}(t)] dx for the lens-only weight (c=0.2, d0=0.15), max error  1.4e-10
+     <h> = 6.5956; chain RMS residuals R(h) (7 shifts): 5.31e-02 4.56e-02 3.96e-02 2.01e-02 4.82e-03   fitted exponent -0.81
+PASS W4 chain, lens-only weight: residual R(h) decays with L (fitted exponent < -0.2, last < first)  -0.81
+ALL CHECKS PASSED

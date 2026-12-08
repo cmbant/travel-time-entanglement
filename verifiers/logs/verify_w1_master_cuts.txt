@@ -1,0 +1,33 @@
+PASS 1 Lemma mkdecomp, K=2,3,4 both orientations: Id_A = sum s_i Id_Ai + c_A exactly (0e+00); Tr C_A = sum s_i Tr C_Ai + c_A n_F (< 1e-12); variance identity (mkvarid) (< 1e-12)
+PASS 2 Lemma mkschur: factorisation rel. error < 1e-12; det(1-R_X R_Y) form < 1e-12; chi_Xc(t) = e^(i t nF) chi_X(-t) (G_X + G_Xc = 1 on Ran P) < 1e-12; |log det - t^2 ||Z||^2|/t^3 = 4.1e-04,4.1e-04,4.1e-04 (bounded; ||Z||^2 = 0.024)
+PASS 3 Lemma mkint: orbit integral 0.031584384089 vs 0.031584384089; ring integral 0.035115246386 vs 0.035115246386
+PASS 4a doubled-circle definition (eq:mkscale) = explicit formula (eq:mkscaleI) (< 1e-12); Lemma mkalg ell_Sigma bookkeeping, open chain (< 1e-12); K=1 = paper's LF (thm:ttphase) and K=2, s=(-,+) = bulk-interval formula (rem:mkinstances(d)) (< 1e-12)
+PASS 4b ring: K=2 = thm:ring's LF_i (eq:ringF) (< 1e-12); K=4 = rem:ringK four-corner scale (< 1e-12); Lemma mkalg ring form (< 1e-12)
+   max_{pairs,shifts} N*|Cov_ij - formula|: N=400: 0.213, N=800: 0.197, N=1600: 0.240, N=3200: 0.233
+PASS 5 Proposition mkcov [numerical evidence for the O(1/L) rate]: N*|Cov_ij - (1/2pi^2) log(sin(pi(t_i+t_j)/2)/sin(pi(t_j-t_i)/2))| bounded, flat in N = 400..3200 (max 0.24, ratio last/first 1.09)
+   K=2 s_1=-1, cuts at (0.2, 0.55) N: rms(Var_A - master) = 3.7e-03, 1.6e-03, 9.9e-04, 5.8e-04 (N=400..3200); N*rms at 3200 = 1.85; no-cross control |off| = 0.061
+PASS 6 Theorem mkvar K=2 [numerical evidence for the O(1/L) rate]: Var_A - master prediction decays (rms 3.7e-03 -> 5.8e-04, N*rms at 3200 <= 4), NEGATIVE control without cross terms off by 0.061 > 0.05
+   K=3 s_1=+1, cuts at (0.15, 0.4, 0.75) N: rms(Var_A - master) = 4.7e-03, 2.7e-03, 1.1e-03, 8.9e-04 (N=400..3200); N*rms at 3200 = 2.83; no-cross control |off| = 0.117
+PASS 6 Theorem mkvar K=3 [numerical evidence for the O(1/L) rate]: Var_A - master prediction decays (rms 4.7e-03 -> 8.9e-04, N*rms at 3200 <= 4), NEGATIVE control without cross terms off by 0.117 > 0.05
+   K=4 s_1=-1, cuts at (0.2, 0.45, 0.6, 0.85) N: rms(Var_A - master) = 5.8e-03, 3.3e-03, 1.5e-03, 7.0e-04 (N=400..3200); N*rms at 3200 = 2.25; no-cross control |off| = 0.229
+PASS 6 Theorem mkvar K=4 [numerical evidence for the O(1/L) rate]: Var_A - master prediction decays (rms 5.8e-03 -> 7.0e-04, N*rms at 3200 <= 4), NEGATIVE control without cross terms off by 0.229 > 0.05
+   [evidence] open chain N=3200, n_F=1344, mu_F=-0.55703
+   K=2: Var = 0.919077 master 0.919947 (single cuts 0.978365); S1 = 2.995252 master 2.995784 (single cuts 3.187971); Re log chi(1) = -0.459657 master -0.460756 (single cuts -0.489965); max|Cov - formula| = 3.1e-05
+PASS 7a open chain K=2 [numerical evidence, (CG_h) numerics]: residuals of Var, S1, Re log chi(1) = 8.7e-04, 5.3e-04, 1.1e-03 < 0.005; max|Cov-formula| = 3.1e-05 < 2e-4; NEGATIVE control (single cuts only) off by 0.059, 0.193, 0.030, each > 0.02 and > 10x the residual
+   K=3: Var = 1.324971 master 1.325273 (single cuts 1.455391); S1 = 4.313721 master 4.313892 (single cuts 4.741965); Re log chi(1) = -0.663402 master -0.663810 (single cuts -0.728870); max|Cov - formula| = 1.0e-05
+PASS 7a open chain K=3 [numerical evidence, (CG_h) numerics]: residuals of Var, S1, Re log chi(1) = 3.0e-04, 1.7e-04, 4.1e-04 < 0.005; max|Cov-formula| = 1.0e-05 < 2e-4; NEGATIVE control (single cuts only) off by 0.130, 0.428, 0.065, each > 0.02 and > 10x the residual
+   K=4: Var = 1.713428 master 1.712825 (single cuts 1.923168); S1 = 5.573905 master 5.573526 (single cuts 6.265527); Re log chi(1) = -0.858716 master -0.857978 (single cuts -0.963149); max|Cov - formula| = 4.6e-05
+PASS 7a open chain K=4 [numerical evidence, (CG_h) numerics]: residuals of Var, S1, Re log chi(1) = 6.0e-04, 3.8e-04, 7.4e-04 < 0.005; max|Cov-formula| = 4.6e-05 < 2e-4; NEGATIVE control (single cuts only) off by 0.210, 0.692, 0.104, each > 0.02 and > 10x the residual
+   [evidence] trap a=1, b=3(2x-1)^2, N=3200, n_F=731, mu_F=-0.50006, allowed orbit [0.146,0.854]
+   K=2: Var = 0.885197 master 0.886132 (single cuts 0.979430); S1 = 2.883941 master 2.884538 (single cuts 3.191476); Re log chi(1) = -0.442737 master -0.443849 (single cuts -0.490498); max|Cov - formula| = 5.6e-05
+PASS 7b trap K=2 [numerical evidence, (FK_t) and (CG_h) numerics]: residuals of Var, S1, Re log chi(1) = 9.4e-04, 6.0e-04, 1.1e-03 < 0.01; max|Cov-formula| = 5.6e-05 < 2e-4; NEGATIVE control (single cuts only) off by 0.094, 0.308, 0.048, each > 0.02 and > 10x the residual
+   K=3: Var = 1.278810 master 1.277961 (single cuts 1.459969); S1 = 4.158826 master 4.158243 (single cuts 4.757026); Re log chi(1) = -0.641079 master -0.640155 (single cuts -0.731159); max|Cov - formula| = 7.3e-05
+PASS 7b trap K=3 [numerical evidence, (FK_t) and (CG_h) numerics]: residuals of Var, S1, Re log chi(1) = 8.5e-04, 5.8e-04, 9.2e-04 < 0.01; max|Cov-formula| = 7.3e-05 < 2e-4; NEGATIVE control (single cuts only) off by 0.181, 0.598, 0.090, each > 0.02 and > 10x the residual
+   K=4: Var = 1.631204 master 1.629898 (single cuts 1.935212); S1 = 5.301597 master 5.300709 (single cuts 6.305151); Re log chi(1) = -0.817930 master -0.816514 (single cuts -0.969172); max|Cov - formula| = 7.9e-05
+PASS 7b trap K=4 [numerical evidence, (FK_t) and (CG_h) numerics]: residuals of Var, S1, Re log chi(1) = 1.3e-03, 8.9e-04, 1.4e-03 < 0.01; max|Cov-formula| = 7.9e-05 < 2e-4; NEGATIVE control (single cuts only) off by 0.304, 1.004, 0.151, each > 0.02 and > 10x the residual
+   Fredholm form, theta=1: max over 3 bulk intervals of |log det[...] - theta^2 ||Z||^2| = N=400: 2.8e-04, N=800: 7.2e-04, N=1600: 3.7e-04, N=3200: 2.3e-04
+   Fredholm form, theta=2: max over 3 bulk intervals of |log det[...] - theta^2 ||Z||^2| = N=400: 9.1e-03, N=800: 2.7e-02, N=1600: 2.2e-02, N=3200: 1.4e-02
+   Fredholm form, theta=3: max over 3 bulk intervals of |log det[...] - theta^2 ||Z||^2| = N=400: 1.3e-01, N=800: 5.1e-01, N=1600: 1.6e+00, N=3200: 2.8e-01
+PASS 7c Fredholm form (CG_h) [numerical evidence]: theta=1 residual <= 7.2e-04 at every N = 400..3200 (< 1e-3, oscillating); NEGATIVE control: |log det| = 0.030 without the theta^2 ||Z||^2 term, > 40x the residual
+runtime 20 s
+RESULT=PASS

@@ -1,0 +1,87 @@
+[0] lem:S2hyp: hypotheses (C2), (D), (E), (V) of prop:sharp on the travel-time block up to J (n_1 = 4(1+|x|); numerical evidence)
+   P1 cut 0.50 L= 400 (C2) 0.201 | x=0: min sin 0.999 (V)pt 0.50 (V)sum 0.51 (D) 0.09 0.03 | x=3: min sin 0.989 (V)pt 0.77 (V)sum 0.70 (D) 0.07 0.03
+PASS P1 cut 0.50 L=400: (C2), (V) pointwise and summed, (D) ratios <= 0.77 (all bounded by 1-2), ellipticity min sin theta_j = 0.989
+   P1 cut 0.50 L=1600 (C2) 0.138 | x=0: min sin 0.999 (V)pt 0.52 (V)sum 0.52 (D) 0.09 0.01 | x=3: min sin 0.989 (V)pt 0.85 (V)sum 0.77 (D) 0.07 0.01
+PASS P1 cut 0.50 L=1600: (C2), (V) pointwise and summed, (D) ratios <= 0.85 (all bounded by 1-2), ellipticity min sin theta_j = 0.989
+   P1 cut 0.50 L=3200 (C2) 0.118 | x=0: min sin 0.999 (V)pt 0.52 (V)sum 0.52 (D) 0.09 0.00 | x=3: min sin 0.989 (V)pt 0.87 (V)sum 0.79 (D) 0.08 0.00
+PASS P1 cut 0.50 L=3200: (C2), (V) pointwise and summed, (D) ratios <= 0.87 (all bounded by 1-2), ellipticity min sin theta_j = 0.989
+   P2 cut 0.50 L= 400 (C2) 0.247 | x=0: min sin 0.988 (V)pt 0.63 (V)sum 0.52 (D) 0.36 0.34 | x=3: min sin 0.979 (V)pt 0.74 (V)sum 0.77 (D) 0.41 0.34
+PASS P2 cut 0.50 L=400: (C2), (V) pointwise and summed, (D) ratios <= 0.77 (all bounded by 1-2), ellipticity min sin theta_j = 0.979
+   P2 cut 0.50 L=1600 (C2) 0.229 | x=0: min sin 0.989 (V)pt 0.65 (V)sum 0.53 (D) 0.36 0.35 | x=3: min sin 0.981 (V)pt 0.85 (V)sum 0.80 (D) 0.37 0.35
+PASS P2 cut 0.50 L=1600: (C2), (V) pointwise and summed, (D) ratios <= 0.85 (all bounded by 1-2), ellipticity min sin theta_j = 0.981
+   P2 cut 0.50 L=3200 (C2) 0.237 | x=0: min sin 0.989 (V)pt 0.65 (V)sum 0.53 (D) 0.36 0.35 | x=3: min sin 0.981 (V)pt 0.87 (V)sum 0.81 (D) 0.37 0.35
+PASS P2 cut 0.50 L=3200: (C2), (V) pointwise and summed, (D) ratios <= 0.87 (all bounded by 1-2), ellipticity min sin theta_j = 0.981
+[1] gamma_cut: exact formula and the closed form of L(gamma_cut - 1)
+   P1 cut 0.50: L(gam-1) = [-0.0179, -0.0084, -0.0038, -0.0014, -0.0003] | closed form = [0.0006, 0.0009, 0.0009, 0.0009, 0.0009] | A'/(2A) alone = 0.000
+PASS P1 cut 0.50: gamma_cut = sin(phi) a_{n0-1} T (cos pi tau_{n0-1} - cos pi tau_{n0+1})/(pi sin pi tau_c) to rounding; |L(gam-1) - closed form| = 0.0012 at L = 3200 (decreasing, O(1/L)); L(gam-1) = -0.0003 converged
+   P1 cut 0.35: L(gam-1) = [-0.0668, -0.0689, -0.0701, -0.0707, -0.071] | closed form = [-0.0613, -0.0661, -0.0687, -0.0699, -0.0706] | A'/(2A) alone = 0.749
+PASS P1 cut 0.35: gamma_cut = sin(phi) a_{n0-1} T (cos pi tau_{n0-1} - cos pi tau_{n0+1})/(pi sin pi tau_c) to rounding; |L(gam-1) - closed form| = 0.0004 at L = 3200 (decreasing, O(1/L)); L(gam-1) = -0.0710 converged
+   P1 cut 0.20: L(gam-1) = [-2.2853, -2.2928, -2.2968, -2.2989, -2.3] | closed form = [-2.2709, -2.2856, -2.2933, -2.2971, -2.2991] | A'/(2A) alone = -0.436
+PASS P1 cut 0.20: gamma_cut = sin(phi) a_{n0-1} T (cos pi tau_{n0-1} - cos pi tau_{n0+1})/(pi sin pi tau_c) to rounding; |L(gam-1) - closed form| = 0.0009 at L = 3200 (decreasing, O(1/L)); L(gam-1) = -2.3000 converged
+   P2 cut 0.50: L(gam-1) = [0.0311, 0.0375, 0.0401, 0.042, 0.0428] | closed form = [0.0439, 0.0439, 0.0433, 0.0436, 0.0436] | A'/(2A) alone = -0.162
+PASS P2 cut 0.50: gamma_cut = sin(phi) a_{n0-1} T (cos pi tau_{n0-1} - cos pi tau_{n0+1})/(pi sin pi tau_c) to rounding; |L(gam-1) - closed form| = 0.0008 at L = 3200 (decreasing, O(1/L)); L(gam-1) = 0.0428 converged
+   P2 cut 0.30: L(gam-1) = [-1.1285, -1.127, -1.127, -1.1263, -1.1261] | closed form = [-1.1124, -1.1189, -1.123, -1.1243, -1.1251] | A'/(2A) alone = -0.245
+PASS P2 cut 0.30: gamma_cut = sin(phi) a_{n0-1} T (cos pi tau_{n0-1} - cos pi tau_{n0+1})/(pi sin pi tau_c) to rounding; |L(gam-1) - closed form| = 0.0010 at L = 3200 (decreasing, O(1/L)); L(gam-1) = -1.1261 converged
+PASS negative control: -A'/(2A) alone (dropping the cot term) misses L(gam-1) = -2.30 at P1 cut 0.2 by > 1; the cut-0.5 data (symmetric about the cut) give L(gam-1) -> 0 (-0.0003)
+PASS P1 cut 0.5: A'(t0) = 0 and tau_c = 1/2, so the closed form is 0 and L(gamma_cut - 1) = -3.0e-04 at L = 3200 (data symmetric about the cut: 1 + O(L^-2))
+PASS L(gamma_cut - 1) bounded (lem:gammacut, |gamma_cut - 1| <= C/L): max |.| = 2.300
+[2] lem:slope2: r_k = [f_k-l_k]-[f^MP_k-lam_k]-(gamma_cut-1) c_n h(s_k) S_k
+   P1 cut 0.50: max|r_k|/(1/(k^2L)+1/L^2) = [3.88, 3.92, 3.94, 3.95]  L sum r_k = [0.86, 0.832, 0.815, 0.805]  L sum e_k = [0.829, 0.816, 0.808, 0.803]
+PASS P1 cut 0.50: |r_k| <= C(1/(k^2 L)+1/L^2) with C ~ 3.9 flat in L = 400..3200; L sum r_k = 0.805 bounded and converging (|sum r_k| <= C/L)
+   P1 cut 0.35: max|r_k|/(1/(k^2L)+1/L^2) = [5.41, 5.52, 5.58, 5.61]  L sum r_k = [1.546, 1.571, 1.584, 1.591]  L sum e_k = [1.294, 1.266, 1.227, 1.183]
+PASS P1 cut 0.35: |r_k| <= C(1/(k^2 L)+1/L^2) with C ~ 5.6 flat in L = 400..3200; L sum r_k = 1.591 bounded and converging (|sum r_k| <= C/L)
+   P1 cut 0.20: max|r_k|/(1/(k^2L)+1/L^2) = [10.76, 11.59, 12.03, 12.26]  L sum r_k = [1.634, 1.68, 1.702, 1.713]  L sum e_k = [-5.952, -7.561, -9.165, -10.765]
+PASS P1 cut 0.20: |r_k| <= C(1/(k^2 L)+1/L^2) with C ~ 12.3 flat in L = 400..3200; L sum r_k = 1.713 bounded and converging (|sum r_k| <= C/L)
+   P2 cut 0.50: max|r_k|/(1/(k^2L)+1/L^2) = [3.06, 3.18, 3.24, 3.28]  L sum r_k = [0.742, 0.745, 0.747, 0.747]  L sum e_k = [0.884, 0.925, 0.964, 0.998]
+PASS P2 cut 0.50: |r_k| <= C(1/(k^2 L)+1/L^2) with C ~ 3.3 flat in L = 400..3200; L sum r_k = 0.747 bounded and converging (|sum r_k| <= C/L)
+   P2 cut 0.30: max|r_k|/(1/(k^2L)+1/L^2) = [7.07, 7.54, 7.8, 7.93]  L sum r_k = [1.08, 1.091, 1.097, 1.099]  L sum e_k = [-2.929, -3.711, -4.489, -5.27]
+PASS P2 cut 0.30: |r_k| <= C(1/(k^2 L)+1/L^2) with C ~ 7.9 flat in L = 400..3200; L sum r_k = 1.099 bounded and converging (|sum r_k| <= C/L)
+PASS negative control (P1 cut 0.2): without the gamma_cut term L sum e_k drifts by -3.2 from L = 400 to 1600 (like log L)
+   max|r_k|/(1/(k^2L)+1/L^2), cut 1/2, L = 400, 1600, 6400: smooth P1 [3.88, 3.94, 3.95] ; kinked K1 [3.81, 5.88, 10.99]
+PASS negative control: the (S_1)-only chain with a kink sqrt(L) sites from the cut breaks the bound (ratio 3.8 -> 11.0, growing; smooth: <= 4.0): the B_k cancellation needs |Delta^2 p| <= C L^-3
+[3] prop:DeltaTT: Delta_TT = I_L - log LF = (gamma_cut - 1) log L + O(1/L + n_*^-2)
+   P1 cut 0.50: L(Delta_TT - (gam-1)log L) = [0.175, 0.1, 0.056, 0.031, 0.017] | L Delta_TT = [0.08, 0.049, 0.031, 0.021, 0.015]
+PASS P1 cut 0.50: L(Delta_TT - (gamma_cut-1) log L) bounded (|.| <= 0.18) and converging
+   P1 cut 0.35: L(Delta_TT - (gam-1)log L) = [0.044, 0.009, -0.01, -0.018, -0.022] | L Delta_TT = [-0.31, -0.404, -0.478, -0.539, -0.595]
+PASS P1 cut 0.35: L(Delta_TT - (gamma_cut-1) log L) bounded (|.| <= 0.04) and converging
+   P1 cut 0.20: L(Delta_TT - (gam-1)log L) = [0.273, 0.074, -0.019, -0.064, -0.086] | L Delta_TT = [-11.835, -13.663, -15.372, -17.025, -18.649]
+PASS P1 cut 0.20: L(Delta_TT - (gamma_cut-1) log L) bounded (|.| <= 0.27) and converging
+   P2 cut 0.50: L(Delta_TT - (gam-1)log L) = [0.113, 0.069, 0.045, 0.033, 0.027] | L Delta_TT = [0.278, 0.293, 0.314, 0.344, 0.373]
+PASS P2 cut 0.50: L(Delta_TT - (gamma_cut-1) log L) bounded (|.| <= 0.11) and converging
+   P2 cut 0.30: L(Delta_TT - (gam-1)log L) = [-0.104, -0.206, -0.257, -0.283, -0.297] | L Delta_TT = [-6.083, -6.959, -7.791, -8.593, -9.386]
+PASS P2 cut 0.30: L(Delta_TT - (gamma_cut-1) log L) bounded (|.| <= 0.30) and converging
+PASS negative control (P1 cut 0.2): L Delta_TT = -11.8 -> -18.6 for L = 200 -> 3200 drifts like L(gam-1) log L (L Delta_TT/log L = -2.23 -> -2.31); the slope log LF alone is not O(1/L)-accurate
+[4] thm:sharpS2(c), cor:spacing2: L * max_{|x_r| <= M} |Theta(x_r) - Theta(0) - x_r log LF + argGamma(1/2 + i x_r) + argGamma(1/2)| / ((1+M)^2 log L) at the eigenvalues, M up to 2 L^0.4
+   P1 cut 0.50: M=1: [0.007, 0.006, 0.003, 0.006, 0.005]  M=2: [0.01, 0.007, 0.008, 0.007, 0.008]  M=4: [0.012, 0.011, 0.009, 0.009, 0.011]  M=.5L^.4: [0.018, 0.013, 0.011, 0.012, 0.012]  M=L^.4: [0.019, 0.017, 0.017, 0.015, 0.013]  M=2L^.4: [0.014, 0.018, 0.018, 0.017, 0.015]
+      gap*log L in [2.54, 5.94] and count/(X log L) = 0.415 (|x| <= 2L^0.4) at L = 3200
+PASS P1 cut 0.50: residual / ((1+M)^2 log L / L) <= 0.02 for M = 1, 2, 4, 0.5 L^.4, L^.4, 2 L^.4, not growing in L = 200..3200
+PASS P1 cut 0.50: gaps in [2.29, 6.22]/log L and count <= 0.43 X log L on |x| <= 2 L^0.4 (cor:spacing2), L = 200..3200
+   P1 cut 0.35: M=1: [0.019, 0.017, 0.017, 0.015, 0.021]  M=2: [0.013, 0.013, 0.016, 0.019, 0.017]  M=4: [0.017, 0.008, 0.012, 0.014, 0.015]  M=.5L^.4: [0.016, 0.016, 0.016, 0.013, 0.012]  M=L^.4: [0.056, 0.042, 0.038, 0.026, 0.021]  M=2L^.4: [0.119, 0.085, 0.063, 0.046, 0.034]
+      gap*log L in [2.51, 5.86] and count/(X log L) = 0.420 (|x| <= 2L^0.4) at L = 3200
+PASS P1 cut 0.35: residual / ((1+M)^2 log L / L) <= 0.12 for M = 1, 2, 4, 0.5 L^.4, L^.4, 2 L^.4, not growing in L = 200..3200
+PASS P1 cut 0.35: gaps in [2.30, 5.96]/log L and count <= 0.44 X log L on |x| <= 2 L^0.4 (cor:spacing2), L = 200..3200
+   P1 cut 0.20: M=1: [0.319, 0.56, 0.505, 0.456, 0.595]  M=2: [0.388, 0.485, 0.445, 0.409, 0.412]  M=4: [0.242, 0.298, 0.285, 0.308, 0.328]  M=.5L^.4: [0.227, 0.218, 0.18, 0.168, 0.146]  M=L^.4: [0.074, 0.076, 0.073, 0.074, 0.075]  M=2L^.4: [0.206, 0.155, 0.117, 0.098, 0.078]
+      gap*log L in [2.59, 6.31] and count/(X log L) = 0.393 (|x| <= 2L^0.4) at L = 3200
+PASS P1 cut 0.20: residual / ((1+M)^2 log L / L) <= 0.59 for M = 1, 2, 4, 0.5 L^.4, L^.4, 2 L^.4, not growing in L = 200..3200
+PASS P1 cut 0.20: gaps in [2.47, 6.48]/log L and count <= 0.42 X log L on |x| <= 2 L^0.4 (cor:spacing2), L = 200..3200
+   P2 cut 0.50: M=1: [0.043, 0.024, 0.033, 0.032, 0.026]  M=2: [0.04, 0.045, 0.049, 0.044, 0.054]  M=4: [0.061, 0.055, 0.068, 0.058, 0.06]  M=.5L^.4: [0.057, 0.073, 0.069, 0.076, 0.077]  M=L^.4: [0.07, 0.075, 0.076, 0.074, 0.072]  M=2L^.4: [0.09, 0.077, 0.075, 0.071, 0.071]
+      gap*log L in [2.49, 5.74] and count/(X log L) = 0.430 (|x| <= 2L^0.4) at L = 3200
+PASS P2 cut 0.50: residual / ((1+M)^2 log L / L) <= 0.09 for M = 1, 2, 4, 0.5 L^.4, L^.4, 2 L^.4, not growing in L = 200..3200
+PASS P2 cut 0.50: gaps in [2.32, 5.86]/log L and count <= 0.45 X log L on |x| <= 2 L^0.4 (cor:spacing2), L = 200..3200
+   P2 cut 0.30: M=1: [0.327, 0.292, 0.273, 0.248, 0.348]  M=2: [0.319, 0.284, 0.269, 0.243, 0.283]  M=4: [0.191, 0.212, 0.2, 0.216, 0.222]  M=.5L^.4: [0.179, 0.179, 0.18, 0.165, 0.16]  M=L^.4: [0.121, 0.122, 0.125, 0.127, 0.125]  M=2L^.4: [0.123, 0.114, 0.103, 0.103, 0.102]
+      gap*log L in [2.55, 6.01] and count/(X log L) = 0.410 (|x| <= 2L^0.4) at L = 3200
+PASS P2 cut 0.30: residual / ((1+M)^2 log L / L) <= 0.35 for M = 1, 2, 4, 0.5 L^.4, L^.4, 2 L^.4, not growing in L = 200..3200
+PASS P2 cut 0.30: gaps in [2.32, 6.38]/log L and count <= 0.43 X log L on |x| <= 2 L^0.4 (cor:spacing2), L = 200..3200
+[4b] curvature Q_L of eq:IQ (x = 0, n_* = sqrt L): L Q_L against log L
+   P2 cut 0.50: L Q_L (L = 200, 800, 3200) = [1.201, 1.513, 1.841]
+PASS P2 cut 0.50: L Q_L grows (1.20 -> 1.84) and stays below 2 log L (|Q_L| <= C log L/L is the sharp form of prop:sharp(ii))
+   P2 cut 0.30: L Q_L (L = 200, 800, 3200) = [1.905, 2.422, 3.011]
+PASS P2 cut 0.30: L Q_L grows (1.90 -> 3.01) and stays below 2 log L (|Q_L| <= C log L/L is the sharp form of prop:sharp(ii))
+[5] exponents (exact rational arithmetic): b < min(1-7c/2, 2kc, 1-2c, 1-c), 0 < c < 1/2
+PASS k=1: c*=2/11 < 1/2, b<4/11 = 0.3636, Renyi n>11/4, phase slack 1-2c-b = 3/11, no c on a 1/24000 grid beats it
+PASS k=2: c*=2/15 < 1/2, b<8/15 = 0.5333, Renyi n>15/8, phase slack 1-2c-b = 1/5, no c on a 1/24000 grid beats it
+PASS k=3: c*=2/19 < 1/2, b<12/19 = 0.6316, Renyi n>19/12, phase slack 1-2c-b = 3/19, no c on a 1/24000 grid beats it
+PASS k=4: c*=2/23 < 1/2, b<16/23 = 0.6957, Renyi n>23/16, phase slack 1-2c-b = 3/23, no c on a 1/24000 grid beats it
+PASS k=1: 4/11 (n > 11/4); k=2: 8/15 (n > 15/8); k=3: 12/19 (n > 19/12); k=4: 16/23 (n > 23/16)
+PASS the phase line 1 - p c_* (error L^-1 (1+M)^p, M = 2 L^c_*) is non-binding at the optimum iff p < 7/2, for every k (slack (7-2p)/(4k+7)); the proof gives p = 2
+RESULT: ALL PASS

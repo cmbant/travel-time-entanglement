@@ -1,0 +1,51 @@
+   profile A N= 200 n_F= 107 Phi/pi=93.0010 gap*N=12.158 no-turning margin eta0=0.73  max L d|P-K_arc| = 0.288
+PASS [1] profile A N=200: (R2) margin>0.3 and Phi/pi odd integer to 0.01
+   profile A N= 400 n_F= 213 Phi/pi=187.0005 gap*N=12.169 no-turning margin eta0=0.74  max L d|P-K_arc| = 0.276
+PASS [1] profile A N=400: (R2) margin>0.3 and Phi/pi odd integer to 0.01
+   profile A N= 800 n_F= 427 Phi/pi=373.0002 gap*N=12.164 no-turning margin eta0=0.74  max L d|P-K_arc| = 0.283
+PASS [1] profile A N=800: (R2) margin>0.3 and Phi/pi odd integer to 0.01
+   profile A N=1600 n_F= 853 Phi/pi=747.0001 gap*N=12.167 no-turning margin eta0=0.74  max L d|P-K_arc| = 0.281
+PASS [1] profile A N=1600: (R2) margin>0.3 and Phi/pi odd integer to 0.01
+PASS [1] profile A: L d|P - K_arc| over all pairs, N=200..1600: max 0.288 < 1, flat (0.288 ... 0.281)
+   profile B N= 200 n_F=  91 Phi/pi=108.9983 gap*N=14.364 no-turning margin eta0=0.66  max L d|P-K_arc| = 0.696
+PASS [1] profile B N=200: (R2) margin>0.3 and Phi/pi odd integer to 0.01
+   profile B N= 400 n_F= 183 Phi/pi=216.9992 gap*N=14.383 no-turning margin eta0=0.67  max L d|P-K_arc| = 0.688
+PASS [1] profile B N=400: (R2) margin>0.3 and Phi/pi odd integer to 0.01
+   profile B N= 800 n_F= 367 Phi/pi=432.9996 gap*N=14.392 no-turning margin eta0=0.67  max L d|P-K_arc| = 0.681
+PASS [1] profile B N=800: (R2) margin>0.3 and Phi/pi odd integer to 0.01
+   profile B N=1600 n_F= 733 Phi/pi=866.9998 gap*N=14.388 no-turning margin eta0=0.67  max L d|P-K_arc| = 0.687
+PASS [1] profile B N=1600: (R2) margin>0.3 and Phi/pi odd integer to 0.01
+PASS [1] profile B: L d|P - K_arc| over all pairs, N=200..1600: max 0.696 < 1, flat (0.696 ... 0.687)
+   N= 400  closed mid-gap 0.276 | sign + 402.3 | quarter-gap mu_F 177.7 | open n_F+1, n_F-1 error/N > 0.3, > 0.3
+   N= 800  closed mid-gap 0.283 | sign + 804.8 | quarter-gap mu_F 357.7 | open n_F+1, n_F-1 error/N > 0.3, > 0.3
+   N=1600  closed mid-gap 0.281 | sign + 1609.0 | quarter-gap mu_F 717.8 | open n_F+1, n_F-1 error/N > 0.3, > 0.3
+PASS [2] control: the + sign fails, error/N > 0.3 at every N (402, 805, 1609)
+PASS [2] control: mu_F at a quarter of the closed gap fails, error/N > 0.2 (178, 358, 718)
+PASS [2] control: open filling (n_F +- 1) fails, error/N > 0.3 at every N (400, 800, 1600)
+   homogeneous N=200 n_F=51: |P - formula| < 1e-13, |K_arc(Phi = pi n_F) - formula| < 1e-11, L d|K_arc(mu_F) - P| 1.491
+   homogeneous N=201 n_F=50: |P - formula| < 1e-13, |K_arc(Phi = pi n_F) - formula| < 1e-11, L d|K_arc(mu_F) - P| 1.552
+   homogeneous N=400 n_F=133: |P - formula| < 1e-13, |K_arc(Phi = pi n_F) - formula| < 1e-11, L d|K_arc(mu_F) - P| 0.906
+   homogeneous N=300 n_F=101: |P - formula| < 1e-13, |K_arc(Phi = pi n_F) - formula| < 1e-11, L d|K_arc(mu_F) - P| 0.876
+PASS [3] homogeneous ring: P = ((-1)^d/N) sin(pi n_F d/N)/sin(pi d/N) exactly (< 1e-11), K_arc at Phi = pi n_F equals it, and L d|K_arc(mu_F) - P| <= 1.552 < 2.5 (bounded, constant not flat in n_F/N)
+   N=100: L|M++/lam-1| 0.084  L|M--lam-1| 0.084  L|M+- lam| 0.0040  L|M-+/lam| 0.0148  |det M-1| < 1e-12  L|W+i| 0.101  min|1-lam^+-1| 1.000
+PASS [4] N=100: monodromy entries of lem:fkr-mono are O(1/L), det M = 1, W = -i(1+O(1/L)), min|1-lam^+-1| >= 1
+   N=200: L|M++/lam-1| 0.085  L|M--lam-1| 0.085  L|M+- lam| 0.0020  L|M-+/lam| 0.0048  |det M-1| < 1e-12  L|W+i| 0.094  min|1-lam^+-1| 1.000
+PASS [4] N=200: monodromy entries of lem:fkr-mono are O(1/L), det M = 1, W = -i(1+O(1/L)), min|1-lam^+-1| >= 1
+   N=400: L|M++/lam-1| 0.067  L|M--lam-1| 0.067  L|M+- lam| 0.0008  L|M-+/lam| 0.0012  |det M-1| < 1e-12  L|W+i| 0.071  min|1-lam^+-1| 1.000
+PASS [4] N=400: monodromy entries of lem:fkr-mono are O(1/L), det M = 1, W = -i(1+O(1/L)), min|1-lam^+-1| >= 1
+PASS [4] eq:fkr-Gexact reproduces inv(Y - z) at N=100: max |difference| < 1e-11
+   N=100: max L |G - G^main| / (|g| sum |e^{-i Psi}|) = 0.368
+PASS [4] lem:fkr-G: L|G - G^main|/envelope = 0.368 < 2 (pairs with N/2 <= n+m <= 3N/2)
+   cuts (0.1, 0.3, 0.5, 0.8): N|cross - formula| at N=200..1600: 0.0041, 0.0014, 0.0010, 0.0001
+PASS [5] prop:fkr-cov, cuts (0.1, 0.3, 0.5, 0.8): N|cross - formula| <= 0.0041 < 0.05
+   cuts (0.0, 0.25, 0.3, 0.55): N|cross - formula| at N=200..1600: 0.0080, 0.0091, 0.0074, 0.0005
+PASS [5] prop:fkr-cov, cuts (0.0, 0.25, 0.3, 0.55): N|cross - formula| <= 0.0091 < 0.05
+   K=2 cuts (0.2, 0.55): variance residual at N=200..1600: -1.98e-05, -1.38e-05, -6.22e-06, -3.27e-06
+PASS [6] thm:fkr-var, K=2: |residual| < 1e-3 at N=200 and < 5e-5 for N >= 800 (max 6.2e-06 at N=1600 3.3e-06)
+   K=4 cuts (0.1, 0.3, 0.5, 0.8): variance residual at N=200..1600: +7.20e-05, +8.04e-06, +4.61e-06, +1.44e-07
+PASS [6] thm:fkr-var, K=4: |residual| < 1e-3 at N=200 and < 5e-5 for N >= 800 (max 4.6e-06 at N=1600 1.4e-07)
+   K=6 cuts (0.05, 0.2, 0.4, 0.7, 0.8, 0.95): variance residual at N=200..1600: +1.63e-04, +1.99e-06, +1.02e-05, +4.23e-06
+PASS [6] thm:fkr-var, K=6: |residual| < 1e-3 at N=200 and < 5e-5 for N >= 800 (max 1.0e-05 at N=1600 4.2e-06)
+   control K=4, N=1600, scales without the cross factors: residual -0.146
+PASS [6] control: dropping the cross factors of eq:mkscaleII misses by 0.146 > 0.1
+RESULT: PASS

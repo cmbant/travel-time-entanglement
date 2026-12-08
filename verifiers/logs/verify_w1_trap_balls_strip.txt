@@ -1,0 +1,59 @@
+PASS E_1 = 0.247508954 (eq:entropyconstant)
+[A] strip dictionary (exact algebra) on 30 strip channels, d = 2, alpha in [R/2, R), LF = 12..800
+PASS J = K - khat = lambda/4 (rel. 2.3e-14), LF = 2 lambda s = 8 J s (rel. 2.3e-14), s^3 = u0 LF/(2 beta) (rel. 4.6e-16)
+PASS Airy matching: LF = 8 (J/ell_Ai)^{3/2}, ell_Ai = (beta/4u0)^{1/3} (rel. 3.5e-14), the form of cor:matching with u = -J/ell_Ai
+PASS corner form on all j <= K-2: |a_j - a_j^MP|/[(mu/2u0)(j+1)^2 s/J] <= 0.919, |b_j - b_j^MP|/[(sqrt(beta)/2u0)(j+1)^2 s/J] <= 0.999 (the constants are sharp up to the factor)
+PASS negative control: the Meixner--Pollaczek link with the angle s -> 1.1 s violates the corner form (ratio 58.12 > 1)
+PASS LF = 8 J s <= 8 J <= 8 K (so LF <= 2 lambda <= 8 K, (S3)): max LF/K = 7.987 over the sample
+[B] lem:tbe-strip-count: channels R/2 <= alpha < R with LF < E_F^gamma
+PASS d=2 xi^2=0.3 gamma=0.50: count/R = 0.014, 0.007, 0.003 at nmax = 1e3, 1e4, 1e5 (vanishing fraction); count/E_F^((1+2g)/3) = 0.13, 0.14, 0.13
+PASS d=2 xi^2=0.3 gamma=0.80: count/R = 0.071, 0.050, 0.035 at nmax = 1e3, 1e4, 1e5 (vanishing fraction); count/E_F^((1+2g)/3) = 0.16, 0.16, 0.15
+PASS d=2 xi^2=0.3 gamma=0.95: count/R = 0.175, 0.157, 0.142 at nmax = 1e3, 1e4, 1e5 (vanishing fraction); count/E_F^((1+2g)/3) = 0.20, 0.20, 0.19
+PASS d=2 xi^2=0.5 gamma=0.50: count/R = 0.006, 0.002, 0.001 at nmax = 1e3, 1e4, 1e5 (vanishing fraction); count/E_F^((1+2g)/3) = 0.06, 0.05, 0.04
+PASS d=2 xi^2=0.5 gamma=0.80: count/R = 0.064, 0.040, 0.025 at nmax = 1e3, 1e4, 1e5 (vanishing fraction); count/E_F^((1+2g)/3) = 0.16, 0.14, 0.12
+PASS d=2 xi^2=0.5 gamma=0.95: count/R = 0.196, 0.173, 0.152 at nmax = 1e3, 1e4, 1e5 (vanishing fraction); count/E_F^((1+2g)/3) = 0.25, 0.23, 0.22
+PASS d=2 xi^2=0.7 gamma=0.50: count/R = 0.027, 0.012, 0.006 at nmax = 1e3, 1e4, 1e5 (vanishing fraction); count/E_F^((1+2g)/3) = 0.25, 0.25, 0.24
+PASS d=2 xi^2=0.7 gamma=0.80: count/R = 0.147, 0.099, 0.068 at nmax = 1e3, 1e4, 1e5 (vanishing fraction); count/E_F^((1+2g)/3) = 0.34, 0.31, 0.29
+PASS d=2 xi^2=0.7 gamma=0.95: count/R = 0.425, 0.370, 0.325 at nmax = 1e3, 1e4, 1e5 (vanishing fraction); count/E_F^((1+2g)/3) = 0.49, 0.46, 0.44
+PASS d=3 xi^2=0.3 gamma=0.50: count/R = 0.014, 0.007, 0.003 at nmax = 1e3, 1e4, 1e5 (vanishing fraction); count/E_F^((1+2g)/3) = 0.13, 0.14, 0.13
+PASS d=3 xi^2=0.3 gamma=0.80: count/R = 0.071, 0.050, 0.035 at nmax = 1e3, 1e4, 1e5 (vanishing fraction); count/E_F^((1+2g)/3) = 0.16, 0.16, 0.15
+PASS d=3 xi^2=0.3 gamma=0.95: count/R = 0.175, 0.157, 0.142 at nmax = 1e3, 1e4, 1e5 (vanishing fraction); count/E_F^((1+2g)/3) = 0.20, 0.20, 0.19
+PASS d=3 xi^2=0.5 gamma=0.50: count/R = 0.006, 0.002, 0.001 at nmax = 1e3, 1e4, 1e5 (vanishing fraction); count/E_F^((1+2g)/3) = 0.06, 0.05, 0.04
+PASS d=3 xi^2=0.5 gamma=0.80: count/R = 0.064, 0.040, 0.025 at nmax = 1e3, 1e4, 1e5 (vanishing fraction); count/E_F^((1+2g)/3) = 0.16, 0.14, 0.12
+PASS d=3 xi^2=0.5 gamma=0.95: count/R = 0.196, 0.173, 0.152 at nmax = 1e3, 1e4, 1e5 (vanishing fraction); count/E_F^((1+2g)/3) = 0.25, 0.23, 0.22
+PASS d=3 xi^2=0.7 gamma=0.50: count/R = 0.027, 0.012, 0.006 at nmax = 1e3, 1e4, 1e5 (vanishing fraction); count/E_F^((1+2g)/3) = 0.25, 0.25, 0.24
+PASS d=3 xi^2=0.7 gamma=0.80: count/R = 0.147, 0.099, 0.068 at nmax = 1e3, 1e4, 1e5 (vanishing fraction); count/E_F^((1+2g)/3) = 0.34, 0.31, 0.29
+PASS d=3 xi^2=0.7 gamma=0.95: count/R = 0.425, 0.370, 0.325 at nmax = 1e3, 1e4, 1e5 (vanishing fraction); count/E_F^((1+2g)/3) = 0.49, 0.46, 0.44
+PASS count <= 0.49 E_F^{(1+2 gamma)/3} over d = 2, 3, xi^2 = 0.3, 0.5, 0.7, gamma = 0.5, 0.8, 0.95, nmax <= 1e5
+PASS negative control: against the exponent (1+gamma)/3 the ratio grows with nmax (gamma = 0.95, xi^2 != 1/2)
+[C] prop:tbe-strip-tail: the weighted far block of the strip
+   nmax=1600 xi2=0.3 LF=  31.4 s=0.321 lam=  49.0 |[T,C]|=4e-16  ||BA||=0.1091 HS^2=0.0218  HS^2 s^2/(1+log EF)=0.0003  region-I HS^2 s^2/(1+log lam)=0.0000  max|k|/(1/lam+1/(s sigma))=0.015
+   nmax=1600 xi2=0.3 LF=  90.8 s=0.441 lam= 103.1 |[T,C]|=3e-16  ||BA||=0.1057 HS^2=0.0215  HS^2 s^2/(1+log EF)=0.0005  region-I HS^2 s^2/(1+log lam)=0.0007  max|k|/(1/lam+1/(s sigma))=0.116
+   nmax=1600 xi2=0.3 LF= 268.4 s=0.590 lam= 227.5 |[T,C]|=1e-15  ||BA||=0.1059 HS^2=0.0267  HS^2 s^2/(1+log EF)=0.0011  region-I HS^2 s^2/(1+log lam)=0.0023  max|k|/(1/lam+1/(s sigma))=0.173
+   nmax=1600 xi2=0.5 LF=  31.9 s=1.000 lam=  16.0 |[T,C]|=1e-13  ||BA||=0.1055 HS^2=0.0224  HS^2 s^2/(1+log EF)=0.0027  region-I HS^2 s^2/(1+log lam)=0.0000  max|k|/(1/lam+1/(s sigma))=nan
+   nmax=1600 xi2=0.5 LF=  87.4 s=1.000 lam=  43.7 |[T,C]|=8e-14  ||BA||=0.1033 HS^2=0.0243  HS^2 s^2/(1+log EF)=0.0029  region-I HS^2 s^2/(1+log lam)=0.0057  max|k|/(1/lam+1/(s sigma))=0.298
+   nmax=1600 xi2=0.5 LF= 266.3 s=1.000 lam= 133.2 |[T,C]|=2e-13  ||BA||=0.0938 HS^2=0.0283  HS^2 s^2/(1+log EF)=0.0034  region-I HS^2 s^2/(1+log lam)=0.0080  max|k|/(1/lam+1/(s sigma))=0.311
+   nmax=1600 xi2=0.7 LF=  30.4 s=0.411 lam=  37.1 |[T,C]|=8e-14  ||BA||=0.1093 HS^2=0.0210  HS^2 s^2/(1+log EF)=0.0004  region-I HS^2 s^2/(1+log lam)=0.0000  max|k|/(1/lam+1/(s sigma))=0.029
+   nmax=1600 xi2=0.7 LF=  91.1 s=0.556 lam=  82.0 |[T,C]|=9e-14  ||BA||=0.1049 HS^2=0.0213  HS^2 s^2/(1+log EF)=0.0008  region-I HS^2 s^2/(1+log lam)=0.0012  max|k|/(1/lam+1/(s sigma))=0.146
+   nmax=1600 xi2=0.7 LF= 270.4 s=0.713 lam= 189.5 |[T,C]|=7e-14  ||BA||=0.1049 HS^2=0.0271  HS^2 s^2/(1+log EF)=0.0016  region-I HS^2 s^2/(1+log lam)=0.0035  max|k|/(1/lam+1/(s sigma))=0.206
+   nmax=3200 xi2=0.3 LF=  28.9 s=0.251 lam=  57.5 |[T,C]|=3e-16  ||BA||=0.1094 HS^2=0.0193  HS^2 s^2/(1+log EF)=0.0001  region-I HS^2 s^2/(1+log lam)=0.0000  max|k|/(1/lam+1/(s sigma))=0.018
+   nmax=3200 xi2=0.3 LF=  88.4 s=0.356 lam= 124.1 |[T,C]|=1e-16  ||BA||=0.0991 HS^2=0.0204  HS^2 s^2/(1+log EF)=0.0003  region-I HS^2 s^2/(1+log lam)=0.0004  max|k|/(1/lam+1/(s sigma))=0.091
+   nmax=3200 xi2=0.3 LF= 269.3 s=0.493 lam= 273.4 |[T,C]|=7e-16  ||BA||=0.0931 HS^2=0.0283  HS^2 s^2/(1+log EF)=0.0008  region-I HS^2 s^2/(1+log lam)=0.0015  max|k|/(1/lam+1/(s sigma))=0.148
+   nmax=3200 xi2=0.7 LF=  30.3 s=0.333 lam=  45.5 |[T,C]|=2e-13  ||BA||=0.1094 HS^2=0.0206  HS^2 s^2/(1+log EF)=0.0003  region-I HS^2 s^2/(1+log lam)=0.0000  max|k|/(1/lam+1/(s sigma))=0.016
+   nmax=3200 xi2=0.7 LF=  91.1 s=0.461 lam=  98.8 |[T,C]|=2e-13  ||BA||=0.1024 HS^2=0.0207  HS^2 s^2/(1+log EF)=0.0005  region-I HS^2 s^2/(1+log lam)=0.0008  max|k|/(1/lam+1/(s sigma))=0.124
+   nmax=3200 xi2=0.7 LF= 269.5 s=0.613 lam= 219.9 |[T,C]|=2e-13  ||BA||=0.0925 HS^2=0.0284  HS^2 s^2/(1+log EF)=0.0012  region-I HS^2 s^2/(1+log lam)=0.0025  max|k|/(1/lam+1/(s sigma))=0.182
+   nmax=12800 xi2=0.3 LF=  31.2 s=0.164 lam=  94.9 |[T,C]|=2e-16  ||BA||=0.1096 HS^2=0.0209  HS^2 s^2/(1+log EF)=0.0001  region-I HS^2 s^2/(1+log lam)=0.0000  max|k|/(1/lam+1/(s sigma))=0.015
+   nmax=12800 xi2=0.3 LF=  89.5 s=0.232 lam= 193.3 |[T,C]|=2e-16  ||BA||=0.0983 HS^2=0.0207  HS^2 s^2/(1+log EF)=0.0001  region-I HS^2 s^2/(1+log lam)=0.0002  max|k|/(1/lam+1/(s sigma))=0.064
+   nmax=12800 xi2=0.3 LF= 269.8 s=0.328 lam= 411.4 |[T,C]|=3e-16  ||BA||=0.1050 HS^2=0.0265  HS^2 s^2/(1+log EF)=0.0003  region-I HS^2 s^2/(1+log lam)=0.0006  max|k|/(1/lam+1/(s sigma))=0.102
+PASS exact identity Omega Btilde Ahat = -2 (1-P) U' C X' P - Btilde P[X',U']P - (1-P) C (1-P) [X',U'] P on the truncated matrices: relative error 1.7e-13
+PASS window pairs: |k_ln| <= 0.31 (1/lambda + 1/(s (l-n))) (proof of prop:tbe-strip-tail, region I)
+PASS HS norm: sum_r x_r^2 lambda_r(1-lambda_r) <= 0.003 (1 + log E_F)/s^2 (the proved bound has an unspecified C; observed far below, and no growth as s decreases)
+PASS ||Btilde Ahat|| = max_r |x_r| sqrt(lambda_r (1-lambda_r)) <= 0.1096 on the strip (lattice value max |x|/(2 cosh pi x) = 0.1055)
+PASS negative control: [T, C] = 0 to 2e-13, whereas the block with midgap mu + K/3 (not a commutant) has [T', C]/||T'|| >= 4.7e-03
+[D]/[E] (CAL^s) and the channel law on the strip, errors times LF
+   30 strip channels: LF max|lambda_r - nu(2 pi x_r)| <= 0.74, LF*spacing error <= 10.01, LF*offset error <= 27.60, LF |S - (log LF/6 + E_1)| <= 0.99, LF |Var - f(LF)| <= 1.46
+PASS (CAL^s) numerically: calibration, lattice spacing and offset errors are O(1/LF) on the strip (LF = 12..800, |x_r| <= 1.5, 2.5), with LF, not K, as the scale
+PASS negative controls: Omega -> 1.1 Omega raises the mean LF*calibration error from 0.40 to 4.76; LF -> 1.25 LF raises the mean LF*offset error from 8.40 to 43.71
+PASS (CH) on the strip: LF |S_l - (log LF/6 + E_1)| <= 0.99 and LF |Var_l - (log LF + 1 + gamma_E)/(2 pi^2)| <= 1.46
+PASS negative controls: E_1 -> (1+gamma_E)/6 gives mean LF*error 3.7, LF -> 1.25 LF gives 9.0, against 0.61
+RESULT=PASS

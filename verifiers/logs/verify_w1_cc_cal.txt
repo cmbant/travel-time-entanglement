@@ -1,0 +1,37 @@
+[1] half-line identity  S_+ F_x = nu(2 pi x) F_x,  S_- F_x = (1-nu) F_x,  and the Fourier / Cauchy forms
+  x in [-3, -1.5, -0.4, 0, 0.7, 2], rho in [0, 0.5, 3, 20, -7]:   max|F_four - F_ODE|/A = 1.2e-12   max|S_+F - nu F|/A = 3.0e-13   max|S_-F - (1-nu)F|/A = 3.0e-13   max|Im|/A = 2.3e-15
+  PASS  Fourier form of F_x agrees with the ODE solution  (1.2e-12 < 1e-9 A)
+  PASS  (S_+ F_x)(rho) = nu(2 pi x) F_x(rho)  (3.0e-13 < 1e-9 A)
+  PASS  (S_- F_x)(rho) = (1 - nu(2 pi x)) F_x(rho)  (3.0e-13 < 1e-9 A)
+  PASS  closed-form Cauchy transform of m  max |int m/(xi-z) + (z^2-1)^(-1/2) e^(ix log((z+1)/(z-1)))| / (cosh(pi x)/pi) = 4.7e-15  (principal branches, z off [-1,1])
+[2] model bounds on x in [-10, 10]
+  29 values of x in [-10, 10]
+  PASS  (a) sup sqrt(rho)|F|/A <= 0.61 and sup sqrt(rho)|F'|/A <= 0.63 on rho >= 16(1+|x|)  max = 0.5811, 0.5795
+  PASS  (b) int_{16(1+|x|)}^{32(1+|x|)} F^2 / A^2 in [1/16, 0.26]  range = [0.1045, 0.1157]
+  PASS  (c) sup_{R>=2} int_0^R F^2 / (A^2 log(2+R)) <= 10  max = 0.4083 at (x, R) = (0.00, 2.0)
+  PASS  (d) tail |int_{rho+R}^inf S F| / ((4/(3 pi)) A R^(-1/2)) <= 1  max ratio = 0.1996 at (x, rho, R) = (0, 16, 800)   (x in [-8.0, -3.0, -1.0, 0.0, 1.0, 3.0, 8.0], rho in {16(1+|x|), +3.7}, R in (50.0, 200.0, 800.0))
+[3] corner inner zone, quartic well: L^2 mass of the regular solution u and of u - F_x, rho~ in [0, R], R in {4m, 40m}, m = 1 + |x|
+  x=-6  int u^2/(A^2 log): [R=rho_*, hb=1e-07] 0.0857  [R=rho_*, hb=1e-08] 0.0857  [R=40m, hb=1e-07] 0.1269  [R=40m, hb=1e-08] 0.1269   int (u-F)^2/(hb^2 (m^(20/3)+R^4) A^2 log): 2.15e-04  2.15e-04  7.78e-05  7.77e-05
+  x=-3  int u^2/(A^2 log): [R=rho_*, hb=1e-07] 0.1083  [R=rho_*, hb=1e-08] 0.1083  [R=40m, hb=1e-07] 0.1450  [R=40m, hb=1e-08] 0.1450   int (u-F)^2/(hb^2 (m^(20/3)+R^4) A^2 log): 3.46e-04  3.45e-04  8.46e-05  8.45e-05
+  x=-1  int u^2/(A^2 log): [R=rho_*, hb=1e-07] 0.1755  [R=rho_*, hb=1e-08] 0.1755  [R=40m, hb=1e-07] 0.1839  [R=40m, hb=1e-08] 0.1839   int (u-F)^2/(hb^2 (m^(20/3)+R^4) A^2 log): 2.58e-04  2.56e-04  9.37e-05  9.35e-05
+  x=+0  int u^2/(A^2 log): [R=rho_*, hb=1e-07] 0.3307  [R=rho_*, hb=1e-08] 0.3307  [R=40m, hb=1e-07] 0.2686  [R=40m, hb=1e-08] 0.2686   int (u-F)^2/(hb^2 (m^(20/3)+R^4) A^2 log): 1.40e-04  1.34e-04  1.07e-04  1.07e-04
+  x=+2  int u^2/(A^2 log): [R=rho_*, hb=1e-07] 0.1470  [R=rho_*, hb=1e-08] 0.1470  [R=40m, hb=1e-07] 0.1586  [R=40m, hb=1e-08] 0.1586   int (u-F)^2/(hb^2 (m^(20/3)+R^4) A^2 log): 1.01e-04  1.00e-04  7.94e-05  7.93e-05
+  x=+5  int u^2/(A^2 log): [R=rho_*, hb=1e-07] 0.1117  [R=rho_*, hb=1e-08] 0.1117  [R=40m, hb=1e-07] 0.1324  [R=40m, hb=1e-08] 0.1324   int (u-F)^2/(hb^2 (m^(20/3)+R^4) A^2 log): 5.50e-05  5.47e-05  6.77e-05  6.77e-05
+  PASS  int_0^R u^2 / (A^2 log(2+m+R)) <= 10 (the model constant of [2c])  max = 0.3307
+  PASS  int_0^R (u-F)^2 / (hb^2 (m^(20/3)+R^4) A^2 log(2+m+R)) <= 0.9 (= 0.3^2 x 10, the corner Cauchy-error constant squared times [2c])  max = 3.457e-04
+  PASS  the same ratio is independent of hbar (scales as hb^2)  ratio(hb=1e-8)/ratio(hb=1e-7), R = 40m: 1.000 0.999 0.999 0.997 0.999 1.000
+[4] finite-N calibration: psi_r eigenfunctions of T_A, J_r = {k(x0-y) in [16 m_r, 32 m_r]}, m_r = 1 + |x_r|, window |x_r| <= 4 and J_r inside 0.75 k (x0-a)
+  quartic hb=0.040 N= 37 log LF=5.42  all levels |x|<=4: 13, J_r resolved for 4 in [-0.77, +0.64]:  (b) max|lam-nu| = 3.25e-04  (a) ||psi||^2_J log(LF) in [0.499, 0.677]  psi(x0)^2/k in [8.6e-03, 1.0e+00]  (c) max|<1_J psi, C_A psi>/||psi||^2_J - nu| = 2.14e-04
+  quartic hb=0.020 N= 75 log LF=6.13  all levels |x|<=4: 14, J_r resolved for 12 in [-2.80, +2.88]:  (b) max|lam-nu| = 1.44e-04  (a) ||psi||^2_J log(LF) in [0.517, 0.852]  psi(x0)^2/k in [3.1e-08, 1.2e+00]  (c) max|<1_J psi, C_A psi>/||psi||^2_J - nu| = 1.42e-04
+  quartic hb=0.010 N=150 log LF=6.82  all levels |x|<=4: 16, J_r resolved for 16 in [-3.52, +3.69]:  (b) max|lam-nu| = 8.73e-05  (a) ||psi||^2_J log(LF) in [0.516, 0.842]  psi(x0)^2/k in [3.1e-10, 1.1e+00]  (c) max|<1_J psi, C_A psi>/||psi||^2_J - nu| = 9.33e-05
+  quartic hb=0.005 N=300 log LF=7.51  all levels |x|<=4: 18, J_r resolved for 18 in [-3.55, +3.87]:  (b) max|lam-nu| = 4.87e-05  (a) ||psi||^2_J log(LF) in [0.545, 0.835]  psi(x0)^2/k in [2.2e-10, 1.0e+00]  (c) max|<1_J psi, C_A psi>/||psi||^2_J - nu| = 5.26e-05
+  asym    hb=0.040 N= 46 log LF=5.49  all levels |x|<=4: 13, J_r resolved for 1 in [-0.06, -0.06]:  (b) max|lam-nu| = 5.42e-04  (a) ||psi||^2_J log(LF) in [0.605, 0.605]  psi(x0)^2/k in [3.4e-01, 3.4e-01]  (c) max|<1_J psi, C_A psi>/||psi||^2_J - nu| = 4.88e-04
+  asym    hb=0.020 N= 93 log LF=6.19  all levels |x|<=4: 15, J_r resolved for 7 in [-1.41, +1.34]:  (b) max|lam-nu| = 2.71e-04  (a) ||psi||^2_J log(LF) in [0.571, 0.928]  psi(x0)^2/k in [1.5e-04, 1.1e+00]  (c) max|<1_J psi, C_A psi>/||psi||^2_J - nu| = 2.83e-04
+  asym    hb=0.010 N=185 log LF=6.88  all levels |x|<=4: 16, J_r resolved for 16 in [-3.48, +3.66]:  (b) max|lam-nu| = 1.40e-04  (a) ||psi||^2_J log(LF) in [0.534, 1.084]  psi(x0)^2/k in [3.3e-10, 1.1e+00]  (c) max|<1_J psi, C_A psi>/||psi||^2_J - nu| = 1.50e-04
+  asym    hb=0.005 N=370 log LF=7.57  all levels |x|<=4: 18, J_r resolved for 18 in [-3.52, +3.83]:  (b) max|lam-nu| = 6.92e-05  (a) ||psi||^2_J log(LF) in [0.558, 0.908]  psi(x0)^2/k in [2.3e-10, 1.0e+00]  (c) max|<1_J psi, C_A psi>/||psi||^2_J - nu| = 7.50e-05
+  PASS  (a) ||psi_r||^2_{L^2(J_r)} log(LF) in [0.3, 1.5] on every resolved window (all hbar, both wells; the whole window |x_r| <= 4 is resolved for hb <= 0.01)  min/max = 0.52/0.84, 0.54/0.83, 0.53/1.08, 0.56/0.91 (hb = 0.01, 0.005)
+  PASS  (a') psi_r(x0)^2/k varies by > 1e8 over the window at hb = 0.005 while the band above is O(1)  spread = 4.5e+09, 4.4e+09
+  PASS  (b) max_{|x_r|<=4} |lam_r - nu(2 pi x_r)| decreases with hbar (strictly) and is < 1e-3 at hb = 0.005  quartic: 3.3e-04 > 1.4e-04 > 8.7e-05 > 4.9e-05; asym: 5.4e-04 > 2.7e-04 > 1.4e-04 > 6.9e-05
+  PASS  (c) L^2(J_r) calibration error decreases with hbar (strictly) and is < 1e-3 at hb = 0.005; within 10x the point-at-level error of (b) at hb = 0.005  quartic: 2.1e-04 > 1.4e-04 > 9.3e-05 > 5.3e-05; asym: 4.9e-04 > 2.8e-04 > 1.5e-04 > 7.5e-05
+
+ALL PASS   (27 s)

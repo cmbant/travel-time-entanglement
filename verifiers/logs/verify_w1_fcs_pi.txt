@@ -1,0 +1,27 @@
+[0] identities
+  PASS  G(b)G(2-b) = G(1+b)G(1-b)Gamma(1-b)/Gamma(b) (dev 1.1e-16)
+  PASS  2G(1/2)G(3/2) = 2^(13/12) e^(1/4) A^-3 = 1.290005
+  PASS  0 <= Gamma(1-b)/Gamma(b) < 1 and increasing on [0, 1/2)
+[1] case (H) harmonic trap: N xi frac(TrC) LF | max_theta |chi - pred|/sigma | Barnes-only at 2.8
+    N=  400 xi=+0.3 0.232    2778 | 6.6e-04 | 0.340
+    N=  800 xi=+0.3 0.465    5556 | 2.1e-04 | 0.316
+    N= 1600 xi=+0.3 0.930   11111 | 1.1e-05 | 0.293
+    N=  400 xi=-0.6 0.951    1638 | 2.3e-04 | 0.361
+    N=  800 xi=-0.6 0.903    3277 | 2.5e-04 | 0.335
+    N= 1600 xi=-0.6 0.806    6554 | 3.0e-04 | 0.310
+  PASS  trap: |chi - pred| <= 2e-3 sigma at all rows and angles
+  PASS  trap: Barnes form alone off by > 0.2 sigma at theta = 2.8 (negative control)
+[2] case (G) Hahn (0,0): N f frac(TrC) LF | max_theta |chi - pred|/sigma | Barnes-only at 2.8
+    N=  800 f=0.35 0.276     821 | 1.9e-03 | 0.388
+    N=  800 f=0.50 0.903     874 | 5.1e-04 | 0.386
+    N= 1600 f=0.35 0.624    1642 | 8.9e-04 | 0.361
+    N= 1600 f=0.50 0.903    1747 | 2.6e-04 | 0.358
+  PASS  Hahn: |chi - pred| <= 3e-3 sigma at all rows and angles
+  PASS  Hahn: Barnes form alone off by > 0.2 sigma at theta = 2.8 (negative control)
+[3] exact lattice and stability of the centered product at parity
+  PASS  at parity the exact half occupation gives a zero, and its perturbation lifts it
+  PASS  at parity the exact half occupation gives a zero, and its perturbation lifts it
+  PASS  exact model: two-term formula on both sides of the contour switch and at parity
+  PASS  centered-product differences obey the telescoping bound at all tested angles
+
+ALL PASS  (12 s)

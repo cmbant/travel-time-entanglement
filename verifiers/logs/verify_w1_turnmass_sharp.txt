@@ -1,0 +1,10 @@
+[1] exact discrete virial identity
+  D^2 coefficient: 0 | uD coefficient - Delta^2R/2: 0 | u^2 coefficient - c_i: 0
+[2] O(h) expansion of c_i and Delta^2 R
+  h^0 coefficient: 0 | h^1 coefficient - target: 0 | Delta^2 R through O(h): 0
+[3] mass through a band-bottom turn: (sum u^2 - N_m L I)/N_m, and the corridor-dropped control
+  L=  1000  sharp error/N = +0.1933   corridor dropped: error/N = +42.53  (/L^(2/3) = 0.425)
+  L=  4000  sharp error/N = -0.0344   corridor dropped: error/N = +106.57  (/L^(2/3) = 0.423)
+  L= 16000  sharp error/N = +0.4851   corridor dropped: error/N = +269.02  (/L^(2/3) = 0.424)
+  L= 64000  sharp error/N = +0.4927   corridor dropped: error/N = +677.07  (/L^(2/3) = 0.423)
+all checks passed

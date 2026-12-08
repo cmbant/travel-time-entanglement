@@ -1,0 +1,31 @@
+28 strip channels (d = 2, 3; xi^2 = 0.3 ... 0.7 and 0.5 +- 0.01 (hard end); LF = 30 ... 3000; s from 0.092 to 1)
+[A] exact symbol of the strip block
+PASS a_j = (j+1)/(2s) sqrt((1-t)(1-vk t)) (rel. 1.3e-13), b_j = -(y/s)(c + sqrt(vk) y/K) (rel. 5.3e-16)
+PASS cos theta_j(x) = Cos_j + x xi_j with the closed forms of lem:tbe-sp-sym(c) (x = 0, 1.3; abs. 3.1e-12)
+PASS kappa = u0/(K+alpha) = (c + sqrt(vk))^2 + s^2 (5.5e-14), Jt = s^2 K/kappa (rel. 4.1e-16), the linear discriminant kappa (t_* - t) (5.5e-14)
+PASS D_j <= y^2 (1 - y/Jt) (rho_j <= 0) for all 1 <= j <= K-2: max rho/y^2|1-tau| = 0.0e+00
+PASS |rho_j| s^2 <= 0.33 for y <= 3 Jt/4
+PASS kappa in [0.63, 1.48], vk <= 0.06 on the sample (strip: u0, K+alpha ~ E_F)
+PASS negative control: Jt -> 0.9 Jt breaks rho_j <= 0 (max rho_j/y^2 = 9.478)
+[B] regular side: data and slope sum on n_* <= j <= Jp (a_1 = 0.4)
+PASS sin theta_j(0)/s in [0.511, 1.000] on the stretch
+PASS xi_j y_j/s in [1.006, 1.974] (xi_j = 1/(2 sqrt(a_j a_{j-1})) ~ s/y)
+PASS |sum 1/sqrt(D_j) - [log(4 Jt/n_*) - log 3]| min(n_*, Jt/n_*) <= 1.13
+PASS negative control: the Meixner--Pollaczek slope sum_j 1/y_j (no turning factor) misses by >= 0.59
+[C] turning mass lambda_D(x) against I = log 3 (1 - (Jp + 1/2)/Jt = 1/4, Jp = J-prime)
+PASS LF^{1/3} |lambda_D - I| <= 0.98 over 76 runs (channels with LF >= 100 x |x| <= 2; 4 runs skipped: Jp not elliptic at x)
+PASS the hard end (khat < K/5, K << E_F; 32 runs): LF^{1/3} |lambda_D - I| <= 0.96
+PASS negative control: no turning mass (lambda_* = 0) misses by 1.10
+[D] forbidden side: the margin |b_j| - a_j - a_{j-1} - |x|
+PASS margin >= (LF/128) tau (tau - 1) for tau - 1 >= max(3 LF^{-2/3}, 256/LF), |x| <= 2: min ratio 7.71
+PASS b_j has one sign on the forbidden side
+PASS negative control: the margin is negative inside the allowed region (tau > 1/2 includes it)
+[E] the phase law of the eigenvalues of Ahat in |x| <= 2.5
+PASS max |(G(x_{r+1}) - G(x_r))/pi - 1| <= 1.41 LF^{-2/3} and <= 13.0/LF (the slope is log LF; the proved rate is LF^{-b_0}, b_0 < 2/9)
+PASS (max - min)(G(x_r)/pi - r) <= 3.23 LF^{-2/3} and <= 44.8/LF (the offset is a constant: Theta = G + O(LF^{-b_0}))
+PASS negative control: LF -> 1.25 LF gives mean LF*spread 432.2 against 17.7 (LF > 300, 13 channels)
+PASS negative control: the slope without the turning mass, log(2 n_* s) + sum (the Meixner--Pollaczek value up to Jp) gives spread >= 1.06
+[F] corner phase: alpha_{n_*}(x) - alpha_{n_*}(xp) against (x - xp) log(2 n_* s) - arg Gamma + arg Gamma
+PASS corner phase: max_{|x| <= 1} |alpha_{n_*}(x) - alpha_{n_*}(-1) -+ [pred(x) - pred(-1)]| LF^0.4/(1+M)^2 <= 0.80 over 4 channels (LF >= 1000)
+PASS negative control: the slope log(2 n_* s) -> 1.25 log(2 n_* s) gives 7.96 > 0.80
+ALL CHECKS PASSED

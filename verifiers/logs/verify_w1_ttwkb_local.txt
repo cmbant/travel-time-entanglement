@@ -1,0 +1,23 @@
+== [1] negative control: energy-independent rho_n at a level E_k - mu ~ -0.2
+  N=  4000  max_n phi^2 L/rho_n(mu) = 1.488   (L^(1/3) = 15.9)
+  N= 16000  max_n phi^2 L/rho_n(mu) = 2.288   (L^(1/3) = 25.2)
+  N= 64000  max_n phi^2 L/rho_n(mu) = 3.580   (L^(1/3) = 40.0)
+  growth per L x4: 1.537, 1.565   (4^(1/3) = 1.587)
+PASS energy-independent rho_n bound fails: ratio grows like L^{1/3}
+== [2] pointwise bound with the level's own turning ends rho_n(E_k)
+  N=  2000  max over 7 levels in |E-mu|<=0.3 of max_n phi^2 L/rho_n(E_k) = 1.531
+  N=  8000  max over 7 levels in |E-mu|<=0.3 of max_n phi^2 L/rho_n(E_k) = 1.530
+  N= 32000  max over 7 levels in |E-mu|<=0.3 of max_n phi^2 L/rho_n(E_k) = 1.529
+PASS phi_k(n)^2 <= C rho_n(E_k)/L, C bounded in L
+== [3] windowed sum over |E_k - mu_F| <= T at sites near the left turning end
+  N= 2000  max_(n,T) sum_(|E_k-mu_F|<=T) phi_k(n)^2 / ((T+1/L) rho_n) = 0.365   (600 sites, 214 levels)
+  N= 4000  max_(n,T) sum_(|E_k-mu_F|<=T) phi_k(n)^2 / ((T+1/L) rho_n) = 0.363   (1200 sites, 428 levels)
+  N= 8000  max_(n,T) sum_(|E_k-mu_F|<=T) phi_k(n)^2 / ((T+1/L) rho_n) = 0.363   (2400 sites, 854 levels)
+PASS windowed sum <= C (T+1/L) rho_n, C bounded in L
+== [4] Schur-test bound ||K|| <= C sqrt(rho_i rho_j) for the cross block near the turning end
+  N= 2000  max over 5 site pairs of ||K|| / sqrt(rho_i rho_j) = 0.143
+  N= 4000  max over 5 site pairs of ||K|| / sqrt(rho_i rho_j) = 0.176
+  N= 8000  max over 5 site pairs of ||K|| / sqrt(rho_i rho_j) = 0.134
+PASS ||K^{ij}|| <= C sqrt(rho_i rho_j), C bounded in L
+
+ALL PASS

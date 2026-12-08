@@ -1,0 +1,21 @@
+== A. cross entries X_{kF+d,kF} against (d-1) omega Ghat_d / 2
+PASS chain S, G = ramp tau: ratio = 1 + O(1/L) (|ratio - 1| <= 1e-3 for L >= 200) : max |ratio-1| = 4.48e-04, 5.19e-06, 3.38e-05, 2.60e-05
+PASS chain S, G = cos(pi tau)+0.2cos(3pi tau): ratio = 1 + O(1/L) (|ratio - 1| <= 1e-3 for L >= 200) : max |ratio-1| = 2.52e-05, 1.34e-04, 8.19e-05, 4.47e-05
+PASS chain S, G = cos(2pi tau): ratio = 1 + O(1/L) (|ratio - 1| <= 1e-3 for L >= 200) : max |ratio-1| = 1.33e-04, 1.56e-04, 8.49e-05, 4.42e-05
+PASS chain G, G = ramp tau: ratio = 1 + O(1/L) (|ratio - 1| <= 1e-3 for L >= 200) : max |ratio-1| = 4.54e-04, 3.94e-05, 2.75e-05, 3.20e-05
+PASS chain G, G = cos(pi tau)+0.2cos(3pi tau): ratio = 1 + O(1/L) (|ratio - 1| <= 1e-3 for L >= 200) : max |ratio-1| = 1.09e-05, 8.60e-05, 6.61e-05, 4.51e-05
+PASS chain G, G = cos(2pi tau): ratio = 1 + O(1/L) (|ratio - 1| <= 1e-3 for L >= 200) : max |ratio-1| = 2.21e-04, 1.46e-04, 8.19e-05, 4.71e-05
+== B. L ||[T_G,P]|| bounded below; the cos profile is not
+PASS chain S, G = ramp tau: L||[T_G,P]|| >= 0.9 x bound of prop:rigid : L||[T_G,P]|| = 0.603, 0.649, 0.686, 0.717; bound = 0.321, 0.322, 0.322, 0.322
+PASS chain S, G = cos(pi tau)+0.2cos(3pi tau): L||[T_G,P]|| >= 0.9 x bound of prop:rigid : L||[T_G,P]|| = 1.424, 1.428, 1.430, 1.431; bound = 1.424, 1.428, 1.430, 1.431
+PASS chain S, G = cos(2pi tau): L||[T_G,P]|| >= 0.9 x bound of prop:rigid : L||[T_G,P]|| = 3.561, 3.571, 3.576, 3.578; bound = 3.561, 3.570, 3.575, 3.578
+PASS chain S, G = cos(pi tau): L||[T,P]|| decays like 1/L (L^2||[T,P]|| <= 1) : L||[T,P]|| = 9.05e-04, 4.00e-04, 1.77e-04, 8.33e-05
+PASS chain G, G = ramp tau: L||[T_G,P]|| >= 0.9 x bound of prop:rigid : L||[T_G,P]|| = 0.620, 0.665, 0.702, 0.732; bound = 0.326, 0.327, 0.328, 0.328
+PASS chain G, G = cos(pi tau)+0.2cos(3pi tau): L||[T_G,P]|| >= 0.9 x bound of prop:rigid : L||[T_G,P]|| = 1.449, 1.453, 1.455, 1.456; bound = 1.449, 1.453, 1.455, 1.456
+PASS chain G, G = cos(2pi tau): L||[T_G,P]|| >= 0.9 x bound of prop:rigid : L||[T_G,P]|| = 3.624, 3.633, 3.638, 3.640; bound = 3.623, 3.632, 3.637, 3.639
+PASS chain G, G = cos(pi tau): L||[T,P]|| decays like 1/L (L^2||[T,P]|| <= 1) : L||[T,P]|| = 1.43e-03, 7.11e-04, 3.55e-04, 1.78e-04
+== C. alpha + beta cos(pi tau) gives beta [T,P]
+PASS chain S, L=800: [T_G,P] = -1.3 [T,P] for G = 0.7 - 1.3 cos(pi tau) : relative error 9.8e-09
+PASS chain G, L=800: [T_G,P] = -1.3 [T,P] for G = 0.7 - 1.3 cos(pi tau) : relative error 4.6e-09
+runtime 2.9 s
+ALL PASS

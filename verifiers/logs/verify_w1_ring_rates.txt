@@ -1,0 +1,26 @@
+   [1],[2]: K = floor(0.4 sqrt N); eps_2 := max_r ||Jbar e_r - phi_r||/(1+r^2); scaled by L: defect, Gram deviation, L^2 splitting, L isolation gap, L dist(mu_F, doublet)
+     A N=  200 K= 5: orth < 1e-11, P-intertwining < 1e-11, defect 0.598, Gram 0.041, splitting*L^2 < 1e-3, gap*L 11.76, dist*L 6.08, eps_2 2.99e-03, wrong-label defect 1.41
+     A N=  400 K= 8: orth < 1e-11, P-intertwining < 1e-11, defect 0.599, Gram 0.035, splitting*L^2 < 1e-3, gap*L 11.89, dist*L 6.08, eps_2 1.50e-03, wrong-label defect 1.41
+     A N=  800 K=11: orth < 1e-11, P-intertwining < 1e-11, defect 0.608, Gram 0.029, splitting*L^2 < 1e-3, gap*L 11.99, dist*L 6.08, eps_2 7.61e-04, wrong-label defect 1.41
+     A N= 1600 K=16: orth < 1e-11, P-intertwining < 1e-11, defect 0.609, Gram 0.027, splitting*L^2 < 1e-3, gap*L 12.05, dist*L 6.08, eps_2 3.81e-04, wrong-label defect 1.41
+     A N= 3200 K=22: orth < 1e-11, P-intertwining < 1e-11, defect 0.609, Gram 0.024, splitting*L^2 < 1e-3, gap*L 12.10, dist*L 6.08, eps_2 1.90e-04, wrong-label defect 1.41
+     B N=  200 K= 5: orth < 1e-11, P-intertwining < 1e-11, defect 0.741, Gram 0.054, splitting*L^2 < 1e-3, gap*L 13.62, dist*L 7.18, eps_2 3.71e-03, wrong-label defect 1.41
+     B N=  400 K= 8: orth < 1e-11, P-intertwining < 1e-11, defect 0.698, Gram 0.044, splitting*L^2 < 1e-3, gap*L 13.90, dist*L 7.19, eps_2 1.75e-03, wrong-label defect 1.41
+     B N=  800 K=11: orth < 1e-11, P-intertwining < 1e-11, defect 0.679, Gram 0.032, splitting*L^2 < 1e-3, gap*L 14.11, dist*L 7.20, eps_2 8.49e-04, wrong-label defect 1.41
+     B N= 1600 K=16: orth < 1e-11, P-intertwining < 1e-11, defect 0.676, Gram 0.029, splitting*L^2 < 1e-3, gap*L 14.20, dist*L 7.19, eps_2 4.23e-04, wrong-label defect 1.41
+PASS [1] Phi^*Phi = 1 and P Phi = Phi diag(1_{r>=0}) for |r| <= K at every N (max dev < 1e-11); doublets r>=0 below mu_F, r<0 above
+PASS [2a] profile A: Lowdin defect max_{|r|<=K} ||Jbar e_r - phi_r|| L/(1+r^2) bounded and flat in L (0.598 .. 0.609; eps_2 = C/L, eps_1 = 0)
+PASS [2a] profile B: Lowdin defect max_{|r|<=K} ||Jbar e_r - phi_r|| L/(1+r^2) bounded and flat in L (0.676 .. 0.741; eps_2 = C/L, eps_1 = 0)
+PASS [2b] Gram deviation O((1+r^2)/L); splitting O(L^-2); isolation gap and dist(mu_F, doublet) >= c/L (min gap*L 11.76, min dist*L 6.08)
+PASS [2c] negative control: Jbar e^-_{+r} in place of Jbar e^-_{-r} is far from the doublet (min over N of the defect 1.41)
+PASS [2d] eps_2 L flat over both profiles (0.598 .. 0.741)
+   [3] X = (0.10,0.30)N, Y = (0.50,0.80)N; R(h) = D_L(h) + 2<h>||Z||^2, <H_n> = pi^2/6 (1+1/n), <g_1> = -1/2
+     N= 200: ||Z||^2 0.03532; |R|: H_2 1.97e-03, H_1 6.15e-05, g_1 8.34e-05; control |D_L(H_2)| (term dropped) 0.172
+     N= 400: ||Z||^2 0.03533; |R|: H_2 1.35e-03, H_1 1.47e-05, g_1 4.88e-05; control |D_L(H_2)| (term dropped) 0.173
+     N= 800: ||Z||^2 0.03534; |R|: H_2 2.30e-04, H_1 2.85e-06, g_1 7.75e-06; control |D_L(H_2)| (term dropped) 0.174
+     N=1600: ||Z||^2 0.03534; |R|: H_2 1.82e-04, H_1 2.77e-07, g_1 5.39e-06; control |D_L(H_2)| (term dropped) 0.174
+PASS [3] H_2: |R| decays as a power of N, fitted slope -1.29 (proved exponent: beta/11 with beta < 1; this is evidence only)
+PASS [3] H_1: |R| decays as a power of N, fitted slope -2.57 (proved exponent: beta/11 with beta < 1; this is evidence only)
+PASS [3] g_1: |R| decays as a power of N, fitted slope -1.45 (proved exponent: beta/11 with beta < 1; this is evidence only)
+PASS [3] negative control: without the term 2<h>||Z||^2 the H_2 residual is O(1) (min over N 0.172)
+TOTAL: 0 failure(s)

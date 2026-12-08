@@ -1,0 +1,190 @@
+
+\subsection{Turning ends: the Maslov phase of the far-field kernel}\label{sec:fkt}
+
+\paragraph{What this subsection does.}
+The paper proves the far-field kernel for one orbit with Dirichlet or turning ends with the phase origin $\gamma_L$, the exact Pr\"ufer angle at a reference site
+(Theorem~C.56), and everything the separation of cuts needs (Section~{C\,8}); the value of $\gamma_L$ is never used there. Here that value is identified at a
+turning end: it is the \emph{Maslov phase} $\beta=\pm\frac\pi4$ in place of the Dirichlet $\frac\pi2$ (Definition~\ref{def:fkt-data}; the sign depends on the band edge at which the Fermi
+level leaves the band, Remark~\ref{rem:fkt-maslov}), through the real-energy connection formula~(C), which holds given the Airy form (G) of the simple-turn theorem of GBVA
+(Lemma~\ref{lem:fkt2-rec} of \NF{turning_layer}). Under (G) the mass of the turning layer is known to $O(1)$ (hypothesis (M), Theorem~\ref{thm:fkt2-M}). The kernel itself, with $K_{\rm orb}$ of Definition~\ref{def:fkt-data} and
+error $C/(L(m-n))$ at all separations, is Theorem~\ref{thm:kt} of \NF{kernel_turning} (given (G)).
+
+\paragraph{Setting.}
+The setting of Section~{C\,8\,a} of the paper (global class, (S$_2$) on the orbit bulk, $\mu_F$ mid-gap), with \emph{at least one turning end}, whose layer profiles are precompact in $C^4$ as $L$ varies (as for Theorem~E.3); we call these
+hypotheses (T1)--(T3) ((T1) the $C^4$ layers, (T2) (S$_2$), (T3) $P=\Id(Y\le\mu_F)$). $C,c$, $L\ge L_0$, $\bar A$, $\bar D_E$, $\bar\theta_E$, $d_n$, $\mathfrak B_\delta$, $T_\delta$, $F_\delta$ are as there.
+For $|E-\mu_F|\le\delta_1$ and $L\ge L_0$, $\bar D_E$ has a unique simple zero $t_*(E)$ in each turning layer, with $|t_*(E)-t_\pm|\le C(|E-\mu_F|+L^{-1})$; at it $\bar\theta_E=\theta_{\rm t}\in\{0,\pi\}$,
+with $\theta_{\rm t}=0$ if the Fermi level leaves the band at its top ($\sigma=-1$ in (O)) and $\theta_{\rm t}=\pi$ at its bottom ($\sigma=+1$).
+
+\begin{definition}[Orbit data with the Maslov phase]\label{def:fkt-data}
+Let $\beta_{\rm D}=\frac\pi2$ at a Dirichlet end and $\beta=\frac\pi4-\frac{\theta_{\rm t}}2$ ($=\frac\pi4$ at a band-top turn, $-\frac\pi4$ at a band-bottom turn) at a
+turning end. For real $E$ near $\mu_F$ and sites $n$ of the allowed orbit define the \emph{phase from the left end}:
+at a Dirichlet left end $\Phi_n(E)=\sum_{r\le n}\vartheta_r(E)$ (the trapezoid phase of Theorem~\ref{thm:chordK}); at a turning left end
+\begin{multline*}
+ \Phi_n(E)=\theta_{\rm t}\,n+L\!\int_{t_*(E)}^{n/L}\bigl(\bar\theta_E(t)-\theta_{\rm t}\bigr)\dd t\quad(n\le n_-),\qquad
+ \Phi_n(E)=\Phi_{n_-}(E) \\
+   +\sum_{n_-<r\le n}\vartheta_r(E)\quad(n>n_-),
+\end{multline*}
+with $\vartheta_r=\frac12(\theta_{r-1}+\theta_r)$, $2\bar a_r\cos\theta_r=E-b_r$, as in Theorem~\ref{thm:chordK}. Put $S_n(E)=-\partial_E\Phi_n(E)$ (the travel time from the
+left end: $L\int_{t_*(E)}^{\min(n,n_-)/L}\bar D_E^{-1/2}\dd t+\sum_{n_-<r\le n}\varpi_r(E)$ at a turning end, since $\bar\theta_E(t_*(E))=\theta_{\rm t}$ kills the boundary term),
+$\mathcal T(E)$ the travel time across the allowed orbit (the right end treated by the mirror formulas), and at $\mu_F$
+\[
+ \mathcal T=\mathcal T(\mu_F),\quad \tau_n=\frac{S_n(\mu_F)}{\mathcal T},\quad c_n=\frac{\bar w_n}{\mathcal T},\quad \alpha_n=\beta_L-\Phi_n(\mu_F),
+\]
+$\bar w_n=\bar D_{\mu_F}(n/L)^{-1/2}$ on a layer and $\bar w_n=w_n$ elsewhere ($\beta_L$ the value of $\beta$ at the left end). The \emph{orbit kernel} $K_{\rm orb}(m,n)$, $n<m$, is the
+formula of Theorem~\ref{thm:chordK} with these $\tau,c,\alpha$:
+\[
+ K_{\rm orb}(m,n)=\tfrac12\sqrt{c_mc_n}\Bigl[-\frac{\sin(\alpha_n-\alpha_m)}{\sin\frac{\pi(\tau_m-\tau_n)}2}+\frac{\sin(\alpha_n+\alpha_m)}{\sin\frac{\pi(\tau_m+\tau_n)}2}\Bigr].
+\]
+\end{definition}
+With two Dirichlet ends these are the data of Theorem~\ref{thm:chordK}. The travel time of Definition~C.2 uses $D$ (hopping $A$ at the site) instead of $\bar D$;
+$\tau$ and $c$ change by relative $O(L^{-1})$ and $K_{\rm orb}$ by $O(L^{-2})$ on $\mathfrak B_\delta$. \emph{The phase does not tolerate this}: $\bar\theta-\theta=O(L^{-1}d^{-1/2})$
+pointwise, so replacing $\bar A$ by $A$ shifts $\Phi_n$ by an amount of order one (numerically: for the Krawtchouk chain the error then grows like $N$).
+
+\paragraph{The connection input.} (Not to be confused with condition (C) of Definition~C.1, the position of the cut, which enters only through the configurations of Definition~C.33.)
+\begin{itemize}
+\item[(C)] \emph{(Connection at a turning end, real energy.)} Let the left end be a turning end. There are $\delta_c\in(0,\delta_0]$ and $C$ such that for all real $E$ with
+$|E-\mu_F|\le\delta_1$ the solution $u(\cdot;E)$ of $a_{n-1}u_{n-1}+(b_n-E)u_n+a_nu_{n+1}=0$ with $u_0=0$, $u_1=1$ satisfies, at the sites $n$ with
+$L^{-1/2}\le s_n:=n/L-t_*(E)\le\delta_c$,
+\begin{multline*}
+ u_n=R(E)\,\bar D_E(n/L)^{-1/4}\bigl[\cos\bigl(\beta_L-\Phi_n(E)\bigr)+\eta_n(E)\bigr],\qquad|\eta_n(E)| \\
+   \le CL^{-1}(1+s_n^{-3/2}),\quad R(E)\ne0;
+\end{multline*}
+and the mirror statement at a turning right end ($v_{N+1}=0$).
+\end{itemize}
+\emph{Status.} (C) \emph{holds}, given GBVA's Theorem~3.8~\cite{GBVA}: it is Lemma~\ref{lem:fkt2-rec} of \NF{turning_layer}, which derives it from the Airy form (G) of that theorem (in the form of
+Geronimo~\cite[Theorem 2.6, eq.~(2.25)]{Geronimo2009}, arXiv:0905.1684). This is the external input that the paper's Airy edge (Theorem~E.3, Appendix~{G\,3}) already uses, now for a chain with $C^4$ layers.
+So the results tagged ``\classP\ given (G)'' below are proved, with GBVA's theorem as their only external input; we use the theorem in Geronimo's restatement and read its local hypotheses from his remark before his Theorem~2.5 (as Appendix~{G\,3} does).
+
+\paragraph{(G) in the source.} The Airy form is read from Section~II of~\cite{Geronimo2009} (Lemmas~2.1--2.4, Theorems~2.5, 2.6; equations numbered as there).
+\begin{enumerate}
+\item[(i)] \emph{Recurrence convention.} The equation there is $a_1((n+1)\epsilon,\epsilon)f(n+1)+a_1(n\epsilon,\epsilon)f(n-1)-(y-b_1(n\epsilon,\epsilon))f(n)=0$ (2.23), so $a_1(t,\epsilon)$ is the link to the \emph{left} of the site $t$.
+For our chain, on the corridor, $a_1(t,\epsilon)=A(t-\epsilon)$ and $b_1(t,\epsilon)=B(t)$ with $\epsilon=1/L$. We take the comparison family $a=a_1$, $b=b_1$, so the mismatch (2.24) is zero.
+\item[(ii)] \emph{Langer phase and amplitude.}
+\begin{itemize}
+\item The angle $\cos k=(y-b(t,\epsilon))/(2a(t+\frac\epsilon2,\epsilon))$ of (2.1) and the Langer variable of (2.2) use $a(t+\frac\epsilon2,\epsilon)=A(t-\frac\epsilon2)=\sqrt{a_{n-1}a_n}\,(1+O(\epsilon^2))$ at $t=n\epsilon$. This is the site-centred hopping $\bar A$ of Definition~\ref{def:fkt-data}, not the link value.
+\item Replacing $A(t-\frac\epsilon2)$ by $\sqrt{A(t-\epsilon)A(t)}$ changes the integrand of (2.2) by $O(\epsilon^2|t-t_{\rm p}|^{-1/2})$ and the turning point by $O(\epsilon^2)$. So $\epsilon^{-1}\cdot\frac23(-\rho)^{3/2}=\Phi_n(E)+O(L^{-1})$ on the allowed side.
+\item The amplitude is $g=(\rho/(a^2\sin^2k))^{1/4}=(4|\zeta_E|/\bar D_E)^{1/4}$ (2.3), with $\bar D_E=4\bar A^2-(E-B)^2$.
+\end{itemize}
+\item[(iii)] \emph{The form of (2.25).} $f_i=\psi_i+r_i$ with $|r_i/u_i|\le c\epsilon$, $\psi_1=g\,\mathrm{Ai}(\epsilon^{-2/3}\rho)$, $\psi_2=g\,\mathrm{Bi}(\epsilon^{-2/3}\rho)$, and $u_i=g\,\tilde u_i$ with the Hankel functions $\tilde u_j$ of (2.22).
+On the real line $|\tilde u_1|=\mathrm M=(\mathrm{Ai}^2+\mathrm{Bi}^2)^{1/2}$ and $|\tilde u_2|\le\mathrm M$ (stated in \NF{turning_layer}), so $|r_i|\le c\epsilon\,g\,\mathrm M$.
+The constant $c$ is uniform on $[t_{\rm in},t_{\rm fi}]\times[y_1,y_2]\times[0,\epsilon_1]$, a rectangle that contains $t_{\rm p}(y)$ for every $y$. There is no restriction on $|t-t_{\rm p}|$, so the Airy asymptotics give (C) wherever the Airy argument is $\ge1$, that is for $s_n\ge CL^{-2/3}$, and in particular for $s_n\ge L^{-1/2}$.
+\item[(iv)] \emph{Hypotheses.}
+\begin{itemize}
+\item Conditions (2.11)--(2.13) and cases 1--3 of~\cite{Geronimo2009} are global: they hold on $[0,T]$, with $a(0,0)=b(0,0)=0$, and serve his orthogonal-polynomial applications.
+\item For a turn on $\gamma^+=b+2a(\cdot+\frac\epsilon2)$ (his $y>0$), his proof of Theorem~2.5 uses them only through $\gamma^+$ and $t^+_{\rm p}$ (Lemmas~2.2, 2.3). It needs four continuous $t$-derivatives of the coefficients, $\gamma^+$ strictly monotone with nonzero derivative, and $t^+_{\rm p}$ continuous in $(y,\epsilon)$.
+\item The analyticity of $k^2$ needs $y>\gamma^-$ on the rectangle, which holds near the turn since $\gamma^+-\gamma^-=4a>0$. His proof then applies GBVA's Theorems~3.3 and 3.8, which by his remark before Theorem~2.5 need only GBVA's local conditions (ia)--(iiia) on the rectangle, with derivative index $i=0,\dots,3$.
+\item For the chain these are verified in Appendix~{G\,3}: $C^4$ coefficients on the corridor, a simple turn, and uniformity in $y=E$. A band-bottom turn reduces to this one through $(-1)^n$, the second part of his Theorem~2.6.
+\end{itemize}
+\end{enumerate}
+The recessiveness that (2.25) does not supply (its weight is Bi-sized on the forbidden side) comes from the chain, by the monotone growth of the physical solution (Lemma~\ref{lem:fkt2-rec}).
+\emph{What is new here.} The paper uses GBVA's Theorem~3.8 only for the Airy factor of the extreme edge (Appendix~{G\,3}, Theorem~E.3); the envelope and the mass of the solution through the turning layer are proved there without it (Lemmas~C.21, C.22). The \emph{phase} of the Airy form, with its $O(\epsilon)$ remainder, and the \emph{uniformity of this phase in the energy} are new uses, and they are the content of (C). The gluing results do not need them (Section~{C\,8} of the paper).
+Numerically (C) holds to $O(L^{-1})$: the phase, the mid-gap condition, and the failure of the link-centred convention.
+
+\subsubsection*{Levels and eigenvectors near the Fermi level}
+\begin{lemma}[Eigenvectors with the Maslov phase]\label{lem:fkt-eig}\classP\ (given (G)); it uses (G) only through (C); with $\gamma_L$ in place of $\beta_L$ it is proved in the paper (Lemma~C.49)
+Under (T1)--(T3) and (C), for $L\ge L_0$:
+\begin{enumerate}
+\item[(i)] Label the eigenvalues consecutively by $k\in\mathbb Z$ around $\mu_F$, $E_{(k)}<\mu_F$ iff $k\ge0$. For $|k|\le L^{1/3}$,
+$\bigl|(E_{(k)}-\mu_F)\mathcal T+(k+\tfrac12)\pi\bigr|\le C(1+k^2)L^{-1}$.
+\item[(ii)] For $|k|\le L^{1/3}$ the normalised real eigenvector $\varphi_{(k)}$ satisfies, with a sign $\sigma_k$ and $\nu_L=L^{-1}$, for every allowed site $n$ with $d_n\ge L^{-1/2}$,
+\[
+ \varphi_{(k)}(n)=\sigma_k\sqrt{2c_n}\Bigl[\cos\bigl(\alpha_n-\pi(k+\tfrac12)\tau_n\bigr)+O\bigl(\nu_L+(1+k^2)L^{-1}d_n^{-3/2}\bigr)\Bigr].
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Bulk form.} On $\mathfrak B_{\delta_c/2}$ the hypotheses of Lemma~C.5(a) hold with $\delta_0$ replaced by $\delta_c/2$ ((F$_g$) holds there with $\eta_0$ replaced by
+$c\delta_c$, since $\bar D\ge c\delta_c$; (S$_1$), (V) by (T1), (T2)). So for real $E$, $|E-\mu_F|\le\delta_1$, every real solution $y$ satisfies on $\mathfrak B_{\delta_c/2}$
+\[
+ y_n=\sqrt{2\mathcal N_y\,w_n(E)}\,\cos\alpha^y_n\,(1+O(L^{-1})),\qquad \alpha^y_n-\alpha^y_{n'}=-\textstyle\sum_{n'<r\le n}\vartheta_r(E)+O(L^{-1})
+\]
+(the exact Prüfer angle of Lemma~C.5 and the trapezoid form of \eqref{eq:ttadiab}). On the overlap of $\mathfrak B_{\delta_c/2}$ with the region of (C), where $\bar D_E\ge c$, the
+two forms of $u$ agree: two consecutive values $u_n,u_{n+1}$ determine the angle mod $\pi$ Lipschitz-continuously (the steps $\vartheta_r$ lie in $[\eta,\pi-\eta]$), and
+$L\int\bar\theta$ and the trapezoid sums agree to $O(L^{-1})$ there ($\bar\theta_E(r/L)=\theta_r(E)$ exactly, $\bar\theta_E\in C^2$ on the overlap). Hence, propagating with
+\eqref{eq:ttadiab} across $\mathfrak B_{\delta_c/2}$ and using (C) on the left part,
+\begin{multline}\label{eq:fkt-left}
+ u_n=R(E)\sqrt{\bar w_n(E)}\bigl[\cos(\beta_L-\Phi_n(E))+O(L^{-1}+L^{-1}d_n^{-3/2})\bigr] \\
+   \quad\text{for all allowed }n\text{ left of the right turning region with }d_n\ge L^{-1/2},
+\end{multline}
+$\bar w_n(E)=\bar D_E(n/L)^{-1/2}$ on layers, $w_n(E)$ elsewhere; at a Dirichlet left end this is Lemma~C.5(a) up to the end (with $\Phi$ the trapezoid phase, $u_0=0$).
+Likewise the right solution $v$ ($v_{N+1}=0$) has the mirror form with a phase $\beta_R-\Phi^{\rm R}_n(E)$, $\Phi^{\rm R}$ the phase from the right end, $\partial_E\Phi^{\rm R}_n=-(\mathcal T(E)-S_n(E))$.
+
+\emph{(i) Levels.} Fix a site $m\in\mathfrak B_{\delta_0}$. By Lemma~C.5(c), $E$ is an eigenvalue iff $\Theta(E)=\alpha^u_m(E)-\alpha^v_m(E)\in\pi\mathbb Z$, where
+$\Theta$ is continuous and strictly increasing. By the two forms, $\Theta(E)=\Theta_W(E)+\epsilon(E)$ with $|\epsilon|\le C/L$ for $|E-\mu_F|\le\delta_1$, where
+$\Theta_W(E)=-\Phi_m(E)-\Phi^{\rm R}_m(E)+\mathrm{const}$ is explicit, $\Theta_W'(E)=\mathcal T(E)\in[cL,CL]$ and $|\Theta_W''|\le CL$
+($\mathcal T(E)$ is $C^1$ in $E$ with $|\mathcal T'|\le CL$: near $t_*$ write $\bar D_E(t_*+\sigma)=\sigma\,e(\sigma,E)$ with $e\ge c$ smooth, so that
+$L\int_{t_*(E)}^{x}\bar D_E^{-1/2}=L\int_0^{x-t_*(E)}\sigma^{-1/2}e^{-1/2}\dd\sigma$). Since the eigenvalues are the points where $\Theta\in\pi\mathbb Z$, $\pi=\Theta(E^+)-\Theta(E^-)$ for consecutive eigenvalues $E^-<E^+$ near $\mu_F$, so
+$(E^+-E^-)\mathcal T(E^-)=\pi+O(L^{-1})$ (as in the proof of Lemma~\ref{lem:K-gamma}). As $\mu_F$ is the midpoint of the two eigenvalues adjacent to it, $E_{(0)}<\mu_F<E_{(-1)}$,
+$\Theta(\mu_F)-\Theta(E_{(0)})=\mathcal T(\mu_F-E_{(0)})+O(L^{-1})=\frac\pi2+O(L^{-1})$. With $\Theta(E_{(k)})=\Theta(E_{(0)})-k\pi$ exactly, $\Theta(E_{(k)})-\Theta(\mu_F)=-(k+\frac12)\pi+O(L^{-1})$,
+and Taylor's formula for $\Theta_W$ at $\mu_F$, with $|E_{(k)}-\mu_F|\le C(1+|k|)/L$, gives (i), as in the proof of Lemma~C.49(i).
+
+\emph{(ii) Eigenvectors.} At $E=E_{(k)}$, $v=\lambda u$; since $\Theta(E)\in\pi\mathbb Z$ and $\epsilon=O(L^{-1})$, the right form of $v$ equals $\pm$ the left form
+\eqref{eq:fkt-left} up to $O(L^{-1})$ relative on $\mathfrak B_{\delta_0}$, hence (matching amplitudes there) \eqref{eq:fkt-left} holds for \emph{all} allowed $n$ with $d_n\ge L^{-1/2}$.
+\emph{Normalisation.} By Lemma~C.22 (the mass of the turning layer to $O(\mathcal N_u)$, part (d)) at each turning end, Lemma~C.5(a) and Abel summation on the bulk (as in the proof of Lemma~C.5(b),(c)),
+$\|u\|^2=\mathcal N_u[\mathcal T(E)+O(1)]$ (Theorem~\ref{thm:fkt2-M}) with $R(E)^2=2\mathcal N_u(1+O(L^{-1}))$ (replacing $D$ by $\bar D$ and the turning point $t_\pm$ by $t_*(E)$ changes the travel
+integral by $O(1)$, since the integrand is $\asymp\sigma^{-1/2}$ near the turn). So $\varphi=u/\|u\|$ is $\sqrt{2\bar w_n(E)/\mathcal T(E)}[\cos(\beta_L-\Phi_n(E))+O(L^{-1}d_n^{-3/2})](1+O(L^{-1}))$.
+\emph{Linearisation in $E$.} $|E_{(k)}-\mu_F|\le C(1+|k|)/L$; $\partial_E\log\bar w_n=O(d_n^{-1})$ and $\partial_E\log\mathcal T=O(1)$, so $\bar w_n(E)/\mathcal T(E)=c_n(1+O((1+|k|)L^{-1}d_n^{-1}))$; and
+$\partial_ES_n=O(Ld_n^{-1/2})$ (same substitution), so by (i)
+$\Phi_n(E_{(k)})=\Phi_n(\mu_F)-(E_{(k)}-\mu_F)\mathcal T\tau_n+O((1+k^2)L^{-1}d_n^{-1/2})=\beta_L-\alpha_n+\pi(k+\frac12)\tau_n+O((1+k^2)L^{-1}d_n^{-1/2})$.
+Inserting gives (ii).
+
+\end{proof}
+
+\subsubsection*{The far-field kernel with the Maslov phase}
+The kernel $K_{\rm orb}$ approximates $P$ to $C/(L(m-n))$ for all pairs of the elliptic stretch under (C): Theorem~\ref{thm:kt} of \NF{kernel_turning} (in particular, for $y-x\ge\kappa L$ in $\mathfrak B_\delta$, $|P(x,y)-K_{\rm orb}(y,x)|\le C(\kappa L^2)^{-1}$).
+\emph{The image structure.} A turning end changes only the phase origin $\beta$, not the quantisation $k+\frac12$ nor the reflection $u\mapsto-u$ at the left end of the orbit. The right end enters
+only through $\mathcal T$ and the mid-gap condition; the kernel built with the phase from the right end agrees with $K_{\rm orb}$ to $O(L^{-2})$, because
+$\Theta(\mu_F)\in\frac\pi2+\pi\mathbb Z+O(L^{-1})$ (equivalently $\Phi_{\rm eff}(\mu_F)\equiv\beta_L+\beta_R+\frac\pi2\pmod\pi$ up to $O(L^{-1})$).
+With $\gamma_L$ of Lemma~\ref{lem:fkt2-off} in place of $\beta_L$ no (C) is needed (Lemma~C.49), which is the form proved in the paper (Theorem~C.56,
+there with the travel time of Definition~C.2 and the trapezoid phase from a reference site; the two forms differ by $O(L^{-2})$ on $\mathfrak B_\delta$, since the data differ by relative $O(L^{-1})$ and the phases by a constant mod $\pi$ plus $O(L^{-1})$, Lemma~\ref{lem:fkt2-off}).
+
+\begin{remark}[The Maslov phase]\label{rem:fkt-maslov}
+At a band-top turn ($\theta_{\rm t}=0$) the standing wave near the left turning end is $\cos(L\int_{t_*}^{n/L}\bar\theta-\frac\pi4)$; at a band-bottom turn it is $(-1)^n\cos(L\int_{t_*}^{n/L}(\pi-\bar\theta)-\frac\pi4)$.
+In both cases the phase measured from the turning point, with the momentum measured from the turning momentum $\theta_{\rm t}$, is shifted by $-\frac\pi4$ relative to a Dirichlet node; in the
+convention $\alpha_n=\beta-\Phi_n$ of Theorem~\ref{thm:chordK} this is $\beta=\frac\pi4$ resp.\ $-\frac\pi4$ ($\frac\pi2$ at a Dirichlet end), and the staggering $\theta_{\rm t}n$ is part of $\Phi_n$.
+Negative control: with $\beta=\frac\pi2$ at a turning end the error grows like $N$ ($N^2\max|P-K|\approx0.95N$ for the trap and non-quadratic trap, $0.8N$ for Krawtchouk).
+\end{remark}
+
+\begin{remark}[Hypothesis (M): the normalisation]\label{rem:fkt-M}
+(M): for $|k|\le L^{1/3}$, $\|u\|^2=\mathcal N_u[\mathcal T(E_{(k)})+O(1+|k|)]$, i.e.\ the mass of the turning layer equals the travel-time integral up to $O(1)$.
+Equivalently, by the exact identity mass $=\mathcal N\partial_E\alpha^u_m$ (\eqref{eq:wronskian}), the Pr\"ufer offset has $\partial_E\gamma_L=O(1)$ (Lemma~\ref{lem:fkt2-off}).
+(M) holds with $O(1)$ and no external input: Lemma~C.22(d) of the paper (a discrete virial identity; Theorem~\ref{thm:fkt2-M}). Envelope bounds alone give only $O(L^{2/3})$ (Remark~\ref{rem:fkt2-obs}). A second route, under (G): the physical solution is $\kappa f_1$ up to $O(L^{-1})$ (Lemma~\ref{lem:fkt2-rec}), and the mass is
+the Airy integral $\int_{-\infty}^X\mathrm{Ai}(-s)^2\dd s=X\mathrm{Ai}(-X)^2+\mathrm{Ai}'(-X)^2$, which has no constant term, summed over the corridor by Poisson summation (Lemma~\ref{lem:fkt2-airysum}).
+\end{remark}
+
+\begin{remark}[The Maslov value is not needed for the gluing results]\label{rem:fkt-F1}
+The far-field kernel, the covariance and the separation of cuts of the paper (Theorem~C.56, Proposition~C.58, Theorem~C.64) use of the
+eigenvectors only (a) the quantisation $E_{(k)}$ with the half-integers $k+\frac12$ (the mid-gap condition), (b) the $E$-derivative of the phase, through the exact Wronskian identity
+\eqref{eq:wronskian}, and (c) the amplitude $\sqrt{2c_x}$; the phase origin enters only through $\hat\alpha$ in the kernel and the dictionary, and drops out of their conclusions. So there
+(C) is replaced by the transport of the phase through the elliptic stretch (Lemmas~C.47, C.48), with the unknown constant $\gamma_L$. (C) is equivalent to
+$\gamma_L\equiv\beta_L\pmod\pi$ up to $O(L^{-1})$ (Lemma~\ref{lem:fkt2-off}), and is needed only for the explicit kernel (Theorem~\ref{thm:kt} of \NF{kernel_turning}).
+\end{remark}
+
+\begin{remark}[Krawtchouk: the sharp rate from the Riemann--Hilbert asymptotics]\label{rem:fkt-kraw}
+\classH\ (conditional on the Riemann--Hilbert kernel asymptotics for Krawtchouk polynomials recalled below, which are not proved here). For the Krawtchouk chain ($b_n=p(N-n)+qn$, $a_n=\sqrt{pq(n+1)(N-n)}$, positive off-diagonals, scaled by $N$, filling $c\notin\{p,q\}$), the following kernel asymptotic for the Krawtchouk polynomials, a consequence of the Riemann--Hilbert asymptotics of
+Baik, Kriecherbauer, McLaughlin and Miller (BKMM)~\cite[Props.~5.15, 7.6]{BKMM} that is taken here as the hypothesis of this remark, gives $K(n,n')=K_{\rm mod}(n,n')+O_r(N^{-2})$ for \emph{all} nodes $n\ne n'$ in the band minus discs of radius $r$ about its edges, with
+$K_{\rm mod}=\frac2\pi\frac{a_1(x)a_2(y)-a_2(x)a_1(y)}{n-n'}$, $a_1=B\cos\Theta$, $a_2=B\cos(\Theta-\omega)$, $B^2\sin\omega=\frac12$, $x-m=\frac W2\cos\omega$. For the chain with positive off-diagonals the Fermi projection is
+the conjugate $P=DKD$, $D=\operatorname{diag}((-1)^n)$, so $P(n,n')=(-1)^{n+n'}K_{\rm mod}(n,n')+O_r(N^{-2})$. By the product-to-sum
+formulas and $n-n'=-N'W\sin\frac{\omega_x+\omega_y}2\sin\frac{\omega_x-\omega_y}2$, \emph{$(-1)^{n+n'}K_{\rm mod}$ is exactly the chord kernel} with
+$\tau=1-\omega/\pi$, $c=2/(\pi N'W\sin\omega)$ and $\alpha'_n=\frac\pi2-\Theta+\frac\omega2+\pi n$ (the staggering $\pi n$ turns the sign $(-1)^{n+n'}$ into the phases of $\sin(\alpha'_n-\alpha'_{n'})$ and $\sin(\alpha'_n+\alpha'_{n'})$). Here $\tau$ and $c$ are the orbit data of
+Definition~\ref{def:fkt-data} up to $O(N^{-1})$ relative ($\int\dd x/\sqrt{(x-\alpha)(\beta-x)}$ is the arccosine). So for Krawtchouk the far-field kernel holds with the sharp rate $O(N^{-2})$
+(conditional on BKMM and on the kernel asymptotics recalled above, which are recalled, not re-checked here beyond the identity above), in the chord form with the BKMM phase $\alpha'$, and Proposition~C.58 holds with $O(N^{-1})$ (the phases drop out).
+What these asymptotics do not give is the identification of the BKMM phase $\Theta$ with the Maslov phase of Definition~\ref{def:fkt-data}; that identification is numerical evidence only: the chord kernel with the Maslov phase of Definition~\ref{def:fkt-data} agrees with $P$ to
+$O(N^{-2})$ ($N^2\max|P-K_{\rm orb}|\le8.9$ for $N=200,\dots,1600$).
+Theorem~\ref{thm:kt} of \NF{kernel_turning} covers Krawtchouk independently under (C) (the hopping vanishes only in the far zones, Proposition~E.2(i)), with the same rate $O(N^{-2})$ at macroscopic separations.
+\end{remark}
+
+\begin{remark}[Numerical evidence]\label{rem:fkt-num}\classN{}
+Exact diagonalisation, double precision; chains: harmonic trap $a=1$, $b=4(2x-1)^2$, $\mu\approx0$ (two band-bottom turns at $x\approx0.146,0.854$);
+non-quadratic (asymmetric) trap $a=1+0.25\sin2\pi x$, $b=3(2x-1)^2+0.8(2x-1)^3$, $\mu\approx-0.5$; half trap $a=1+0.2x$, $b=4x^2$, $\mu\approx0.2$ (Dirichlet left end, turning right end);
+Krawtchouk $p=0.3$, filling $0.4$ (one band-top and one band-bottom turn, hopping vanishing at both chain ends); $\mu_F$ mid-gap; $N=200,\dots,1600$.
+[2] $N\gamma$ ($\gamma$ the distance of $\Phi_{\rm eff}(\mu_F)$ from $\beta_L+\beta_R+\frac\pi2+\pi\mathbb Z$) is $0.61$, $0.72$, $0.34$, $-7.4$ (trap, non-quadratic, half trap, Krawtchouk),
+constant in $N=200,\dots,1600$; with $\beta=\frac\pi2$ at the turning ends it is $\approx\frac\pi2N$ (traps) and $\frac\pi4 N$ (half trap) (for Krawtchouk $\beta_L+\beta_R=0$ either way, so [2] does not
+discriminate there, while [3]--[4] do; for the half trap the kernel uses only the Dirichlet left phase, so [3]--[4] do not discriminate there, while [2] does).
+[3] Far field ($\delta=0.1$, $\kappa=0.2$): $N^2\max|P-K_{\rm orb}|$ is flat in $N$: trap $2.05$--$2.23$, non-quadratic $2.5$--$3.0$, half trap $2.4$--$3.1$,
+Krawtchouk $8.7$--$8.9$.
+[4] With $\beta=\frac\pi2$ at the turning ends the error grows like $N$ ($N^2\max|P-K|=187,376,744,1516$ for the trap, $177,\dots,1469$ non-quadratic, $160,\dots,1259$ Krawtchouk).
+[10] Krawtchouk with the link-centred hopping in $\theta$: $N^2\max|P-K|=138,274,555,1139$ ($N=200,\dots,1600$), i.e.\ an $O(N^{-1})$ error.
+\end{remark}
+
+\input{../notes/turning_layer}

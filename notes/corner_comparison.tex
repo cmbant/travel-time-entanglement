@@ -1,0 +1,209 @@
+
+\subsection{Corner comparison through the turning point with quadratic loss}\label{sec:sharpcorner}
+
+\paragraph{Claim classes.}
+\emph{Proved}: Lemmas~\ref{lem:mpq}--\ref{lem:Etransfer} and Theorem~\ref{thm:sharpcorner}, for every $\eta\in(0,\frac\pi2)$ and $K_0$ (constants depending on $\eta$ and $K_0$ only).
+\emph{Numerical evidence}: the sharpness of the powers (Remark~\ref{rem:scnum}).
+Nothing is conjectural; what is not proved is listed in ``What remains''.
+
+\paragraph{Summary.} The earlier comparison lemma of the paper had a monotonicity loss $(1+|x|)^{3/2}$ and a comparison error $(1+|x|)^4(N+1)(N+1+|x|)/L$. The current Lemma~B.2 already reduces the powers to $1/2$ and $2$ by (a) below.
+Both were artefacts of the proof: (a) the quadratic form of its Step~2 was integrated with $\e^{2\kappa}$ instead of $(1-\kappa)^{-1}$, which doubles the exponent of $\int\dd q/(2-q)$; (b) its Step~1 uses only $\rho\ge1$, not the growth rate $\e^{\hat\kappa}$ of the forbidden zone, so errors are not contracted; (c) its Step~3 perturbs the transfer matrices, whose entries change by $(n+1+|x|)/L$, instead of the scalar recurrence, whose source is
+$(n+1)/L$ \emph{relative to $|\Psi|$, with no $x$}. Removing the three gives
+\begin{multline*}
+ |\Psi^u_n \\
+   -\Psi^v_n|\le C\,\frac{(n+1)\bigl(n+1+(1+|x|)\log(2+|x|)\bigr)}L\, \\
+   |\Psi^v_n|,\qquad |\Psi^v_m|\le C(1+|x|)^{1/3}|\Psi^v_n|\quad(m\le n),
+\end{multline*}
+so at $n\asymp1+|x|$ the comparison loses $(1+|x|)^2\log(2+|x|)$ against the numerator of the current $\varepsilon$ in \eqref{eq:polycompare}, which is $(1+|x|)^4$. No Plancherel--Rotach or uniform Airy asymptotics are
+used: the turning region is crossed by a Riccati contraction up to an \emph{Airy entry} $m_\sharp=j_2+\lceil c_hx^{1/3}\rceil$ and by the
+quadratic-form transfer bound $\|T_{n\leftarrow k}\|^2\le C/(2-|q_{k+1}|)$ after it; the two meet with the balance
+$x^{4/3}\cdot x^{2/3}=x^2$ (direction error at $m_\sharp$ times the transfer amplification there).
+
+\paragraph{Setting.}
+$\eta\in(0,\frac\pi2)$, $\varphi\in[\eta,\pi-\eta]$, $a_n=\frac{n+1}{2\sin\varphi}$, $b_n=-(n+\frac12)\cot\varphi$ \eqref{eq:MP}, and $(a^L_n,b^L_n)$ with
+$a^L_n>0$ and the corner form \eqref{eq:cornerform}, $|a^L_n-a_n|+|b^L_n-b_n|\le K_0(n+1)^2/L$ for $0\le n\le N+1$. $u$, $v$ are the solutions of the
+two recurrences at $x$ with $u_{-1}=v_{-1}=0$, $u_0=v_0=1$; $\Psi^u_n=\sqrt{a^L_n}(u_{n+1},u_n)^{\mathsf T}$, $\Psi^v_n=\sqrt{a_n}(v_{n+1},v_n)^{\mathsf T}$, and
+$\hat\Psi^u_n:=\sqrt{a_n}(u_{n+1},u_n)^{\mathsf T}$ (the exact solution in Meixner--Pollaczek normalisation). $T_{n\leftarrow k}=B_n\cdots B_{k+1}$ is the
+Meixner--Pollaczek transfer of \eqref{eq:phaseB}, $\det T=1$, so $\|T_{n\leftarrow k}\|=\|T_{n\leftarrow k}^{-1}\|=\|T_{k\leftarrow n}\|$. For $n\ge1$,
+\begin{multline*}
+ q_n:=\frac{x-b_n}{\sqrt{a_na_{n-1}}} \\
+   =\frac{2x\sin\varphi+(2n+1)\cos\varphi}{\sqrt{n(n+1)}},\quad
+ A_n:=\frac{x-b_n}{a_n}=q_n\sqrt{B_n},\quad B_n:=\frac{a_{n-1}}{a_n} \\
+   =\frac n{n+1},\quad \mathsf g_n:=2 \\
+   -|q_n|,
+\end{multline*}
+$A_0=2x\sin\varphi+\cos\varphi$, $B_0=0$; $A^L_n,B^L_n$ are the same quotients for $(a^L,b^L)$. $C,c,\delta,x_0,c_h$ depend only on $\eta,K_0$ (and degenerate as $\eta\to0$, Remark~\ref{rem:scnum}(4)).
+By the reflection $(u_j,v_j,x,b_j,\varphi)\mapsto((-1)^ju_j,(-1)^jv_j,-x,-b_j,\pi-\varphi)$ (proof of Lemma~B.2, ``Reductions''), which
+preserves the links, \eqref{eq:MP}, \eqref{eq:cornerform} and every $|\Psi|$ and $|\Psi^u-\Psi^v|$, we take $x\ge0$ throughout.
+
+\begin{lemma}[The Meixner--Pollaczek potential]\label{lem:mpq}\classP
+There is $x_0$ such that for $x\ge x_0$: (a) $c\,x/n^2\le q_n-q_{n+1}\le C\,x/n^2$ for $n\ge1$, and $q_n\downarrow2\cos\varphi$;
+(b) $(A_n)_{n\ge0}$ is strictly decreasing; (c) $j_2:=\max\{n\ge1:q_n\ge2\}$ satisfies $cx\le j_2\le Cx$, and
+\begin{multline*}
+ q_n-2\ge c\,\frac{j_2-n}x\ (1\le n\le j_2),\qquad 2 \\
+   -q_n\le C\,\frac{n-j_2}x\ (j_2<n\le2j_2), \\
+   \qquad \mathsf g_n\ge c\min\Bigl(1,\frac{n-j_2-1}x\Bigr)\ (n>j_2).
+\end{multline*}
+The last bound is a bound for $n\ge j_2+2$ in practice: $\mathsf g_{j_2+1}\in(0,q_{j_2}-q_{j_2+1}]$ has no positive lower bound.
+\end{lemma}
+\begin{proof}
+(a) With $\nu=n+\frac12$, $q=2\sin\varphi\,(x+\nu\cot\varphi)(\nu^2-\frac14)^{-1/2}$ and $\partial_\nu q=-2\sin\varphi\,(x\nu+\frac14\cot\varphi)(\nu^2-\frac14)^{-3/2}$ (as in Step~2 of
+the proof of Lemma~B.2); for $x\ge x_0\ge|\cot\varphi|$ and $\nu\ge\frac32$ this is $\asymp-x/\nu^2$; use the mean value theorem. (b)
+$A_n=2\cos\varphi+(2x\sin\varphi-\cos\varphi)/(n+1)$. (c) At $\nu=x/(2\tau)$ and $\nu=2x/\tau$, $\tau=\tan\frac\varphi2$, one has $q=2(2-\cos\varphi)+O(x^{-2})>2$ and
+$q=1+\cos\varphi+O(x^{-1})\le2-c$; with (a) this gives $x/(2\tau)-1\le j_2\le2x/\tau$, the first two displays (the decrement is $\asymp1/x$ for $n\le2j_2$), the third for $n\le2j_2$ in the form
+$2-q_n=(2-q_{j_2+1})+(q_{j_2+1}-q_n)\ge c(n-j_2-1)/x$ (as $q_{j_2+1}<2$), and $2-q_n\ge c$ for $n\ge2x/\tau$; if $q_n<0$, $\mathsf g_n=2+q_n\ge2+2\cos\varphi\ge c$.
+\end{proof}
+
+Fix $c_h>0$ (small, chosen in Lemma~\ref{lem:riccati}) and put
+\begin{multline*}
+ h:=\lceil c_hx^{1/3}\rceil,\qquad m_\sharp:=j_2 \\
+   +h\quad\text{(Airy entry)}, \\
+   \qquad \hat\kappa_n:=\operatorname{arccosh}\tfrac{q_n}2\ (1\le n\le j_2),\qquad
+ \lambda_n:=\sqrt{B_n}\,\e^{\hat\kappa_n},\ \lambda_0:=A_0 .
+\end{multline*}
+$\lambda_n$ is the larger root of $\lambda^2-A_n\lambda+B_n=0$ (as $A_n=q_n\sqrt{B_n}$), so $\lambda_n\ge\max(\frac12A_n,\sqrt{B_n})$, and $\lambda_n^2=B_n\e^{2\hat\kappa_n}$.
+For $0\le k\le j$ put $K(k,j):=\sum_{l=k+1}^{\min(j,j_2)}\hat\kappa_l$ (empty sum $0$).
+
+\begin{lemma}[Forbidden zone and Airy entry]\label{lem:riccati}\classP
+Let $x\ge x_0$, $\rho_n:=v_{n+1}/v_n$. (i) $\rho_n\ge\lambda_n$ for $0\le n\le j_2$, and $\hat\kappa_n\ge\min\bigl(1,\sqrt{c(j_2-n)/x}\bigr)$.
+(ii) For $c_h$ small and $x_0$ large, $\beta_n:=(1-\rho_n)_+$ satisfies $\beta_n\le Ch^2/x\le\frac14$ for $j_2<n\le m_\sharp$, $\sum_{j_2<n\le m_\sharp}\beta_n\le C$, and $\rho_n\le3$.
+(iii) For $0\le k\le j\le m_\sharp$: $|\Psi^v_k|^2\le C\e^{-2K(k,j)}|\Psi^v_j|^2$. Hence $|\Psi^v_k|\le C|\Psi^v_j|$, $\sum_{k\le j}|\Psi^v_k|^2\le Cx^{1/3}|\Psi^v_j|^2$, and
+$\sum_{i\le n}\e^{-2K(i,n)}\le C\min\bigl(x^{1/3},\,1+\sqrt{x/(j_2-n+1)}\bigr)$ for $n\le j_2$, $\le Cx^{1/3}$ for $j_2<n\le m_\sharp$.
+\end{lemma}
+\begin{proof}
+(i) $\rho_0=A_0=\lambda_0$ and $\rho_n=f_n(\rho_{n-1})$, $f_n(\rho)=A_n-B_n/\rho$, increasing in $\rho>0$. The larger root $\lambda_n$ increases with $A_n$ and decreases with $B_n$,
+so $\lambda_n\le\lambda_{n-1}$ by Lemma~\ref{lem:mpq}(b) ($\lambda_1\le A_1<A_0=\lambda_0$). If $\rho_{n-1}\ge\lambda_{n-1}\ge\lambda_n$ then $\rho_n\ge f_n(\lambda_n)=\lambda_n$.
+For $\hat\kappa_n$ use $\operatorname{arccosh}(1+y)\ge\min(\sqrt y,1)$ and Lemma~\ref{lem:mpq}(c).
+(ii) $\rho_{j_2}\ge\lambda_{j_2}\ge\sqrt{B_{j_2}}\ge1-\frac1{j_2+1}$. For $j_2<n\le m_\sharp$ write $s=\sqrt{B_n}\in[1-\frac1{n+1},1]$, $A_n=s(2-r_n)$, $r_n=2-q_n\le C(n-j_2)/x$ (Lemma~\ref{lem:mpq}(c)).
+If $\beta_{n-1}\le\frac12$, then $1/\rho_{n-1}\le1+\beta_{n-1}+2\beta_{n-1}^2$ and
+$\rho_n\ge s(2-r_n)-s^2(1+\beta_{n-1}+2\beta_{n-1}^2)\ge1-(1-s)^2-r_n-\beta_{n-1}-2\beta_{n-1}^2$, so
+$\beta_n\le\beta_{n-1}+2\beta_{n-1}^2+r_n+(n+1)^{-2}$. Summing, $\beta_n\le C_1(h^2+1)/x+2h\max_{l<n}\beta_l^2$, and by induction $\beta_n\le2C_1(h^2+1)/x$ as long as
+$8C_1h(h^2+1)/x\le1$, which holds for $c_h$ small and $x\ge x_0$. Then $\sum\beta_n\le2C_1h(h^2+1)/x\le C$ and $2C_1(h^2+1)/x\le Cx^{-1/3}\le\frac14$. Finally $\rho_n\le A_n\le3$.
+(iii) For $k\le j\le j_2$: $\rho_l\ge\lambda_l\ge\sqrt{B_l}\ge2^{-1/2}$ gives $|\Psi^v_k|^2=a_k(v_{k+1}^2+v_k^2)\le3a_kv_{k+1}^2$, and $|\Psi^v_j|^2\ge a_jv_{j+1}^2$; so
+$|\Psi^v_k|^2/|\Psi^v_j|^2\le3\frac{a_k}{a_j}\prod_{l=k+1}^j\rho_l^{-2}\le3\frac{a_k}{a_j}\prod_{l=k+1}^jB_l^{-1}\e^{-2\hat\kappa_l}=3\e^{-2K(k,j)}$ ($\prod_{l=k+1}^jB_l=a_k/a_j$).
+For $j_2\le k\le j\le m_\sharp$: $v_j/v_k=\prod_{l=k}^{j-1}\rho_l\ge\exp(-2\sum\beta_l)\ge c$ and $\rho\le3$, so $|\Psi^v_k|\le C|\Psi^v_j|$; combine the two ranges through $j_2$ (and $j_2+1$).
+The sums: by (i), $K(i,n)\ge(n-i)\mu_n$ with $\mu_n=\min(1,\sqrt{c(j_2-n)/x})$, and $K(i,n)\ge\sum_{l=i+1}^n\min(1,\sqrt{c(n-l)/x})\ge c\min\bigl(n-i,(n-i)^{3/2}x^{-1/2}\bigr)$ for $n\le j_2$;
+hence $\sum_{i\le n}\e^{-2K(i,n)}\le C\min(1+\mu_n^{-1},x^{1/3})$. For $j_2<n\le m_\sharp$ add $h\le Cx^{1/3}$ terms.
+\end{proof}
+
+\begin{lemma}[Transfer beyond the Airy entry]\label{lem:Etransfer}\classP
+Let $x\ge x_0$. For $m_\sharp\le k\le n$: $\|T_{n\leftarrow k}\|^2=\|T_{k\leftarrow n}\|^2\le C/\mathsf g_{k+1}$, and $\mathsf g_{k+1}\ge c\min(1,(k-j_2)/x)\ge c\,h/x$.
+\end{lemma}
+\begin{proof}
+The bound on $\mathsf g_{k+1}$ is Lemma~\ref{lem:mpq}(c) at $n=k+1\ge j_2+2$.
+The rest uses the exact Gronwall step of Lemma~B.2, starting here at the Airy entry. With $s_l=\sqrt{a_{l-1}/a_l}$ and
+$\Phi_l(\psi)=\psi_1^2-q_ls_l\psi_1\psi_2+s_l^2\psi_2^2$ one has $\Phi_l(B_l\psi)=\Phi_l(\psi)$, $\frac14\mathsf g_l|\psi|^2\le\Phi_l(\psi)\le2|\psi|^2$ and
+$|\psi_1\psi_2|\le\Phi_l/(\mathsf g_ls_l)$, $\psi_2^2\le2\Phi_l/(\mathsf g_ls_l^2)$ (there, with $U=\psi_1$, $W=s_l\psi_2$: $\Phi=U^2-q_lUW+W^2\ge\frac12\mathsf g_l(U^2+W^2)$).
+For a solution, $\Lambda_l:=\Phi_{l+1}(\Psi_l)=\Phi_{l+1}(\Psi_{l+1})$ and $\Lambda_{l+1}-\Lambda_l=(\Phi_{l+2}-\Phi_{l+1})(\Psi_{l+1})$, so
+$|\Lambda_{l+1}-\Lambda_l|\le\kappa_l\Lambda_{l+1}$ with $\kappa_l\le(|q_{l+1}-q_{l+2}|+Cl^{-2})/\mathsf g_{l+2}$. For $l\ge m_\sharp-1$, Lemma~\ref{lem:mpq} gives $\kappa_l\le C/h\le\frac12$
+($l\le2j_2$) and $\kappa_l\le Cx/l^2$ ($l>2j_2$), so $\sum_l\kappa_l^2\le C$, and $\Lambda_{l+1}\le\Lambda_l/(1-\kappa_l)\le\Lambda_l\exp(\kappa_l+\kappa_l^2)$. On the range where
+$q_{l+2}\ge0$, $q$ decreases and $\frac{q_{l+1}-q_{l+2}}{2-q_{l+2}}\le\int_{q_{l+2}}^{q_{l+1}}\frac{\dd q}{2-q}=\log\frac{\mathsf g_{l+2}}{\mathsf g_{l+1}}$, which telescopes; where $q<0$,
+$\mathsf g\ge c$ and $\sum|\Delta q|\le4$; and $\sum_{l\ge m_\sharp}l^{-2}/\mathsf g_{l+2}\le C\sum_l l^{-2}(1+x/(l-j_2))\le C$. Hence $\Lambda_n\le C\frac{\mathsf g_{n+1}}{\mathsf g_{k+1}}\Lambda_k$ for
+$m_\sharp\le k\le n$ (if the range $q<0$ is met, $\log(2/\mathsf g_{k+1})\le\log(\mathsf g_{n+1}/\mathsf g_{k+1})+C$), and
+$|\Psi_n|^2\le\frac4{\mathsf g_{n+1}}\Lambda_n\le\frac{4C}{\mathsf g_{k+1}}\Lambda_k\le\frac{8C}{\mathsf g_{k+1}}|\Psi_k|^2$ for every solution.
+\end{proof}
+\noindent(The earlier proof bounded $\Lambda_{l+1}\le\Lambda_l\e^{2\kappa_l}$, which gives $\Lambda_n\le C(1+x)^2\Lambda_k$ and $\|T\|\le C(1+x)^{3/2}$; the exact
+factor $(1-\kappa_l)^{-1}$ and the telescoping give $\|T_{n\leftarrow k}\|^2\le C/\mathsf g_{k+1}$, i.e.\ $\le Cx^{2/3}$ at the Airy entry and $\le C$ in the elliptic zone.)
+
+\begin{theorem}[Sharp corner comparison]\label{thm:sharpcorner}\classP
+Let $\eta,K_0$, $\varphi$, $(a^L,b^L)$ be as in the setting. There are $C,\delta,C_1>0$, depending only on $\eta$ and $K_0$, such that for every real $x$ and $N\ge0$ with
+\begin{equation}\label{eq:scepsN}
+ \varepsilon_N:=\frac{(N+1)\bigl(N+1+(1+|x|)\log(2+|x|)\bigr)}L\le\delta
+\end{equation}
+the following hold.
+\begin{enumerate}
+\item[(i)] (monotonicity) $|\Psi^v_m|\le C(1+|x|)^{1/3}|\Psi^v_n|$ for all $0\le m\le n$; and for $n\ge C_1(1+|x|)$
+\begin{equation}\label{eq:scmass}
+ \sum_{k\le n}\frac{|\Psi^v_k|^2}{k+1}\le C\log(2+n)\,|\Psi^v_n|^2 .
+\end{equation}
+\item[(ii)] (comparison) for $0\le n\le N$, with $\varepsilon_n$ of \eqref{eq:scepsN} at $N=n$,
+\begin{equation}\label{eq:sccompare}
+ |\Psi^u_n-\Psi^v_n|\le C\varepsilon_n|\Psi^v_n| .
+\end{equation}
+\end{enumerate}
+In particular $|\Psi^u_m|\le C(1+|x|)^{1/3}|\Psi^u_n|$ for $0\le m\le n\le N$. Since $(1+|x|)\log(2+|x|)\le C(1+|x|)^2$, $\varepsilon_N\le C(1+|x|)^2(N+1)(N+1+|x|)/L$, so, with the smallness constant reduced if necessary, the hypothesis of Lemma~B.2
+implies that of this theorem and its conclusions \eqref{eq:polymono}, \eqref{eq:polycompare} are strengthened to the power $\frac13$ and to \eqref{eq:sccompare}.
+\end{theorem}
+
+\begin{proof}
+\emph{Variation of constants in scalar form.} Put $\delta a_n=a^L_n-a_n$, $\delta b_n=b^L_n-b_n$. The exact solution satisfies the Meixner--Pollaczek recurrence with a source,
+$a_nu_{n+1}+a_{n-1}u_{n-1}+(b_n-x)u_n=\sigma_n:=-(\delta a_nu_{n+1}+\delta a_{n-1}u_{n-1}+\delta b_nu_n)$, i.e.\ $\hat\Psi^u_n=B_n\hat\Psi^u_{n-1}+z_n$ ($n\ge1$),
+$\hat\Psi^u_0=\Psi^v_0+z_0$, $z_n=(\sigma_n/\sqrt{a_n},0)^{\mathsf T}$; so for $0\le m\le n$
+\begin{equation}\label{eq:scvoc}
+ \hat\Psi^u_n-\Psi^v_n=T_{n\leftarrow m}(\hat\Psi^u_m-\Psi^v_m)+\sum_{k=m+1}^nT_{n\leftarrow k}z_k,\qquad \hat\Psi^u_n-\Psi^v_n=\sum_{k=0}^nT_{n\leftarrow k}z_k .
+\end{equation}
+By \eqref{eq:cornerform}, $a_k\asymp k+1$ and $|u_{k+1}|,|u_k|\le|\hat\Psi^u_k|/\sqrt{a_k}$, $|u_{k-1}|\le|\hat\Psi^u_{k-1}|/\sqrt{a_{k-1}}$:
+\begin{equation}\label{eq:scsource}
+ |z_k|\le C_z\frac{k+1}L\bigl(|\hat\Psi^u_k|+|\hat\Psi^u_{k-1}|\bigr)\qquad(\hat\Psi^u_{-1}:=0).
+\end{equation}
+The source carries the relative size $(k+1)/L$ and no power of $x$; the entries of $B^u_k-B^v_k$ used in Step~3 of Lemma~B.2 are $(k+1+x)/L$.
+Also $\Psi^u_n=\sqrt{a^L_n/a_n}\,\hat\Psi^u_n$ with $|\sqrt{a^L_n/a_n}-1|\le C(n+1)/L$, so it suffices to prove \eqref{eq:sccompare} for $\hat\Psi^u$. Throughout we use the
+bootstrap $|\hat\Psi^u_k|\le2|\Psi^v_k|$ for $k<n$, which the bound being proved (with $C\varepsilon_N\le C\delta\le1$) propagates to $k=n$.
+The term $k=n$ of the sums contains $\hat\Psi^u_n$ itself; since $T_{n\leftarrow n}=1$, $|\hat\Psi^u_n|\le|\Psi^v_n|+|\hat\Psi^u_n-\Psi^v_n|$ and $C_z\frac{n+1}L\le C_z\varepsilon_N\le\frac12$ (for $\delta$ small), its part $C_z\frac{n+1}L|\hat\Psi^u_n-\Psi^v_n|$ is absorbed into the left side at the cost of a factor $2$, and the rest is bounded as for $k<n$.
+
+\emph{Bounded $x$} ($0\le x\le x_0$). By \eqref{eq:transfer}, $\|T_{n\leftarrow k}\|\le C$ for all $k\le n$, so (i) holds with constants, \eqref{eq:scmass} because $|\Psi^v_k|\asymp|\Psi^v_n|$, and
+by \eqref{eq:scvoc}--\eqref{eq:scsource}, $|\hat\Psi^u_n-\Psi^v_n|\le C\sum_{k\le n}\frac{k+1}L|\Psi^v_n|\le C\frac{(n+1)^2}L|\Psi^v_n|$.
+
+\emph{Zone F: $0\le n\le\min(N,m_\sharp)$}, $x>x_0$. With $\rho^u_n=u_{n+1}/u_n$, $\rho^v_n=\rho_n$ and $\mathsf e_n:=(\rho^u_n-\rho^v_n)/\rho^v_n$, subtracting
+$\rho^w_n=A^w_n-B^w_n/\rho^w_{n-1}$ for $w=u,v$ gives the exact recursion
+\begin{multline*}
+ \mathsf e_n=\mathsf d_n \\
+   +\mathsf k_n\,\mathsf e_{n-1},\qquad \mathsf d_n \\
+   =\frac{(A^L_n-A_n)-(B^L_n-B_n)/\rho^u_{n-1}}{\rho^v_n},\qquad\mathsf k_n \\
+   =\frac{B_n}{\rho^v_n\rho^u_{n-1}},\qquad \mathsf e_0=\frac{A^L_0-A_0}{A_0}.
+\end{multline*}
+By \eqref{eq:cornerform}, $|A^L_n-A_n|\le C\frac{n+1}L(1+|A_n|)$ and $|B^L_n-B_n|\le C\frac{n+1}L$. While $|\mathsf e_{n-1}|\le\frac12$, Lemma~\ref{lem:riccati} ($\rho^v_n\ge\lambda_n\ge\max(\frac12A_n,2^{-1/2})$
+for $n\le j_2$, $\rho^v_n\ge\frac34$ and $A_n\le3$ after) gives $|\mathsf d_n|\le C_d(n+1)/L$, and $\mathsf k_n\le(1+2|\mathsf e_{n-1}|)\,\mathsf k^v_n$ with
+$\mathsf k^v_n:=B_n/(\rho^v_n\rho^v_{n-1})\le B_n/\lambda_n^2=\e^{-2\hat\kappa_n}$ for $n\le j_2$ (as $\rho^v_{n-1}\ge\lambda_{n-1}\ge\lambda_n$) and $\mathsf k^v_n\le(1+4\beta_n)(1+4\beta_{n-1})$ after.
+Hence, with $\prod_{l\le m_\sharp}(1+4\beta_l)^2\le C$ (Lemma~\ref{lem:riccati}(ii)) and while $\sum_{l<n}|\mathsf e_l|\le1$,
+\[
+ |\mathsf e_n|\le C\frac{n+1}L\,\ell_n,\qquad \ell_n:=\sum_{i\le n}\e^{-2K(i,n)}\le C\min\Bigl(n+1,\ x^{1/3},\ 1+\sqrt{\tfrac x{(j_2-n+1)_+}}\Bigr)
+\]
+(the last entry for $n\le j_2$), by Lemma~\ref{lem:riccati}(iii). Summing: for $l\le j_2/2$ the last entry is bounded and $\sum_{l\le n}(l+1)\ell_l\le C(n+1)^2$; for $l>j_2/2$,
+$(l+1)\le Cx$ and $\sum_{l\le j_2}\sqrt{x/(j_2-l+1)}+\sum_{j_2<l\le m_\sharp}x^{1/3}\le Cx$. So, as $n>j_2/2$ implies $n\ge cx$,
+\begin{equation}\label{eq:scF}
+ \sum_{l\le n}|\mathsf e_l|\le C\frac{(n+1)^2}L,\qquad |\mathsf e_n|\le C\frac{(n+1)\min(n+1,x^{1/3})}L\qquad(0\le n\le\min(N,m_\sharp)),
+\end{equation}
+and the bootstrap $\sum|\mathsf e_l|\le1$, $|\mathsf e_l|\le\frac12$ closes since $(n+1)^2/L\le\varepsilon_N\le\delta$. Now $\hat\Psi^w_n=\sqrt{a_n}\,w_n(\rho^w_n,1)^{\mathsf T}$, $u_n/v_n=\prod_{l<n}(1+\mathsf e_l)$ and
+$|(\rho^u_n,1)-(\rho^v_n,1)|=|\mathsf e_n|\rho^v_n$, so
+\begin{equation}\label{eq:scFpsi}
+ |\hat\Psi^u_n-\Psi^v_n|\le C\frac{(n+1)^2}L|\Psi^v_n|,\qquad
+ \frac{|\det[\Psi^v_n,\hat\Psi^u_n]|}{|\Psi^v_n||\hat\Psi^u_n|}=\frac{|\rho^u_n-\rho^v_n|}{\sqrt{1+(\rho^u_n)^2}\sqrt{1+(\rho^v_n)^2}}\le|\mathsf e_n|\le C\frac{(n+1)x^{1/3}}L .
+\end{equation}
+
+\emph{Zone E: $m_\sharp<n\le N$.} Apply \eqref{eq:scvoc} with $m=m_\sharp$. Decompose $\hat\Psi^u_m-\Psi^v_m=\gamma\Psi^v_m+p$, $p\perp\Psi^v_m$: by \eqref{eq:scFpsi}, $|\gamma|\le C(m+1)^2/L\le Cx^2/L$ and
+$|p|=|\det[\Psi^v_m,\hat\Psi^u_m]|/|\Psi^v_m|\le C\frac{x^{4/3}}L|\Psi^v_m|$. The parallel part is transported exactly, $T_{n\leftarrow m}\gamma\Psi^v_m=\gamma\Psi^v_n$; for the
+perpendicular part, by Lemma~\ref{lem:Etransfer} at $k=m_\sharp$,
+\[
+ \frac{|T_{n\leftarrow m}p|}{|\Psi^v_n|}\le\|T_{n\leftarrow m}\|\,\|T_{m\leftarrow n}\|\frac{|p|}{|\Psi^v_m|}\le\frac C{\mathsf g_{m+1}}\cdot\frac{x^{4/3}}L\le C\frac xh\cdot\frac{x^{4/3}}L\le C\frac{x^2}L .
+\]
+For the sum, $|T_{n\leftarrow k}z_k|\le\|T_{k\leftarrow n}\||z_k|$ and $|\hat\Psi^u_{k'}|\le2|\Psi^v_{k'}|\le2\|T_{k'\leftarrow n}\||\Psi^v_n|$ ($k'=k,k-1\ge m_\sharp$), so by \eqref{eq:scsource} and
+Lemma~\ref{lem:Etransfer} ($\|B_k^{\pm1}\|\le C$)
+\[
+ \sum_{k=m_\sharp+1}^n\frac{|T_{n\leftarrow k}z_k|}{|\Psi^v_n|}\le C\sum_{k=m_\sharp}^n\frac{k+1}{L\,\mathsf g_{k+1}}\le\frac CL\sum_{k=m_\sharp}^n(k+1)\Bigl(1+\frac x{k-j_2}\Bigr)\le C\frac{(n+1)^2+x^2\log(2+x)}L,
+\]
+splitting at $k=2j_2$ ($(k+1)\le Cx$ and $\sum_{k\ge m_\sharp}^{2j_2}(k-j_2)^{-1}\le C\log(2+x)$ before, $(k+1)/(k-j_2)\le3$ after). As $n>m_\sharp\ge cx$, the three bounds give
+$|\hat\Psi^u_n-\Psi^v_n|\le C\varepsilon_n|\Psi^v_n|$.
+
+\emph{(i).} For $n\le m_\sharp$ it is Lemma~\ref{lem:riccati}(iii). For $n>m_\sharp$ and $m\le m_\sharp$: $|\Psi^v_m|\le C|\Psi^v_{m_\sharp}|\le C\|T_{m_\sharp\leftarrow n}\||\Psi^v_n|\le C(x/h)^{1/2}|\Psi^v_n|$; for
+$m_\sharp<m\le n$: $|\Psi^v_m|\le C\mathsf g_{m+1}^{-1/2}|\Psi^v_n|$. Both are $\le Cx^{1/3}|\Psi^v_n|$. For \eqref{eq:scmass} ($n\ge C_1(1+x)\ge m_\sharp$): the terms $m_\sharp\le k\le n$ give
+$C|\Psi^v_n|^2\sum_k\frac1{(k+1)\mathsf g_{k+1}}\le C\log(2+n)|\Psi^v_n|^2$; the terms $k<m_\sharp$ give, by Lemma~\ref{lem:riccati}(iii) ($K(k,j_2)\ge cx$ for $k\le j_2/2$),
+$\le|\Psi^v_{m_\sharp}|^2\bigl(Cx\e^{-cx}+\frac Cx\sum_{k\le m_\sharp}\frac{|\Psi^v_k|^2}{|\Psi^v_{m_\sharp}|^2}\bigr)\le Cx^{-2/3}|\Psi^v_{m_\sharp}|^2\le Cx^{-2/3}\frac xh|\Psi^v_n|^2\le C|\Psi^v_n|^2$.
+The last statement of the theorem follows from (i) and (ii).
+\end{proof}
+
+\begin{remark}[Sharpness, and what the proof does not use]\label{rem:scnum}
+(1) \classN\ The relative error behaves like $(n+1)^2/L$ with no further power of $x$: on the two chains of  (the chains of \NF{calibration}, $L=800,1600,3200$, $x=0.5,2,5,10,-5$)
+$L\max_{n\le N}|\Psi^u_n-\Psi^v_n|/(|\Psi^v_n|(n+1)(n+1+(1+|x|)\log(2+|x|)))$ lies in $[0.037,0.26]$, flat in $L$.
+(2) \classN\ The power $\frac13$ of the monotonicity bound is attained: $\max_{m\le n}|\Psi^v_m|/|\Psi^v_n|\le3.21\,x^{1/3}$ for $n\ge m_\sharp$ ($\varphi=0.6,\frac\pi2,2.4$, $x=20,\dots,1280$), with the power $\frac13$ reached when $n$ is just past $m_\sharp$ at a trough of $|\Psi^v_n|$, and the power $\frac16$ fails for this quantity; relative to the
+elliptic envelope the true loss is $x^{1/6}$, the Airy amplitude, which is not needed here.
+(3) The product $\|T_{n\leftarrow k}\|^2\mathsf g_{k+1}\approx4$ is attained at $\mathsf g\sim2$, far from the entry: the bound $1/\mathsf g_{k+1}$ at $k=m_\sharp$ (the factor $x^{2/3}$) is an upper bound. The only place where the turning point costs a power of $x$ in \eqref{eq:sccompare} is the balance at the Airy entry, $x^{4/3}/L$ (direction error, Lemma~\ref{lem:riccati}) times
+$x^{2/3}$ (amplification $1/\mathsf g$); with the WKB amplification $\mathsf g^{-1/2}$ in its place the entry would cost $x^{4/3}\cdot x^{1/3}=x^{5/3}$ instead of $x^2$ (not proved, not needed). The $\log(2+x)$ is the price of $1/\mathsf g$ instead of $1/\sqrt{\mathsf g}$ in Lemma~\ref{lem:Etransfer}.
+(4) The constants depend on $\eta$: $c_h=c_h(\eta)$ must be small, because for $\varphi$ near $0$ or $\pi$ the solution $v$ changes sign within a few sites of $j_2$ (numerically, at $x=80$ and $\varphi$ near $\pi$, $v$ changes sign at $j_2+5$, while the Airy length is $\approx2$), so the Riccati contraction cannot be carried as far as $x^{1/3}$ sites with a fixed fraction; the proof fixes $c_h$ after $\eta$.
+\end{remark}
+
+\paragraph{What remains.}
+(1) The $\log(2+|x|)$ of \eqref{eq:sccompare} comes from bounding $\|T_{n\leftarrow k}\|^2$ by $1/\mathsf g_{k+1}$ instead of the WKB $1/\sqrt{\mathsf g_{k+1}}$; removing it needs the
+adiabatic invariant $\Phi/\sin\theta$ with an Abel summation down to the Airy scale. It does not affect any exponent of \NF{far_weight_higher}.
+(2) The monotonicity power $\frac13$ is not the Airy value $\frac16$ (relative to the elliptic envelope); only \eqref{eq:scmass} is used downstream, and it has no power of $x$.
+(3) The Racah instances of Lemma~B.2.

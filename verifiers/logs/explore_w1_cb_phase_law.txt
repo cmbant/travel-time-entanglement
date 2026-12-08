@@ -1,0 +1,48 @@
+== E1: two-parameter law and the constant F_eff ==
+kind mu frac N | ell-logN  log F_eff  diff | sup residual (levels)  #levels used
+hom       0.00 0.500   800 | 0.2428  0.2416  +0.0012 | 7.54e-08  6
+hom       0.00 0.500  1600 | 0.2422  0.2416  +0.0006 | 3.83e-08  8
+hom       0.00 0.500  3200 | 0.2419  0.2416  +0.0003 | 7.54e-09  8
+hom       0.00 0.333   800 | 0.0978  0.0962  +0.0016 | 2.43e-07  6
+hom       0.00 0.333  1600 | 0.0982  0.0973  +0.0008 | 7.18e-08  7
+hom       0.00 0.333  3200 | 0.0978  0.0973  +0.0004 | 2.30e-08  8
+hom       0.40 0.400   800 | 0.1726  0.1710  +0.0016 | 5.44e-05  7
+hom       0.40 0.400  1600 | 0.1715  0.1710  +0.0006 | 3.29e-05  8
+hom       0.40 0.400  3200 | 0.1713  0.1710  +0.0004 | 1.36e-05  8
+smooth1   0.10 0.500   800 | 0.2980  0.2967  +0.0014 | 3.47e-05  7
+smooth1   0.10 0.500  1600 | 0.2973  0.2967  +0.0007 | 2.08e-05  8
+smooth1   0.10 0.500  3200 | 0.2970  0.2966  +0.0003 | 1.19e-05  9
+smooth2  -0.10 0.400   800 | 0.0585  0.0576  +0.0009 | 1.69e-04  7
+smooth2  -0.10 0.400  1600 | 0.0580  0.0575  +0.0005 | 6.90e-05  7
+smooth2  -0.10 0.400  3200 | 0.0579  0.0575  +0.0004 | 4.17e-05  8
+== E2: offset law, smooth1, N=1600, n0=N/2, consecutive Fermi levels ==
+k=830  frac(Tr C)=0.2657  c_fit=0.7658  (c_fit - frac(Tr C)) mod 1 = 0.5002  ell=7.6749  resid=2.1e-05
+k=831  frac(Tr C)=0.7642  c_fit=0.2641  (c_fit - frac(Tr C)) mod 1 = 0.4999  ell=7.6748  resid=2.1e-05
+k=832  frac(Tr C)=0.2621  c_fit=0.7622  (c_fit - frac(Tr C)) mod 1 = 0.5002  ell=7.6747  resid=2.1e-05
+k=833  frac(Tr C)=0.7604  c_fit=0.2603  (c_fit - frac(Tr C)) mod 1 = 0.4999  ell=7.6746  resid=2.1e-05
+k=834  frac(Tr C)=0.2580  c_fit=0.7582  (c_fit - frac(Tr C)) mod 1 = 0.5002  ell=7.6744  resid=2.1e-05
+k=835  frac(Tr C)=0.7561  c_fit=0.2560  (c_fit - frac(Tr C)) mod 1 = 0.4999  ell=7.6743  resid=2.1e-05
+k=836  frac(Tr C)=0.2536  c_fit=0.7537  (c_fit - frac(Tr C)) mod 1 = 0.5002  ell=7.6741  resid=2.1e-05
+k=837  frac(Tr C)=0.7515  c_fit=0.2513  (c_fit - frac(Tr C)) mod 1 = 0.4999  ell=7.6740  resid=2.1e-05
+k=838  frac(Tr C)=0.2487  c_fit=0.7488  (c_fit - frac(Tr C)) mod 1 = 0.5002  ell=7.6738  resid=2.1e-05
+k=839  frac(Tr C)=0.7464  c_fit=0.2462  (c_fit - frac(Tr C)) mod 1 = 0.4999  ell=7.6737  resid=2.1e-05
+k=840  frac(Tr C)=0.2434  c_fit=0.7435  (c_fit - frac(Tr C)) mod 1 = 0.5002  ell=7.6735  resid=2.1e-05
+k=841  frac(Tr C)=0.7408  c_fit=0.2407  (c_fit - frac(Tr C)) mod 1 = 0.4999  ell=7.6733  resid=2.1e-05
+max |(c_fit - frac TrC) - 1/2| = 1.61e-04
+== E3: Heun-type tridiagonal T as a commutant (hom, mu=0, n0=N/2) ==
+N  ell  e_j  <T>  ||(T-<T>)u||  Ritz spacing  ratio
+  300 5.70 1.264 0.419  0.1981  0.9393  0.2109   (max dev of <T>/e from its mean, |e|<8: 0.0020)
+  600 6.40 1.159 0.383  0.1903  0.8398  0.2265   (max dev of <T>/e from its mean, |e|<8: 0.0015)
+ 1200 7.09 1.071 0.352  0.1828  0.7607  0.2404   (max dev of <T>/e from its mean, |e|<8: 0.0012)
+ 2400 7.78 0.995 0.327  0.1760  0.6961  0.2529   (max dev of <T>/e from its mean, |e|<8: 0.0013)
+== E4: dual half-line sine kernels ==
+kind mu frac N | tau0 | L*max|K'-T_tau0| (24 levels) | L*max|C-arc|/M^2 (12 sites) , phi
+hom       0.40 0.40   800 | 0.4000 |   0.59 |   0.01 , phi=1.3694
+hom       0.40 0.40  1600 | 0.4000 |   0.59 |   0.01 , phi=1.3694
+hom       0.40 0.40  3200 | 0.4000 |   0.59 |   0.00 , phi=1.3694
+smooth1   0.10 0.50   800 | 0.4983 |   4.48 |   0.01 , phi=1.5052
+smooth1   0.10 0.50  1600 | 0.4984 |   4.38 |   0.01 , phi=1.5050
+smooth1   0.10 0.50  3200 | 0.4984 |   4.15 |   0.01 , phi=1.5049
+smooth2  -0.10 0.40   800 | 0.3381 |   1.44 |   0.02 , phi=1.7286
+smooth2  -0.10 0.40  1600 | 0.3380 |   1.70 |   0.02 , phi=1.7283
+smooth2  -0.10 0.40  3200 | 0.3380 |   1.75 |   0.02 , phi=1.7281

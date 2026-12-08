@@ -1,0 +1,24 @@
+channels: 12
+s range 0.12..1.00, LF range 12.8..803.2, K range 34..566
+PASS [A] C_ln = A_ln/(4(l-n)) on 12 channels, max error 1.8e-12
+PASS [A] control A_ln/(2(l-n)): relative error >= 1.00
+   [B] max off/(N s/J) = 0.215, max diag/(N s/J + Lambda^-1/4) = 0.064
+PASS [B] |Ct - Parc| <= N s/J off the diagonal and <= N s/J + Lambda^{-1/4} on it (all channels)
+PASS [B] control angle 1.5*2phi: off-diagonal error is >= 6.8 times the actual one on every channel
+PASS [B] control diagonal branch phi/pi (channels with s < 0.8): error >= 0.47
+   [C] J*max_j sum_{k>W0} Ct^2: 0.33@J=26, 0.32@J=57, 0.44@J=135, 0.37@J=47, 0.33@J=31, 0.47@J=154, 0.33@J=34, 0.46@J=24, 0.47@J=48
+PASS [C] J sum_{k>W0} Ct_jk^2 <= 0.47 over 9 channels (J from 24 to 154)
+PASS [C] control sum over k > j+2: J * sum >= 1.2
+PASS [D] g(1-g) = sum_{m != n} Ccal_nm^2 (infinite matrix truncated at 355 levels; the tail is O(N^{-1/2})) for both cuts, max error 1.0e-03
+PASS [D] anchor |g_n(mu) - 1/2| <= 0.015, |g_n(r0) - (1 - tau_n)| <= 0.002 (J = 56.9)
+PASS [D] g_n(u) is monotone along r0^2 -> (r0^2 + mu)/2 -> mu
+PASS [E] Lambda max_{|x|<=2.5} |lambda_r - nu(2 pi x_r)| <= 0.699 on 12 channels (the proved rate is Lambda^{-e}, e < 1/11)
+PASS [E] controls nu(2 pi 1.1 x), nu(2 pi x/1.1): the error is >= 7.6 times the actual one on every channel with Lambda >= 250
+PASS [F] wide: six-term identity residual 2.1e-04 <= 3 * defect of P_arc v = nu v at kmax = 300000 (2.1e-04), 2 channels
+   [F] wide: max term/||chi u||: (C-Parc)u_E 0.223, (Parc-nu)(u_E-v_E) 0.256, C u_A 0.137, Parc v_A 0.147, C u_T 0.245, Parc v_T 0.239
+PASS [F] wide: every term is below ||chi u||
+PASS [F] tight: six-term identity residual 2.1e-04 <= 3 * defect of P_arc v = nu v at kmax = 300000 (2.1e-04), 2 channels
+   [F] tight: max term/||chi u||: (C-Parc)u_E 0.040, (Parc-nu)(u_E-v_E) 0.037, C u_A 0.153, Parc v_A 0.161, C u_T 0.241, Parc v_T 0.243
+PASS [F] tight: every term is below ||chi u||
+PASS [F] tight: control angle 1.5*2phi in P_arc: the term (C-P_arc)u_E is >= 8.9 times larger on every channel
+all checks passed

@@ -1,0 +1,89 @@
+
+\subsection{Several corners: sums of single-corner constants}\label{sec:kcorner}
+When a cut correlation matrix has a calibrated central phase lattice whose phase is a sum of $\varkappa$ single-corner phases, its trace constants follow from the same summation rule. A ring interval provides a two-corner instance; the existence of a single phase lattice is not asserted for arbitrary unions of intervals. Throughout this
+subsection $\varkappa\ge1$ is a fixed integer, $F_-\le F_1,\dots,F_\varkappa\le F_+$ are positive constants, and $\ell_i=\log(LF_i)$, $\ell_\Sigma=\sum_i\ell_i$ and the phase $G$ are those of
+Lemma~B.6; $\varkappa=1$ is the single corner. The result is additivity of the trace constants, not of the charge-sector normalization or the oscillatory corrections. The lattice sums, offset, variance and trace functionals are the paper's Lemma~B.6, Proposition~B.7, Lemma~B.9 and
+Theorem~B.12 for $\varkappa$ corners, which depend on $G$ only through $G'=\ell_\Sigma-\varkappa\operatorname{Re}\psi(\frac12+\mathrm is)$ and the oddness of $G-\theta_0$; the Barnes/digamma identities
+(Lemma~B.8, Theorem~B.17) are used $\varkappa$ times as they stand. For rings the fractional-moment input is Proposition~B.15 with $b=\varkappa$ boundary links.
+
+\paragraph{Hypothesis $(\mathrm H_\varkappa)$.} Let $L\to\infty$, $\theta_0=\theta_0(L)$, and let $C=C_L$ be a self-adjoint matrix, $0\le C\le1$, with $N_{\rm eff}=\Tr C$, together with the data
+$\Theta,x_r,u_r,\Pi,\lambda_r,D,C'$ of Theorem~B.12, such that: the hypotheses of Lemma~B.6 hold with $\varkappa$ corners ($\Theta$ continuous, increasing, $|\Theta-G|\le L^{-b}$ on $[-X,X]$); \eqref{eq:TCop} holds for some $a>0$; and
+\eqref{eq:FMalpha} holds for every $\sigma\in(0,1]$ with some $M=M_\sigma$. For $\varkappa=1$ these are the hypotheses verified in cases (G), (H). For a periodic nearest-neighbour chain (a ring) and $C=WPW|_{\operatorname{Ran}W}$ with $W$ the projection onto a union of arcs with $\varkappa$ boundary links ($m$ arcs: $\varkappa=2m$), \eqref{eq:FMalpha} for every $\sigma\in(0,1]$ is Proposition~B.15 of the paper with $b=\varkappa$, $\Tr[C(1-C)]^p\le \varkappa2^{1+2p}(1+\frac{\log(16\gamma_F)}{2p\pi^2})$ for every $p>0$, with $\gamma_F\le N^{c}$ for a closed-shell ring (the link $(N,1)$ is treated like any other); the remaining inputs, \eqref{eq:TCop} and the lattice $|\Theta-G|\le L^{-b}$, are proved for the ring with two cuts in Theorem~\ref{thm:ring}(iv) of \NF{ring_two_cuts}.
+Write $\mathcal N(e)=[s\ell_\Sigma-\varkappa\arg\Gamma(\frac12+\mathrm is)]_{s=e/2\pi}/\pi$ (Proposition~B.7) and $b_h$ for the exponent of Theorem~B.12, which under $(\mathrm H_\varkappa)$ gives, for every $(\sigma,\delta,\kappa)$-admissible $h$,
+$\Tr h(C)=\sum_{i=1}^\varkappa T_h(\ell_i)+O(L^{-b_h})$ with $T_h$ of \eqref{eq:mkweight}.
+
+\begin{theorem}[Constants of a $\varkappa$-corner lattice]\label{thm:constK}\classP
+Assume $(\mathrm H_\varkappa)$. Let $\mathcal B,\mathcal B_n,\mathcal E_n,c_n$ be the single-corner constants of \eqref{eq:Btheta}, \eqref{eq:Bn}, \eqref{eq:entropyconstant}, \eqref{eq:cn}, and $b=\theta/2\pi$.
+\begin{enumerate}
+\item[(a)] \emph{Variance.} $\Tr C(1-C)=\sum_i\frac{\ell_i+1+\gamma_E}{2\pi^2}+O(L^{-b_h})$.
+\item[(b)] \emph{Integral counting formula.} For every $\eta>0$ there is $b_\eta>0$ such that uniformly for $|\theta|\le\pi-\eta$,
+$\log\chi_L(\theta)=\mathrm i\theta N_{\rm eff}-\frac{\theta^2}{4\pi^2}\ell_\Sigma+\varkappa\mathcal B(\theta)+O(L^{-b_\eta})$, and for real $n>0$
+$\log Z_{n,L}(\theta)=\mathrm i\theta N_{\rm eff}-\bigl[\frac{n-n^{-1}}{12}+\frac{\theta^2}{4\pi^2n}\bigr]\ell_\Sigma+\varkappa\mathcal B_n(\theta)+O(L^{-b_{n,\eta}})$.
+\item[(c)] \emph{Barnes products.} $\chi_L(\theta)=\e^{\mathrm i\theta N_{\rm eff}}\prod_{i=1}^\varkappa\bigl[(LF_i)^{-b^2}G(1+b)G(1-b)\bigr]\,(1+O(L^{-b_\eta}))$; for integer $n$, $\mathcal B_n(\theta)=\sum_{m\in\mathcal J_n}\log[G(1+b_m)G(1-b_m)]$ as before.
+\item[(d)] \emph{Entropies.} For $n>0$: $S^{(n)}=\frac{1+n^{-1}}{12}\ell_\Sigma+\varkappa\mathcal E_n+O(L^{-b_n})$; $\mathcal E_n$ for integer $n\ge2$ is given by \eqref{eq:entropyBarnes}, so $\varkappa\mathcal E_n=\frac \varkappa{1-n}\sum_{m\in\mathcal J_n}\log[G(1+\frac mn)G(1-\frac mn)]$.
+\item[(e)] \emph{Symmetry resolution.} Statements (i)--(iii) of Theorem~B.25 hold with $\ell$ replaced by $\ell_\Sigma$, $\mathcal B_n$ by $\varkappa\mathcal B_n$, and $s_n^2=\frac{\ell_\Sigma+\varkappa c_n}{2\pi^2n}$; in particular $2\pi s_1^2=(\ell_\Sigma+\varkappa(1+\gamma_E))/\pi$, \eqref{eq:symresn} holds verbatim with these $s_n^2$, and
+\[
+ S_1(q)=S_1-\tfrac12\log(2\pi s_1^2)-\tfrac12+\frac{\varkappa}{4(\ell_\Sigma+\varkappa(1+\gamma_E))}\Bigl(1-\frac{(q-N_{\rm eff})^2}{s_1^2}\Bigr)+O_A(\ell_\Sigma^{-2}).
+\]
+Expanded: $S_n(q)=S_n-\frac12\log\frac{\ell_\Sigma+\varkappa(1+\gamma_E)}\pi+\frac{\log n}{2(1-n)}+\frac{\varkappa(c_1-c_n)}{2(1-n)\ell_\Sigma}+\frac{\pi^2n\varkappa(c_n-c_1)}{1-n}\frac{(q-N_{\rm eff})^2}{\ell_\Sigma^2}+O_A(\ell_\Sigma^{-2})$.
+\item[(f)] \emph{Spacing and counting in the central logarithmic window.} For a sufficiently small fixed $c>0$, on $|e|\le c\log L$ the level density per unit logit is $\rho_\varkappa(e)=\frac1{2\pi^2}[\ell_\Sigma-\varkappa\operatorname{Re}\psi(\frac12+\frac{\mathrm ie}{2\pi})]$, consecutive levels are $\asymp1/(\varkappa\log L)$ apart, and $e_{j+1}-e_j\simeq2\pi^2/[\ell_\Sigma-\varkappa\operatorname{Re}\psi(\frac12+\frac{\mathrm ie_j}{2\pi})]$.
+\item[(g)] \emph{Integer-resolved lattice}. With $\lambda_{q+1}$ the $(q+1)$-th largest eigenvalue and $e_{q+1}$ its logit, there are $c,b'>0$ such that for $|e_{q+1}|\le c\log L$
+\begin{multline*}
+ \mathcal N(e_{q+1})=q+\tfrac12-N_{\rm eff}+O(L^{-b'}),\qquad e_{q+1}=\frac{2\pi^2(q+\frac12-N_{\rm eff})}{\ell_\Sigma+\varkappa(\gamma_E+2\log2)} \\
+   +O\Bigl(\frac{|q+\frac12-N_{\rm eff}|^3}{\log^4L}+L^{-b'}\Bigr).
+\end{multline*}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) is Theorem~B.12 with $h=t(1-t)$ and Lemma~B.8.
+\emph{(b).} The proof of Theorem~B.16 has three parts: admissibility of $k_{n,\theta}$ (a property of $k_{n,\theta}$ alone, with $\sigma=\min(n,1)$, covered by $(\mathrm H_\varkappa)$), the model integral \eqref{eq:kintegral}
+(a property of $k_{n,\theta}$ alone), and the conclusion, which applies Theorem~B.12, now with $\varkappa$ corners: $\Tr k_{n,\theta}(C)=\frac1\pi\int k_{n,\theta}(\nu(2\pi s))[\ell_\Sigma-\varkappa\operatorname{Re}\psi]\dd s+O(L^{-b})$;
+by \eqref{eq:kintegral}, $\frac1\pi\int k_{n,\theta}(\nu(2\pi s))\dd s=\frac1{2\pi^2}\int k_{n,\theta}(\nu(x))\dd x=\frac{1}{12}(\frac1n-n)-\frac{\theta^2}{4\pi^2n}$, which multiplies $\ell_\Sigma$; and with $s=-\xi/2$ the $\psi$-part is $\varkappa\mathcal B_n(\theta)$.
+\emph{(c)} is (b) with Theorem~B.17, which is the identity $\mathcal B=\log[G(1+b)G(1-b)]$ for one copy; exponentiate: $\e^{-b^2\ell_\Sigma}=\prod_i(LF_i)^{-b^2}$ and $\e^{\varkappa\mathcal B}=[G(1+b)G(1-b)]^\varkappa$. The integer-$n$ product is the proof of Theorem~B.16's last paragraph.
+\emph{(d)} follows as Theorem~B.19: for $n\ne1$ divide (b) at $\theta=0$ by $1-n$; for $n=1$ apply Theorem~B.12 to $H_1$ and use $\int H_1(\nu(x))\dd x=\pi^2/3$; $\frac1\pi\cdot\frac1{2\pi}\cdot\frac{\pi^2}3=\frac16$.
+\emph{(e).} Go through the proof of Theorem~B.25. Far field: $\Tr u_n(C)=\frac{\ell_\Sigma}{2\pi^2n}-\varkappa\mathcal B_n''(0)+O(L^{-b})=s_n^2+O(L^{-b})$ by Theorem~B.12, as $\int u_n(\nu(x))\dd x=1/n$ and $\mathcal B_n''(0)=-c_n/(2\pi^2n)$, so $|Z_{n,L}(\theta)|\le CZ_{n,L}(0)(\prod_iLF_i)^{-1/(2\pi^2n)}$ for $\frac\pi2\le|\theta|\le\pi$ --- a larger negative power than for one corner.
+Central field: $E_n(\theta)=\exp[-\theta^2\ell_\Sigma/(4\pi^2n)+\varkappa(\mathcal B_n(\theta)-\mathcal B_n(0))]=\e^{-s_n^2\theta^2/2}(1+O(\varkappa\theta^4))$, because $\varkappa\mathcal B_n$ is real, even, analytic; the Gaussian integrals then give the local limit law with error $O(\ell_\Sigma^{-5/2})$.
+Von Neumann: with $h_\theta$ as there, $\Tr h_\theta(C)+S_1=\frac{\theta^2\ell_\Sigma}{4\pi^2}+\varkappa[\mathcal D(\theta)-\mathcal D(0)]+O(L^{-b})$, $\varkappa\mathcal D''(0)=\varkappa(c_1-\frac12)/(2\pi^2)$, so the quadratic coefficient is $[\ell_\Sigma+\varkappa(c_1-\frac12)]/(4\pi^2)$; with $4\pi^2s_1^2=2(\ell_\Sigma+\varkappa c_1)$ the Gaussian algebra gives
+$S_1(q)=S_1+\log p_L(q)-\frac{\ell_\Sigma+\varkappa(c_1-1/2)}{2(\ell_\Sigma+\varkappa c_1)}(1-y_1^2)$, i.e.\ the displayed formula (the coefficient of $1-y_1^2$ is $-\frac12+\frac \varkappa{4(\ell_\Sigma+\varkappa c_1)}$, plus $-\frac12y_1^2$ from $\log p_L$). The constants $c_n$ are properties of one corner.
+\emph{(f), (g).} By \eqref{eq:roundedblock} and the fractional moments of every order, the sorted occupation pairing has cost $O(L^{-d})$ for every $0<d<a$. On $|e|\le c\log L$ for $c<d$, no paired model occupation is a padded endpoint; the logit errors are $O(L^{-d+c})$. Thus Lemma~B.6(o) gives (f) for the actual logits as well as the phase levels, with $\rho_\varkappa=G'/(2\pi^2)$. Write $\Theta(x_r)/\pi=m_0+r$ and let $K_+$ be the number of rounded ones. By \eqref{eq:pairedoffset},
+$N_{\rm eff}=K_++\Theta(0)/\pi-m_0-\frac12+O(L^{-b'})$ for some $b'>0$, including $\Theta(0)\in\pi\mathbb Z$. For the central matched occupation of index $j=K_++r$,
+$\mathcal N(2\pi x_r)=m_0+r-\Theta(0)/\pi+O(L^{-b})=j-\frac12-N_{\rm eff}+O(L^{-b'})$. In a sufficiently small logarithmic window the pairing error is still a negative power after taking logits; multiplying by $|\mathcal N'|\le C\varkappa\log L$ only decreases the exponent by an arbitrarily small amount. Taking $j=q+1$ proves the first formula. The second follows by Taylor expansion and inversion of the odd analytic function $\mathcal N$, with $\mathcal N'(0)=[\ell_\Sigma+\varkappa(\gamma_E+2\log2)]/(2\pi^2)$ and $\mathcal N'''=O(\varkappa)$.
+\end{proof}
+
+For $K$ cuts on one orbit of a chain of the paper's global class (where the corners are the cuts of Theorem~C.35, $\varkappa=K$), statement (e) is the paper's Corollary~C.44, proved there from Theorem~C.35(iv) without the hypothesis $(\mathrm H_\varkappa)$.
+
+\begin{corollary}[Sum rule]\label{cor:sumrule}\classP
+Under $(\mathrm H_\varkappa)$, with $\mathrm{Var}_1(\ell)=\frac{\ell+1+\gamma_E}{2\pi^2}$, $\mathrm S^{(n)}_1(\ell)=\frac{1+n^{-1}}{12}\ell+\mathcal E_n$, $\mathrm{FCS}_1(\theta;\ell)=-b^2\ell+\log[G(1+b)G(1-b)]$ the single-corner constants (Result~5),
+\[
+ \Tr C(1-C)=\sum_i\mathrm{Var}_1(\ell_i),\quad S^{(n)}=\sum_i\mathrm S_1^{(n)}(\ell_i),\quad\log\chi_L(\theta)-\mathrm i\theta N_{\rm eff}=\sum_i\mathrm{FCS}_1(\theta;\ell_i),\quad
+\]
+each up to $O(L^{-b'})$ and for $|\theta|\le\pi-\eta$. The level number is additive too: $\#\{r:|x_r|\le s\}=\sum_i\frac{2}{\pi}\int_0^s[\ell_i-\operatorname{Re}\psi]+O(1)$, and the relation of the offset to $\Theta(0)$ is $\varkappa$-independent (Proposition~B.7).
+\end{corollary}
+
+\begin{remark}[Why the sum, and what would break it]
+The constants are linear in the density $G'$ (Lemma~B.6(ii)), and $G'$ is the sum of the single-corner densities; $\varkappa$ enters otherwise only through the oddness of $G-\theta_0$ and the bounds $\frac \varkappa2\log L\le G'\le2\varkappa\log L$ in the proof of Lemma~B.6. It is essential that every corner contributes the \emph{same} function $\arg\Gamma(\frac12+\mathrm is)$ of the \emph{same} logit variable
+$s=e/2\pi$ (with only $\ell_i$ depending on the corner): this is the statement that the corner scales of the commutant $T$ coincide, $\Omega_1=\Omega_2$. A corner-dependent shift of the logit (an offset $e\mapsto e-e_i$) would destroy the oddness of $G-\theta_0$ and shift $S$ in Lemma~B.6(iii); a different digamma argument $\omega_is$ would replace $\varkappa\operatorname{Re}\psi(\frac12+\mathrm is)$ by $\sum_i\omega_i\operatorname{Re}\psi(\frac12+\mathrm i\omega_is)$ and the corner constants would no longer be those of one corner.
+The \emph{oscillating} corrections are not sums but products. Under $(\mathrm H_\varkappa)$ let $B=\min(a,b,\varkappa/4)$, using the calibration and phase exponents of the hypothesis, and put $Q=\prod_i LF_i$. For $n>1$ and every $0<d<\min(B,3\varkappa/n)$,
+\[
+ S^{(n)}=\frac{1+n^{-1}}{12}\ell_\Sigma+\varkappa\mathcal E_n+
+ \frac{2}{1-n}\operatorname{Re}\log(1+R_n^\varkappa Q^{-1/n}\e^{2\pi\mathrm iN_{\rm eff}})+O(L^{-d}),
+ \qquad R_n=\frac{\Gamma(\frac12+\frac1{2n})}{\Gamma(\frac12-\frac1{2n})}.
+\]
+Thus the first harmonic is resolved when $n>\varkappa/B$ (for two ring cuts with $\kappa_V\ge5/24$, $n>12$). For $0\le\theta\le\pi$, $u=\theta/(2\pi)$, the whole-circle formula is
+\[
+ \chi_L(\theta)=\e^{\mathrm i\theta N_{\rm eff}}Q^{-u^2}[G(1+u)G(1-u)]^\varkappa
+ \left[1+\e^{-2\pi\mathrm iN_{\rm eff}}Q^{-(1-2u)}
+ \left(\frac{\Gamma(1-u)}{\Gamma(u)}\right)^\varkappa+O(L^{-d})\right]
+\]
+for every $0<d<B$, uniformly including $\pi$ (use continuity at zero and conjugation for negative $\theta$).
+
+Indeed, the pairing and offset in (g) give the exact-model comparison of Lemma~B.20 with
+$\Phi(s)=\pi(N_{\rm eff}+1/2)+s\ell_\Sigma-\varkappa\arg\Gamma(\frac12+\mathrm is)$: shift by the integer fixed in (g) and choose the model interval endpoints by inversion of $\Phi$ at the actual phase endpoints. The node displacement is $O(L^{-d}/\log L)$ and the sum of logistic derivatives is $O(\log L)$, giving $\ell^1$ occupation error $O(L^{-d})$ for every $d<B$. In \eqref{eq:phasecorrection} the same contour shifts as in Proposition~B.21 and Theorem~B.24 cost $O(L^{-2\varkappa y})$ at height $y$, by the Gamma-ratio estimate of Lemma~B.6. The first upper pole for entropy contributes $K_+(\mathrm i/2n)/(1-n)$, with $\e^{2\mathrm i\Phi(\mathrm i/2n)}=-\e^{2\pi\mathrm iN_{\rm eff}}R_n^\varkappa Q^{-1/n}$; choose $\max(d/(2\varkappa),1/(2n))<y<\min(1/2,3/(2n))$. For counting use the heights $1/4$ above and $1/8$ or $1/3$ below, as in Theorem~B.24, giving relative model remainder $O(L^{-\varkappa/4})$. The Lipschitz entropy comparison and the centered determinant telescope at $\theta_0=\min(\theta,\pi-1/\ell_\Sigma)$ transfer these formulas to $C$ (absorb the factor $\ell_\Sigma$ by choosing a slightly larger pairing exponent). No such conclusion follows from cut-additive trace constants alone.
+The $\varkappa$-cut master theorems (Theorem~C.35 of the paper for one orbit with Dirichlet or turning ends, Theorem~\ref{thm:fkr-master} of \NF{master_cuts} for a ring with a closed filling) prove the trace functionals for $\varkappa$ cuts with power-law errors and without the hypothesis $(\mathrm H_\varkappa)$, from the single-cut theory of each elementary piece, the far-field covariances and the separation of cuts (Theorem~C.64, resp.\ Theorem~\ref{thm:cgr} of \NF{gluing} with Proposition~\ref{prop:sr-ring} of \NF{separation_rates}); the ring constants here ($\varkappa=2$) are its instance, and the four-corner scale of Remark~\ref{rem:ringK} is the instance \eqref{eq:mkscaleII} (the variance is Theorem~\ref{thm:cv} of \NF{chord_variance}, the entropies and counting statistics are Theorem~\ref{thm:fkr-master}, for closed fillings and every even $\varkappa$).
+\end{remark}
+
+\begin{remark}[Numerical evidence, ring with two cuts: the oscillating corrections]\label{rem:ringsumnum}\classN{}
+Ring $a=1+0.2\cos2\pi x$, $b=0.3\sin2\pi x$, $\mu=0.2$ (closed shell), cuts $0.20$, $0.55$, $N=200$--$1600$ ($\ell_{i}=\log(LF_{i})$ from the formula above; $LF_{1,2}=1045.7,\,772.5$ at $N=1600$).
+The corrections that Corollary~\ref{cor:sumrule} does not state are the following. For $S_2,S_3$ the residual (numerics minus the sum rule) oscillates in sign with $N$; subtracting the $\varkappa=2$ first-pole term of the previous remark leaves $2.0\times10^{-5}$ ($S_2$) and $1.8\times10^{-5}$ ($S_3$) at $N=1600$, against residuals $1.7\times10^{-4}$ and $2.0\times10^{-3}$, i.e.\ the oscillation is predicted to $88\%$ ($S_2$) and $99\%$ ($S_3$) at $N=1600$ with no free parameter (the ratio $|\text{res}-\text{osc}|/|\text{res}|$ is not monotone in $N$ for $S_2$: $0.09$--$1.3$ over $N=200$--$1600$).
+FCS: $|\chi/\chi_{\rm pred}-1|$ of the $m=0$ term is $9.6\times10^{-6},\,7.7\times10^{-5},\,7.3\times10^{-3},\,0.57$ at $N=200$ and $9.4\times10^{-7},\,2.8\times10^{-6},\,1.6\times10^{-3},\,0.39$ at $N=1600$ for $\theta=0.5,1,2,3$; the slow decay at $\theta=2$ (local slope $-0.73$) and $\theta=3$ ($-0.17$ on average, not monotone) is the Fisher--Hartwig competitor $L^{-2(1-2|b|)}$ ($-0.73$, $-0.09$ predicted); adding the representations $b\to b+m$, $|m|\le3$, brings all four to $\le3.1\times10^{-4}$ ($N=200$) and $\le3.7\times10^{-5}$ ($N=1600$), slope $\approx-1.0$.
+\end{remark}

@@ -1,0 +1,8 @@
+PASS inverse-gap Schur and residual regressions
+PASS capped trace-entropy inequality
+PASS half-integer particle-hole resolvent symmetry
+PASS affine-normalized resolvent algebra and endpoint bound
+PASS phase balance, zero-level indexing and gamma ratio regressions
+PASS Airy mean cancellation
+PASS sharp-filling projection stability and transition spectrum
+PASS fixed-rank resonance determinant update

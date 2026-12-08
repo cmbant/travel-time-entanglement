@@ -1,0 +1,489 @@
+
+\subsection{Balls in the isotropic harmonic trap: angular channels}\label{sec:balls}
+\paragraph{Setting.} Let $d\ge2$, $H=-\frac12\Delta+\frac12r^2$ on $L^2(\mathbb R^d)$ with levels $E=n+\frac d2$, closed shells $n\le n_{\max}$, $N=\binom{n_{\max}+d}{d}$, $E_F=n_{\max}+\frac{d+1}2$, and $A=\{r\le r_0\}$. Put $\xi^2=r_0^2/2E_F$,
+$R:=r_0\sqrt{2E_F-r_0^2}$ (the largest angular momentum of an orbit at energy $E_F$ that reaches $r_0$) and $\kappa=R/E_F=2\xi\sqrt{1-\xi^2}$. The correlation operator of $A$ is $\Pi\Id_A\Pi$ with $\Pi$ the projection on the occupied shells, up to the zero spectrum (Proposition~B.13).
+For an angular momentum $\ell\ge0$ put $\alpha=\alpha_\ell=\ell+\frac d2-1$, $\deg_d(\ell)=\binom{\ell+d-1}{d-1}-\binom{\ell+d-3}{d-1}$ (the dimension of the spherical harmonics of degree $\ell$; $\deg_2=2$ for $\ell\ge1$, $\deg_3=2\ell+1$),
+$K_\ell=\lfloor(n_{\max}-\ell)/2\rfloor+1$ (the occupied radial levels), $E_k=2k+\alpha+1$ and $\mu_\ell=2K_\ell+\alpha=E_F\pm\frac12$ (the midpoint between the last occupied and the first empty level of the channel). $d=1$ is $\ell\in\{0,1\}$, $\alpha=\mp\frac12$, $\deg=1$.
+
+\begin{proposition}[Radial reduction and exact commutant]\label{prop:tb-comm}\classP
+(i) The occupied radial functions of the channel $\ell$ are $F_k(r)=\sqrt{2k!/\Gamma(k+\alpha+1)}\,r^{\alpha+1/2}\e^{-r^2/2}L^{(\alpha)}_k(r^2)$, $0\le k<K_\ell$: orthonormal in $L^2((0,\infty),\dd r)$, with $H_\ell F_k=E_kF_k$, $H_\ell=-\frac12\partial_r^2+V_\ell$, $V_\ell=\frac12r^2+\frac{\alpha^2-1/4}{2r^2}$. The matrix of $r^2$ is the Jacobi matrix $U_\ell$ with diagonal $E_k$ and links $-\sqrt{(k+1)(k+\alpha+1)}$.
+(ii) $\Pi\Id_A\Pi=\bigoplus_{\ell,m}C_\ell$ with $C_\ell=(\int_0^{r_0}F_kF_{k'}\dd r)_{k,k'<K_\ell}$, each $C_\ell$ occurring $\deg_d(\ell)$ times: $\Tr h(C_A)=\sum_\ell\deg_d(\ell)\Tr h(C_\ell)$ for $h(0)=0$, $N=\sum_\ell\deg_d(\ell)K_\ell$.
+(iii) Let $T_\ell=\{r^2-r_0^2,H_\ell-\mu_\ell\}$. On the span of the $F_k$, $(T_\ell)_{kk'}=(U_\ell-r_0^2)_{kk'}(E_k+E_{k'}-2\mu_\ell)$ is Jacobi, with diagonal $2(E_k-r_0^2)(E_k-\mu_\ell)$ and links $-4(k+1-K_\ell)\sqrt{(k+1)(k+\alpha+1)}$. The link $K_\ell-1\to K_\ell$ vanishes, the links inside the occupied block are nonzero (its spectrum is simple), and the occupied block $T_\ell|_{k<K_\ell}$ is the whole of $PT_\ell P=T_\ell P$.
+(iv) $[T_\ell,C_\ell]=0$: the eigenvectors of $C_\ell$ are those of $T_\ell|_{k<K_\ell}$.
+\end{proposition}
+\begin{proof}
+(i) is the Laguerre differential equation in $u=r^2$ after $\psi=r^{(d-1)/2}\cdot$ (radial function), the centrifugal term being $\frac{\ell(\ell+d-2)}2+\frac{(d-1)(d-3)}8=\frac{\alpha^2-1/4}2$, and the three-term recurrence of $L^{(\alpha)}_k$. (ii) $\Id_A$ commutes with rotations and acts radially, so in the decomposition $L^2(\mathbb R^d)=\bigoplus_{\ell,m}L^2(\mathbb R_+)\otimes Y_{\ell m}$ it is $\Id_{(0,r_0)}$ in every channel, and $\Pi=\bigoplus P_\ell\otimes1$; the matrix of $P_\ell\Id_{(0,r_0)}P_\ell$ in the basis $F_k$ is $C_\ell$.
+(iii) $\{U,H-\mu\}_{kk'}=U_{kk'}(E_k+E_{k'}-2\mu)$, and $E_k+E_{k+1}-2\mu_\ell=4(k+1-K_\ell)$. The links $\sqrt{(k+1)(k+\alpha+1)}$ are positive since $\alpha>-1$.
+(iv) With $U=r^2-r_0^2$, $H_\ell[U\psi]=UH_\ell\psi-\frac12U''\psi-U'\psi'$, so $T_\ell\psi=-(U\psi')'+[2U(V_\ell-\mu_\ell)-1]\psi$ on $(0,\infty)$: the only derivative coefficient is $U$, which vanishes at $r_0$, and $U(r_0)\delta_{r_0}=0$. As in Lemma~D.2(b), $T_\ell(\Id_{(0,r_0)}\psi)=\Id_{(0,r_0)}T_\ell\psi$ in $\mathcal D'(0,\infty)$. (Equivalently: Proposition~\ref{prop:ctfsdiv} with $G=r^2-E$, $\omega=2$ (the radial half period is $T=\pi/2$ for every $\ell$ and $E$): $G''''=0$ and the residual $\rho=G'V_\ell'-G''p^2-\omega^2G$ vanishes identically, the centrifugal term cancelling.)
+To pass to matrices one integrates by parts against $F_k$; the boundary term at $r=0$ is $U(0)W[F_k,\chi]$, $\chi=\Id_{(0,r_0)}F_{k'}$, and $W\to0$ because $F_k=r^{\alpha+1/2}f_k(r^2)$, $\chi=r^{\alpha+1/2}f_{k'}(r^2)$ on $(0,r_0)$ with the same leading exponent and $f$ smooth: $W=r^{2\alpha+1}(f_kf_{k'}'-f_k'f_{k'})\cdot2r=O(r^{2\alpha+2})\to0$ for every $\alpha>-1$ (so also for the limit-circle channels $\alpha\in(-1,1)$, the basis being the Friedrichs one). Hence $\langle F_k,T_\ell\Id F_{k'}\rangle=\langle F_k,\Id T_\ell F_{k'}\rangle$, i.e. $T\,\mathcal C=\mathcal C\,T$ on $\ell^2(\mathbb N_0)$ for the infinite matrices ($\mathcal C=(\int_0^{r_0}F_kF_{k'})$); by (iii) $T=T_{<K}\oplus T_{\ge K}$, so $T_{<K}C_\ell=C_\ell T_{<K}$ exactly as in the proof of Proposition~\ref{prop:si-trap}(iii).
+\end{proof}
+\emph{Negative control.} The commutation uses the harmonic trap through $U$ being tridiagonal in the energy basis, so that one midgap value $\mu_\ell$ kills the only occupied--empty link. For $V=\frac12r^2+gr^4$ (occupied levels of $H+gr^4$ in a large Laguerre basis, $\mu$ the new midgap) the same construction leaves the occupied space ($\|(1-P)TP\|/\|T\|=5\cdot10^{-4}$, $1.5\cdot10^{-3}$ at $g=10^{-3},10^{-2}$, against $0$) and $[T,C]\ne0$ ($1.3\cdot10^{-4}$, $3.8\cdot10^{-4}$, against $2\cdot10^{-14}$ at $g=0$). The operator $T$ itself still commutes with $\Id_A$ on the full space; what fails is the invariance of the occupied space.
+
+\begin{proposition}[Corner angle, turning point, scale]\label{prop:tb-LF}\classP\ (exact algebra; $LF_\ell$ is defined by the closed form below)
+Let $r_\pm^2=\mu\pm\sqrt{\mu^2-\alpha^2}$ be the turning points of the radial orbit $r^2(t)=\mu-\sqrt{\mu^2-\alpha^2}\cos2t$ (period $\pi$, $\mu=\mu_\ell$, $\alpha=\alpha_\ell$), $P_\ell:=(r_+^2-r_0^2)(r_0^2-r_-^2)=2\mu r_0^2-r_0^4-\alpha^2=r_0^2p_\ell(r_0)^2$, $p_\ell^2=2\mu-r^2-\alpha^2/r^2$. The block $T_\ell|_{k<K_\ell}$ has the discriminant $4L^2-B^2=4(\mu-e)^2\cdot2r_0^2(e-e_t)$ (with $e=E_k$ and the continuous symbols $L=(\mu-e)\sqrt{e^2-\alpha^2}$, $B=-2(\mu-e)(e-r_0^2)$) with the single turning point $e_t=\frac12(r_0^2+\alpha^2/r_0^2)$ ($r_-(e_t)=r_0$), at $k_t=\frac12(e_t-\alpha-1)=\frac{(r_0^2-\alpha)^2}{4r_0^2}-\frac12$, and the channel is cut inside its orbit iff $P_\ell>0$ (and $LF_\ell:=0$ if $P_\ell\le0$). Since $\mu_\ell=E_F\pm\frac12$, $P_\ell=R^2-\alpha^2+2(\mu_\ell-E_F)r_0^2=R^2-\alpha^2\pm r_0^2$, so this is $\alpha<(R^2\pm r_0^2)^{1/2}$, i.e.\ $\alpha<R$ up to $O_\Xi(1)$ in $\alpha$ ($|(R^2\pm r_0^2)^{1/2}-R|\le r_0^2/R\le C_\Xi$). The corner angle $2\varphi_\ell$ of the corner form \eqref{eq:cornerform} at the last occupied level (the limit of the corner coefficients $a_j$, $B/L$ at $e=\mu$) and the scale $LF_\ell$ are \emph{defined} by
+\begin{multline*}
+ \cos2\varphi_\ell=\frac{r_0^2-\mu}{\sqrt{\mu^2-\alpha^2}}, \\
+   \quad \sin^22\varphi_\ell=\frac{P_\ell}{\mu^2-\alpha^2}, \\
+   \quad
+ LF_\ell=4(\mu-e_t)\sin2\varphi_\ell \\
+   =\frac{2P_\ell^{3/2}}{r_0^2\sqrt{\mu^2-\alpha^2}} \\
+   =\frac{2\,r_0\,p_\ell(r_0)^3}{\sqrt{\mu^2-\alpha^2}}.
+\end{multline*}
+$LF_\ell$ has the form $2\Lambda e^{\lambda_*}\sin2\varphi_\ell$ of Lemma~\ref{lem:si-kernel}(c) (Meixner--Pollaczek coefficients of the corner and the slope sum $\mathrm d\log\frac{W+w}{W-w}$, $W^2=\mu-e_t$, $\Lambda e^{\lambda_*}=2(\mu-e_t)$). That it is the scale of the Sturm phase of the channel block is not part of this proposition: it is proved, uniformly in $\alpha$ on the bulk class and the strip, in Theorem~\ref{thm:tbe-sp-phase} and Proposition~\ref{prop:tbe-phase}. This is eq.~\eqref{eq:ctLF} with $T=\pi/2$, $V=V_\ell$, $E_F=\mu$. With $t=\alpha/R\in[0,1)$,
+\begin{multline*}
+ LF_\ell=4R(1-\xi^2)\,\frac{(1-t^2)^{3/2}}{\sqrt{1-\kappa^2t^2}}\, \\
+   \bigl(1+O(E_F^{-1}(1-t^2)^{-1})\bigr),\qquad LF_\ell \\
+   =8E_F\xi(1-\xi^2)^{3/2}(1+O(E_F^{-1}))\ \text{ at }\alpha=O(1).
+\end{multline*}
+For $d=1$ ($\alpha=\mp\frac12$, $\mu=N$) this is $8N\xi(1-\xi^2)^{3/2}$ of Lemma~\ref{lem:si-kernel}(c).
+\end{proposition}
+\begin{proof}
+Algebra: $\mu-e_t=P_\ell/2r_0^2$, $\mu^2-\alpha^2-(\mu-r_0^2)^2=P_\ell$, $r_+^2-r_-^2=2\sqrt{\mu^2-\alpha^2}$. The corner coefficients: $a_j=L/\Omega$ with $L\approx2j\sqrt{\mu^2-\alpha^2}$ near $e=\mu$ ($\mu-e=2j$) gives $\Omega=4\sin2\varphi\sqrt{\mu^2-\alpha^2}$, and $B/L\to2(\mu-r_0^2)/\sqrt{\mu^2-\alpha^2}=-2\cos2\varphi$ (sign gauge $(-1)^k$); the slope sum is $\int\frac{\dd e\,\Omega}{2\cdot2(\mu-e)\sqrt{2r_0^2(e-e_t)}}=\int\frac{2W\dd w}{W^2-w^2}$ as in the proof of Lemma~\ref{lem:si-kernel}(c) with $w^2=e-e_t$. The slope sum is the integral that defines $LF_\ell$ in Lemma~\ref{lem:si-kernel}(c); its identification with the Sturm-phase scale is Theorem~\ref{thm:tbe-sp-phase}. The last display: $P_\ell=R^2(1-t^2)\pm r_0^2=R^2(1-t^2)\bigl(1+O(E_F^{-1}(1-t^2)^{-1})\bigr)$, $\mu^2-\alpha^2=E_F^2(1-\kappa^2t^2)+O(E_F)=E_F^2(1-\kappa^2t^2)\bigl(1+O(E_F^{-1}(1-t^2)^{-1})\bigr)$ (as $1-\kappa^2t^2\ge1-t^2$), $2R^3/(r_0^2E_F)=4R(1-\xi^2)$; the relative error is $O(1)$ only for $R-\alpha=O(1)$.
+\end{proof}
+\noindent At $\alpha=R$ (the orbit grazes the cut) $LF_\ell\to0$ like $(R-\alpha)^{3/2}$: $LF_\ell=8|u|^{3/2}$ of Corollary~\ref{cor:matching}, the mesoscopic and Airy-edge regime. At the special radius $r_0^2=E_F$ ($\xi^2=\frac12$, $\kappa=1$) $\mu^2-R^2=(\mu-r_0^2)^2$ vanishes: the two turning points of the grazing orbit coalesce (circular orbit) and $LF_\ell\sim2P_\ell/r_0^2\propto R-\alpha$ instead.
+
+\begin{proposition}[Uniform trace bound]\label{prop:tb-trace}\classP
+For every channel and every $p>0$, $\Tr[C_\ell(1-C_\ell)]^p\le2\cdot2^{2p}\bigl(1+\frac{\log(8(\mu_\ell-\alpha_\ell))}{2p\pi^2}\bigr)\le C_p(1+\log E_F)$, with $C_p$ independent of $\ell$, $r_0$. Hence $\Tr C_A(1-C_A)\le C\,n_{\max}^{d-1}\log E_F$ for every ball.
+\end{proposition}
+\begin{proof}
+The proof of Lemma~D.2(c) applies verbatim: $(E_k-E_{k'})(C_\ell)_{kk'}=\frac12W[F_k,F_{k'}](r_0)$ (the boundary term at $0$ vanishes as above) has rank $2$, $H_\ell$ commutes with $P$, the spectra of $H_\ell$ on the occupied and empty levels lie in $[\alpha+1,\mu-1]$ and $[\mu+1,\infty)$, of cross-ratio $\gamma=(\mu-\alpha)/2$ (Lemma~B.14, $r=2$). Summing $\deg_d(\ell)\le C\ell^{d-2}$ over $\ell\le n_{\max}$ gives the second claim.
+\end{proof}
+
+\begin{conjecture}[Sharp channel law at fixed $\ell$]\label{conj:tb-fixed}\classO\ (the power rate of Proposition~\ref{prop:tbe-CH} is not optimised; the counting statistics of a channel are Proposition~\ref{prop:tbe-CH} with $h=g_\theta$, as in Corollary~\ref{cor:tbe-cumulants}; the lattice offset is not written out for the Laguerre block)
+Fix $d$, $\ell$ and $0<\xi_{\min}\le\xi\le\xi_0<1$. For every $b<1/9$, conjecturally $\Tr C_\ell(1-C_\ell)=[\log LF_\ell+1+\gamma_E]/(2\pi^2)+O(E_F^{-b})$; the central digamma lattice has offset $\Tr C_\ell+1/2$. The fixed-index R\'enyi entropies and counting statistics have the corresponding one-cut constants with weight-dependent power-law errors, at $L=K_\ell$ and $LF=LF_\ell$. This is the channel analogue of Theorem~\ref{thm:si-trap} ($\alpha=\mp1/2$ for $d=1$); a common $1/9$ exponent is not claimed for all R\'enyi indices.
+\end{conjecture}
+\noindent\emph{What is proved at fixed $\ell$.} For $\xi$ in a compact subset of $(0,1)$ a channel with fixed $\alpha_\ell\ge1$ has $|\alpha_\ell-r_0^2|\ge cE_F$ and $K_\ell\ge cE_F$, so it lies in the bulk class of Definition~\ref{def:tbe-CH}, and Proposition~\ref{prop:tbe-CH} (\classP\ given Lemma~\ref{lem:tb-PR} below, hence \cite[13.21.23]{DLMF}; the transplant of the proof of Theorem~\ref{thm:si-trap} to the Laguerre block, Section~\ref{sec:tbe-cal}) gives the channel law $\Tr h(C_\ell)=A_h\log LF_\ell+E_h+O(E_F^{-b_h})$ for the entropy and the R\'enyi entropies of every index $n>0$, with a small power $b_h>0$ (the calibration is proved with an error $K^{-1/4+o(1)}$, numerically $K^{-1}$). The exceptional fixed channels $\alpha_\ell<1$ are not covered by this bulk-class argument. What the conjecture keeps for the covered channels is the variance exponent $b<1/9$, the lattice offset $\Tr C_\ell+\frac12$ (Proposition~B.7 with the calibration of Proposition~\ref{prop:tbe-cal}) and the counting statistics at the strength of Theorem~\ref{thm:si-trap}. The conjecture needs $\xi_{\min}>0$ for the reason of Lemma~\ref{lem:si-turn}: for fixed $\alpha$, $k_t\approx r_0^2/4\ge cE_F$.
+
+\begin{remark}[The dual chain]\label{rem:tb-dual}\classP
+The Laguerre moment problem is determinate (the moments $\Gamma(m+\alpha+1)$ satisfy Carleman's condition), so the $F_k$, $k\ge0$, are a complete orthonormal basis of $L^2((0,\infty),\dd r)$ and the Jacobi matrix $U_\ell$ of Proposition~\ref{prop:tb-comm}(i) is essentially self-adjoint on finite sequences, its closure being unitarily equivalent to multiplication by $u=r^2$. Hence $\Id_{(0,r_0)}(r)=\Id_{(-\infty,u_0)}(U_\ell)$, $u_0=r_0^2$, and $C_\ell$ is \emph{exactly} the $K_\ell\times K_\ell$ corner of the spectral projection $\Id_{(-\infty,u_0)}(U_\ell)$. This is the Setting of Appendix~D ($C=\Id_{(-\infty,x_0)}(J)$) with the Hermite matrix $J$ replaced by $U_\ell$ and the cut between the sites $K_\ell-1$ and $K_\ell$; the commutant $T_\ell=\{U_\ell-u_0,X-\mu_\ell\}$, $X=\operatorname{diag}(E_k)$, is the travel-time anticommutator with the \emph{linear} profile $g=X-\mu_\ell$, which is why it is exact.
+The local band of $U_\ell$ at site $k$ (diagonal $E_k$, links $\sqrt{(k+1)(k+\alpha+1)}$) is $[(\sqrt{k+\alpha}-\sqrt k)^2,(\sqrt{k+\alpha}+\sqrt k)^2]$ up to $O(1)$. The point $u_0$ meets a band edge once, at $\sqrt k=|u_0-\alpha|/(2r_0)$, i.e.\ $k=k_t+\frac12$ with $k_t$ of Proposition~\ref{prop:tb-LF} (the upper edge if $u_0>\alpha$, the lower one if $u_0<\alpha$), and lies inside the band for all larger $k$: the chain has one turning site and an infinite allowed end, like the Hermite chain and unlike a finite orbit of the global class.
+In this reading Lemma~\ref{lem:tb-PR} below is the asymptotics of the generalised eigenvector $(F_k(r_0))_{k\ge0}$ of $U_\ell$ at $u_0$ near the cut, and Proposition~\ref{prop:tb-bulk} uses nothing of the far chain beyond the displacement bound. Two cautions for later use: the near-cut lattice steps (Propositions~B.4, B.3, B.7, Theorem~B.12) can be run on $U_\ell$ with $L=K_\ell$, but the far part of the chain is what Appendix~D treats with Hermite-specific asymptotics (Lemmas~D.3, D.8, Proposition~D.7); and Theorems~\ref{thm:mesophase}, \ref{thm:mesoentropy} are stated for a finite orbit, so before citing them for $\alpha_\ell\to R$ one must check that the unbounded end enters only through the far weight. Truncations of $U_\ell$ approach the projection slowly (Gauss quadrature of a step function).
+\end{remark}
+
+\subsection{The leading law}\label{sec:tb-lead}
+The channels split into the \emph{tail} $\alpha_\ell>R$, whose orbit at the Fermi level misses the cut (about $n_{\max}^{d-1}-R^{d-1}$ of them), the \emph{bulk} $\alpha_\ell\le bR$ ($b<1$ fixed; this includes the channels of small angular momentum) and the \emph{edge strip} $bR<\alpha_\ell\le R$, which the trace bound of Proposition~\ref{prop:tb-trace} makes small as $b\to1$ at leading order. The tail is controlled by an Agmon estimate, the bulk by the Wronskian formula of Proposition~\ref{prop:tb-trace} near the cut together with the displacement bound away from it.
+
+\begin{lemma}[Forbidden-side occupation]\label{lem:tb-agmon}\classP
+Let $\alpha=\alpha_\ell>\frac12$, $\tilde\alpha=(\alpha^2-\frac14)^{1/2}$, $\mu=\mu_\ell$, $u_\mp=\mu\mp(\mu^2-\tilde\alpha^2)^{1/2}$ (the turning points of $V_\ell$ at energy $\mu$, in $u=r^2$) and $Q_\ell=u_0^2-2\mu u_0+\tilde\alpha^2=(u_0-u_-)(u_0-u_+)$. Suppose $Q_\ell>0$, let $u_*\in\{u_-,u_+\}$ be the turning point nearer to $u_0$, and put
+\[
+ S_\ell=\Bigl|\int_{r_0}^{\sqrt{u_*}}\sqrt{2(V_\ell-\mu)}\,\dd r\Bigr|=\frac12\Bigl|\int_{u_0}^{u_*}\frac{\sqrt{|(u-u_-)(u-u_+)|}}u\,\dd u\Bigr|,\qquad B_\ell=\frac{3K_\ell\,u_0\,(\mu-\tilde\alpha)}{Q_\ell}\,\e^{-S_\ell}.
+\]
+If $u_0<u_-$ then $\Tr C_\ell\le B_\ell$; if $u_0>u_+$ then $\Tr(1-C_\ell)\le B_\ell$. In both cases $\Tr C_\ell(1-C_\ell)\le B_\ell$. Moreover, with $D=|u_0-u_*|\ge Q_\ell/M$, $M=\max(u_0,u_+)$,
+\[
+ S_\ell\ge\max\Bigl(\frac{D^2}{4M},\ \frac{(u_+-u_-)^{1/2}D^{3/2}}{3M}\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+Let $k<K_\ell$, $F=F_k$, $E=E_k\le\mu-1$. For real $\phi\in C^1(0,\infty)$ for which the boundary terms vanish, $\int\e^{2\phi}F(H_\ell-E)F\,\dd r=0$ and one integration by parts give the Agmon identity
+$\int(V_\ell-E-\frac12\phi'^2)\e^{2\phi}F^2\,\dd r=-\frac12\int((\e^\phi F)')^2\le0$. Note $V_\ell=\frac12u+\tilde\alpha^2/(2u)\ge\tilde\alpha$, so $E-V_\ell\le\mu-\tilde\alpha$; $V_\ell$ decreases on $(0,\tilde\alpha^{1/2})$ and increases beyond, and $u_-\le\tilde\alpha\le u_+$ since $u_-u_+=\tilde\alpha^2$.
+\emph{Case $u_0<u_-$.} Take $\phi(r)=\frac12\int_r^{r_-}\sqrt{2(V_\ell-\mu)}$ for $r<r_-=\sqrt{u_-}$ and $\phi=0$ beyond; $\phi$ is $C^1$ and decreasing. Near $0$, $\sqrt{2V_\ell}=\tilde\alpha/r+O(r)$, so $\e^{2\phi}=O(r^{-\tilde\alpha})$, while $F^2$, $FF'$ are $O(r^{2\alpha+1})$, $O(r^{2\alpha})$ with $2\alpha-\tilde\alpha>0$: the boundary term $\e^{2\phi}FF'$ vanishes at $0$ and $\e^{2\phi}V_\ell F^2$ is integrable. On $(0,r_-)$, $V_\ell-E-\frac12\phi'^2\ge(V_\ell-\mu)-\frac14(V_\ell-\mu)=\frac34(V_\ell-\mu)$, so
+$\frac34\int_0^{r_-}(V_\ell-\mu)\e^{2\phi}F^2\le\int_{r_-}^\infty(E-V_\ell)F^2\le\mu-\tilde\alpha$. On $(0,r_0)$, $V_\ell-\mu\ge V_\ell(r_0)-\mu=Q_\ell/(2u_0)$ and $2\phi\ge2\phi(r_0)=S_\ell$, hence $\int_0^{r_0}F_k^2\le\frac83u_0(\mu-\tilde\alpha)\e^{-S_\ell}/Q_\ell$; sum over $k<K_\ell$.
+\emph{Case $u_0>u_+$.} The same with $\phi(r)=\frac12\int_{r_+}^r\sqrt{2(V_\ell-\mu)}$ for $r>r_+$ and $\phi=0$ before; $\phi\le r^2/4$, so $\e^{2\phi}F^2$, $\e^{2\phi}FF'$ decay like $\e^{-r^2/2}$ times a polynomial, and $\int_{r_0}^\infty F_k^2\le\frac83u_0(\mu-\tilde\alpha)\e^{-S_\ell}/Q_\ell$; $\Tr(1-C_\ell)=\sum_k\int_{r_0}^\infty F_k^2$.
+Since $0\le C_\ell\le1$, $C_\ell(1-C_\ell)\le C_\ell$ and $\le1-C_\ell$. The second form of $S_\ell$ is the substitution $u=r^2$, $2(V_\ell-\mu)=(u^2-2\mu u+\tilde\alpha^2)/u$. For the lower bounds take $u_0<u_-$ (the other case is the mirror image, with $u\le u_0$ and $u-u_-\ge u-u_+$): on $[u_0,u_-]$, $u_+-u\ge u_--u$ and $u\le u_-$ give $S_\ell\ge\frac1{2u_-}\int_{u_0}^{u_-}(u_--u)=\frac{D^2}{4u_-}$, and $u_+-u\ge u_+-u_-$ gives $S_\ell\ge\frac{(u_+-u_-)^{1/2}}{2u_-}\cdot\frac23D^{3/2}$; finally $D=Q_\ell/(u_+-u_0)\ge Q_\ell/u_+$ (resp.\ $Q_\ell/(u_0-u_-)\ge Q_\ell/u_0$).
+\end{proof}
+
+\begin{proposition}[The tail]\label{prop:tb-tail}\classP
+Fix $d\ge2$ and a compact set $\Xi\subset(0,1)$ of values of $\xi$. There is $C$ such that for $\xi\in\Xi$ and $E_F\ge2$
+\[
+ \sum_{\alpha_\ell>R}\deg_d(\ell)\,\Tr C_\ell(1-C_\ell)\le C\,E_F^{d-3/2}(\log E_F)^{3/2},
+\]
+and $\le C\,E_F^{d-5/3}(\log E_F)^{5/3}$ if $\frac1{\sqrt2}\notin\Xi$. At $\xi=\frac1{\sqrt2}$ the sum is empty ($R=E_F>\alpha_\ell$ for every $\ell\le n_{\max}$). In particular the tail is $o(R^{d-1})$, far below the $R^{d-1}\log R$ of the bulk, although it has about $n_{\max}^{d-1}-R^{d-1}$ channels.
+\end{proposition}
+\begin{proof}
+$R=\kappa E_F$ with $\kappa\in[\kappa_0,1]$, $\kappa_0>0$, on $\Xi$. Let $\alpha=\alpha_\ell=R+\Delta$, $\Delta>0$. Since $|\mu_\ell-E_F|=\frac12$ and $R^2=2E_Fu_0-u_0^2$, $Q_\ell=\alpha^2-R^2-2(\mu_\ell-E_F)u_0-\frac14\ge2R\Delta-u_0-\frac14$, so $Q_\ell\ge R\Delta>0$ once $\Delta\ge\Delta_1:=(u_0+1)/R\le3/\kappa_0$. For these channels Lemma~\ref{lem:tb-agmon} applies with $M\le2E_F+1\le3E_F$, $D\ge Q_\ell/M\ge\kappa\Delta/3$, hence $S_\ell\ge\kappa_0^2\Delta^2/(108E_F)$, and $B_\ell\le3K_\ell u_0\mu\,\e^{-S_\ell}\le12E_F^3\e^{-S_\ell}$ (as $Q_\ell\ge R\Delta_1\ge1$). The channels with $\Delta<\Delta_0$ are at most $\Delta_0+1$ values of $\ell$, each with $\deg_d(\ell)\le CE_F^{d-2}$ and $\Tr C_\ell(1-C_\ell)\le C\log E_F$ (Proposition~\ref{prop:tb-trace}, $p=1$). With $\Delta_0=\max(\Delta_1,(108(d+2)E_F\log E_F)^{1/2}/\kappa_0)$ the others contribute at most $n_{\max}\cdot CE_F^{d-2}\cdot12E_F^3\cdot E_F^{-(d+2)}\le C$. Adding: $\le CE_F^{d-2}\Delta_0\log E_F+C$.
+If $\frac1{\sqrt2}\notin\Xi$ then $\kappa\le\kappa_1<1$; for $\Delta\le\delta E_F$, $\delta=\frac{1-\kappa_1}2$, one has $\alpha\le\frac{1+\kappa_1}2E_F$ and $\mu_\ell\ge E_F-\frac12$, so $u_+-u_-=2(\mu^2-\tilde\alpha^2)^{1/2}\ge cE_F$ and the second lower bound gives $S_\ell\ge c\Delta^{3/2}E_F^{-1/2}$, while for $\Delta>\delta E_F$ the first gives $S_\ell\ge cE_F$. Now $\Delta_0=CE_F^{1/3}(\log E_F)^{2/3}$ suffices. At $\xi^2=\frac12$, $R=r_0\sqrt{2E_F-r_0^2}=E_F$ and $\alpha_\ell\le\mu_\ell-2\le E_F-\frac32$.
+\end{proof}
+
+\begin{lemma}[Plancherel--Rotach for Laguerre functions, uniformly in $\alpha/k$]\label{lem:tb-PR}\classP\ (given the uniform approximation \cite[13.21.23]{DLMF} of Dunster~\cite{Dunster1989})
+For $E>\alpha\ge0$ put $p_E(r)^2=2E-r^2-\alpha^2/r^2$, $u_\pm(E)=E\pm\sqrt{E^2-\alpha^2}$ (the turning points in $u=r^2$, with Langer's $\alpha^2$) and, for $u_-(E)<r_0^2<u_+(E)$, $S_+(E)=\int_{r_0}^{\sqrt{u_+(E)}}p_E\,\dd r$. For every $\delta\in(0,\frac12)$ there are $C_\delta$, $k_\delta$ such that for all $\alpha\ge0$, $k\ge k_\delta$ with $\alpha\le(1-\delta)E_k$ and all $r_0$ with $u_-(E_k)+\delta E_k\le r_0^2\le u_+(E_k)-\delta E_k$,
+\[
+ F_k(r_0)=(-1)^k\frac2{\sqrt\pi}\,p_{E_k}(r_0)^{-1/2}\Bigl[\cos\bigl(S_+(E_k)-\tfrac\pi4\bigr)+\vartheta_k\Bigr],\qquad|\vartheta_k|\le C_\delta/k.
+\]
+The constant is $\frac2{\sqrt\pi}=(2/T)^{1/2}$ with the radial half period $T=\frac\pi2$ (Proposition~\ref{prop:tb-comm}), the amplitude $A^2=2/T$ of the Liouville--Green form in Step~1(b) of the proof of Proposition~\ref{prop:ctlead} (\NF{continuum_traps}).
+\end{lemma}
+\begin{proof}
+Put $\kappa=\frac12E_k$, $\mu=\frac12\alpha$, $x=r_0^2$, so that $\kappa-\mu=k+\frac12$, $\kappa+\mu=k+\alpha+\frac12$, $u_\pm(E_k)=2\kappa\pm2\sqrt{\kappa^2-\mu^2}$, and the hypotheses read $\mu\in[0,(1-\delta)\kappa]$, $2\kappa-2\sqrt{\kappa^2-\mu^2}+2\delta\kappa\le x\le2\kappa+2\sqrt{\kappa^2-\mu^2}-2\delta\kappa$.
+
+\emph{(i) Whittaker form.} \cite[13.18.17]{DLMF} reads $W_{\frac12\alpha+\frac12+k,\frac12\alpha}(z)=(-1)^kk!\,\e^{-z/2}z^{\frac12\alpha+\frac12}L^{(\alpha)}_k(z)$. With $z=r^2$, $z^{\frac12\alpha+\frac12}=r^{\alpha+1}$, and the definition of $F_k$ in Proposition~\ref{prop:tb-comm}(i),
+\[
+ F_k(r)=(-1)^k\Bigl(\frac2{k!\,\Gamma(k+\alpha+1)}\Bigr)^{1/2}r^{-1/2}\,W_{\kappa,\mu}(r^2)\qquad.
+\]
+
+\emph{(ii) The cited approximation.} By \cite[13.21.23]{DLMF}, as $\kappa\to\infty$,
+\begin{multline*}
+ W_{\kappa,\mu}(x)=\sqrt{2\pi}\,\kappa^{1/6}\,G\, \\
+   \widehat\Psi(\kappa,\mu,x)\Bigl(\Ai(\kappa^{2/3}\widehat\zeta)+\operatorname{envAi}(\kappa^{2/3}\widehat\zeta)\,O(\kappa^{-1})\Bigr), \\
+   \qquad
+ G \\
+   =\Bigl(\frac{\kappa+\mu}{\kappa-\mu}\Bigr)^{\mu/2}\Bigl(\frac{\kappa^2-\mu^2}{\e^2}\Bigr)^{\kappa/2},
+\end{multline*}
+uniformly for $\mu\in[0,(1-\delta)\kappa]$ and $x\ge u_-(E_k)+\delta E_k$, the only subrange used. There the argument is at distance $\ge\delta\kappa$ from the singular point $x=0$ and from the inner turning point $u_-$, and the uniformity in $\mu\in[0,(1-\delta)\kappa]$ on such a range is Dunster's \cite{Dunster1989} (cf.\ \cite[\S13.21(iii)]{DLMF}); the citation is restricted to it. (The printed range of \cite{DLMF} extends down to $x=(1+\delta)u_-$. Near that lower end the Airy form cannot be uniform as $\mu/\kappa\to0$: there $\sqrt{E_k}\,r_0$ stays bounded, the Bessel-type approximation \cite[13.21.14]{DLMF} governs, and $\vartheta_k$ is of order $1$, not $O(1/k)$; this end is not used.) Here $\widehat\Psi=(\widehat\zeta/(x^2-4\kappa x+4\mu^2))^{1/4}\sqrt{2x}$ (13.21.19), $X=|x^2-4\kappa x+4\mu^2|^{1/2}$ (13.21.18), and on $2\kappa-2\sqrt{\kappa^2-\mu^2}<x\le2\kappa+2\sqrt{\kappa^2-\mu^2}$ the variable $\widehat\zeta\le0$ is defined by 13.21.20, i.e.\
+\[
+ \tfrac23\kappa(-\widehat\zeta)^{3/2}=D(x):=-\tfrac12X+2\mu\arctan\frac{x\kappa-x\sqrt{\kappa^2-\mu^2}-2\mu^2}{\mu X}+\kappa\arccos\frac{x-2\kappa}{2\sqrt{\kappa^2-\mu^2}}
+\]
+(for $\mu=0$ the middle term is absent). The O-term is in the sense of \S2.8(iii): it is multiplied by the envelope $\operatorname{envAi}$, not by $\Ai$.
+
+\emph{(iii) Phase.} At $\kappa=\frac12E_k$, $\mu=\frac12\alpha$, $x=r_0^2$ one has $x^2-4\kappa x+4\mu^2=r_0^4-2E_kr_0^2+\alpha^2=-r_0^2p_{E_k}(r_0)^2$, so $X=r_0p_{E_k}(r_0)$ and $x$ lies in the oscillatory interval. The function $D$ satisfies $D'(x)=-X/(2x)$: with $X^2=4\kappa x-x^2-4\mu^2$, $s^2=\kappa^2-\mu^2$, the derivative of the arccos term is $-\kappa/X$ (as $1-(\frac{x-2\kappa}{2s})^2=X^2/4s^2$), and the remaining terms reduce to $-X/2x$ by polynomial division modulo the two relations. At $x=u_+$ the arctan argument is $0/0$ with limit $0$ (its numerator equals $(\kappa-s)(x-u_+)$ and $X\asymp(u_+-x)^{1/2}$), so $D(u_+)=0$; hence
+\[
+ D(x)=\frac12\int_x^{u_+}\frac{X(u)}u\,\dd u=\int_{r_0}^{\sqrt{u_+}}p_{E_k}(r)\,\dd r=S_+(E_k),
+\]
+since $u=r^2$ gives $\dd r=\dd u/(2\sqrt u)$ and $p_{E_k}(\sqrt u)=X(u)/\sqrt u$. (Also $D(u_-+0)=-\pi\mu+\pi\kappa=\pi(k+\frac12)$: the Bohr--Sommerfeld rule holds exactly for every channel.) Put $z=\kappa^{2/3}(-\widehat\zeta)>0$; then $\frac23z^{3/2}=S_+(E_k)$.
+In the variables $t=\mu/\kappa$, $v=x/\kappa$ every term of $D/\kappa$ depends only on $(t,v)$, so $S_+=\kappa\,g(t,v)$ with $g=\frac12\int_v^{v_+}\sqrt{(v_+-w)(w-v_-)}\,\dd w/w$, $v_\pm=2\pm2\sqrt{1-t^2}$, continuous and positive on the compact set $\{t\in[0,1-\delta],\ v_-+2\delta\le v\le v_+-2\delta\}$ (non-empty, as $v_+-v_-=4\sqrt{1-t^2}\ge4\delta$). Hence $S_+(E_k)\ge c_\delta\kappa\ge c_\delta k$ and $z\ge(\frac32c_\delta k)^{2/3}$.
+
+\emph{(iv) Amplitude.} From (iii), $\widehat\Psi=\sqrt2\,(-\widehat\zeta)^{1/4}r_0^{1/2}p^{-1/2}$ ($p=p_{E_k}(r_0)$), so $\sqrt{2\pi}\kappa^{1/6}\widehat\Psi=2\sqrt\pi\,z^{1/4}r_0^{1/2}p^{-1/2}$. Next $G^2=(\kappa-\mu)^{\kappa-\mu}(\kappa+\mu)^{\kappa+\mu}\e^{-2\kappa}$. By \cite[5.6.1]{DLMF}, $\Gamma(y)=\sqrt{2\pi}\,y^{y-1/2}\e^{-y}\e^{\theta/12y}$ with $\theta\in(0,1)$ for $y>0$; at $y=a+\frac12$ this is $\Gamma(a+\frac12)=\sqrt{2\pi}\,a^a\e^{-a}\rho(a)$ with $\rho(a)=(1+\frac1{2a})^a\e^{-1/2}\e^{\theta/(12a+6)}\in[\e^{-1/(8a)},\e^{1/(12a)}]$ (as $\frac12-\frac1{8a}\le a\log(1+\frac1{2a})\le\frac12$). With $a=\kappa\mp\mu\ge k$,
+\[
+ k!\,\Gamma(k+\alpha+1)=\Gamma(\kappa-\mu+\tfrac12)\Gamma(\kappa+\mu+\tfrac12)=2\pi\,G^2\,\rho(\kappa-\mu)\rho(\kappa+\mu).
+\]
+Inserting (ii) into (i), the factors $r_0^{\pm1/2}$ cancel and
+\begin{multline*}
+ F_k(r_0)=(-1)^k\frac2{\sqrt\pi}\,\varrho_k\, \\
+   p^{-1/2}\Bigl[\sqrt\pi z^{1/4}\Ai(-z)+\sqrt\pi z^{1/4}\operatorname{envAi}(-z)\,O(\kappa^{-1})\Bigr], \\
+   \qquad\varrho_k \\
+   =(\rho(\kappa-\mu)\rho(\kappa+\mu))^{-1/2}\in[\e^{-1/(12k)},\e^{1/(8k)}].
+\end{multline*}
+Indeed
+\begin{equation}
+ \bigl(2/(k!\,\Gamma(k+\alpha+1))\bigr)^{1/2}\sqrt{2\pi}\kappa^{1/6}G\widehat\Psi=(\pi G^2\rho\rho)^{-1/2}\,2\sqrt\pi\,G\,z^{1/4}r_0^{1/2}p^{-1/2}=2\varrho_k z^{1/4}r_0^{1/2}p^{-1/2}:
+\end{equation} the Gamma prefactor of 13.21.23 is exactly the leading Stirling term of $(k!\,\Gamma(k+\alpha+1))^{1/2}$, which is why no power of $\kappa$ and no $\alpha$-dependence survive.
+
+\emph{(v) Trigonometric form and the envelope.} By \cite[9.7.9]{DLMF} and the error bounds of \cite[\S9.7(iii)]{DLMF} (for real $z>0$ the error of each series in 9.7.9 is bounded by the first neglected term, the terms alternating since $u_k>0$), with $\zeta=\frac23z^{3/2}=S_+$, $u_1=\frac5{72}$, $u_2=\frac{385}{10368}$ \cite[9.7.2]{DLMF},
+\[
+ \bigl|\sqrt\pi z^{1/4}\Ai(-z)-\cos(S_+-\tfrac\pi4)\bigr|\le\frac{u_1}{S_+}+\frac{u_2}{S_+^2}\qquad(z>0).
+\]
+For $-z\le c=-0.366\ldots$, $\operatorname{envAi}(-z)=(\Ai^2+\mathrm{Bi}^2)^{1/2}(-z)=M(-z)$ \cite[2.8.20, 9.8.3]{DLMF}, and $\pi z^{1/2}M(-z)^2\to1$ as $z\to\infty$ \cite[9.8.20]{DLMF}; $M$ is continuous, so $m_*:=\sup_{z\ge1}\sqrt\pi z^{1/4}M(-z)<\infty$. In the oscillatory region the envelope is therefore of the size of the amplitude $\pi^{-1/2}z^{-1/4}$ itself (whereas $\Ai(-z)$ vanishes at its zeros): the error term of 13.21.23 is $O(\kappa^{-1})$ \emph{additively inside the bracket}, which is the sense of $\vartheta_k$, not relative to $\cos(S_+-\frac\pi4)$. Take $k_\delta$ with $(\frac32c_\delta k_\delta)^{2/3}\ge1$. Then
+\[
+ \vartheta_k=(\varrho_k-1)\cos(S_+-\tfrac\pi4)+\varrho_k\Bigl[\sqrt\pi z^{1/4}\Ai(-z)-\cos(S_+-\tfrac\pi4)\Bigr]+\varrho_k\,m_*\,O(\kappa^{-1}),
+\]
+and $|\varrho_k-1|\le\frac1{4k}$, $S_+\ge c_\delta k$, $\kappa\ge k$ give $|\vartheta_k|\le C_\delta/k$, the $O$-constant of 13.21.23 being uniform on the subrange $x\ge u_-(E_k)+\delta E_k$, $\mu\in[0,(1-\delta)\kappa]$ (enlarge $k_\delta$ so that $\kappa\ge k$ exceeds the threshold beyond which 13.21.23 holds with that constant).
+\end{proof}
+
+\begin{proposition}[Bulk channels]\label{prop:tb-bulk}\classP
+Fix $d\ge2$, a compact set $\Xi\subset(0,1)$ of values of $\xi$ ($\xi^2=\frac12$ allowed) and $0<b<1$. There are $C$, $E_0$ such that for $\xi\in\Xi$, $E_F\ge E_0$ and every channel with $\alpha_\ell\le bR$,
+\[
+ \Bigl|\Tr C_\ell(1-C_\ell)-\frac{\log K_\ell}{2\pi^2}\Bigr|\le C .
+\]
+Since $K_\ell=(\mu_\ell-\alpha_\ell)/2\in[\frac{1-b}3E_F,E_F]$ there, $\Tr C_\ell(1-C_\ell)=\frac{\log R}{2\pi^2}+O(1)$ uniformly on these channels.
+\end{proposition}
+\begin{proof}
+Write $K=K_\ell$, $\alpha=\alpha_\ell$, $\mu=\mu_\ell$, $y_k=F_k(r_0)$, $y_k'=F_k'(r_0)$, $\mathcal C_{ln}=\int_0^{r_0}F_lF_n$ ($l,n\ge0$); constants depend only on $\Xi,b,d$. No lower bound on $\alpha$ is used below: for $\alpha=O(1)$ the inner turning point $u_-(E)\approx\alpha^2/2E$ is near $0$, and Lemma~\ref{lem:tb-PR} covers $\alpha\ge0$.
+\emph{Step 0 (margins).} At $E=\mu$, $(u_0-u_-)(u_+-u_0)=2\mu u_0-u_0^2-\alpha^2\ge R^2(1-b^2)-u_0\ge cE_F^2$ and $u_\pm\le2\mu$, so $u_0$ is at relative distance $\ge c$ from both turning points, and $\alpha/\mu\le b+o(1)$. Since $u_\pm(E)/E$ depends only on $\alpha/E$, there are $\varepsilon,\delta,\eta>0$ such that for every $E$ in $J=[\mu-4\varepsilon K-2,\mu+4\varepsilon K]$: $\alpha\le(1-\delta)E$, $u_-(E)+\delta E\le u_0\le u_+(E)-\delta E$, and the travel time $t_+(E)=S_+'(E)=\int_{r_0}^{r_+(E)}\dd r/p_E$ from $r_0$ to the outer turning point, given by
+\[
+ \cos2t_+(E)=\frac{u_0-E}{\sqrt{E^2-\alpha^2}},\qquad\sin2t_+(E)=\frac{r_0\,p_E(r_0)}{\sqrt{E^2-\alpha^2}}
+\]
+(the orbit is $r^2=E+\sqrt{E^2-\alpha^2}\cos2s$, $s$ the time from $r_+$, and $\frac{\dd}{\dd s}r^2=-2r_0p$ at $r_0$), lies in $[\eta,\frac\pi2-\eta]$, with $|t_+'(E)|\le C/E_F$ on $J$. Let $M=\lceil\varepsilon K\rceil$; the window levels $K-M-1\le k<K+M$ have $E_k\in J$.
+\emph{Step 1 (away from the cut).} $\Tr C_\ell(1-C_\ell)=\sum_{l\ge K>n}\mathcal C_{ln}^2$ (proof of Proposition~\ref{prop:tb-trace}). Let $B_1=(\mathcal C_{ln})_{l\ge K+M,\,n<K}$ and $B_2=(\mathcal C_{ln})_{l\ge K,\,n<K-M}$. Both are blocks of $(1-P)\Id P$, so of norm $\le\frac12$, both have rank-$2$ displacement with respect to $\operatorname{diag}(E_l)$, $\operatorname{diag}(E_n)$, and the spectra are $[\alpha+1,\mu-1]$, $[\mu+1+2M,\infty)$ for $B_1$ and $[\alpha+1,\mu-1-2M]$, $[\mu+1,\infty)$ for $B_2$, of cross-ratios $\le1+K/M\le1+\varepsilon^{-1}$. Lemma~B.14 ($r=2$, $p=1$, after truncation in $l$ as in Lemma~D.2(c)) gives $\|B_1\|_{\rm HS}^2+\|B_2\|_{\rm HS}^2\le16\bigl(1+\log(16(1+\varepsilon^{-1}))/(2\pi^2)\bigr)$. What remains is the window $\mathcal W=\{K-M\le n<K\le l<K+M\}$.
+\emph{Step 2 (the window entries).} By Lemma~\ref{lem:tb-PR}, $(-1)^ky_k=a_k(\cos\Phi_k+\vartheta_k)$ with $a_k=\frac2{\sqrt\pi}p_k^{-1/2}$, $p_k=p_{E_k}(r_0)\asymp E_F^{1/2}$, $\Phi_k=S_+(E_k)-\frac\pi4$, $|\vartheta_k|\le C/K$, for the window levels. The exact relation (from $uL_k^{(\alpha)\prime}=kL^{(\alpha)}_k-(k+\alpha)L^{(\alpha)}_{k-1}$)
+\[
+ F_k'=\Bigl(\frac{E_k-\frac12}r-r\Bigr)F_k-\frac2r\sqrt{k(k+\alpha)}\,F_{k-1}
+\]
+with $\Phi_{k-1}=\Phi_k-2t_+(E_k)+O(K^{-1})$, $a_{k-1}=a_k(1+O(K^{-1}))$ and $2\sqrt{k(k+\alpha)}=\sqrt{(E_k-1)^2-\alpha^2}=\sqrt{E_k^2-\alpha^2}\,(1+O(K^{-1}))$ gives
+$(-1)^kr_0y_k'=a_k[(E_k-u_0)\cos\Phi_k+\sqrt{E_k^2-\alpha^2}\cos(\Phi_k-2t_+)]+O(a_kE_F/K)=a_kr_0p_k\sin\Phi_k+O(a_kE_F/K)$ by the two identities of Step 0. As $r_0p_k\ge cE_F$, $(-1)^ky_k'=a_kp_k(\sin\Phi_k+\vartheta_k')$, $|\vartheta'_k|\le C/K$.
+By Proposition~\ref{prop:tb-trace}, $\mathcal C_{ln}=\frac{y_ly_n'-y_ny_l'}{4(l-n)}$, and $p_l/p_n=1+O(|l-n|/K)$; hence on $\mathcal W$
+\[
+ \mathcal C_{ln}=(-1)^{l+n+1}\frac{\sin(\Phi_l-\Phi_n)}{\pi(l-n)}+e_{ln},\qquad|e_{ln}|\le C/K .
+\]
+\emph{Step 3 (the window sum).} $\mathcal W$ has at most $\min(m,2M-m)$ pairs with $l-n=m$. Hence $\sum_{\mathcal W}e_{ln}^2\le CM^2/K^2\le C$ and $\sum_{\mathcal W}|e_{ln}|/(l-n)\le CM/K\le C$, and
+$\sum_{\mathcal W}\frac{\sin^2(\Phi_l-\Phi_n)}{\pi^2(l-n)^2}=\frac1{2\pi^2}\sum_{\mathcal W}\frac1{(l-n)^2}-\frac1{2\pi^2}\sum_{\mathcal W}\frac{\cos2(\Phi_l-\Phi_n)}{(l-n)^2}$. The first sum is $\sum_{i=1}^M\sum_{j=0}^{M-1}(i+j)^{-2}=\log M+O(1)$.
+\emph{Step 4 (the oscillating sum).} Put $\theta_l=2\Phi_l$; $\delta_l=\theta_{l+1}-\theta_l=4\bar t_l$ with $\bar t_l$ the mean of $t_+$ over $[E_l,E_l+2]$, so $\delta_l\in[4\eta,2\pi-4\eta]$ and $\sum_{\mathcal W}|\delta_{l+1}-\delta_l|\le CM/E_F\le C$. Writing $\e^{\mathrm i\theta_l}=(\e^{\mathrm i\theta_{l+1}}-\e^{\mathrm i\theta_l})/(\e^{\mathrm i\delta_l}-1)$ and summing by parts, for every real sequence $f$, $|\sum_{l=l_1}^{l_2}f_l\e^{\mathrm i\theta_l}|\le C_\eta(\sup|f|+\mathrm{TV}(f))$, as in Step~4 of the proof of Proposition~\ref{prop:ctlead}(i), inequality (PS) of \NF{continuum_traps}. For fixed $n$ take $f_l=(l-n)^{-2}$, $K\le l<K+M$: the $l$-sum is $\le C(K-n)^{-2}$, and $\sum_{n<K}(K-n)^{-2}\le2$.
+Collecting, $\Tr C_\ell(1-C_\ell)=\frac{\log M}{2\pi^2}+O(1)=\frac{\log K}{2\pi^2}+O(1)$.
+\end{proof}
+The same mechanism (window Liouville--Green plus the displacement bound off the window) gives the leading term $\frac{\log(1/\hbar)}{2\pi^2}+O(1)$ for every single well, Proposition~\ref{prop:ctlead} (\NF{continuum_traps}), with Yafaev's eigenfunction asymptotics in place of Lemma~\ref{lem:tb-PR}; the exact Laguerre lowering relation used here for $y_k'$ is replaced there by an interpolation estimate.
+
+\subsection{The constant of a channel}\label{sec:tb-const}
+Proposition~\ref{prop:tb-bulk} gives the logarithm of a bulk channel with an $O(1)$ error. The constant is obtained as for a single well (Proposition~\ref{prop:ctlead}(ii) of \NF{continuum_traps}). The variance is split at an energy window $|E-\mu_\ell|\le\varepsilon E_F$ into a window sum, for which Lemma~\ref{lem:tb-PR} gives the lattice law with the exact phases, and an off-window sum, which is the integral of $(E-E')^{-2}$ against the pair measure of the Cauchy data $(F_k(r_0),F_k'(r_0))$ and has a \emph{local} limit, depending on the channel only through $p_\mu(r_0)$. For the radial operator the local Weyl laws need no Feynman--Kac argument on the half line: the Hille--Hardy formula gives the heat kernel on the diagonal in closed form, and the Bessel function in it is controlled by an elementary comparison argument (Lemma~\ref{lem:tb-theta}). Channels with $\alpha_\ell<1$ (for $d=2,3$ only $\ell=0$) are left out; they contribute $O(\log E_F)$ to the variance (Proposition~\ref{prop:tb-trace}).
+
+\begin{lemma}[Hille--Hardy: the radial heat kernel on the diagonal]\label{lem:tb-HH}\classP
+For $\alpha>-1$, $s>0$ and $r,r'>0$,
+\begin{multline*}
+ \sum_{k\ge0}\e^{-sE_k}F_k(r)F_k(r')=\frac{\sqrt{rr'}}{\sinh s}\, \\
+   \e^{-\frac12(r^2+r'^2)\coth s}\,I_\alpha\Bigl(\frac{rr'}{\sinh s}\Bigr) \\
+   =\frac{\e^{-(r-r')^2/(2\sinh s)}}{\sqrt{2\pi\sinh s}}\;\e^{-A(r)-A(r')}\, \\
+   \Theta_\alpha\Bigl(\frac{rr'}{\sinh s}\Bigr),
+\end{multline*}
+with $A(r)=\frac12\tau r^2$, $\tau=\tanh\frac s2$ and $\Theta_\alpha(z)=\sqrt{2\pi z}\,\e^{-z}I_\alpha(z)$; $\Theta_\alpha''+2\Theta_\alpha'=\sigma\Theta_\alpha/z^2$, $\sigma=\alpha^2-\frac14$. Consequently, with $y_k=F_k(r_0)$, $y_k'=F_k'(r_0)$, $c=(2\pi\sinh s)^{-1/2}$, $z=r_0^2/\sinh s$, $F_0=\e^{-r_0^2\tau}\Theta_\alpha(z)$ and $q=\Theta_\alpha'(z)/\Theta_\alpha(z)$,
+\begin{multline*}
+ L_{11}:=\sum_k\e^{-sE_k}y_k^2=cF_0,\qquad L_{12}:=\sum_k\e^{-sE_k}y_ky_k' \\
+   =cF_0\Bigl(-r_0\tau+\frac{r_0q}{\sinh s}\Bigr), \\
+   \qquad L_{22}:=\sum_k\e^{-sE_k}y_k'^2 \\
+   =\frac{cF_0}{\sinh s}(1+\epsilon_{22}),
+\end{multline*}
+\[
+ \epsilon_{22}=r_0^2\tau^2\sinh s-2r_0^2\tau q+\frac\sigma z-2zq+q .
+\]
+\end{lemma}
+\begin{proof}
+The Hille--Hardy formula (\cite[18.18.27]{DLMF}; Erd\'elyi et al., \emph{Higher Transcendental Functions} II, section 10.12) reads $\sum_k\frac{k!}{\Gamma(k+\alpha+1)}L^{(\alpha)}_k(x)L^{(\alpha)}_k(y)z^k=(xyz)^{-\alpha/2}(1-z)^{-1}\e^{-(x+y)z/(1-z)}I_\alpha\bigl(\frac{2\sqrt{xyz}}{1-z}\bigr)$, $|z|<1$. Put $z=\e^{-2s}$, $x=r^2$, $y=r'^2$. By Proposition~\ref{prop:tb-comm}(i), $\e^{-sE_k}F_k(r)F_k(r')=2\e^{-s(\alpha+1)}(rr')^{\alpha+1/2}\e^{-(r^2+r'^2)/2}\frac{k!}{\Gamma(k+\alpha+1)}L_k^{(\alpha)}(r^2)L_k^{(\alpha)}(r'^2)z^k$; use $z^{-\alpha/2}=\e^{s\alpha}$, $(1-z)^{-1}=\e^s/(2\sinh s)$, $\frac{1+z}{1-z}=\coth s$, $\frac{2\sqrt z}{1-z}=\frac1{\sinh s}$ to get the first form. For the second, $I_\alpha(w)=\e^w\Theta_\alpha(w)/\sqrt{2\pi w}$ with $w=rr'/\sinh s$ turns the prefactor into $(2\pi\sinh s)^{-1/2}$, and $-\frac12(r^2+r'^2)\coth s+\frac{rr'}{\sinh s}=-\frac{(r-r')^2}{2\sinh s}-\frac{(r^2+r'^2)(\cosh s-1)}{2\sinh s}$. The differential equation is the Bessel equation $z^2I''+zI'-(z^2+\alpha^2)I=0$ for $I=(2\pi z)^{-1/2}\e^z\Theta$.
+Write the kernel as $cG\,F$ with $G=\e^{-(r-r')^2/(2\sinh s)}$, $F(r,r')=\e^{-A(r)-A(r')}\Theta(rr'/\sinh s)$. On the diagonal $G=1$, $\partial G=0$, $\partial_r\partial_{r'}G=1/\sinh s$, so $L_{11}=cF_0$, $L_{12}=c\,\partial_rF$, $L_{22}=c[F_0/\sinh s+\partial_r\partial_{r'}F]$ (derivatives of $F$ at $(r_0,r_0)$, where $\partial_rz=\partial_{r'}z=r_0/\sinh s$, $\partial_r\partial_{r'}z=1/\sinh s$). Hence $\partial_rF=F_0(-r_0\tau+qr_0/\sinh s)$ and
+$\partial_r\partial_{r'}F=\frac{F_0}{\sinh s}\bigl[r_0^2\tau^2\sinh s-2r_0^2\tau q+z\Theta''/\Theta+q\bigr]$, with $z\Theta''/\Theta=\sigma/z-2zq$ by the differential equation.
+\end{proof}
+
+\begin{lemma}[The function $\Theta_\alpha$]\label{lem:tb-theta}\classP
+Let $\alpha\ge1$, $\sigma=\alpha^2-\frac14$ and $q=\Theta_\alpha'/\Theta_\alpha$. For $z>0$:
+(i) $0<\Theta_\alpha<1$ and $\Theta_\alpha'>0$;
+(ii) $\Theta_\alpha(z)\ge\exp(-(\sigma+1)/(2z))$;
+(iii) $\Theta_\alpha'(z)\le(\sigma+1)/z^2$ for $z\ge8$;
+(iv) for every $B\ge1$ there is $C_B$ such that, for $z\ge16$ and $\sigma\le Bz$, $|q-\frac\sigma{2z^2}|\le C_B/z^2$ and $|\ln\Theta_\alpha(z)+\frac\sigma{2z}|\le C_B/z$.
+\end{lemma}
+\begin{proof}
+Write $\Theta=\Theta_\alpha$, $h=\Theta'$, and $\mathcal Lw=w''+2w'-\sigma w/z^2$, so that $\mathcal L\Theta=0$ (Lemma~\ref{lem:tb-HH}). By \cite[10.30.1]{DLMF} $\Theta(z)\sim cz^{\alpha+1/2}\to0$ as $z\to0$, and by \cite[10.40.1]{DLMF} $\Theta(z)\to1$ as $z\to\infty$; so $\Theta,h>0$ near $0$.
+(i) If $h$ had a first zero $z_1$, then $h'(z_1)\le0$, whereas $h'(z_1)=\Theta''(z_1)=\sigma\Theta(z_1)/z_1^2>0$. So $h>0$, $\Theta$ increases from $0$ to $1$.
+(ii) Put $c_\sigma=\frac{\sigma+1}2$ and $L(z)=\e^{-c_\sigma/z}$. Then $\mathcal LL=L\,z^{-2}(c_\sigma/z-1)^2\ge0$, because $2c_\sigma-\sigma=1$. The function $w=\Theta-L$ is continuous on $(0,\infty)$, tends to $0$ at both ends and has $\mathcal Lw=-\mathcal LL\le0$. At a negative minimum $z_*$ one would have $w'=0$, $w''\ge0$ and $\mathcal Lw(z_*)=w''-\sigma w/z_*^2>0$. So $w\ge0$.
+(iii) Let $z\ge8$. As $\int_{z/2}^{3z/4}h\le1$ there is $z_1\in[\frac z2,\frac{3z}4]$ with $h(z_1)\le4/z$. From $(\e^{2u}h)'=\e^{2u}\sigma\Theta/u^2\le\e^{2u}\sigma/u^2$ and $\int_{z_1}^z\e^{2u}u^{-2}\dd u\le\e^{2z}/(2z^2(1-1/z_1))$ (integration by parts),
+$h(z)\le\e^{-2(z-z_1)}\frac4z+\frac{2\sigma}{3z^2}\le\frac{4\e^{-z/2}}z+\frac{2\sigma}{3z^2}\le\frac{\sigma+1}{z^2}$.
+(iv) Put $\varphi=q-\sigma/2z^2$. The differential equation reads $q'+q^2+2q=\sigma/z^2$, so $\varphi'+2\varphi=\sigma/z^3-q^2$. Let $\sigma\le Bz$, $z\ge16$, $z_1=z/2\ge8$. For $u\in[z_1,z]$, $\sigma\le2Bu$, so by (ii), (iii) $0<q(u)=h/\Theta\le\frac{\sigma+1}{u^2}\e^{(\sigma+1)/2u}\le c_B\frac{\sigma+1}{u^2}$, $c_B=\e^{B+1}$. Variation of constants from $z_1$ gives
+$|\varphi(z)|\le\e^{-z}\max\bigl(q(z_1),\tfrac\sigma{2z_1^2}\bigr)+\tfrac12\sup_{[z_1,z]}\bigl(\tfrac\sigma{u^3}+q^2\bigr)\le4c_B\e^{-z}\tfrac{\sigma+1}{z^2}+\tfrac{4\sigma}{z^3}+\tfrac{8c_B^2(\sigma+1)^2}{z^4}\le\frac{C_B}{z^2}$
+since $\sigma+1\le(B+1)z$. This holds at every $u\ge z$ in place of $z$ ($\sigma\le Bz\le Bu$), and $\ln\Theta(z)=-\int_z^\infty q$, so $\ln\Theta(z)=-\frac\sigma{2z}-\int_z^\infty\varphi$ with $|\int_z^\infty\varphi|\le C_B/z$.
+\end{proof}
+
+\begin{lemma}[Local Weyl laws for the Cauchy data of a channel]\label{lem:tb-weyl}\classP
+Fix $d\ge2$, $0<x_{\min}<x_{\max}$ and $a_{\max}$. Consider channels with $\alpha=\alpha_\ell\ge1$, $x_0:=r_0/\sqrt{E_F}\in[x_{\min},x_{\max}]$ and $a:=\alpha/E_F\le a_{\max}$. With $L_{ij}$ of Lemma~\ref{lem:tb-HH} put $L^{\rm sc}_{11}(t)=E_F^{-1/2}L_{11}(t/E_F)$, $L^{\rm sc}_{22}(t)=E_F^{-3/2}L_{22}(t/E_F)$, $L^{\rm sc}_{12}(t)=E_F^{-1}L_{12}(t/E_F)$, and let $\tilde\mu_\ell=\frac1{4E_F^2}\sum_{l,n}(y_ly_n'-y_ny_l')^2\,\delta_{(E_l/E_F,\,E_n/E_F)}$, so that $\iint\e^{-s\varepsilon-s'\varepsilon'}\dd\tilde\mu_\ell=\frac14\bigl[L^{\rm sc}_{11}(s)L^{\rm sc}_{22}(s')+L^{\rm sc}_{22}(s)L^{\rm sc}_{11}(s')-2L^{\rm sc}_{12}(s)L^{\rm sc}_{12}(s')\bigr]$.
+\begin{enumerate}
+\item[(a)] There are $E_0,C$ with $L^{\rm sc}_{11}(t)\le(2\pi t)^{-1/2}$ and $L^{\rm sc}_{22}(t)\le Ct^{-3/2}$ for $0<t\le1$ and $E_F\ge E_0$.
+\item[(b)] If $E_F\to\infty$, $x_0\to x_*$, $a\to a_*$ along a sequence of channels, then for every $t>0$: $L^{\rm sc}_{11}(t)\to\frac{\e^{-tV_*}}{\sqrt{2\pi t}}$, $L^{\rm sc}_{22}(t)\to\frac{\e^{-tV_*}}{\sqrt{2\pi}\,t^{3/2}}$, $L^{\rm sc}_{12}(t)\to0$, with $V_*=\frac12x_*^2+\frac{a_*^2}{2x_*^2}$. Hence $\tilde\mu_\ell\to\bar\mu$ vaguely on $[0,\infty)^2$, where $\bar\mu=\frac14(\bar\nu_{11}\otimes\bar\nu_{22}+\bar\nu_{22}\otimes\bar\nu_{11})$, $\bar\nu_{11}=\frac{\Id_{\varepsilon>V_*}\dd\varepsilon}{\pi p_\varepsilon}$, $\bar\nu_{22}=\frac{p_\varepsilon\Id_{\varepsilon>V_*}\dd\varepsilon}\pi$, $p_\varepsilon=\sqrt{2(\varepsilon-V_*)}$ (the measure of Lemma~\ref{lem:ctweyl} for the effective potential $V_*$ at the point $x_*$).
+\item[(c)] For $E_*\ge0$ there is $C$ with $\iint_{\varepsilon>\Lambda,\ \varepsilon'\le E_*}(\varepsilon-\varepsilon')^{-2}\dd\tilde\mu_\ell\le C\Lambda^{-1/2}$ for all such channels, $E_F\ge E_0$ and $\Lambda\ge2E_*+2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Fix $T>0$ and let $0<t\le T$, $s=t/E_F$. Then $z=r_0^2/\sinh s\ge E_F^2x_{\min}^2/(2T)\ge16$ for $E_F\ge E_0$, and $\sigma/z\le\alpha^2\sinh s/r_0^2\le2a_{\max}^2T/x_{\min}^2=:B$, so Lemma~\ref{lem:tb-theta}(iv) applies, uniformly: $q\le C/z$, $|\frac\sigma z-2zq|\le2C_B/z$. Also $r_0^2\tau=E_Fx_0^2\tanh\frac s2\le\frac12x_{\max}^2T$, so every term of $\epsilon_{22}$ is $O(E_F^{-2})$($r_0^2\tau^2\sinh s=O(E_F^{-2})$, $r_0^2\tau q=O(E_F^{-2})$, $\frac\sigma z-2zq=O(E_F^{-2})$, $q=O(E_F^{-2})$).
+(a) $L_{11}=cF_0\le c\le(2\pi s)^{-1/2}$ as $F_0<1$ (Lemma~\ref{lem:tb-theta}(i)), so $L^{\rm sc}_{11}(t)\le(2\pi t)^{-1/2}$. For $E_F\ge E_0$, $|\epsilon_{22}|\le1$ and $L_{22}\le2cF_0/\sinh s\le2(2\pi s)^{-1/2}s^{-1}$, so $L^{\rm sc}_{22}\le2(2\pi)^{-1/2}t^{-3/2}$.
+(b) $E_F^{-1/2}c=(2\pi E_F\sinh(t/E_F))^{-1/2}\to(2\pi t)^{-1/2}$; $r_0^2\tau\to\frac12x_*^2t$; $\ln\Theta=-\frac\sigma{2z}+O(E_F^{-2})$ and $\frac\sigma{2z}=\frac{(\alpha^2-1/4)\sinh s}{2r_0^2}\to\frac{a_*^2t}{2x_*^2}$. So $E_F^{-1/2}L_{11}\to(2\pi t)^{-1/2}\e^{-tV_*}$, and $L^{\rm sc}_{22}=E_F^{-1/2}c\cdot F_0(1+\epsilon_{22})\cdot(E_F\sinh s)^{-1}\to(2\pi t)^{-1/2}\e^{-tV_*}t^{-1}$. Finally $|L_{12}^{\rm sc}|\le E_F^{-1}cF_0(r_0\tau+qr_0/\sinh s)=O(E_F^{-1/2}\cdot E_F^{-1/2})$, as $r_0\tau=O(E_F^{-1/2})$ and $qr_0/\sinh s\le(C/z)(r_0/\sinh s)=C/r_0$. The Laplace transforms of $\bar\nu_{11}$, $\bar\nu_{22}$ are $\e^{-tV_*}/\sqrt{2\pi t}$, $\e^{-tV_*}/(\sqrt{2\pi}t^{3/2})$ (Lemma~\ref{lem:ctweyl}). The transforms of $\tilde\mu_\ell$ therefore converge for all $s,s'>0$ to those of $\bar\mu$; the measures $\e^{-\varepsilon-\varepsilon'}\tilde\mu_\ell$ have mass $\le C$ by (a); the functions $\e^{-\sigma\varepsilon-\sigma'\varepsilon'}$ span a dense subalgebra of $C_0([0,\infty)^2)$ (Stone--Weierstrass), so $\e^{-\varepsilon-\varepsilon'}\tilde\mu_\ell\to\e^{-\varepsilon-\varepsilon'}\bar\mu$ weakly-$*$, i.e.\ $\tilde\mu_\ell\to\bar\mu$ vaguely.
+(c) On the shell $J_k=[2^k\Lambda,2^{k+1}\Lambda)$ and $\varepsilon'\le E_*$, $(\varepsilon-\varepsilon')^{-2}\le4(2^k\Lambda)^{-2}$, and $\tilde\mu_\ell(J_k\times[0,E_*])\le\e^{1+E_*}\iint\e^{-s\varepsilon-\varepsilon'}\dd\tilde\mu_\ell$ with $s=(2^{k+1}\Lambda)^{-1}$; by (a), $|L^{\rm sc}_{12}|\le(L^{\rm sc}_{11}L^{\rm sc}_{22})^{1/2}$ and $s\le1$, this is $\le Cs^{-3/2}$. Summing the shells gives $C\sum_k(2^k\Lambda)^{-1/2}\le C'\Lambda^{-1/2}$.
+\end{proof}
+
+\begin{proposition}[The constant of a channel]\label{prop:tb-const}\classP\ (given Lemma~\ref{lem:tb-PR}, hence \cite[13.21.23]{DLMF}; the other inputs are Lemmas~\ref{lem:tb-HH}--\ref{lem:tb-weyl})
+Fix $d\ge2$, a compact set $\Xi\subset(0,1)$ and $0<b<1$, and let $f(\Lambda)=\frac{\log\Lambda+1+\gamma_E}{2\pi^2}$, $LF_\ell$ as in Proposition~\ref{prop:tb-LF}. As $E_F\to\infty$,
+\[
+ \sup\Bigl\{\bigl|\Tr C_\ell(1-C_\ell)-f(LF_\ell)\bigr|:\ 1\le\alpha_\ell\le bR,\ \xi\in\Xi\Bigr\}\longrightarrow0 .
+\]
+The proof below is by compactness and gives no rate. Proposition~\ref{prop:tbe-CH} (with $h=\lambda(1-\lambda)$) is a stronger statement on the same channels: the supremum is $O(E_F^{-b_h})$, and the same holds for every admissible $h$. The proof below is kept as a second, shorter route for the variance: it uses neither the calibration nor the far spectrum of the commutant block.
+\end{proposition}
+\begin{proof}
+\emph{Step 0 (reduction).} Suppose the claim fails. There are $c_0>0$ and channels $(E_F,\xi,\ell)$ with $E_F\to\infty$, $\xi\in\Xi$, $1\le\alpha_\ell\le bR$ and $|\Tr C_\ell(1-C_\ell)-f(LF_\ell)|\ge c_0$. Passing to a subsequence, $\xi\to\xi_*\in\Xi$, $x_0=r_0/\sqrt{E_F}\to x_*=\sqrt2\xi_*$ and $a=\alpha_\ell/E_F\to a_*\in[0,b\kappa_*]$. Put $K=K_\ell$, $\mu=\mu_\ell$ and $p=p_\mu(r_0)=(2\mu-u_0-\alpha^2/u_0)^{1/2}$. By Step 0 of the proof of Proposition~\ref{prop:tb-bulk} (no lower bound on $\alpha$ is used there), $p^2r_0^2=P_\ell\ge cR^2$, so $p^2/E_F\to\tilde p^2=2(1-V_*)>0$ ($V_*$ of Lemma~\ref{lem:tb-weyl}(b); $2(\mu-V_\ell(r_0))=p^2+\frac1{4u_0}$), $K\ge\frac{1-b}3E_F$ and $\sin2t_+=r_0p/\sqrt{\mu^2-\alpha^2}\ge c$. Fix $\varepsilon\in(0,\varepsilon_0]$, $\varepsilon_0$ to be chosen (depending on $d,\Xi,b$), and put $M=\lfloor\varepsilon E_F/2\rfloor$, $W_-=\{K-M\le n<K\}$, $W_+=\{K\le l<K+M\}$, $W=\sum_{W_+\times W_-}\mathcal C_{ln}^2$ and $\mathrm{Off}=\sum_{l\ge K>n,\,(l,n)\notin W_+\times W_-}\mathcal C_{ln}^2$, so that $\Tr C_\ell(1-C_\ell)=W+\mathrm{Off}$ (proof of Proposition~\ref{prop:tb-bulk}, Step 1). We show that along the sequence
+\[
+ W=\frac1{2\pi^2}\Bigl[\log(M\sin2t_+)+1+\gamma_E\Bigr]+O(\varepsilon)+o(1),\qquad \mathrm{Off}=\frac1{2\pi^2}\log\frac{4\tilde p^2}{\varepsilon}+O(\varepsilon^2)+o(1),\tag{$*$}
+\]
+the $O$-constants being independent of $\varepsilon$. Since $M\cdot4\tilde p^2/\varepsilon=2p^2(1+o(1))$ and $2p^2\sin2t_+=2r_0p^3/\sqrt{\mu^2-\alpha^2}=LF_\ell$ (Proposition~\ref{prop:tb-LF}), this gives $|\Tr C_\ell(1-C_\ell)-f(LF_\ell)|\le C\varepsilon+o(1)$, so $c_0\le C\varepsilon$ for every $\varepsilon\le\varepsilon_0$: a contradiction.
+\emph{Step 1 (the window to $O(\varepsilon)$).} Since $M/K\le\frac{3\varepsilon}{2(1-b)}$, for $\varepsilon\le\varepsilon_0$ the levels of $W_\pm$ lie in the range $J$ of Step 0 of the proof of Proposition~\ref{prop:tb-bulk}, and Step 2 there gives on $W_+\times W_-$ $\mathcal C_{ln}=(-1)^{l+n+1}(s_{ln}+e_{ln})$, $s_{ln}=\frac{\sin(\Phi_l-\Phi_n)}{\pi(l-n)}$, $\Phi_k=S_+(E_k)-\frac\pi4$, $|e_{ln}|\le C/K$. There are $\min(m,2M-m)$ pairs with $l-n=m$, so $\sum e_{ln}^2\le CM^2/K^2\le C\varepsilon^2$ and $\sum|s_{ln}||e_{ln}|\le\frac CK\sum(l-n)^{-1}\le CM/K\le C\varepsilon$. Hence $W=\sum_{W_+\times W_-}s_{ln}^2+O(\varepsilon)$.
+\emph{Step 2 (lattice part).} $s_{ln}^2=\frac{1-\cos2(\Phi_l-\Phi_n)}{2\pi^2(l-n)^2}$, so $\sum s_{ln}^2=\frac1{2\pi^2}(\Sigma_1-\Sigma_2)$ with $\Sigma_1=\sum_{i=1}^M\sum_{j=0}^{M-1}(i+j)^{-2}=\log\frac M2+1+\gamma_E+O(M^{-1})$ (Step 6 of the proof of Proposition~\ref{prop:ctlead} with $a=b=M$).
+\emph{Step 3 (oscillating part).} $\Sigma_2=\sum\cos2(\Phi_l-\Phi_n)/(l-n)^2=-\log(2\sin2t_+)+o(1)$. Indeed $\Phi_l-\Phi_n=S_+(E_l)-S_+(E_n)=\int_{E_n}^{E_l}t_+(E)\dd E$ ($S_+'=t_+$, the travel time of Step 0 of the proof of Proposition~\ref{prop:tb-bulk}), $|t_+'|\le C/E_F$ there and $E_l-E_n=2(l-n)$. Let $D_1=\lceil E_F^{1/3}\rceil\le M$. \emph{Near pairs} $l-n=m<D_1$ (exactly $m$ of them, all within $2D_1$ of $\mu$ in energy): $2(\Phi_l-\Phi_n)=4mt_+(\mu)+O(m^2/E_F)$, the error costs $\sum_{m<D_1}m/E_F\le D_1^2/E_F\to0$, and $\sum_{m<D_1}m^{-1}\cos(4mt_+(\mu))=-\log(2\sin2t_+)+O(D_1^{-1})$ (Abel summation; $\sin2t_+\ge c$). \emph{Far pairs}: for fixed $n$, summation by parts as in Step 4 of the proof of Proposition~\ref{prop:tb-bulk} (the angles $\theta_l=2\Phi_l$ have increments $\delta_l=4\bar t_l\in[4\eta,2\pi-4\eta]$ and $\sum|\delta_{l+1}-\delta_l|\le C$) with $f_l=(l-n)^{-2}\Id_{l-n\ge D_1}$ gives $O(\max(K-n,D_1)^{-2})$, and $\sum_n\max(K-n,D_1)^{-2}\le2/D_1\to0$. With Steps 1, 2 and $\log\frac M2+\log(2\sin2t_+)=\log(M\sin2t_+)$ this is the first half of $(*)$.
+\emph{Step 4 (off the window; local).} In the variables $\varepsilon=E/E_F$, $\mathrm{Off}=\iint\Id_{R_\ell}(\varepsilon-\varepsilon')^{-2}\dd\tilde\mu_\ell$, $\tilde\mu_\ell$ of Lemma~\ref{lem:tb-weyl} (by $C_{ln}=\frac{y_ly_n'-y_ny_l'}{2(E_l-E_n)}$, Proposition~\ref{prop:tb-trace}) and $R_\ell=\{\varepsilon>\varepsilon_F>\varepsilon'\}\setminus([\varepsilon_F,\varepsilon_F+\tilde\varepsilon]\times[\varepsilon_F-\tilde\varepsilon,\varepsilon_F])$ with $\varepsilon_F=\mu/E_F\to1$, $\tilde\varepsilon=2M/E_F\to\varepsilon$ (no level lies on the boundary of the window: $E_l-\mu$ and $\mu-E_n$ are odd integers and $2M$ is even). By Lemma~\ref{lem:tb-weyl}(c) with $E_*=2$ the part with $\varepsilon>\Lambda$ is $\le C\Lambda^{-1/2}$ uniformly; the rest is the integral of a function bounded by $(\tilde\varepsilon)^{-2}$, supported in a compact set and converging off five lines that are null for $\bar\mu$, so by Lemma~\ref{lem:tb-weyl}(b) and the continuous-mapping theorem it converges to $\iint_{R_*}(\varepsilon-\varepsilon')^{-2}\dd\bar\mu$, $R_*=\{\varepsilon>1>\varepsilon'\}\setminus([1,1+\varepsilon]\times[1-\varepsilon,1])$, exactly as for the model value \eqref{eq:ctoff} of \NF{continuum_traps} (the paragraph before Lemma~\ref{lem:ctriccati}). That computation uses only the form of $\bar\mu$ and gives, with $p_F\to\tilde p$ the momentum at $\varepsilon=1$, $P_\varepsilon^2=\tilde p^2+2\varepsilon$, $p_\varepsilon^2=\tilde p^2-2\varepsilon$ (here $\varepsilon\le\varepsilon_0<\tilde p^2/2$),
+\[
+ \iint_{R_*}\frac{\dd\bar\mu}{(\varepsilon-\varepsilon')^2}=\frac1{2\pi^2}\log\frac{[(P_\varepsilon+\tilde p)(\tilde p+p_\varepsilon)(P_\varepsilon-p_\varepsilon)]^2}{16\varepsilon^3}=\frac1{2\pi^2}\Bigl[\log\frac{4\tilde p^2}\varepsilon+O(\varepsilon^2)\Bigr],
+\]
+the second half of $(*)$.
+\end{proof}
+
+\subsection{The edge strip}\label{sec:tb-edge}
+In the strip $\frac12R\le\alpha_\ell<R$ the cut approaches the inner ($\xi^2<\frac12$) or the outer ($\xi^2>\frac12$) turning point of the orbit at the Fermi level, and $LF_\ell\to0$ at the very end; for $\xi^2\approx\frac12$ the strip also contains the channels with $2K_\ell=\mu_\ell-\alpha_\ell=o(E_F)$, whose orbit is nearly circular. The proof of Proposition~\ref{prop:tb-const} goes through with the global scale $E_F$ replaced by the \emph{local scale}
+\[
+ \lambda_\ell:=p_\ell(r_0)^2=\frac{P_\ell}{u_0}=2\mu_\ell-u_0-\frac{\alpha_\ell^2}{u_0},\qquad 2(\mu_\ell-V_\ell(r_0))=\lambda_\ell+\frac1{4u_0}\qquad(u_0=r_0^2),
+\]
+the local kinetic energy at the cut: the window has $\asymp\lambda_\ell$ levels and the Weyl laws are taken at the energy scale $\lambda_\ell$ about the Fermi level. The only small parameter is $LF_\ell^{-1}$ (the inverse local action), which controls all errors below; the cut is at distance $\gg E_F^{1/3}$ from the turning point exactly when $LF_\ell\gg1$. Three inputs of Proposition~\ref{prop:tb-const} must be redone because they were proved for $\lambda_\ell\asymp E_F$: the bounds for $\Theta_\alpha$ (Lemma~\ref{lem:tb-debye}: the range $\sigma\le Bz$ of Lemma~\ref{lem:tb-theta}(iv) is replaced by $z\ge2\alpha$, with the next Debye term), the Weyl laws (Lemma~\ref{lem:tb-weyl-edge}) and the Cauchy data of the window levels (Lemma~\ref{lem:tb-edgePR}), whose error is $O(1/LF_\ell)$, not the $O(1/K_\ell)$ of Lemma~\ref{lem:tb-PR}. The latter is obtained from an anchor at the midpoint $r^2=\mu_\ell$ of the Fermi orbit (Lemma~\ref{lem:tb-PR-W}, a Plancherel--Rotach statement of Weber type, which, unlike Lemma~\ref{lem:tb-PR}, needs no margin $\alpha\le(1-\delta)E$, so that it covers the nearly circular channels) by a Liouville--Green transfer (Lemma~\ref{lem:tb-LG}).
+
+\paragraph{Standing assumption (S).} $\Xi\subset(0,1)$ is compact ($\xi^2=\frac12$ allowed), $\xi\in\Xi$, and the channels have $\frac12R\le\alpha_\ell$ and $P_\ell>0$ (so $K_\ell\ge1$, $\alpha_\ell<\mu_\ell$ and $\alpha_\ell<R+C_\Xi$; a channel with $\alpha_\ell<R$ may have $P_\ell\le0$, Proposition~\ref{prop:tb-LF}, and does not belong to the strip); $C,c,E_0$ depend only on $d$ and $\Xi$. Write $K,\mu,\alpha,\lambda$ for $K_\ell,\mu_\ell,\alpha_\ell,\lambda_\ell$ and $\beta:=\mu^2-\alpha^2=(\mu-\alpha)(\mu+\alpha)=4K(\mu-K)$. Then $\kappa\ge\kappa_0(\Xi)>0$, and for $E_F\ge E_0$:
+\begin{itemize}
+\item[(S1)] $cE_F\le u_0\le CE_F$, $cE_F\le\alpha<\mu=E_F\pm\frac12$, $K\ge1$ and $2K\mu\le\beta\le4K\mu$ (as $K\le\mu/2$).
+\item[(S2)] $(u_0-\mu)^2=\beta-P_\ell<\beta$ and $\mu-\alpha=\beta/(\mu+\alpha)\le\sqrt\beta$, hence $|u_0-\mu|<\sqrt\beta$ and $|u_0-\alpha|\le2\sqrt\beta$. By Proposition~\ref{prop:tb-LF}, $LF_\ell=2\lambda\sin2t_+$ with $\sin2t_+=r_0p_\ell(r_0)/\sqrt\beta=\sqrt{P_\ell/\beta}$, and $LF_\ell^2=4\lambda^3u_0/\beta$.
+\item[(S3)] $\lambda\le\beta/u_0\le CK$; $LF_\ell\le2\lambda\le CK\le CE_F$, so $LF_\ell^2\le C\lambda E_F$.
+\item[(S4)] $\varrho_\ell:=\dfrac{(u_0-\alpha)^2}{E_F\lambda^3}\le\dfrac{4\beta}{E_F\lambda^3}=\dfrac{16u_0}{E_F\,LF_\ell^2}\le\dfrac C{LF_\ell^2}$.
+\end{itemize}
+In particular $LF_\ell\to\infty$ implies $\lambda_\ell\to\infty$ and $K_\ell\to\infty$. For $\xi^2\ne\frac12$ one has $\beta\ge cE_F^2$ and $LF_\ell\asymp\lambda_\ell^{3/2}E_F^{-1/2}$; at $\xi^2=\frac12$, $\beta\asymp E_FK_\ell$, $\lambda\approx4K_\ell$ and $LF_\ell\approx8K_\ell$ near the circular orbit. $\varrho_\ell$ replaces the Airy parameter $E_F/\lambda^3$: it is the parameter $V_\ell'(r_0)^2/\lambda^3$ of the heat-kernel expansion, which is small for every cut in the strip, whereas $E_F/\lambda^3\asymp K^{-2}\cdot(E_F/K)$ is not small for $K_\ell\le E_F^{1/3}$.
+
+\begin{lemma}[Local Debye bounds for $\Theta_\alpha$]\label{lem:tb-debye}\classP
+Let $\alpha\ge3$, $\sigma=\alpha^2-\frac14$, $\Theta=\Theta_\alpha$, $q=\Theta'/\Theta$ and
+\[
+ q_0(z)=\sqrt{1+\alpha^2/z^2}-1,\qquad\Lambda_\alpha(z)=\sqrt{z^2+\alpha^2}-z-\alpha\operatorname{arcsinh}\frac\alpha z,\qquad\Lambda_\alpha'=q_0,\ \Lambda_\alpha(\infty)=0 .
+\]
+(i) $0<q(z)\le\sigma/z^2$ for $z\ge\alpha-\frac12$.
+(ii) For $z\ge\max(16,2\alpha)$: $\ \bigl|q-q_0\bigr|\le\dfrac{6\alpha^2}{z^3}+\dfrac1{2z^2}$ and $\ \bigl|\ln\Theta(z)-\Lambda_\alpha(z)\bigr|\le\dfrac{3\alpha^2}{z^2}+\dfrac1{2z}$.
+\end{lemma}
+\noindent ($\Lambda_\alpha(z)=-\frac{\sigma}{2z}+\frac{\alpha^4}{24z^3}+O(\alpha^6/z^5)$ is the Debye exponent of $I_\alpha(z)$, \cite[10.41.3]{DLMF}, proved here from the Riccati equation. The term $\frac{\alpha^4}{24z^3}$ is what cancels the $s^3$ terms of the heat kernel, see the proof of Lemma~\ref{lem:tb-weyl-edge}.)
+\begin{proof}
+$q>0$ by Lemma~\ref{lem:tb-theta}(i), and $q'+q^2+2q=\sigma/z^2$ (Lemma~\ref{lem:tb-HH}). \emph{Comparison.} If $Q\in C^1$ satisfies $Q'>\sigma/z^2-Q^2-2Q$ on $(z_0,\infty)$ and $q(z_0)<Q(z_0)$, then $q<Q$ on $(z_0,\infty)$: at a first point with $q=Q$ one would have $(q-Q)'\ge0$, whereas $q'=\sigma/z^2-Q^2-2Q<Q'$ there. (i) $Q_1=\nu/z$, $\nu=\alpha+\frac12$, has $Q_1'-(\sigma/z^2-Q_1^2-2Q_1)=(\nu^2-\nu-\sigma)/z^2+2\nu/z=2\nu/z>0$ ($\sigma=\nu^2-\nu$), and $q=\nu/z-1+O(z)<Q_1$ as $z\to0$ (since $\Theta(z)=\sqrt{2\pi z}\,\e^{-z}(z/2)^\alpha\Gamma(\alpha+1)^{-1}(1+O(z^2))$), so $q<\nu/z$ on $(0,\infty)$. $Q_2=\sigma/z^2$ has $Q_2'-(\sigma/z^2-Q_2^2-2Q_2)=\sigma(z^2-2z+\sigma)/z^4>0$ for $z\ge2$, and at $z_0=\alpha-\frac12\ge2$: $q(z_0)<\nu/z_0=\sigma/z_0^2=Q_2(z_0)$. So $0<q\le\sigma/z^2$ for $z\ge\alpha-\frac12$.
+(ii) Since $q_0^2+2q_0=\alpha^2/z^2$, $\psi:=q-q_0$ satisfies $\psi'=r-\gamma\psi$ with $\gamma=q+q_0+2\ge2$ and $r=\frac{\sigma-\alpha^2}{z^2}-q_0'=-\frac1{4z^2}-q_0'$, where $-q_0'=\alpha^2z^{-3}(1+\alpha^2/z^2)^{-1/2}\in[0,\alpha^2/z^3]$; so $|r(u)|\le\frac1{4u^2}+\frac{\alpha^2}{u^3}$. Let $z\ge\max(16,2\alpha)$ and $z_1=z/2\ge\alpha$. By (i) and $q_0\le\alpha^2/2z^2\le\sigma/z^2$, $|\psi(z_1)|\le\sigma/z_1^2\le4\alpha^2/z^2$. Variation of constants on $[z_1,z]$, with $\gamma\ge2$, gives
+\[
+ |\psi(z)|\le\e^{-2(z-z_1)}|\psi(z_1)|+\tfrac12\sup_{[z_1,z]}|r|\le\e^{-z}\frac{4\alpha^2}{z^2}+\frac12\Bigl(\frac1{z^2}+\frac{8\alpha^2}{z^3}\Bigr)\le\frac{6\alpha^2}{z^3}+\frac1{2z^2}
+\]
+(using $z\e^{-z}\le\e^{-1}$). This holds at every $u\ge z$ in place of $z$, and $\ln\Theta(z)=-\int_z^\infty q=-\int_z^\infty q_0-\int_z^\infty\psi=\Lambda_\alpha(z)-\int_z^\infty\psi$, with $|\int_z^\infty\psi|\le\frac{3\alpha^2}{z^2}+\frac1{2z}$.
+\end{proof}
+
+\begin{lemma}[Local Weyl laws on the scale $\lambda_\ell$]\label{lem:tb-weyl-edge}\classP
+Assume (S). With $y_k=F_k(r_0)$, $y_k'=F_k'(r_0)$ ($k\ge0$), $w_k=(E_k-\mu)/\lambda$, $\lambda=\lambda_\ell$, put
+\[
+ \nu_{11}=\lambda^{-1/2}\sum_ky_k^2\delta_{w_k},\quad\nu_{22}=\lambda^{-3/2}\sum_ky_k'^2\delta_{w_k},\quad\tilde\mu_\ell=\frac1{4\lambda^2}\sum_{l,n\ge0}(y_ly_n'-y_ny_l')^2\,\delta_{(w_l,w_n)},
+\]
+and let $\bar\nu_{11}=\frac{\Id_{w>-1/2}\,\dd w}{\pi\sqrt{2w+1}}$, $\bar\nu_{22}=\frac{\sqrt{2w+1}\,\Id_{w>-1/2}\,\dd w}{\pi}$, $\bar\mu=\frac14(\bar\nu_{11}\otimes\bar\nu_{22}+\bar\nu_{22}\otimes\bar\nu_{11})$ (the measure of Lemma~\ref{lem:ctweyl} for a free particle with kinetic energy $w+\frac12$ at the cut; the Fermi level is $w=0$). Their Laplace transforms are $(2\pi t)^{-1/2}\e^{t/2}$ and $(2\pi)^{-1/2}t^{-3/2}\e^{t/2}$.
+\begin{enumerate}
+\item[(a)] For $T\ge1$ there are $C_T,L_T$ such that for $E_F\ge E_0$, $LF_\ell\ge L_T$ and $0<t\le T$, with $L_{ij}$ of Lemma~\ref{lem:tb-HH}, $\ell_{ij}(t):=\lambda^{-a_{ij}}\e^{t\mu_\ell/\lambda}L_{ij}(t/\lambda)$ ($a_{11}=\frac12$, $a_{12}=1$, $a_{22}=\frac32$):
+\[
+ \Bigl|\frac{\ell_{11}(t)}{(2\pi t)^{-1/2}\e^{t/2}}-1\Bigr|+\Bigl|\frac{\ell_{22}(t)}{(2\pi)^{-1/2}t^{-3/2}\e^{t/2}}-1\Bigr|\le\frac{C_T}{LF_\ell^2},\qquad|\ell_{12}(t)|\le\frac{C_T}{LF_\ell}.
+\]
+\item[(b)] If $LF_\ell\to\infty$ along a sequence of channels, then $\tilde\mu_\ell\to\bar\mu$ vaguely on $\mathbb R^2$.
+\item[(c)] For $\Lambda\ge1$, $E_F\ge E_0$, $LF_\ell\ge L_1$: $\displaystyle\iint_{\{w>\Lambda,\,w'\le0\}\cup\{0<w\le\Lambda,\,w'<-\Lambda\}}\frac{\dd\tilde\mu_\ell(w,w')}{(w-w')^2}\le C\Lambda^{-1/2}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Put $s=t/\lambda$, $z=u_0/\sinh s$, $\tau=\tanh\frac s2$, $m(u)=\alpha^2/u^2$. By (S3), $\lambda\ge\frac12LF_\ell\ge\frac12L_T$, so $s\le\frac12$ and $z\ge u_0\lambda/2T\ge\max(16,2\alpha)$ for $L_T$ large (as $\alpha\le Cu_0$), and Lemma~\ref{lem:tb-debye} applies; $m(u)\in[c,C]$ for $u$ between $\alpha$ and $u_0$ (S1). All constants depend on $T$.
+\emph{Step 1 ($\ell_{11}$).} By Lemma~\ref{lem:tb-HH}, $\ln(\e^{s\mu}F_0)=s\mu-u_0\tau+\ln\Theta(z)$, and by Lemma~\ref{lem:tb-debye}(ii) this is $s\mu+G(s,u_0)+O(\alpha^2/z^2+1/z)$, where $G(s,u):=-u\tau+\Lambda_\alpha(u/\sinh s)$; here $\alpha^2/z^2=m(u_0)\sinh^2s\le C\lambda^{-2}$ and $1/z\le C/(\lambda E_F)$. Now $\Lambda_\alpha(\alpha/\sinh s)=\alpha\coth s-\frac\alpha{\sinh s}-\alpha s=\alpha\tau-\alpha s$, so $G(s,\alpha)=-\alpha s$ exactly, and, with $m=m(u)$,
+\begin{multline*}
+ \partial_uG=-\tau+\frac{q_0(u/\sinh s)}{\sinh s}=-\tau \\
+   +\frac{\sqrt{1+m\sinh^2s}-1}{\sinh s}=-\frac s2(1-m) \\
+   +h(s,m),\qquad h(s,m):=\frac s2(1-m)-\tau+\frac{\sqrt{1+m\sinh^2s}-1}{\sinh s}.
+\end{multline*}
+Integrating from $\alpha$ to $u_0$ and using $\int_\alpha^{u_0}\frac12(1-\alpha^2/u^2)\dd u=V_\alpha(r_0)-\alpha$, $V_\alpha(r_0):=\frac{u_0}2+\frac{\alpha^2}{2u_0}$, one gets $s\mu+G(s,u_0)=s(\mu-V_\alpha(r_0))+\int_\alpha^{u_0}h\,\dd u=\frac t2+\int_\alpha^{u_0}h\,\dd u$, because $2(\mu-V_\alpha(r_0))=2\mu-u_0-\alpha^2/u_0=\lambda$ exactly. The function $h$ vanishes at $m=1$ and $\partial_mh=-\frac s2+\frac{\sinh s}{2\sqrt{1+m\sinh^2s}}$, so $|\partial_mh|\le\frac{\sinh s-s}2+\frac{\max(1,m)\sinh^3s}4\le Cs^3$ (using $1-(1+a)^{-1/2}\le a/2$): $|h(s,m)|\le Cs^3|1-m|$. On the segment, $|1-m(u)|=\frac{|u-\alpha|(u+\alpha)}{u^2}\le C|u-\alpha|/E_F$, hence
+\[
+ \Bigl|\int_\alpha^{u_0}h\,\dd u\Bigr|\le Cs^3\frac{(u_0-\alpha)^2}{E_F}=Ct^3\varrho_\ell\le\frac{C}{LF_\ell^2}\qquad\text{(S4)}.
+\]
+This is the point of the lemma: the $s^3$ terms $\frac1{24}u_0$ (from $\tanh$), $-\frac{\sigma}{12u_0}$ (from $\sinh$) and $\frac{\alpha^4}{24z^3}$ (from Lemma~\ref{lem:tb-debye}) combine to $\frac{s^3}{24}V_\ell'(r_0)^2$-type terms, bounded by $t^3\varrho_\ell$, instead of being bounded separately by $E_Ft^3/\lambda^3$. With $\lambda^{-2}+(\lambda E_F)^{-1}\le C/LF_\ell^2$ (S3) this gives $|\ln(\e^{s\mu}F_0)-\frac t2|\le C/LF_\ell^2$; and $\lambda^{-1/2}c(s)=(2\pi\lambda\sinh s)^{-1/2}=(2\pi t)^{-1/2}(1+O(s^2))$. So $\ell_{11}$ is as claimed.
+\emph{Step 2 ($\ell_{22}$).} Let $\psi=q-q_0$ (Lemma~\ref{lem:tb-debye}(ii)), $m_0=m(u_0)$ and $e(s,m):=\tau^2\sinh s-2\tau q_0-\frac{2q_0}{\sinh s}+m\sinh s$ with $q_0=\sqrt{1+m\sinh^2s}-1$. In $\epsilon_{22}=u_0\tau^2\sinh s-2u_0\tau q+\frac\sigma z-2zq+q$ put $q=q_0+\psi$, $z=u_0/\sinh s$, $\alpha^2/z=u_0m_0\sinh s$:
+\[
+ \epsilon_{22}=u_0\,e(s,m_0)-\frac1{4z}+q_0+\psi\,(1-2u_0\tau-2z).
+\]
+One checks $e(s,1)=0$ and $\partial_me(s,1)=0$ (at $m=1$: $q_0=\cosh s-1$, $\tau+\frac1{\sinh s}=\coth s$), and $\partial_m^2e=\frac12\cosh s\sinh^3s\,(1+m\sinh^2s)^{-3/2}$, so $|e|\le\frac14\cosh s\sinh^3s\,(1-m)^2\le Cs^3(1-m)^2$; hence $|u_0e(s,m_0)|\le Cu_0s^3(u_0-\alpha)^2/E_F^2\le Ct^3\varrho_\ell$. Further $\frac1{4z}\le C/(\lambda E_F)$, $q_0\le\alpha^2/2z^2\le C\lambda^{-2}$, and $1+2u_0\tau+2z\le Cz$ (as $s\sinh s\le1$, i.e.\ $u_0s\le z$, for $s\le\frac12$), so $|\psi|(1+2u_0\tau+2z)\le C(\alpha^2/z^2+1/z)\le C/LF_\ell^2$. So $|\epsilon_{22}|\le C/LF_\ell^2$. Since $\ell_{22}=\ell_{11}\,\frac1{\lambda\sinh s}(1+\epsilon_{22})$ and $\lambda\sinh s=t(1+O(s^2))$, the second claim follows.
+\emph{Step 3 ($\ell_{12}$).} $L_{12}=L_{11}\frac{r_0}{\sinh s}(q-\tau\sinh s)$ and $q-\tau\sinh s=g(s,m_0)+\psi$, $g(s,m):=\sqrt{1+m\sinh^2s}-\cosh s$, with $g(s,1)=0$, $|\partial_mg|\le\frac12\sinh^2s$: $|g|\le Cs^2|u_0-\alpha|/E_F$. Hence $|\ell_{12}|=\lambda^{-1/2}\ell_{11}\frac{r_0}{\sinh s}|q-\tau\sinh s|\le C\lambda^{-1/2}\bigl[r_0s|u_0-\alpha|/E_F+\frac{r_0}s|\psi|\bigr]\le C\varrho_\ell^{1/2}+C\lambda^{-2}\le C/LF_\ell$ ($r_0\le C\sqrt{E_F}$, $|\psi|\le Cs^2/E_F$, (S4)).
+(b) The transform of $\tilde\mu_\ell$ is $\iint\e^{-tw-t'w'}\dd\tilde\mu_\ell=\frac14[\ell_{11}(t)\ell_{22}(t')+\ell_{22}(t)\ell_{11}(t')-2\ell_{12}(t)\ell_{12}(t')]$, which by (a) converges to that of $\bar\mu$ for all $t,t'\in(0,2]$ as $LF_\ell\to\infty$. The measures $m_\ell=\e^{-(w+w')}\tilde\mu_\ell$ have masses $\le C$ and moment generating functions $\int\e^{-\tau w-\tau'w'}\dd m_\ell$ converging, for $|\tau|,|\tau'|<\frac12$, to those of $\bar m=\e^{-(w+w')}\bar\mu$; by the multivariate continuity theorem for moment generating functions (Curtiss), $m_\ell\to\bar m$ weakly, i.e.\ $\tilde\mu_\ell\to\bar\mu$ vaguely.
+(c) Since $(a-b)^2\le2a^2+2b^2$, $\tilde\mu_\ell\le\frac12(\nu_{11}\otimes\nu_{22}+\nu_{22}\otimes\nu_{11})$. Chernoff: for $t\in(0,1]$ and every $X$, $\nu(\{w\le X\})\le\e^{tX}\int\e^{-tw}\dd\nu$ and $\nu(\{w\le-X\})\le\e^{-tX}\int\e^{-tw}\dd\nu$, and by (a) with $T=1$ (so $\ell_{ii}(t)\le C\,t^{-1/2},C\,t^{-3/2}$ for $LF_\ell\ge L_1$) $\int\e^{-tw}\dd\nu_{11}\le Ct^{-1/2}$, $\int\e^{-tw}\dd\nu_{22}\le Ct^{-3/2}$ ($\int\e^{-tw}\dd\nu_{ii}=\ell_{ii}(t)$). Let $J_k=[2^k\Lambda,2^{k+1}\Lambda)$. On $\{w\in J_k,w'\le0\}$, $(w-w')^{-2}\le(2^k\Lambda)^{-2}$ and $\nu_{11}(J_k)\le C(2^k\Lambda)^{1/2}$, $\nu_{22}(J_k)\le C(2^k\Lambda)^{3/2}$ ($t=(2^{k+1}\Lambda)^{-1}$), $\nu_{ii}(\{w'\le0\})\le C$ ($t=1$): the sum over $k$ is $\le C\Lambda^{-1/2}$. On $\{0<w\le\Lambda,\,w'\in-J_k\}$: $\nu_{11}(w\le\Lambda)\le C\Lambda^{1/2}$, $\nu_{22}(w\le\Lambda)\le C\Lambda^{3/2}$ ($t=1/\Lambda$), $\nu_{ii}(-J_k)\le C\e^{-2^k\Lambda}$ ($t=1$), so these contribute $\le C\Lambda^{-1/2}\e^{-\Lambda}$.
+\end{proof}
+
+\begin{lemma}[Liouville--Green transfer]\label{lem:tb-LG}\classP
+Let $Q>0$ be $C^2$ on $[a,b]$, $\psi''+Q\psi=0$ real, $\xi(r)=\int_a^r\sqrt Q$, $g=Q^{-1/4}$, $\mathcal V=\int_a^b|g\,g''|\,\dd r$, and $W=Q^{1/4}\psi$. Then $W=\mathcal R\cos\phi$, $\dd W/\dd\xi=-\mathcal R\sin\phi$ with $\mathcal R>0$ and a continuous phase $\phi$ satisfying $|\ln\frac{\mathcal R(b)}{\mathcal R(a)}|\le\frac12\mathcal V$ and $|\phi(b)-\phi(a)-\xi(b)|\le\mathcal V$.
+\end{lemma}
+\begin{proof}
+With $\psi=gW$ and $\dd\xi=g^{-2}\dd r$, $\psi''+Q\psi=0$ becomes $W_{\xi\xi}+(1+\Psi)W=0$, $\Psi=g^3g''$, and $\int|\Psi|\dd\xi=\mathcal V$. The Pr\"ufer variables $W=\mathcal R\cos\phi$, $W_\xi=-\mathcal R\sin\phi$ satisfy $\phi_\xi=1+\Psi\cos^2\phi$ and $(\ln\mathcal R)_\xi=\Psi\sin\phi\cos\phi$.
+\end{proof}
+
+\begin{lemma}[Plancherel--Rotach for Laguerre functions of Weber type, $\alpha\gtrsim E$]\label{lem:tb-PR-W}\classP\ (given the uniform approximations \cite[13.20.16, 13.20.18]{DLMF} (Olver's parabolic-cylinder approximation of Whittaker functions for both indices large) and \cite[12.10.18, 12.10.20]{DLMF} (Olver's expansion of parabolic cylinder functions in the oscillatory range))
+Let $E=E_k=2k+\alpha+1$, $\nu=k+\frac12=\frac12(E-\alpha)$, and $p_E$, $u_\pm(E)$, $S_\pm(E)$ as in Lemma~\ref{lem:tb-PR}, $S_-(E)=\int_{\sqrt{u_-}}^{r_0}p_E\dd r$, $S_-(E)+S_+(E)=\pi\nu$. For every $\delta\in(0,\frac12)$ there are $C_\delta$, $\alpha_\delta$, $k_\delta$ such that for all $\alpha\ge\alpha_\delta$, $k\ge k_\delta$ with $E_k\le\alpha/\delta$ and all $r_0$ with $u_-(E_k)<r_0^2<u_+(E_k)$ and $\delta\le S_-(E_k)/(\pi\nu)\le1-\delta$,
+\[
+ F_k(r_0)=(-1)^k\frac2{\sqrt\pi}\,p_{E_k}(r_0)^{-1/2}\Bigl[\cos\bigl(S_+(E_k)-\tfrac\pi4\bigr)+\vartheta_k\Bigr],\qquad|\vartheta_k|\le C_\delta\bigl(k^{-1}+\alpha^{-2/3}\bigr).
+\]
+\end{lemma}
+\noindent This is Lemma~\ref{lem:tb-PR} with the other cited input: Lemma~\ref{lem:tb-PR} needs $\alpha\le(1-\delta)E_k$ (Airy form), the present one $E_k\le\alpha/\delta$ and $\alpha\to\infty$ (Weber form); together they cover every ratio $E_k/\alpha\in(1,\infty)$ for large $\alpha$ (with overlap), and the present one is uniform down to $k\to\infty$ with $E_k-\alpha=2\nu=o(\alpha)$, which is the nearly circular orbit. The error contains $\alpha^{-2/3}$, not a power of $k$, because the parabolic cylinder function is the exact eigenfunction of the harmonic approximation and is then evaluated by its own Plancherel--Rotach expansion.
+\begin{proof}
+Write $\kappa=\frac12E$, $m=\frac12\alpha$ (DLMF's $\mu$), so that $\kappa-m=\nu$, $\kappa+m=k+\alpha+\frac12$, $u_\pm(E)=2\kappa\pm2s$, $s=\sqrt{\kappa^2-m^2}$, and the hypotheses read $m\ge m_\delta$, $\kappa\le m/\delta$, $x:=r_0^2\in(x_-,x_+)$ with $x_\pm=u_\pm$.
+\emph{(i) Whittaker form.} As in the proof of Lemma~\ref{lem:tb-PR}(i), $F_k(r)=(-1)^k\bigl(2/(k!\,\Gamma(k+\alpha+1))\bigr)^{1/2}r^{-1/2}W_{\kappa,m}(r^2)$.
+\emph{(ii) The cited approximation.} Since $\kappa>m$ and $\kappa\le m/\delta$, \cite[13.20.16, 13.20.18]{DLMF} give, uniformly as $m\to\infty$,
+\begin{multline*}
+ W_{\kappa,m}(x) \\
+   =\bigl(\tfrac m2\bigr)^{-\frac14}\Bigl(\frac{\kappa+m}{\e}\Bigr)^{\frac12(\kappa+m)}\Phi\, \\
+   \Bigl(U(-\nu,\zeta\sqrt{2m})+\operatorname{env}U(-\nu,|\zeta|\sqrt{2m})\,O(m^{-2/3})\Bigr), \\
+   \qquad\Phi \\
+   =\Bigl(\frac{m^2\zeta^2-2\kappa m+2m^2}{x^2-4\kappa x+4m^2}\Bigr)^{1/4}\sqrt x
+\end{multline*}
+(for $\zeta\ge0$ by 13.20.16, for $\zeta\le0$ by 13.20.18, where the envelope is that of $\overline U(-\nu,-\zeta\sqrt{2m})$, which equals the one of $U$ in the oscillatory range, Step (iv) below). For $x_-\le x\le x_+$ the variable $\zeta\in[-\alpha_D,\alpha_D]$, $\alpha_D^2=2\nu/m$ (13.20.6), is defined by 13.20.14,
+\begin{multline*}
+ \zeta\sqrt{\alpha_D^2-\zeta^2}+\alpha_D^2\arcsin\frac\zeta{\alpha_D} \\
+   =\frac Xm+\frac{2\kappa}m\arctan\frac{x-2\kappa}X \\
+   -2\arctan\frac{\kappa x-2m^2}{mX},\qquad X=\sqrt{4\kappa x-x^2-4m^2}=r_0p_E(r_0).
+\end{multline*}
+
+\emph{(iii) The actions agree.} Let $\mathcal R(x)$ be the right side of 13.20.14. Differentiating, with $X'=(2\kappa-x)/X$ and $X^2+(x-2\kappa)^2=4s^2$, $m^2X^2+(\kappa x-2m^2)^2=s^2x^2$, one finds $\frac{\dd}{\dd x}\arctan\frac{x-2\kappa}X=\frac1X$ and $\frac{\dd}{\dd x}\arctan\frac{\kappa x-2m^2}{mX}=\frac{2m}{xX}$, so $\frac{\dd}{\dd x}(m\mathcal R)=\frac{2\kappa-x}X+\frac{2\kappa}X-\frac{4m^2}{xX}=\frac Xx$. Since $p_E(\sqrt u)=X(u)/\sqrt u$, $\frac{\dd}{\dd u}\int_{\sqrt{x_-}}^{\sqrt u}p_E\dd r=\frac{X(u)}{2u}$. At $x\downarrow x_-$, $X\downarrow0$ and both arctangents tend to $-\frac\pi2$ ($x-2\kappa=-2s<0$, $\kappa x_--2m^2=2s(s-\kappa)<0$), so $m\mathcal R(x_-)=\pi m-\pi\kappa=-\pi\nu$. Hence $S_-(E)=\frac m2\mathcal R(x)+\frac\pi2\nu$. On the other hand the action of the Weber equation $y''+(\nu-\frac{y^2}4)y=0$, $y=\zeta\sqrt{2m}$, from its left turning point is $\int_{-2\sqrt\nu}^{y}\sqrt{\nu-y'^2/4}\dd y'=m\int_{-\alpha_D}^\zeta\sqrt{\alpha_D^2-\zeta'^2}\dd\zeta'=\frac m2\bigl[\text{left side of 13.20.14}\bigr]+\frac\pi4m\alpha_D^2=S_-(E)$. So with $t:=\zeta/\alpha_D=y/(2\sqrt\nu)=\cos\phi$ the Weber action from the \emph{right} turning point is $\nu(\phi-\frac12\sin2\phi)=\pi\nu-S_-=S_+(E)$, and the margin hypothesis $\delta\le S_\pm/\pi\nu\le1-\delta$ gives $\phi\in[\epsilon,\pi-\epsilon]$, $\epsilon=\epsilon(\delta)>0$ (the map $\phi\mapsto(\phi-\frac12\sin2\phi)/\pi$ is an increasing bijection of $[0,\pi]$).
+\emph{(iv) The parabolic cylinder function.} $U(-\nu,y)=D_k(y)$ and $\overline U=\Gamma(\frac12-a)V$ with $\Gamma(\nu+\frac12)=k!$. By \cite[12.10.18, 12.10.20]{DLMF} with $\mu_D^2=2\nu$, $y=\mu_Dt\sqrt2$, uniformly for $|t|\le\cos\epsilon$,
+\begin{multline*}
+ U(-\nu,y) \\
+   =\frac{2g}{(1-t^2)^{1/4}}\Bigl[\cos\bigl(\nu(\phi-\tfrac12\sin2\phi)-\tfrac\pi4\bigr)+O(\nu^{-1})\Bigr], \\
+   \qquad\overline U(-\nu,y) \\
+   =\frac{2g}{(1-t^2)^{1/4}}\Bigl[-\sin\bigl(\nu(\phi-\tfrac12\sin2\phi)-\tfrac\pi4\bigr)+O(\nu^{-1})\Bigr],
+\end{multline*}
+($\mu_D^2\eta=\nu(\phi-\frac12\sin2\phi)$ in the notation of 12.10.23), so $\operatorname{env}U=(U^2+\overline U^2)^{1/2}=\frac{2g}{(1-t^2)^{1/4}}(1+O(\nu^{-1}))$, where $g=h(1+O(\nu^{-1}))$ by 12.10.14, $h^2=\frac12\e^{-\nu}\nu^{\nu-1/2}$ (12.10.15). By (iii) the phase is $S_+(E)-\frac\pi4$.
+\emph{(v) Amplitude.} By (ii), (iii): $\alpha_D^2-\zeta^2=\alpha_D^2(1-t^2)$ and $m^2\zeta^2-2\kappa m+2m^2=-m^2(\alpha_D^2-\zeta^2)$, so $\Phi(1-t^2)^{-1/4}=m^{1/2}\alpha_D^{1/2}X^{-1/2}\sqrt x=(2m\nu)^{1/4}\sqrt xX^{-1/2}$, and with $(\frac m2)^{-1/4}$ and $2g$: $(\frac m2)^{-1/4}\Phi\cdot2g(1-t^2)^{-1/4}=2\sqrt2\,g\,\nu^{1/4}\sqrt xX^{-1/2}=2(\nu/\e)^{\nu/2}\sqrt x\,X^{-1/2}(1+O(\nu^{-1}))$. By Stirling as in the proof of Lemma~\ref{lem:tb-PR}(iv), $k!=\Gamma(\nu+\frac12)=\sqrt{2\pi}(\nu/\e)^\nu\rho(\nu)$ and $\Gamma(k+\alpha+1)=\Gamma(\kappa+m+\frac12)=\sqrt{2\pi}\bigl(\frac{\kappa+m}\e\bigr)^{\kappa+m}\rho(\kappa+m)$ with $\rho=1+O(1/\text{arg})$. Inserting into (i), the powers $(\nu/\e)^{\nu/2}$, $(\frac{\kappa+m}\e)^{\frac12(\kappa+m)}$ cancel, $r_0^{-1/2}\sqrt x\,X^{-1/2}=p_E(r_0)^{-1/2}$, and the constant is $\sqrt2\,(2\pi)^{-1/2}\cdot2=\frac2{\sqrt\pi}$:
+\[
+ F_k(r_0)=(-1)^k\frac2{\sqrt\pi}\,p^{-1/2}\bigl(1+O(k^{-1})\bigr)\Bigl[\cos\bigl(S_+-\tfrac\pi4\bigr)+O(\nu^{-1})+O(m^{-2/3})\Bigr],
+\]
+the second error from the envelope term of (ii), whose size is $\operatorname{env}U/(\text{amplitude})=1+O(\nu^{-1})$. $\nu^{-1}\le k^{-1}$ and $m^{-2/3}\le C\alpha^{-2/3}$.
+\end{proof}
+
+\begin{lemma}[Cauchy data at the edge]\label{lem:tb-edgePR}\classP\ (given Lemma~\ref{lem:tb-PR-W})
+Assume (S). There are $\eta_0,C,E_0,L_0$ such that for $E_F\ge E_0$, every channel with $LF_\ell\ge L_0$ and every $k$ with $|E_k-\mu_\ell|\le\eta_0\lambda_\ell$, with $y_k=F_k(r_0)$, $y_k'=F_k'(r_0)$, $p_k=p_{E_k}(r_0)$, $a_k=\frac2{\sqrt\pi}p_k^{-1/2}$, $\Phi_k=S_+(E_k)-\frac\pi4$ (Lemma~\ref{lem:tb-PR}),
+\[
+ (-1)^ky_k=a_k(\cos\Phi_k+\vartheta_k),\qquad(-1)^ky_k'=a_kp_k(\sin\Phi_k+\vartheta_k'),\qquad|\vartheta_k|+|\vartheta_k'|\le C\bigl(LF_\ell^{-1}+E_F^{-2/3}\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Write $E=E_k$, $b_E=\sqrt{E^2-\alpha^2}$, $\tilde\alpha=\sigma^{1/2}$ and $Q(r)=2E-r^2-\sigma/r^2=p_E(r)^2+\frac1{4r^2}$, so that $F_k''+QF_k=0$ (Proposition~\ref{prop:tb-comm}(i)); $Q$ is concave, $Q''=-2-6\sigma/r^4$. On the window $|E-\mu|\le\eta_0\lambda\le\eta_0\beta/u_0$, so $|E^2-\mu^2|\le2\mu\eta_0\lambda\le C\eta_0\beta$ and $b_E^2\in[\frac12\beta,2\beta]$, $b_E\le E\le Cu_0$, $\lambda\le Cb_E$, $K\ge LF_\ell/C\to\infty$ (S3), $|k-K|\le\eta_0\lambda\le K/2$.
+\emph{Anchor.} Let $r_1=\sqrt\mu$ ($u_1=\mu$, the time-midpoint of the Fermi orbit $u(t)=\mu-\sqrt\beta\cos2t$). The orbit at energy $E$ is $u(t)=E-b_E\cos2t$ (check: $\dot u^2=4b_E^2\sin^22t=4u\,p_E^2$, i.e.\ $\dot r=p_E$), so $S_-(E;r)=\int p_E\dd r=\int_0^{t}p_E^2\dd t'=\int_0^t\frac{b_E^2\sin^22t'}{E-b_E\cos2t'}\dd t'$ and $S_-+S_+=\pi\nu$. At $r_1$, $\cos2t_1=(E-\mu)/b_E$, $|\cos2t_1|\le\eta_0\lambda/b_E\le C\eta_0$, and $b_E/E\le\sqrt{1-c^2}$ since $\alpha\ge cE$ (S1); comparing the weights $(E\mp b_E)^{-1}$, $S_-(E;r_1)/\pi\nu\in[\theta,1-\theta]$ with $\theta=\theta(c)>0$ for $\eta_0$ small. Also $\alpha\ge cE_F\to\infty$ and $E_k\le2E_F\le\alpha/\delta$. So Lemma~\ref{lem:tb-PR-W} applies at $r_1$ to the levels $k$ and $k-1$: $(-1)^kF_k(r_1)=a^{(1)}(\cos\Phi^{(1)}+O(\vartheta_0))$, $\vartheta_0:=K^{-1}+E_F^{-2/3}$, $a^{(1)}=\frac2{\sqrt\pi}(p^{(1)})^{-1/2}$, $p^{(1)}=p_E(r_1)$, $\Phi^{(1)}=S_+(E;r_1)-\frac\pi4$, and the same for $k-1$. The lowering relation $rF_k'=(E_k-\frac12-r^2)F_k-\sqrt{(E_k-1)^2-\alpha^2}\,F_{k-1}$ (proof of Proposition~\ref{prop:tb-bulk}, Step 2) at $r_1$, with $\Phi_{k-1}^{(1)}=\Phi^{(1)}_k-2t_+(E_k)+O(K^{-1})$ (since $S_+'=t_+$, $|t_+'|=\bigl|\frac{u_1E-\alpha^2}{2r_1p_Eb_E^2}\bigr|\le\frac{E}{b_E^2\sin2t_+}\le\frac C K$ at the anchor, $\sin2t_+\ge c$), $a_{k-1}=a_k(1+O(K^{-1}))$ ($p^{(1)2}\ge\beta/4\mu\ge cK$), $\sqrt{(E-1)^2-\alpha^2}=b_E(1+O(K^{-1}))$, and the two identities $\cos2t_+=(u_1-E)/b_E$, $\sin2t_+=r_1p^{(1)}/b_E$ gives $(-1)^kr_1F_k'(r_1)=a^{(1)}[(E-u_1)\cos\Phi^{(1)}+b_E\cos(\Phi^{(1)}-2t_+)]+O(a^{(1)}b_E\vartheta_0)=a^{(1)}r_1p^{(1)}\sin\Phi^{(1)}+O(a^{(1)}b_E\vartheta_0)$; as $r_1p^{(1)}=b_E\sin2t_+\ge cb_E$,
+$(-1)^kF_k(r_1)=a^{(1)}(\cos\Phi^{(1)}+O(\vartheta_0))$, $(-1)^kF_k'(r_1)=a^{(1)}p^{(1)}(\sin\Phi^{(1)}+O(\vartheta_0))$.
+\emph{Variation.} On the interval $I$ between $r_0$ and $r_1$: $|u-\mu|\le\sqrt\beta$ by (S2), so $|u-\alpha|\le2\sqrt\beta$, $|I|\le C\sqrt{\beta/E_F}$, $|Q'|=2|u^2-\sigma|/r^3\le C\sqrt{\beta/E_F}$, $|Q''|\le C$. $Q$ is concave, hence $Q\ge\min(Q(r_0),Q(r_1))$ on $I$ and $\int_I|Q'|Q^{-5/2}\le\frac43\min(\cdot)^{-3/2}$, where $Q(r_0)=p_E(r_0)^2+\frac1{4u_0}\ge\frac34\lambda$ ($p_E(r_0)^2=\lambda+2(E-\mu)$) and $Q(r_1)\ge p_E(r_1)^2=\frac{b_E^2\sin^22t_1}{\mu}\ge c\beta/E_F\ge c\lambda$. For $g=Q^{-1/4}$, $gg''=\frac5{16}Q'^2Q^{-5/2}-\frac14Q''Q^{-3/2}$, so
+\[
+ \mathcal V=\int_I|gg''|\le C\sqrt{\beta/E_F}\,\lambda^{-3/2}=C\sqrt{u_0/E_F}\,\frac2{LF_\ell}\le\frac C{LF_\ell}\qquad(\lambda^{3/2}/\sqrt\beta=LF_\ell/2\sqrt{u_0},\ \text{(S2)}).
+\]
+\emph{Transfer.} Apply Lemma~\ref{lem:tb-LG} to $\psi=F_k$ on $I$. At $r_1$, $W=Q^{1/4}F_k$ and $-W_\xi=-Q^{-1/4}F_k'-\frac14Q^{-5/4}Q'F_k$; since $Q/p^2=1+O(1/(E_FK))$ and $|Q'|Q^{-3/2}\le C\sqrt{\beta/E_F}(\beta/E_F)^{-3/2}\le C/K$ there, $(W,-W_\xi)=\frac2{\sqrt\pi}(\cos\Phi^{(1)},-\sin\Phi^{(1)})(-1)^k+O(\vartheta_0)$, i.e.\ $\mathcal R=\frac2{\sqrt\pi}(1+O(\vartheta_0))$ and $\phi=-\Phi^{(1)}+O(\vartheta_0)$ (mod $\pi$). By Lemma~\ref{lem:tb-LG}, $\mathcal R(r_0)=\frac2{\sqrt\pi}(1+O(\mathcal V+\vartheta_0))$ and $\phi(r_0)=-\Phi^{(1)}+\int_{r_1}^{r_0}\sqrt Q+O(\mathcal V+\vartheta_0)=-\Phi_k+O(\mathcal V+\vartheta_0)$, because $\int_I(\sqrt Q-p_E)\le\int_I\frac{\dd r}{8r^2p_E}\le\frac{\pi}{16\,cE_F}$ (the travel time over $I$ is $\le\frac\pi2$) and $\int_{r_1}^{r_0}p_E\dd r=\Phi^{(1)}-\Phi_k$ (signed integrals). Finally $F_k(r_0)=Q^{-1/4}W$, $F_k'(r_0)=Q^{1/4}W_\xi-\frac14Q^{-5/4}Q'W$ with $Q^{\pm1/4}=p_k^{\pm1/2}(1+O(1/(u_0\lambda)))$ and $|Q'|Q^{-3/2}\le C\sqrt{\beta/E_F}\lambda^{-3/2}\le C/LF_\ell$ at $r_0$; $\vartheta_0\le C(LF_\ell^{-1}+E_F^{-2/3})$ as $K\ge LF_\ell/C$.
+\end{proof}
+
+\begin{proposition}[The edge strip, every $\xi$]\label{prop:tb-edge}\classP\ (given Lemma~\ref{lem:tb-PR-W}; the bulk, Proposition~\ref{prop:tb-const}, is given Lemma~\ref{lem:tb-PR})
+Fix $d\ge2$ and a compact $\Xi\subset(0,1)$ ($\xi^2=\frac12$ allowed), and let $f(\Lambda)=\frac{\log\Lambda+1+\gamma_E}{2\pi^2}$. As $E_F\to\infty$,
+\[
+ \sup\Bigl\{\bigl|\Tr C_\ell(1-C_\ell)-f(LF_\ell)\bigr|:\ \xi\in\Xi,\ \tfrac12R\le\alpha_\ell<R,\ LF_\ell\ge(\log E_F)^2\Bigr\}\longrightarrow0 .
+\]
+There is no rate: the proof is by compactness. (For $1\le\alpha_\ell\le\frac12R$ this is Proposition~\ref{prop:tb-const}, so the supremum may be taken over $1\le\alpha_\ell<R$.) On the part $LF_\ell\ge E_F^\gamma$, for every $\gamma\in(0,1)$, Corollary~\ref{cor:tbe-strip-R} (with $h=\lambda(1-\lambda)$) gives the rate $O(E_F^{-\gamma b_h})$; the range $(\log E_F)^2\le LF_\ell<E_F^\gamma$ is covered only by this proposition.
+\end{proposition}
+\begin{proof}
+The proof is that of Proposition~\ref{prop:tb-const} with $E_F$ replaced by $\lambda_\ell$ as the scale; the changes are listed. Suppose the claim fails: there are $c_0>0$ and channels with $E_F\to\infty$, $\xi\in\Xi$, $\frac12R\le\alpha_\ell<R$, $LF_\ell\ge(\log E_F)^2$ and $|\Tr C_\ell(1-C_\ell)-f(LF_\ell)|\ge c_0$. Then (S) holds, $LF_\ell\to\infty$, $\lambda_\ell\to\infty$, $K_\ell\to\infty$. Write $K,\mu,\lambda=\lambda_\ell$, $\tau_*=\operatorname{dist}(2t_+(\mu),\pi\mathbb Z)$, so $\sin2t_+=\sin\tau_*$ and $\lambda\sin\tau_*=\frac12LF_\ell\to\infty$. Fix $\hat\varepsilon\in(0,\hat\varepsilon_0]$ ($\hat\varepsilon_0\le\eta_0$ of Lemma~\ref{lem:tb-edgePR}, to be chosen), $M=\lfloor\hat\varepsilon\lambda/2\rfloor$ ($\le C\hat\varepsilon K\le K$ by (S3)), and $W_\pm,W,\mathrm{Off}$ as in Step~0 of the proof of Proposition~\ref{prop:tb-const}. In the variable $w=(E-\mu)/\lambda$ the window is $W_+\times W_-=\{(l,n):0<w_l<\hat\varepsilon_\ell,\ -\hat\varepsilon_\ell<w_n<0\}$, $\hat\varepsilon_\ell=2M/\lambda\to\hat\varepsilon$ (the levels have $E_l-\mu$, $\mu-E_n$ odd integers). We show, along the sequence,
+\[
+ W=\frac1{2\pi^2}\bigl[\log(M\sin2t_+)+1+\gamma_E\bigr]+O(\hat\varepsilon)+o(1),\qquad\mathrm{Off}=\frac1{2\pi^2}\log\frac4{\hat\varepsilon}+O(\hat\varepsilon^2)+o(1).\tag{$**$}
+\]
+Since $M\cdot4/\hat\varepsilon=2\lambda(1+O(1/\lambda))$ and $2\lambda\sin2t_+=LF_\ell$, this gives $|\Tr C_\ell(1-C_\ell)-f(LF_\ell)|\le C\hat\varepsilon+o(1)$, so $c_0\le C\hat\varepsilon$ for every small $\hat\varepsilon$, a contradiction.
+\emph{Window geometry.} For $|E-\mu|\le\hat\varepsilon\lambda$ write $b_E^2=E^2-\alpha^2$, $P_E=b_E^2-(E-u_0)^2=b_E^2\sin^22t_+(E)$. Then $|b_E^2-\beta|\le2\mu\hat\varepsilon\lambda$ and $|(E-u_0)^2-(\mu-u_0)^2|\le\hat\varepsilon\lambda(\hat\varepsilon\lambda+2\sqrt\beta)$; as $\lambda=P/u_0$ and $P=\beta\sin^2\tau_*$, both are $\le C\hat\varepsilon P$ (using $\mu,\sqrt\beta\le Cu_0$), so $P_E=P(1+O(\hat\varepsilon))$, $\sin2t_+(E)=\sin\tau_*(1+O(\hat\varepsilon))$. From $t_+'(E)=\frac{u_0E-\alpha^2}{2r_0p_Eb_E^2}$ and $u_0E-\alpha^2=b_E^2+E(u_0-E)$, $|u_0-E|\le b_E$: $|t_+'|\le\frac{E}{b_E^2\sin2t_+(E)}\le\frac{CE_F}{\beta\sin\tau_*}\le C\frac{\sin\tau_*}\lambda$ (as $\sin\tau_*/\lambda=u_0/(\beta\sin\tau_*)$), hence $|t_+(E)-t_+(\mu)|\le C\hat\varepsilon\sin\tau_*$ on the window.
+\emph{Step 1 (the window to $O(\hat\varepsilon)$).} On $W_\pm$, $|E-\mu|\le2M\le\hat\varepsilon\lambda$. By Lemma~\ref{lem:tb-edgePR} and $\mathcal C_{ln}=\frac{y_ly_n'-y_ny_l'}{4(l-n)}$ (proof of Proposition~\ref{prop:tb-bulk}), with $p_l^2-p_n^2=4(l-n)$ and $p_n^2\ge\frac34\lambda$ (so $p_l/p_n=1+O((l-n)/\lambda)$),
+$\mathcal C_{ln}=(-1)^{l+n+1}\bigl(s_{ln}+e_{ln}\bigr)$, $s_{ln}=\frac{\sin(\Phi_l-\Phi_n)}{\pi(l-n)}$, $|e_{ln}|\le\frac C\lambda+\frac{C\vartheta_*}{l-n}$, $\vartheta_*:=LF_\ell^{-1}+E_F^{-2/3}$ (the first from the ratios $p_l/p_n$, $a_la_np_n=\frac4\pi(1+O((l-n)/\lambda))$; the second from $\vartheta,\vartheta'$, which enter the numerator $y_ly_n'-y_ny_l'$ at order $\vartheta_*$; the numerator is divided by $4(l-n)$). There are $\min(m,2M-m)$ pairs with $l-n=m$, so $\sum e_{ln}^2\le CM^2\lambda^{-2}+C\vartheta_*^2\log M\le C\hat\varepsilon^2+o(1)$ and $\sum|s_{ln}||e_{ln}|\le CM/\lambda+C\vartheta_*\log M\le C\hat\varepsilon+o(1)$, because $\log M\le\log E_F$, $LF_\ell\ge(\log E_F)^2$ and $E_F^{-2/3}\log E_F\to0$. Hence $W=\sum s_{ln}^2+O(\hat\varepsilon)+o(1)$. (This is the only place where $LF_\ell\ge(\log E_F)^2$ is used.)
+\emph{Step 2 (lattice part).} As in Step~2 of the proof of Proposition~\ref{prop:tb-const}: $\sum s_{ln}^2=\frac1{2\pi^2}(\Sigma_1-\Sigma_2)$, $\Sigma_1=\log\frac M2+1+\gamma_E+O(M^{-1})$, $\Sigma_2=\sum\cos2(\Phi_l-\Phi_n)/(l-n)^2$.
+\emph{Step 3 (oscillating part; small angles).} $\Sigma_2=-\log(2\sin2t_+)+o(1)$. Here $\Phi_l-\Phi_n=\int_{E_n}^{E_l}t_+\dd E$ and, by the window geometry, $|t_+'|\le C\sin\tau_*/\lambda$ and $|t_+(E)-t_+(\mu)|\le C\hat\varepsilon\sin\tau_*$ there. Put $\omega=LF_\ell^{1/4}$, $D_1=\lceil\omega/\sin\tau_*\rceil$; $D_1\le M$ for large $LF_\ell$ (since $\sin\tau_*\,\hat\varepsilon\lambda/2\ge\hat\varepsilon LF_\ell/4\gg\omega$). \emph{Near pairs} $l-n=m<D_1$ (exactly $m$ of them): $2(\Phi_l-\Phi_n)=4mt_+(\mu)+O(m^2\sin\tau_*/\lambda)$, the error costs $\sum_{m<D_1}m^{-1}\cdot m^2\sin\tau_*/\lambda\le D_1^2\sin\tau_*/\lambda\le C\omega^2/(\lambda\sin\tau_*)=C\omega^2/LF_\ell\to0$, and $\sum_{m<D_1}m^{-1}\cos(4mt_+(\mu))=-\log(2\sin2t_+)+O((D_1\sin\tau_*)^{-1})=-\log(2\sin2t_+)+O(\omega^{-1})$ (Abel summation). \emph{Far pairs}: $\theta_l=2\Phi_l$ has increments $\delta_l=4\bar t_l$ ($\bar t_l$ the mean of $t_+$ over $[E_l,E_l+2]$), $|\e^{\mathrm i\delta_l}-1|=2|\sin2\bar t_l|\ge\sin\tau_*$ for $\hat\varepsilon_0$ small, and $\sum_l|\delta_{l+1}-\delta_l|\le CM\sin\tau_*/\lambda\le C\hat\varepsilon\sin\tau_*$. Writing $\e^{\mathrm i\theta_l}=(\e^{\mathrm i\theta_{l+1}}-\e^{\mathrm i\theta_l})/(\e^{\mathrm i\delta_l}-1)$ and summing by parts, for a monotone $f\ge0$ supported in $\{l-n\ge D_1\}$, $|\sum_lf_l\e^{\mathrm i\theta_l}|\le C(\sin\tau_*)^{-1}\sup f$ (the total variation of $1/(\e^{\mathrm i\delta_l}-1)$ is $\le C\hat\varepsilon/\sin\tau_*$). For $f_l=(l-n)^{-2}\Id_{l-n\ge D_1}$ this is $\le C\max(K-n,D_1)^{-2}/\sin\tau_*$, and $\sum_{n<K}\max(K-n,D_1)^{-2}\le2/D_1$, so the far pairs contribute $\le C/(D_1\sin\tau_*)\le C/\omega\to0$. With Steps 1, 2 and $\log\frac M2+\log(2\sin2t_+)=\log(M\sin2t_+)$ this is the first half of $(**)$.
+\emph{Step 4 (off the window; local).} $\mathrm{Off}=\iint_{R_\ell}(w-w')^{-2}\dd\tilde\mu_\ell$ with $\tilde\mu_\ell$ of Lemma~\ref{lem:tb-weyl-edge} (by $\mathcal C_{ln}=\frac{y_ly_n'-y_ny_l'}{2(E_l-E_n)}$) and $R_\ell=\{w>0>w'\}\setminus((0,\hat\varepsilon_\ell)\times(-\hat\varepsilon_\ell,0))$. By Lemma~\ref{lem:tb-weyl-edge}(c) the part of $R_\ell$ outside $[0,\Lambda]\times[-\Lambda,0]$ is $\le C\Lambda^{-1/2}$ uniformly; on the rest the integrand is bounded by $\hat\varepsilon_\ell^{-2}$, supported in a compact set and continuous off the lines $w=0,\hat\varepsilon,\Lambda$, $w'=0,-\hat\varepsilon,-\Lambda$, which are null for $\bar\mu$, so by Lemma~\ref{lem:tb-weyl-edge}(b) it converges to $\iint_{R_*}(w-w')^{-2}\dd\bar\mu$, $R_*=\{w>0>w'\}\setminus([0,\hat\varepsilon]\times[-\hat\varepsilon,0])$ (restricted to $[0,\Lambda]\times[-\Lambda,0]$). Letting $\Lambda\to\infty$, this is the integral computed in Step~4 of the proof of Proposition~\ref{prop:tb-const} for the measure of that Step with Fermi momentum $\tilde p=1$ (the free particle with kinetic energy $w+\frac12$: $\tilde p^2=2\cdot\frac12$): $\frac1{2\pi^2}\log\frac{[(P_\varepsilon+1)(1+p_\varepsilon)(P_\varepsilon-p_\varepsilon)]^2}{16\varepsilon^3}$, $P_\varepsilon^2=1+2\varepsilon$, $p_\varepsilon^2=1-2\varepsilon$, $\varepsilon=\hat\varepsilon$, which is $\frac1{2\pi^2}[\log\frac4{\hat\varepsilon}+O(\hat\varepsilon^2)]$; the second half of $(**)$.
+\end{proof}
+
+\subsection{The variance of a ball}\label{sec:tb-ball}
+What is left after Propositions~\ref{prop:tb-const} and \ref{prop:tb-edge} is the strip $\frac12R\le\alpha_\ell<R$ with $LF_\ell<(\log E_F)^2$, which has $O(R^{1/3}(\log R)^{4/3})$ channels and is negligible by the trace bound.
+
+\begin{proposition}[The channel sum and its closed form]\label{prop:tb-sum}\classP
+Fix $d\ge2$ and a compact set $\Xi\subset(0,1)$. Let $c_d'=\frac2{(d-2)!}$, $A_R=\log(4R(1-\xi^2))+1+\gamma_E$ and $g(t)=A_R+\frac32\log(1-t^2)-\frac12\log(1-\kappa^2t^2)$. Uniformly for $\xi\in\Xi$,
+\[
+ \sum_{LF_\ell\ge1}\deg_d(\ell)\,f(LF_\ell)=\frac{c_d'R^{d-1}}{2\pi^2}\int_0^1t^{d-2}g(t)\dd t+O\bigl(R^{d-5/3}\log R\bigr).
+\]
+For $d=2$ the right side is $\frac R{\pi^2}\bigl[\log(4R(1-\xi^2))+1+\gamma_E+3\log2-3-\frac12J_2(\kappa)\bigr]$ and for $d=3$ it is $\frac{R^2}{2\pi^2}\bigl[\log(4R(1-\xi^2))+1+\gamma_E-\frac32-\frac12J_3(\kappa)\bigr]$, with $J_2,J_3$ as in the channel sum paragraph above.
+\end{proposition}
+\begin{proof}
+Put $t_\ell=\alpha_\ell/R$, $\Delta_\ell=R-\alpha_\ell$ and $\Lambda(t)=4R(1-\xi^2)(1-t^2)^{3/2}(1-\kappa^2t^2)^{-1/2}$, so that $2\pi^2f(\Lambda(t))=g(t)$. By Proposition~\ref{prop:tb-LF}, $LF_\ell=\Lambda(t_\ell)(1+\rho_\ell)$ with $|\rho_\ell|\le C/(E_F(1-t_\ell^2))\le C/\Delta_\ell$ ($P_\ell=R^2(1-t^2)\pm r_0^2$, $\mu_\ell^2-\alpha_\ell^2=E_F^2(1-\kappa^2t^2)+O(E_F)$, $1-\kappa^2t^2\ge1-t^2\ge\Delta/R$). Let $\Delta_1=C_1R^{1/3}$ with $C_1$ so large that $\Lambda(t_\ell)\ge2$ and $|\rho_\ell|\le\frac12$ for $\Delta_\ell\ge\Delta_1$ ($\Lambda(t)\ge4R(1-\xi^2)(\Delta/R)^{3/2}$).
+\emph{(a) $\Delta_\ell\ge\Delta_1$.} All these channels have $LF_\ell\ge1$ and $|\log LF_\ell-\log\Lambda(t_\ell)|\le C/\Delta_\ell$, so replacing $LF_\ell$ by $\Lambda(t_\ell)$ costs $\le CR^{d-2}\sum_{\Delta_1\le\Delta\le R}\Delta^{-1}\le CR^{d-2}\log R$ ($\deg_d(\ell)\le CR^{d-2}$).
+\emph{(b) $\Delta_\ell<\Delta_1$.} There are at most $\Delta_1+C_\Xi+1$ such channels (a channel with $LF_\ell\ge1$ has $P_\ell>0$, so $\alpha_\ell<R+C_\Xi$ by Proposition~\ref{prop:tb-LF}), each with $\deg_d\le CR^{d-2}$ and $f(LF_\ell)\le C\log R$ when $LF_\ell\ge1$ ($LF_\ell\le CR$): at most $CR^{d-2}\Delta_1\log R=O(R^{d-5/3}\log R)$. The same bound holds for the integral over $t\in[1-\Delta_1/R,1]$, where $|g|\le C\log R+C|\log(1-t)|$ is integrable.
+\emph{(c) Riemann sum.} $\deg_d(\ell)=c_d'\alpha_\ell^{d-2}(1+O(1/\alpha_\ell))$ (exactly $2$ for $d=2$, $\ell\ge1$, and $2\alpha_\ell$ for $d=3$), and the channel $\ell=0$ contributes $O(\log R)$. On $t\le1-\Delta_1/R$ the function $\psi(t)=t^{d-2}g(t)$ is $C^1$ with total variation $\le CA_R+C\log(R/\Delta_1)\le C\log R$ ($t^{d-2}A_R$ is monotone; the two logarithms are monotone), and $\sup|\psi|\le C\log R$. The sum of $\psi(\alpha_\ell/R)$ over unit steps in $\alpha_\ell$ differs from $R\int\psi$ by at most $\mathrm{TV}(\psi)+\sup|\psi|$. So $\sum_{\Delta_\ell\ge\Delta_1}\deg_d(\ell)\,2\pi^2f(\Lambda(t_\ell))=c_d'R^{d-2}\bigl(R\int_0^{1-\Delta_1/R}\psi+O(\log R)\bigr)+O(R^{d-2}\log R)$. With (a), (b) the claim follows.
+For the closed forms: $\int_0^1\log(1-t^2)\dd t=2\log2-2$, $\int_0^1t\log(1-t^2)\dd t=-\frac12$, $\int_0^1\log(1-\kappa^2t^2)\dd t=J_2(\kappa)$ and $2\int_0^1t\log(1-\kappa^2t^2)\dd t=J_3(\kappa)$.
+\end{proof}
+
+\begin{theorem}[The variance of balls]\label{thm:tb-ball}\label{prop:tb-red}
+Fix $d\ge2$ and a compact set $\Xi\subset(0,1)$ ($\xi^2=\frac12$ allowed). As $E_F\to\infty$, uniformly for $\xi\in\Xi$:
+\begin{enumerate}
+\item[(i)] \classP\ \emph{Leading law.} $\Tr C_A(1-C_A)=\dfrac{c_d}{2\pi^2}\,R^{d-1}\log R\,\bigl(1+o(1)\bigr)$, $c_d=\lim_{L\to\infty}L^{1-d}\sum_{\ell\le L}\deg_d(\ell)=\dfrac2{(d-1)!}$ ($\frac R{\pi^2}\log R$ for $d=2$, $\frac{R^2}{2\pi^2}\log R$ for $d=3$). The entropy and the other trace functionals are Theorem~\ref{thm:tbe-ent}: $S_A=\frac{c_d}6R^{d-1}\log R\,(1+o(1))$.
+\item[(ii)] \classP\ \emph{Reduction of the $R^{d-1}$ term to the edge strip.} For every $b<1$,
+\[
+ \Tr C_A(1-C_A)=\sum_{1\le\alpha_\ell\le bR}\deg_d(\ell)f(LF_\ell)+\sum_{bR<\alpha_\ell\le R}\deg_d(\ell)\Tr C_\ell(1-C_\ell)+o(R^{d-1}),
+\]
+the $o(R^{d-1})$ depending on $b$.
+\item[(iii)] \classP\ (given Lemma~\ref{lem:tb-PR} for the bulk channels and Lemma~\ref{lem:tb-PR-W} for the strip) \emph{The $R^{d-1}$ term.} (The error is in fact $O(R^{d-1-\beta})$ for some $\beta>0$: this is Theorem~\ref{thm:tbe-R} for $h=\lambda(1-\lambda)$. The compactness proof below is a second route to $o(R^{d-1})$ that gives no rate.)
+\begin{multline*}
+ \Tr C_A(1-C_A)=\sum_{LF_\ell\ge1}\deg_d(\ell)\, \\
+   \frac{\log LF_\ell+1+\gamma_E}{2\pi^2} \\
+   +o(R^{d-1})=\frac{c_d'R^{d-1}}{2\pi^2}\int_0^1t^{d-2}g(t)\dd t+o(R^{d-1}),
+\end{multline*}
+with $c_d'$, $g$ of Proposition~\ref{prop:tb-sum}: $\frac R{\pi^2}\bigl[\log(4R(1-\xi^2))+1+\gamma_E+3\log2-3-\frac12J_2(\kappa)\bigr]$ for $d=2$ and $\frac{R^2}{2\pi^2}\bigl[\log(4R(1-\xi^2))+1+\gamma_E-\frac32-\frac12J_3(\kappa)\bigr]$ for $d=3$.
+\end{enumerate}
+\end{theorem}
+\begin{remark}[Comparison with Smith, Le Doussal, Majumdar and Schehr]\label{rem:tb-slms}
+In the variables of~\cite{SLMS} ($\mu=E_F$, $\tilde R=\xi$, $R^{d-1}=\mu^{d-1}\kappa^{d-1}$), Theorem~\ref{thm:tb-ball}(i), (iii) read $\Tr C_A(1-C_A)=\mu^{d-1}[A_d(\xi)\log\mu+B_d(\xi)+o(1)]$, with $A_d=\kappa^{d-1}/(\pi^2\Gamma(d))$ and $B_d$ the right side of Proposition~\ref{prop:tb-sum} divided by $\mu^{d-1}$ (with $\log R=\log\mu+\log\kappa$). These are the amplitudes $A_d$, $B_d$ that~\cite{SLMS} obtained by a semiclassical (non-rigorous) channel summation: the closed forms of $B_2$, $B_3$ given there agree with Proposition~\ref{prop:tb-sum} to working precision on $\xi\in[0.2,0.9]$. Theorem~\ref{thm:tb-ball} proves them, with the power rate of Theorem~\ref{thm:tbe-R}.
+\end{remark}
+\begin{proof}
+By Proposition~\ref{prop:tb-comm}(ii) the variance is $\sum_\ell\deg_d(\ell)\Tr C_\ell(1-C_\ell)$. The channels $\alpha_\ell>R$ contribute $o(R^{d-1})$ (Proposition~\ref{prop:tb-tail}); $\sum_{\alpha_\ell\le bR}\deg_d(\ell)=c_d(bR)^{d-1}(1+o(1))$, since $\sum_{\ell\le L}\deg_d(\ell)=\binom{L+d-1}{d-1}+\binom{L+d-2}{d-1}$ (the harmonic polynomials of degree $\le L$).
+(i) The channels $\alpha_\ell\le bR$ contribute $\bigl(\frac{\log R}{2\pi^2}+O(1)\bigr)\sum_{\alpha_\ell\le bR}\deg_d(\ell)$ (Proposition~\ref{prop:tb-bulk}, which includes the channels of small angular momentum), and the channels $bR<\alpha_\ell\le R$ at most $C(1-b^{d-1})R^{d-1}\log E_F$ (Proposition~\ref{prop:tb-trace}); $\log E_F=\log R+O(1)$. Hence $\limsup|\Tr C_A(1-C_A)/(R^{d-1}\log R)-c_d/2\pi^2|\le C(1-b^{d-1})$ for all $b<1$.
+(ii) By Proposition~\ref{prop:tb-const}, $\sum_{1\le\alpha_\ell\le bR}\deg_d(\ell)|\Tr C_\ell(1-C_\ell)-f(LF_\ell)|=o(1)\cdot CR^{d-1}$; the channel with $\alpha_\ell<1$ (at most one, of degree $1$) contributes $O(\log E_F)$ to the variance and does not occur in either sum on the right; the tail is as above.
+(iii) Take $b=\frac12$. By (ii) (the channels with $\alpha_\ell<3$ are $O(1)$ in number, with $\Tr C_\ell(1-C_\ell)\le C\log E_F$ and $f(LF_\ell)\le C\log R$) it suffices to bound $\sum_{R/2<\alpha_\ell<R}\deg_d(\ell)|\Tr C_\ell(1-C_\ell)-f(LF_\ell)|$ (for $LF_\ell<1$ only $\Tr C_\ell(1-C_\ell)$ is counted). By Proposition~\ref{prop:tb-edge} the strip channels with $LF_\ell\ge(\log E_F)^2$ contribute $\le\eta(E_F)\,CR^{d-1}$ with $\eta(E_F)\to0$. The remaining strip channels have $LF_\ell<(\log E_F)^2$, hence $\Delta_\ell\le CR^{1/3}(\log E_F)^{4/3}$ (by the proof of Proposition~\ref{prop:tb-sum}, $LF_\ell\ge\frac12\Lambda(t_\ell)\ge2R(1-\xi^2)(\Delta_\ell/R)^{3/2}$ once $\Delta_\ell\ge\Delta_1=C_1R^{1/3}$); there are $O(R^{1/3}(\log R)^{4/3})$ of them, each with $\Tr C_\ell(1-C_\ell)\le C\log E_F$ and, if $LF_\ell\ge1$, $f(LF_\ell)\le C\log R$: in total $O(R^{d-5/3}(\log R)^{7/3})=o(R^{d-1})$. All channels with $\alpha_\ell\le R/2$ have $LF_\ell\ge cR\ge1$, and $LF_\ell=0$ for $P_\ell\le0$, in particular for $\alpha_\ell>(R^2+r_0^2)^{1/2}$ (Proposition~\ref{prop:tb-LF}). The at most $C_\Xi+1$ channels with $R<\alpha_\ell\le(R^2+r_0^2)^{1/2}$ and $P_\ell>0$ have $K_\ell\ge1$, $P_\ell\le r_0^2$ and $\mu_\ell^2-\alpha_\ell^2\ge2\mu_\ell$, so $LF_\ell\le2r_0/\sqrt{2\mu_\ell}\le C$ and each contributes $O(R^{d-2})$ to $\sum_{LF_\ell\ge1}$ (their variance is part of the tail, Proposition~\ref{prop:tb-tail}). So $\Tr C_A(1-C_A)=\sum_{LF_\ell\ge1}\deg_d(\ell)f(LF_\ell)+o(R^{d-1})$; the closed form is Proposition~\ref{prop:tb-sum}.
+\end{proof}
+\noindent The coefficient of $R^{d-1}\log R$ is the Gioev--Klich/Widom coefficient of the ball with the local Fermi radius $p_F(r_0)=\sqrt{2E_F-r_0^2}$ (the item on the coefficient above), so (i) proves the semiclassical form of that formula for the trapped ball at leading order. Part (i) uses Lemma~\ref{lem:tb-PR} only on the levels $|k-K_\ell|\le\varepsilon K_\ell$ of the bulk channels; the far chain, the turning site and the edge $\alpha_\ell\to R$ enter only through the displacement bound and the trace bound. Part (ii) adds the exact Weyl laws of the Cauchy data (Lemma~\ref{lem:tb-weyl}) and the lattice constants of the window. At $r_0^2=E_F$ ($\xi^2=\frac12$) the tail is empty; the circular-orbit edge ($LF_\ell\propto R-\alpha_\ell$, $LF_\ell\approx8K_\ell$) sits inside the strip $\alpha_\ell>bR$ and is covered by Proposition~\ref{prop:tb-edge} through Lemma~\ref{lem:tb-PR-W}, the Weber-type anchor of the harmonic regime (the radial well near its minimum is an oscillator of frequency $2$ in $r$).
+
+\paragraph{What remains open.}\classO
+\begin{enumerate}
+\item \emph{The sharp rate.} A power rate holds: Theorem~\ref{thm:tbe-R} with $h=\lambda(1-\lambda)$ gives $O(R^{d-1-\beta})$ in (iii), from the per-channel rates of Proposition~\ref{prop:tbe-CH} (bulk) and Corollary~\ref{cor:tbe-strip-R} (strip, $LF_\ell\ge E_F^\gamma$), the count of the remaining strip channels (Lemma~\ref{lem:tbe-strip-count}) and the channel sum (Proposition~\ref{prop:tb-sum}). Its exponent $\beta$ is small, through the calibration exponents of Proposition~\ref{prop:tbe-cal} and Theorem~\ref{thm:tbe-sc-cal} and through the count of the strip channels with $LF_\ell<E_F^\gamma$ (Lemma~\ref{lem:tbe-strip-count}; Remark~\ref{rem:tbe-open}). Numerically the per-channel error is $O(1/K)$ in the bulk and $O(1/LF_\ell)$ at the edge, including the circular radius, and the channel sum converges faster than $R^{-2/3}\log R$; the open problem is the exponent. The anchor error $E_F^{-2/3}$ of Lemma~\ref{lem:tb-PR-W} (Olver's $O(\mu^{-2/3})$) is one limit on it; numerically the anchor error is much smaller.
+\item \emph{The entropy at order $R^{d-1}$.} The coefficient of $R^{d-1}\log R$ is Theorem~\ref{thm:tbe-ent}; the $R^{d-1}$ term, with its explicit form, is Theorem~\ref{thm:tbe-R}: proved on the bulk class $1\le\alpha_\ell\le bR$ (the hard end $\alpha_\ell\approx r_0^2$ included) and, through the channel law (CH$_h^\circ$) of Definition~\ref{def:tbe-CH}, on the part $LF_\ell\ge E_F^\gamma$, any fixed $\gamma\in(0,1)$, of the edge strip (Corollary~\ref{cor:tbe-strip-R}; the other strip channels are $o(R^{d-1})$ in number). The argument of Proposition~\ref{prop:tb-const} does not give the channel law: the variance is a quadratic functional, so the off-window blocks contribute their own Hilbert--Schmidt norm, whereas for $\Tr h(C)$ they are not small perturbations of the window block (their operator norm is $O(1)$), and the window and the far chain have to be decoupled at the level of the spectrum of $C_\ell$. Proposition~\ref{prop:tbe-reduce} does this through the exact commutant, from the central calibration (CAL) of the block $\hat A_\ell$ and the far-spectrum bound (TAIL). Remark~\ref{rem:tbe-open} records what remains open on the strip (the channels with $LF_\ell<E_F^\gamma$ for every fixed $\gamma$, and the sharp rates) and Remarks~\ref{rem:tbe-num}, \ref{rem:tbe-calnum} the numerical evidence for each.
+\item \emph{Spherical shells.} The number variance and the trace functionals of $\{r_1\le|x|\le r_2\}$, $0<\xi_1<\xi_2<1$, with the cross-sphere term of order $E_F^{d-1}$, are treated in \NF{trap_balls_shells} (Theorems~\ref{thm:tbs-var}, \ref{thm:tbs-ent}); what is open there is Remark~\ref{rem:tbs-open}.
+\end{enumerate}
+
+\input{../notes/trap_balls_entropy}
+\input{../notes/trap_balls_shells}

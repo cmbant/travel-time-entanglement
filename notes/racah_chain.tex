@@ -1,0 +1,730 @@
+\subsection{The folded Racah chain}\label{sec:racahnote}
+This section is the home of the folded squared-spin Racah chain, the exactly solvable chain with a turning point from which the paper [P]
+started: a self-adjoint Leonard pair, so that its algebraic Heun operator commutes exactly with both projections (Theorem~E.1). It
+contains its exact finite identities (Lemma~\ref{lem:duality}, Proposition~\ref{prop:racahfinite} and the Christoffel--Darboux identity
+\eqref{eq:CD}); its calibration, Sturm phase and trace functionals (Theorems~\ref{thm:cal}, \ref{thm:phase} and \ref{thm:racah}, case (R)),
+from Appendix~B of the paper with exact common modes and an exact bound on the omitted spectrum (Proposition~\ref{prop:heunweight});
+the case (R) of the paper's constant theorems (Corollary~\ref{cor:racahconstants}); the identity of its Heun operator with the travel-time
+commutant of Appendix~C (Proposition~\ref{prop:racahtt}); and its instance of the Airy limit of Theorem~E.3
+(Sec.~\ref{sec:racahedge}). Apart from Section~\ref{sec:heuntt}, which compares with Appendix~C, the proofs use only
+Appendix~B and the estimates of Appendix~G.
+
+\paragraph*{Recalled from the paper.} Used by label, without proof: Theorem~E.1 (Heun commutant of a self-adjoint Leonard pair),
+Proposition~B.13 with \eqref{eq:observables}, \eqref{eq:varianceexact}, \eqref{eq:replica}; the corner machinery of
+Appendix~B: \eqref{eq:MP}, \eqref{eq:arc}, \eqref{eq:cornerform}, Lemmas~B.1, B.2,
+Propositions~B.3, B.4 with \eqref{eq:corebound}, \eqref{eq:phaseerror}, Lemmas~B.6,
+B.5, B.9, Proposition~B.7, Theorem~B.12 with \eqref{eq:TC}, \eqref{eq:FMalpha},
+Proposition~B.15 with \eqref{eq:FMjacobi}; Appendix~G: \eqref{eq:phaseB}, \eqref{eq:adiabatic},
+\eqref{eq:coeffdiff}; the global class: Definitions~C.1, C.2, F.9, Lemmas~C.10, C.9,
+C.5, C.14, Propositions~C.12, C.15, Theorems~C.11, C.16,
+C.35 with \eqref{eq:mkscaleI}, Corollary~C.17, \eqref{eq:ttphase}; Proposition~E.2 with \eqref{eq:bispD},
+\eqref{eq:bispF}; Theorem~E.3 with \eqref{eq:edgescales}; the constant theorems of Appendix~B
+(Theorems~B.16, B.18, B.19, B.24, B.25, Proposition~B.21,
+Corollary~B.26); and the main-text definitions \eqref{eq:mainT}, \eqref{eq:maincomm}, \eqref{eq:mainF} and Results~4,
+5, 7.
+
+\subsubsection{Overview}
+This overview was the main-text subsection on the folded Racah chain (Sec.~V of the paper).
+The folded squared-spin Racah chain lives on the sites $q=0,2,\dots,L$ ($L$ even), with on-site energy
+$\frac12[L(L+1)-q^2]$ and hopping $y_o(q)=\frac14\sqrt{(L-q)(L-q-1)(L+q+1)(L+q+2)}$, Eq.~\eqref{eq:model}. It is the
+reflection-even sector of the operator $K_x^2$ of a spin $L$ written in the eigenbasis of $K_z^2$, and it is self-dual:
+position $X=\operatorname{diag}(q^2)$ and energy $Y$ have the same spectrum $\{r^2\}$ and are exchanged by a rotation
+(Sec.~\ref{sec:racahchain}). We fill the levels $r\le R$ and observe the sites $q\le Q$, at fractions $\alpha=Q/L$ and
+$\beta=R/L$ with $\alpha,\beta>0$ and $\Delta=1-\alpha^2-\beta^2>0$. The hopping and the potential vary on the scale
+$L$, and the Fermi level leaves the local band at $q\approx m_t=L\sqrt{1-\beta^2}$, beyond the cut: the chain has a
+Dirichlet end at $q=0$ and a simple turning point at $m_t$, like the left half of a trap.
+
+The pair $(X,Y)$ is a Leonard pair, and the algebraic Heun operator $\{X-\mu_Q,Y-\mu_R\}$, with $\mu_Q,\mu_R$ the
+midgaps of the two cuts, commutes with both $W$ and $P$ exactly (Theorem~E.1; cf.~\cite{GVZ,CNV,P1}). The travel-time picture explains
+this commutant.
+
+\begin{remark}[The Heun commutant is the travel-time commutant]
+In the folded Racah chain, with $\tau_{\rm cl}(q)=\frac2\pi\arcsin(q/m_t)$ the travel-time fraction from the fold to
+the turning point,
+\begin{equation}
+ X-\mu_Q=-\tfrac12m_t^2\bigl[\cos\pi\tau_{\rm cl}-\cos\pi\tau_{\rm cl}(\sqrt{\mu_Q})\bigr]                     \label{eq:mainheun}
+\end{equation}
+exactly, and the link weights of Eq.~\eqref{eq:mainT}, normalised by the continuum travel time to the turning point as in
+Definition~C.2, sum to $\tau_{\rm cl}$ with error $O(L^{-2})$ away from the turning point (Proposition~\ref{prop:racahtt}). The Heun operator is therefore the travel-time operator $T$ with
+$\tau=1$ at the turning point. It commutes with $P$ exactly because $X$ is tridiagonal in the eigenbasis of $Y$, so in
+Eq.~\eqref{eq:maincomm} only the midgap pair survives. Evaluated on this travel time, the scale $LF$ of \eqref{eq:mainF} is $L\,F(\alpha,\beta)$ with
+\begin{equation}
+ F(\alpha,\beta)=\frac{4\alpha\beta\Delta^{3/2}}{(1-\alpha^2)(1-\beta^2)},                                    \label{eq:mainFracah}
+\end{equation}
+which is symmetric under the exchange $\alpha\leftrightarrow\beta$ of the two cuts, as the duality requires
+(Proposition~E.2(i)). 
+\end{remark}
+
+On a classical orbit that bounces between the fold and the turning point, $\cos\pi\tau_{\rm cl}=1-2q^2/m_t^2$ is a
+polynomial in the position variable $X$: the single harmonic of the orbital motion is an exact function of $X$, and the
+Leonard duality makes it an exact nearest-neighbour operator in energy. The integrable structure is the semiclassical
+one made exact.
+
+With an exact commutant the calibration is not approximate, and the occupation of each common eigenvector can be
+computed. In the units of BBEPV~\cite{BBEPV}, with $\xi_j$ the eigenvalues of the Heun operator divided by
+$\Omega=4\sqrt{\mu_Q\mu_R(L(L+1)-\mu_Q-\mu_R)}$ (the absolute Poisson bracket of the two cut functions), the occupations are logistic:
+
+\begin{remark}[The BBEPV logistic law, and the Racah constants]
+Uniformly for $(\alpha,\beta)$ in compact subsets of $\{\alpha,\beta>0,\ \Delta>0\}$, the occupation of the common mode with Heun
+eigenvalue $\xi_j$ satisfies, for $0<c_*<\frac18$ and $0<a<\frac14-\frac32c_*$ (for example $c_*=\frac1{100}$, $a=\frac15$),
+\begin{equation}
+ \Bigl|\lambda_j-\frac1{1+\e^{-\pi\xi_j}}\Bigr|\le L^{-a}\qquad\text{for }|\xi_j|\le L^{c_*}                 \label{eq:mainbbepv}
+\end{equation}
+(Theorem~\ref{thm:cal}). The logits $e_j\simeq-\pi\xi_j$ form the lattice of Result~4, including the Schmidt-gap law, with the scale
+\eqref{eq:mainFracah} (Theorems~\ref{thm:phase} and \ref{thm:racah}(i),(ii); Corollary~B.26); the omitted spectrum has total
+weight $\sum_{|\xi_j|>L^{c_*}}\lambda_j(1-\lambda_j)=O(L^{-2c_*}\log L)$ (Theorem~\ref{thm:vt}); and Result~5(i)--(iii)
+hold for one cut with $F=F(\alpha,\beta)$ (Corollary~\ref{cor:racahconstants}). 
+\end{remark}
+
+This proves the conjecture of Ref.~\cite{BBEPV} for the folded Racah family, on a window of Heun eigenvalues that grows
+like a power of $L$, and adds the individual level spacings, the offset and the constants. The normalization $\Omega$ is
+fixed by the local Poisson bracket; no occupation is fitted. The weight outside the window needs no assumption on the ordering of the far occupations: an exact Heun identity gives
+$\sum_j\xi_j^2\lambda_j(1-\lambda_j)=O(\log L)$ (Proposition~\ref{prop:heunweight}). Figure~\ref{fig:spectra} compares finite Racah chains with these laws.
+
+\subsubsection{Folded squared-spin chain}\label{sec:racahchain}
+Let $L$ be an even positive integer and
+$\mathcal H_L=\ell^2\{0,2,\ldots,L\}$. Set $\Lambda_L=L(L+1)$ and
+\begin{align}
+ X_{qq}&=q^2,& Y_{qq}&=\tfrac12(\Lambda_L-q^2),\label{eq:model}\\
+ Y_{q,q+2}&=y_o(q)
+ =\tfrac14\sqrt{(L-q)(L-q-1)(L+q+1)(L+q+2)}\quad(q\ge2),\notag\\
+ Y_{0,2}&=\sqrt2\,y_o(0).\notag
+\end{align}
+All other off-diagonal entries vanish. Both spectra are $\{r^2:r=0,2,\ldots,L\}$, and the two matrices are exchanged
+by an explicit orthogonal involution:
+
+\begin{lemma}[Duality]\label{lem:duality}
+Let $K_x,K_y,K_z$ be the spin-$L$ operators, $K_z|m\rangle=m|m\rangle$, and let $\mathcal S$ be the span of
+$e_0=|0\rangle$ and $e_q=(|q\rangle+|{-q}\rangle)/\sqrt2$, $q=2,4,\ldots,L$. Then $X=K_z^2|_{\mathcal S}$ and
+$Y=K_x^2|_{\mathcal S}$ in the basis $e_q$. The rotation $V=\e^{-\mathrm i\pi K_y/2}$ maps $\mathcal S$ to itself, and its matrix
+\begin{equation}
+ U(q,r)=\langle e_q,Ve_r\rangle=\sqrt{(2-\delta_{q0})(2-\delta_{r0})}\,d^L_{qr}(\pi/2),\qquad
+ d^L_{qr}(\beta)=\langle q|\e^{-\mathrm i\beta K_y}|r\rangle,                \label{eq:fold}
+\end{equation}
+is real, symmetric and orthogonal with $U^2=1$. Its columns $\psi_r=Ve_r$ satisfy $Y\psi_r=r^2\psi_r$, and
+$\langle\psi_r,X\psi_s\rangle=Y_{rs}$: in the eigenbasis of $Y$, $X$ is the Jacobi matrix $Y$ with labels $r$.
+\end{lemma}
+\begin{proof}
+With $K_\pm=K_x\pm\mathrm iK_y$ and $K_x^2=\frac14(K_+^2+K_-^2)+\frac12(\Lambda_L-K_z^2)$, the operator $K_x^2$ changes $m$ by $0$ or
+$\pm2$, with $\langle q|K_x^2|q+2\rangle=\frac14\sqrt{(L-q)(L-q-1)(L+q+1)(L+q+2)}$ and diagonal $\frac12(\Lambda_L-q^2)$. So in the basis $e_q$
+the entries are those of $K_x^2$ between $|q\rangle$ and $|q'\rangle$, except $\langle e_0,K_x^2e_2\rangle=\sqrt2\,\langle0|K_x^2|2\rangle$, since $e_0$
+meets both $|2\rangle$ and $|{-2}\rangle$. This is \eqref{eq:model}. The space $\mathcal S$ is the joint $+1$ eigenspace of the rotations $R_z(\pi)$ (even $m$) and
+$R_y(\pi)$, which maps $|m\rangle$ to $(-1)^{L-m}|{-m}\rangle=|{-m}\rangle$. For integer spin $R_z(\pi)R_y(\pi)=R_x(\pi)$, so all three
+rotations by $\pi$ are $+1$ on $\mathcal S$. Conjugation by $V$ maps the $z$ axis to the $\pm x$ axis and the $x$ axis to the $\mp z$
+axis; hence $VK_z^2V^{-1}=K_x^2$, $VK_x^2V^{-1}=K_z^2$, $V$ commutes with $R_y(\pi)$ and maps $R_z(\pi)$ to $R_x(\pi)$, so $V\mathcal
+S=\mathcal S$. On $\mathcal S$, $V^2=R_y(\pi)=1$, and $V$ is real orthogonal because the $d^L$ are real; so $U=U^{\mathsf T}=U^{-1}$.
+Then $Y\psi_r=VK_z^2e_r=r^2\psi_r$ and $\langle\psi_r,X\psi_s\rangle=\langle e_r,VK_z^2V^{-1}e_s\rangle=Y_{rs}$. Finally
+$d^L_{-q,r}(\pi/2)=d^L_{q,-r}(\pi/2)=d^L_{qr}(\pi/2)$ for even $L,q,r$, which gives the normalising factor in \eqref{eq:fold}.
+\end{proof}
+The factor in \eqref{eq:fold} is $2$ only when both labels are positive. The exceptional
+folded link and the zero spectral column must be retained in any finite
+construction.
+
+The physical Hamiltonian is
+$\widehat H=\sum_{q,q'}Y_{qq'}c_q^\dagger c_{q'}$.
+Occupy the one-particle levels $r\le R$, with $R$ even, and observe the
+end segment $q\le Q$, with $Q$ even. Write
+\begin{equation}
+ P=\Id_{\{Y\le R^2\}},\qquad W=\Id_{\{X\le Q^2\}},\qquad
+ C=WPW\big|_{\operatorname{Ran}W}.                       \label{eq:C}
+\end{equation}
+The observables $\chi_L$, $N_{\rm eff}$, $V_L$, $e_j$ and $S_L^{(n)}$ are those of \eqref{eq:observables} for this $C$.
+
+\subsubsection{Duality, defects and the Heun operator}\label{sec:racahduality}
+Introduce the spectral midgaps
+\begin{equation}
+ \mu_Q=Q^2+2Q+2,\qquad \mu_R=R^2+2R+2,
+ \qquad \mathsf H=\{X-\mu_Q,Y-\mu_R\}.                          \label{eq:H}
+\end{equation}
+Here $\{A,B\}=AB+BA$.
+
+\begin{corollary}[The Racah Leonard pair]\label{cor:racahheun}
+By Lemma~\ref{lem:duality} the folded Racah pair is a self-adjoint Leonard pair as in Theorem~E.1, with $x_q=q^2$, $y_r=r^2$ ($q,r$ even), and since $q^2+(q+2)^2=2(q^2+2q+2)$ the midgaps are $\mu_Q,\mu_R$ of \eqref{eq:H}.
+Hence $[\mathsf H,W]=[\mathsf H,P]=0$ for $\mathsf H$ of \eqref{eq:H}, with the conclusions of Theorem~E.1.
+\end{corollary}
+The theorem is the finite Heun--Slepian theorem of Ref.~\cite{P1}; the mechanism, a Leonard pair with midgap shifts, is
+classical~\cite{GVZ,CNV}.
+
+\begin{proposition}[Racah projector dictionary]\label{prop:racahfinite}
+The nonzero spectra of $WPW$ and $PWP$ agree (Proposition~B.13). In the self-dual model
+\eqref{eq:model}, all number-generating determinants and nonzero many-body
+Schmidt spectra are invariant under $Q\leftrightarrow R$.
+Put
+\begin{equation}
+ D=L/2+1,\quad d_A=Q/2+1,\quad d_F=R/2+1,\quad
+ k=d_A+d_F-D,\quad K=(1-W)(1-P)(1-W).
+\end{equation}
+Then
+\begin{equation}
+ \chi_L(\theta)=\e^{ik\theta}\det[1+(\e^{i\theta}-1)K],
+ \qquad \Tr K=N_{\rm eff}-k.                         \label{eq:defect}
+\end{equation}
+The strictly intermediate eigenvalues of $K$ and $C$ agree, and \eqref{eq:varianceexact} holds (Proposition~B.13).
+For every integer $n\ge1$,
+\begin{equation}
+ Z_{n,L}(\theta):=\Tr(\rho_A^n\e^{i\theta N_A})
+ =\det[(1-C)^n+\e^{i\theta}C^n]
+ =\e^{ik\theta}\det[(1-K)^n+\e^{i\theta}K^n],          \label{eq:replicaK}
+\end{equation}
+the first equality being \eqref{eq:replica} of Proposition~B.13.
+\end{proposition}
+\begin{proof}
+The general statements are Proposition~B.13, and the symmetry
+$U(q,r)=U(r,q)$ of \eqref{eq:fold} (squared-spin exchange) identifies the reversed cuts.
+
+For \eqref{eq:defect}, $\Tr K=\Tr(1-W)(1-P)=D-d_A-d_F+\Tr WP$. The pairs $(W,P)$ and $(1-W,1-P)$ have the same
+eigenvalues in $(0,1)$ (principal angles), and an eigenvalue $1$ contributes $\e^{i\theta}$ to the determinants while an
+eigenvalue $0$ contributes $1$, so only the multiplicities of $1$ matter. Since $U_{nr}=\sqrt{w_r}\,p_n(r^2)$ with
+$\deg p_n=n$, $w_r>0$ (the orthogonal polynomials of $Y$), the first $a$ rows of $U$ restricted to any $b$ distinct
+columns have rank $\min(a,b)$ (Vandermonde); there are no accidental zeros. Hence $1-C=W(1-P)W$, the Gram matrix of the
+$d_A\times(D-d_F)$ block of $U$, has $d_A-\min(d_A,D-d_F)=\max(k,0)$ zero eigenvalues, so $C$ has $\max(k,0)$
+eigenvalues $1$ (and, in the same way, $\max(d_A-d_F,0)$ eigenvalues $0$ and $\min(d_A,d_F,D-d_A,D-d_F)$ strictly
+intermediate ones). Since
+$\dim[\operatorname{Ran}(1-W)\cap\operatorname{Ran}(1-P)]=D-d_A-d_F+\dim[\operatorname{Ran}W\cap\operatorname{Ran}P]$,
+$K$ has $\max(-k,0)$ eigenvalues $1$. The determinants of $C$ and $K$ therefore differ by
+$\e^{i[\max(k,0)-\max(-k,0)]\theta}=\e^{ik\theta}$, also when $k<0$, and the same count gives \eqref{eq:replicaK}, since
+$(1-t)^n+\e^{i\theta}t^n$ equals $1$ at $t=0$ and $\e^{i\theta}$ at $t=1$.
+\end{proof}
+
+The rank-two Christoffel--Darboux identity will do most of the analytic work.
+With $\psi_r(q)=U(q,r)$ as in Lemma~\ref{lem:duality},
+\begin{equation}
+ (q^2-q'^2)P(q,q')=t_R
+ [\psi_{R+2}(q)\psi_R(q')-\psi_R(q)\psi_{R+2}(q')],      \label{eq:CD}
+\end{equation}
+where $t_R=\langle\psi_{R+2},X\psi_R\rangle$ and
+\begin{equation}
+ |t_R|=\tfrac14\sqrt{(L-R)(L-R-1)(L+R+1)(L+R+2)}\qquad(R\ge2),
+\end{equation}
+and $\sqrt2$ times this at $R=0$, the folded link of the dual chain.
+This follows by writing $[X,P]$ in the $Y$ basis: only its Fermi link
+survives. It is an exact identity, including far spatial arguments.
+
+\subsubsection{Active fractions and the canonical normalization}
+From now on, unless we discuss the edge, $\alpha=Q/L$, $\beta=R/L$ lie in
+a compact subset $\cK$ of
+\begin{equation}
+ \alpha>0,\quad\beta>0,\quad\Delta=1-\alpha^2-\beta^2>0.
+                                                               \label{eq:active}
+\end{equation}
+All constants are uniform on $\cK$. Fractions in finite formulas always
+mean the actual cuts, including their lattice rounding. Set
+\begin{equation}
+ \Omega=4\sqrt{\mu_Q\mu_R(\Lambda_L-\mu_Q-\mu_R)},
+ \qquad \Xi=\mathsf H/\Omega\big|_{\operatorname{Ran}W}.         \label{eq:Xi}
+\end{equation}
+For large $L$, $\Omega$ is positive. Its principal value is the absolute
+Poisson bracket of the two cut functions in the step-two convention.
+The classical symbol is $(1-z^2)\cos^2(p/2)$. Define the local Fermi
+angle $k_F(z)\in(0,\pi)$ by
+\[
+ \cos\frac{k_F(z)}2=\frac\beta{\sqrt{1-z^2}},\qquad
+ 0\le z<\sqrt{1-\beta^2}.
+\]
+At the cut, $\varphi=k_F(\alpha)$, so
+\begin{equation}
+ \cos(\varphi/2)=\frac\beta{\sqrt{1-\alpha^2}},\qquad
+ \sin\varphi=\frac{2\beta\sqrt\Delta}{1-\alpha^2}.
+                                                               \label{eq:fermiangle}
+\end{equation}
+The sign convention in \eqref{eq:Xi} will give increasing occupations as
+$\xi$ increases. It gives $e=-\pi\xi$, matching the normalization in
+Ref.~\cite{BBEPV} after reversing the sign of its temperature-weighted
+Heun operator. No fit to an occupation is used to choose $\Omega$.
+
+\subsubsection{Exact coefficients and the exact transfer}\label{app:racahtransfer}
+All constants are uniform on compact active filling families. The spectral
+variable $x=-\xi/2$ is distinguished from the spatial variable $z=q/\kappa$, $\kappa=L+\frac12$.
+
+\paragraph{Exact coefficients and the last folded link}
+Direct substitution in \eqref{eq:Xi} gives
+\begin{align}
+ a^L_n&=(n+1)\mathfrak a_L(n),&
+ \mathfrak a_L(n)&=\frac{4(Q-n)Y_{q_{n+1},q_n}}\Omega,\label{eq:exactcorner}\\
+ b^L_n&=(2n+1)\mathfrak b_L(n)+\mathfrak d_L(n),&
+ \mathfrak b_L(n)&=\frac{(2Q+1-2n)(Y_{q_nq_n}-\mu_R)}\Omega,\notag\\
+ &&\mathfrak d_L(n)&=\frac{Y_{q_nq_n}-\mu_R}\Omega=O(L^{-1}).\notag
+\end{align}
+Before the last folded link these are analytic in $n/L,L^{-1}$. At the corner they give \eqref{eq:MP}, with
+\begin{equation}
+ |a^L_n-a_n|+|b^L_n-b_n|\le C(n+1)^2/L,
+ \qquad n\le\delta L.                                \label{eq:Hestimate}
+\end{equation}
+At principal order, with $s=n/L$ and $z=\alpha-2s$,
+\begin{equation}
+ \mathfrak a=\frac{(\alpha-s)(1-z^2)}{4\alpha\beta\sqrt\Delta},
+ \qquad
+ \mathfrak b=\frac{(\alpha-s)(1-z^2-2\beta^2)}{4\alpha\beta\sqrt\Delta}.
+                                                               \label{eq:principalcoeff}
+\end{equation}
+Thus the local trace tends to
+$-2\mathfrak b/\mathfrak a=2\cos k_F(z)$.
+Since $0\le z\le\alpha$ and $\cK$ is compact, this stays strictly
+inside $(-2,2)$: there is no regular-side turn in the inside block.
+The link touching $q=0$ has the factor $\sqrt2$ and is one bounded
+transfer defect, not necessarily close to the previous link.
+
+\paragraph{The exact transfer.}
+It uses the same elliptic argument after
+$n_1=C(1+|x|)$, now with variation bounded by
+$C[(1+|x|)n^{-2}+L^{-1}]$. Its full sum is $O(1)$.
+Multiplying the final folded defect separately gives the envelope (E) of
+Proposition~B.3 for the Racah block. The unit-flux variables and the elliptic argument are those of the proof of
+Lemma~B.1 (Appendix~{G\,1}).
+
+\subsubsection{Corner calibration}
+The Racah block is a Jacobi block of the kind treated in Appendix~B. An exact (Heun) commutant upgrades the quasimodes of the
+orbit theorem (Theorem~C.11) to exact common modes, for which the residual $q$ of Proposition~B.3 vanishes.
+
+Measure inward distance from the cut by $n=(Q-q)/2$. The vanishing cut
+link is the boundary condition $a^L_{-1}=0$. In the spectral variable
+$x=-\xi/2$, $\Xi u=\xi u$ becomes
+\begin{equation}
+ a^L_nu_{n+1}+a^L_{n-1}u_{n-1}+b^L_nu_n=xu_n,
+ \quad a^L_n=-\tfrac12\Xi_{q_n,q_{n+1}},\quad
+ b^L_n=-\tfrac12\Xi_{q_nq_n}.                          \label{eq:recurrence}
+\end{equation}
+Its frozen coefficients are the Meixner--Pollaczek coefficients \eqref{eq:MP} with the Fermi angle $\varphi$ of \eqref{eq:fermiangle}. The
+transfer estimates are in Sec.~\ref{app:racahtransfer}. The Fermi projection near the cut needs no special-function asymptotics: the folded
+chain is one parity sector of a chain of the global class.
+
+\begin{lemma}[Unfolding]\label{lem:unfold}\classP
+Let $Y_u$ be the Jacobi matrix on $\ell^2\{-L,-L+2,\dots,L\}$ with $(Y_u)_{qq}=\frac12(\Lambda_L-q^2)$, $(Y_u)_{q,q+2}=y_o(q)$ for $q\ge0$ and
+$(Y_u)_{q,q+2}=y_o(-q-2)$ for $q<0$, let $(Rf)(q)=f(-q)$, $P_u=\Id(Y_u\le\mu_R)$, and let $P$ be the Fermi projection of the folded chain.
+\begin{enumerate}
+\item[(i)] $[Y_u,R]=0$. In the basis $e_0=\delta_0$, $e_q=(\delta_q+\delta_{-q})/\sqrt2$ ($q\ge2$) of the even sector, $Y_u$ is the folded chain
+\eqref{eq:model}; on the odd vectors $(\delta_q-\delta_{-q})/\sqrt2$ it is the chain on $\{2,\dots,L\}$ with the same coefficients and no folded
+link. For $q,q'\ge2$,
+\begin{equation}
+ P(q,q')=P_u(q,q')+P_u(q,-q'),\qquad P(q,0)=\sqrt2\,P_u(q,0).                                  \label{eq:unfold}
+\end{equation}
+\item[(ii)] Uniformly on $\mathcal K$, $(\kappa^{-2}Y_u,\kappa^{-2}\mu_R)$, $\kappa=L+\frac12$, with the cut after the site $q=Q$ (length scale $L/2$) is in the global class
+(Definition~C.1) with two turning ends, at $q=\pm m_t$, and $[-Q,Q]$ lies in its orbit bulk.
+\item[(iii)] In the corner coordinate $n=(Q-q)/2$, with $\chi_N$ the projection on $n\le N$ and $P_{\rm arc}$ the arc kernel \eqref{eq:arc} of
+angle $\varphi$, there are $\delta,C>0$ such that $\|\chi_{N_0}(P-P_{\rm arc})\chi_{N_1}\|\le C[(N_0+1)(N_1+1)]^{1/2}(N_1+\log L)/L$ for $1\le N_0\le N_1\le\delta L$, and
+$|P(q,q')|\le C/(1+|q-q'|)$ for $0\le q,q'\le Q$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) $R$ maps the link $(q,q+2)$ to $(-q-2,-q)$, which carries the same coefficient, and fixes the diagonal. For $q\ge2$ the two terms of
+$Y_u\delta_{\pm q}$ at the sites $\pm(q\pm2)$ combine into $y_o(q)e_{q+2}+y_o(q-2)e_{q-2}$, except that at $q=2$ the term
+$y_o(0)(\delta_0+\delta_0)/\sqrt2=\sqrt2y_o(0)e_0$ appears, and $Y_ue_0=b_0e_0+y_o(0)(\delta_2+\delta_{-2})=b_0e_0+\sqrt2y_o(0)e_2$: this is
+\eqref{eq:model}. On odd vectors the two contributions at $0$ cancel. $P_u$ is a function of $Y_u$, so it commutes with $R$ and its even
+part is $P$; $P(q,q')=\langle e_q,P_ue_{q'}\rangle$ and $RP_uR=P_u$ give \eqref{eq:unfold}.
+
+(ii) With $\kappa=L+\frac12$ and $h=2/\kappa$, the coefficients of $\kappa^{-2}Y_u$ are the values on the lattice $q\in2\mathbb Z$ of the analytic,
+even functions
+\begin{equation}
+ b_h(z)=\tfrac12(1-z^2-h^2/16),\qquad
+ a_h(z)^2=\tfrac1{16}[(1-z^2-h^2/16)^2-h^2z^2/4]       \label{eq:midpoint}
+\end{equation}
+($a_h$ at the midpoint of each link), so (S$_1$) (away from $|q|=L$, where only the far-zone condition is asked), (V) with $\kappa_V=1$ and the
+layer condition (L) hold. By Proposition~\ref{prop:racahtt}(i) and the symmetry, $D_{\mu_R}$ is positive exactly on $|m|<m_t$ and has simple
+zeros at $\pm m_t$, so (F$_g$) holds on the orbit bulk and both ends are simple turning points. Beyond them, with $t_+(q)=y_o(q)$,
+$t_-(q)=t_+(q-2)$ and $v(q)=\frac12(\Lambda_L-q^2)$, the arithmetic-geometric mean inequality gives the row bound
+\begin{equation}
+ v(q)+t_-(q)+t_+(q)\le\Lambda_L-q^2-\tfrac12\qquad(q\le L-2),           \label{eq:rowedge}
+\end{equation}
+and at the last node $v(L)+t_-(L)\le(\frac12+\frac1{\sqrt2})L\le1.21L$. As $\Lambda_L-\mu_R=m_t^2+O(1)$, the row gap $\mu_R-v-t_--t_+$ is $\ge q^2-m_t^2-C\ge cL^2$ at
+$|q|\ge m_t+cL$, and $\ge\mu_R-1.21L\ge cL^2$ at the last node: this is the margin of (O), with $\sigma=-1$, on the far zones and at their junction sites.
+These conditions do not involve the cut and hold uniformly for $R/L$ in a compact subset of $(0,1)$. On $\mathcal K$, $\Delta>0$ gives
+$Q\le m_t-cL$, so the cut satisfies (C) and $[-Q,Q]$ lies in the orbit bulk.
+
+(iii) Lemma~C.10 for $Y_u$ bounds $\|\chi_{N_0}(P_u-P^u_{\rm arc})\chi_{N_1}\|$ by $C[(N_0+1)(N_1+1)]^{1/2}(N_1+\log L)/L$, where $P^u_{\rm arc}$ has the Fermi angle
+$\varphi_u$ of $Y_u$ at the cut, and $|\varphi_u-\varphi|\le C/L$; the two arc kernels differ entrywise by at most $|\varphi_u-\varphi|/\pi$, so by
+$C[(N_0+1)(N_1+1)]^{1/2}/L$ in norm on the block. On the block the reflected term $P_u(q,-q')$ joins sites at distance $(q+q')/2\ge Q/2$, so
+Lemma~C.9 ($i=0$, $\rho\le C$ on the orbit bulk) bounds its entries by $C/L$ and its norm by $C[(N_0+1)(N_1+1)]^{1/2}/L$. The pointwise bound is
+Lemma~C.9 for both terms of \eqref{eq:unfold}, since $q+q'\ge|q-q'|$.
+\end{proof}
+
+\begin{remark}[The Racah constants from the orbit class]\label{rem:racahunfold}\classP
+Lemma~\ref{lem:unfold}(i) splits the correlation matrix of the symmetric interval $[-Q,Q]$ of $Y_u$ as $C_L\oplus C_-$, with $C_-$ that of the
+prefix $\{2,\dots,Q\}$ of the odd chain, a chain of the global class with a Dirichlet end at $q=0$ and a turning end at $m_t$. So
+$\Tr h(C_L)=\Tr h(C_{[-Q,Q]})-\Tr h(C_-)$ exactly. Theorem~C.35 ($K=2$) gives the first term with two equal scales and the single-cut
+theory (Proposition~C.15) the second; by the symmetry $\tau_u(-q)=1-\tau_u(q)$ of the travel time of $Y_u$, \eqref{eq:mkscaleI}
+gives both the same scale as the odd chain, $LF(\alpha,\beta)$ up to $O(L^{-1})$ (Proposition~E.2(i)). This reproduces
+Result~5(i)--(iii) for the Racah chain with errors $o(1)$, without its exact commutant; Theorem~\ref{thm:racah} has power-law errors and the
+level-by-level statements.
+\end{remark}
+
+Proposition~B.3, applied to exact common modes, proves the BBEPV law \eqref{eq:mainbbepv}:
+
+\begin{theorem}[Logistic calibration on a power window]\label{thm:cal}
+Let $0<c_*<\frac18$, $X_L:=L^{c_*}$ and $0<a<\frac14-\frac32c_*$ (for example $c_*=\frac1{100}$, $a=\frac15$). For all large $L$, uniformly on compact active filling families and on exact common modes,
+\begin{equation}
+ |\lambda_j-f(\xi_j)|\le L^{-a}\quad(|\xi_j|\le X_L),\qquad
+ |e_j+\pi\xi_j|\le L^{-a/2}\quad\Bigl(|\xi_j|\le\frac{a\log L}{4\pi}\Bigr).       \label{eq:cal}
+\end{equation}
+More precisely, $|\lambda_j-f(\xi_j)|\le CL^{\frac32c_*-\frac14}$ for $|\xi_j|\le X_L$, with no logarithmic factor \eqref{eq:calbound}.
+In particular this holds on every fixed multiple of $\log\log L$ and
+at every fixed active fraction, with no assumption of global occupation
+ordering.
+\end{theorem}
+\begin{proof}
+Let $|x|\le M\le X_L$, $x=-\xi/2$, $n_1=\lceil C_1(1+M)\rceil$ (as in Proposition~B.3, $\mathfrak a=|\Psi^u_{n_1}|$), $N_0=\lceil5C_1L^{c_*}\rceil$ and $N_1=\lfloor\delta_1L^{\rho_1}\rfloor$ with $\rho_1=\frac12-2c_*$ and $\delta_1>0$ small, so that $2n_1\le N_0\le\frac12N_1$.
+Let $u$ be a common eigenvector, so that $Cu=\lambda u$, that is $q=0$. We apply Proposition~B.3 to the Racah block in the corner coordinate
+$n$, as in the proof of Theorem~C.11. Its corner form is \eqref{eq:Hestimate}, and $a^L_n\asymp n+1$ by \eqref{eq:exactcorner} and \eqref{eq:principalcoeff};
+$\varepsilon\le C(1+M)^4N_1(N_1+M)/L\le C\delta_1^2\le\delta$. The three hypotheses hold as follows.
+
+\emph{(E).} This is the exact regular-side transfer estimate of Sec.~\ref{app:racahtransfer}: $|\Psi^u_n|\asymp|\Psi^u_{n_1}|=\mathfrak a$ for $n\ge n_1=C(1+|x|)$,
+with the single bounded folded defect included.
+
+\emph{(K).} This is Lemma~\ref{lem:unfold}(iii) with $N=N_0,N_1$: $\kappa_K=C(N_0N_1)^{1/2}(N_1+\log L)/L\le CL^{-\frac14-\frac52c_*}$.
+
+\emph{(T).} By (E), $|u_m|\le C\mathfrak a/\sqrt{m+1}$. For $N_1<m\le Q/2$ and $n\le N_0$, Lemma~\ref{lem:unfold}(iii) gives
+$|P(n,m)|\le C/(m-n)\le C/m$, so $\|\chi_{N_0}C\Id_{m>N_1}u\|^2\le N_0\bigl(\sum_{m>N_1}C\mathfrak a\,m^{-3/2}\bigr)^2\le C\mathfrak a^2N_0/N_1$.
+
+With $q=0$, \eqref{eq:corebound} gives, for $|x|\le M=X_L$,
+\begin{equation}
+ |\lambda-f(\xi)|\le C(1+M)^{3/2}(\log L)^{1/2}\bigl[\kappa_K+(N_0/N_1)^2+N_0/L\bigr]+C\Bigl(\frac{N_0}{N_1}\Bigr)^{1/2}
+ \le CL^{\frac32c_*-\frac14}\le L^{-a},       \label{eq:calbound}
+\end{equation}
+since $(N_0/N_1)^{1/2}\le CL^{\frac32c_*-\frac14}$, while $(1+M)^{3/2}\kappa_K\le CL^{-\frac14-c_*}$, $(1+M)^{3/2}(N_0/N_1)^2\le CL^{\frac{15}2c_*-1}$ and $(1+M)^{3/2}N_0/L\le CL^{\frac52c_*-1}$ have exponents strictly below $\frac32c_*-\frac14$ for $c_*<\frac18$, which absorbs the factor $(\log L)^{1/2}$.
+The logit is the model one up to $|\lambda-f|/\min t(1-t)$ with $t$ between $\lambda$ and $f(\xi)$;
+for $|\xi|\le a\log L/(4\pi)$ one has $f(1-f)\ge\frac14\e^{-\pi|\xi|}\ge\frac14L^{-a/4}\gg L^{-a}$,
+so the exact logit exists and $|e+\pi\xi|\le8L^{-3a/4}\le L^{-a/2}$.
+\end{proof}
+
+\subsubsection{The Sturm phase}
+\begin{theorem}[Uniform Sturm phase]\label{thm:phase}
+Set
+\begin{equation}
+ F(\alpha,\beta)=
+ \frac{4\alpha\beta\Delta^{3/2}}{(1-\alpha^2)(1-\beta^2)}.
+                                                               \label{eq:F}
+\end{equation}
+On the window $|\xi|\le X_L=L^{c_*}$ of Theorem~\ref{thm:cal} there is a
+continuous increasing phase $\Theta_L$ whose consecutive integer-$\pi$
+levels are exactly the eigenvalues $\xi_j$ of $\Xi$ in the window. With a continuous Gamma
+argument vanishing at zero,
+\begin{equation}
+ \Theta_L(\xi)=\Theta_L(0)+\frac\xi2\log(LF)
+ -\arg\Gamma(\tfrac12+\tfrac{i\xi}2)+O(L^{-b})    \label{eq:phase}
+\end{equation}
+for every $b<\frac13-4c_*$, if $c_*<\frac1{12}$ (so $b=\frac14$ for $c_*=\frac1{100}$). (These exponents use the earlier corner comparison and are not optimised: with the powers $\frac12$ and $2$ of Lemma~B.2 the same proof gives every $b<\frac13-2c_*$ on $c_*<\frac16$.) Off the eigenvalues,
+$N_{H,L}(\xi):=\#\{j:\xi_j\le\xi\}=c_L+\lceil\Theta_L(\xi)/\pi\rceil$ for an integer $c_L$.
+The offset $\Theta_L(0)$ is not determined by the local calibration; it is fixed by the trace of $C_L$
+(Theorem~\ref{thm:racahoffset}).
+\end{theorem}
+\begin{proof}
+Put $x=-\xi/2$ and apply Proposition~B.4 to the Racah block in the corner coordinate $n$, with $M=X_L/2$,
+$n_*=\lceil L^{1/3}\rceil$ and $J'=Q/2-2$. Hypothesis (C) is \eqref{eq:Hestimate}; (R) and (D) hold by Appendix~\ref{app:racahphase},
+with $\varepsilon_R+M\varepsilon_S$ bounded by \eqref{eq:regerror} and $\Lambda=\alpha\Delta L/(1-\beta^2)$, so that $2\Lambda\sin\varphi=LF$ by
+\eqref{eq:F} and \eqref{eq:fermiangle}. Every term of \eqref{eq:phaseerror} is at most $CL^{4c_*-1/3}\log L$ (the largest are
+$(1+M)^4n_*^2/L=L^{4c_*-1/3}$ and $M^2/n_*=L^{2c_*-1/3}$ up to constants). Then $\Theta_L(\xi)=-\Theta(-\xi/2)$ satisfies \eqref{eq:phase} (as $\arg\Gamma(\frac12+ix)$ is odd in $x$), and
+$N_{H,L}(\xi)=\#\{j:x_j>-\xi/2\}=c_\Theta+\lceil\Theta_L(\xi)/\pi\rceil$ off the spectrum.
+\end{proof}
+
+\paragraph{The Racah block}\label{app:racahphase}
+This subsection verifies (R) and (D) of Proposition~B.4 for the Racah block, with $J'=Q/2-2$. Analyticity of \eqref{eq:exactcorner}
+before the folded link gives, for $n\ge C(1+|x|)$, the bounds \eqref{eq:coeffdiff} of Appendix~{G\,2\,c}
+on $t_n$, $r_n$ of \eqref{eq:phaseB}, so that $d_n\le C(|\Delta^2t_n|+|\Delta t_n|^2+|\Delta t_{n+1}|^2)$ on the elliptic segment. Put $h=L^{-1}$,
+$s=n/L$. The exact analytic factor in $a^L_n=(n+1)A(s,h)$ is
+\begin{equation}
+ A(s,h)=\frac{(\alpha-s)\sqrt{p(s,h)}}{4\sqrt{\omega(h)}},
+\end{equation}
+with
+\begin{align}
+ p(s,h)&=(1-\alpha+2s+2h)(1-\alpha+2s+h)
+          (1+\alpha-2s-h)(1+\alpha-2s),\notag\\
+ \omega(h)&=(\alpha^2+2\alpha h+2h^2)(\beta^2+2\beta h+2h^2)
+ [1+h-\alpha^2-2\alpha h-\beta^2-2\beta h-4h^2].
+\end{align}
+The other factors are analytic as well. Differentiation of $n^{-1}$
+factors gains $n^{-1}$, and differentiation of analytic $n/L$ factors
+gains $L^{-1}$, proving \eqref{eq:coeffdiff} for the Racah block. By \eqref{eq:principalcoeff}, $a^L_n\asymp n+1$, and the block is uniformly elliptic beyond
+$n_1=C(1+|x|)$ with $\sum_ne_n=O(1)$ (Sec.~\ref{app:racahtransfer}). With \eqref{eq:coeffdiff}, the right side of \eqref{eq:adiabatic} from $n_*$
+to $J'$ is $\varepsilon_R=O(n_*^{-1}+L^{-1})$ for $|x|\le M$ and $n_*\ge C(1+M)$.
+
+For the slope, with $z=\alpha-2s$,
+\begin{equation}
+ -\theta_n'(0)=\frac{g(n/L)}{n+1/2}(1+O(L^{-1}+n^{-2})),
+ \quad g(s)=\frac{\alpha\sqrt\Delta}
+ {(\alpha-s)\sqrt{1-\beta^2-(\alpha-2s)^2}},\quad g(0)=1.
+\end{equation}
+The midpoint rule on unit cells in $n$ replaces the sum by $\int_{\epsilon}^{\alpha/2}g(s)\,\dd s/s$, $\epsilon=(n_*+\frac12)/L$; the cell errors
+(including $g(n/L)$ against $g((n+\frac12)/L)$) and the relative coefficient errors total $O(n_*^{-2}+L^{-1}\log L)$, the shift of the lower end point (the cells start at $(n_*+1)/L$) costs $O(n_*^{-1})$ and that of the upper one $O(L^{-1})$. The integral has the explicit primitive
+\begin{equation}
+ \int_\epsilon^{\alpha/2}g(s)\frac{\dd s}s
+ =2\operatorname{artanh}
+ \frac{\sqrt\Delta(\alpha-2\epsilon)}
+ {\alpha\sqrt{1-\beta^2-(\alpha-2\epsilon)^2}}
+ =\log\frac{\alpha\Delta}{(1-\beta^2)\epsilon}+O(\epsilon),
+\end{equation}
+so that
+\begin{equation}
+ -\sum_{n_*<n\le J'}\theta_n'(0)=\log\frac{\alpha\Delta L}{(1-\beta^2)n_*}
+ +O(n_*^{-1}+n_*/L+L^{-1}\log L),                    \label{eq:regularslope}
+\end{equation}
+which is (R) with $\Lambda=\alpha\Delta L/(1-\beta^2)$. The regular-side terms of \eqref{eq:phaseerror} are therefore at most, for $|x|\le M$,
+\begin{equation}
+ C\left[\frac{1+M^2}{n_*}
+       +\frac{M(n_*+\log L)}L+L^{-1}\right].         \label{eq:regerror}
+\end{equation}
+
+For (D), continue by one fictitious positive end link. The last two transfers, across the folded link touching $q=0$ and the fictitious link, composed with $S_{J'}$, give the end map $D(x)$, with
+$\norm{D}+\norm{D^{-1}}\le C$ and $\norm{\partial_xD}\le C/L$.
+
+\subsubsection{Transition moments and the omitted spectrum}
+For the Racah chain the fractional transition moments are explicit (Theorem~\ref{thm:FM}), and the Heun operator bounds the omitted transition
+weight: the second moment $\sum_j\xi_j^2\lambda_j(1-\lambda_j)$ is $O(\log L)$ (Proposition~\ref{prop:heunweight}), so the levels beyond the
+calibrated window carry weight $O(L^{-2c_*}\log L)$ (Theorem~\ref{thm:vt}).
+
+\begin{theorem}[Fractional transition moments, FM]\label{thm:FM}
+For every even $L\ge2$, all even cuts $0\le Q,R\le L$ and every $p>0$,
+\begin{equation}
+ \Tr[C_L(1-C_L)]^p\le2^{1+2p}\left(1+\frac{\log(4L+20)}{2p\pi^2}\right).
+                                                               \tag{FM}\label{eq:FM}
+\end{equation}
+In particular $\Tr[C_L(1-C_L)]^p=O_p(\log L)$, with no restriction to the
+compact active family.
+\end{theorem}
+\begin{proof}
+If $R=L$, then $P=1$ and $C_L(1-C_L)=0$. Otherwise apply Proposition~B.15 to $Y$, with $P$ its spectral projection
+on $r\le R$ and $W$ the prefix $q\le Q$ ($b\le1$). The eigenvalues of $Y$ are $0,4,\dots,L^2$, so the two Fermi intervals are
+$[0,R^2]$ and $[(R+2)^2,L^2]$, with cross-ratio
+\begin{equation}
+ \gamma=\frac{(R+2)^2(L^2-R^2)}{(4R+4)L^2}\le\frac{(R+2)^2}{4R+4}\le\frac{R+5}4,\qquad
+ \log(16\gamma)\le\log(4L+20),
+\end{equation}
+and \eqref{eq:FMjacobi} is \eqref{eq:FM}.
+\end{proof}
+
+\begin{proposition}[Heun-weighted transition bound]\label{prop:heunweight}\classP
+Let $Y$ be a real Jacobi matrix on $\ell^2\{0,\dots,N\}$ and $X=\operatorname{diag}(x_n)$, and let $0\le n_0<N$ and $\mu_X$ satisfy
+$x_n<\mu_X<x_{n'}$ for $n\le n_0<n'$ and $x_{n_0}+x_{n_0+1}=2\mu_X$; let $W$ project on the sites $n\le n_0$. Let $P=\Id(Y\le\mu)$ and
+suppose that $[X,P]=t(\phi_+\phi_-^{\mathsf T}-\phi_-\phi_+^{\mathsf T})$, where $Y\phi_\pm=E_\pm\phi_\pm$ are normalized,
+$E_-\le\mu<E_+$ and $E_-+E_+=2\mu$. Then $\mathsf H=\{X-\mu_X,Y-\mu\}$ commutes with $P$ and $W$, and with $C=WPW|_{\operatorname{Ran}W}$,
+$\mathsf H_W=W\mathsf HW|_{\operatorname{Ran}W}$, $V=\Tr C(1-C)$, $\varkappa=\max_n|(x_{n+1}-x_n)Y_{n,n+1}|$ and $\delta=\frac12(E_+-E_-)$,
+\begin{equation}
+ \Tr\bigl[\mathsf H_W^2C(1-C)\bigr]=\bigl\|(1-W)P\mathsf HW\bigr\|_2^2\le\bigl(\varkappa(2\sqrt V+1)+2|t|\delta\bigr)^2.      \label{eq:heunweight}
+\end{equation}
+For the folded Racah chain \eqref{eq:model} with $x_q=q^2$, $\mu_X=\mu_Q$, $\mu=\mu_R$, $\phi_-=\psi_R$, $\phi_+=\psi_{R+2}$, $t=t_R$, for every
+even $L\ge2$ and all even cuts $0\le Q,R<L$, the right side is at most $(L+1)^6(\sqrt{V_L}+1)^2$. Consequently, with $\Xi$ and its
+eigenvalues $\xi_j$ as in \eqref{eq:Xi}, uniformly on $\cK$,
+\begin{equation}
+ \sum_j\xi_j^2\lambda_j(1-\lambda_j)\le\frac{(L+1)^6}{\Omega^2}\bigl(\sqrt{V_L}+1\bigr)^2\le C\log L,                     \label{eq:heunweightracah}
+\end{equation}
+the sum running over an orthonormal basis of common eigenvectors of $\Xi$ and $C_L$.
+\end{proposition}
+The proof is an exact computation with the CD identity, given in Appendix~\ref{app:variance}; the last
+inequality in \eqref{eq:heunweightracah} is Theorem~\ref{thm:FM} with $p=1$ and $\Omega\ge cL^3$ on $\cK$. It is the Racah
+counterpart of Proposition~C.12, not a case of it: $C_L$ is the even sector of the two-cut interval $[-Q,Q]$ of the unfolded
+chain $Y_u$ (Lemma~\ref{lem:unfold}), and $\Xi$ has the even profile $q^2$, whereas the one-cut profile of $Y_u$ is $\cos\pi\tau_u=-q/m_t$ by
+Proposition~\ref{prop:racahtt}(i). The order $\log L$ is attained: Lemma~B.6(ii) with $\varphi(s)=s^2/\cosh^2\pi s$
+and the calibration \eqref{eq:cal}, in the coordinates of the proof of Theorem~\ref{thm:racah}, give
+$\sum_{|\xi_j|\le L^c}\xi_j^2\lambda_j(1-\lambda_j)=\log(LF)/(6\pi^2)+O(1)$ for any fixed $0<c<\frac1{18}$ (on the window $X_L$ of Theorem~\ref{thm:racah} itself the calibration error gives only $O(\log L)$).
+
+\begin{theorem}[Variance tails, VT]\label{thm:vt}\classP
+Uniformly on compact active families, for every $X>0$
+\[
+ \sum_{|\xi_j|>X}\lambda_j(1-\lambda_j)\le\frac{C\log L}{X^2},\qquad
+ \lambda_j(1-\lambda_j)\le\frac{C\log L}{\xi_j^2}\quad\text{for each Heun level }\xi_j\ne0.
+\]
+In particular, with $X_L=L^{c_*}$ as in Theorem~\ref{thm:cal},
+\begin{equation}
+ \varepsilon_{\rm V}:=\sum_{|\xi_j|>X_L}\lambda_j(1-\lambda_j)
+ \le CL^{-2c_*}\log L.                                       \label{eq:VT}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Each term of the sum is at most $X^{-2}$ times the corresponding term of \eqref{eq:heunweightracah}, which has nonnegative terms.
+\end{proof}
+
+\paragraph{Proof of Proposition~\ref{prop:heunweight}}\label{app:variance}
+This subsection proves Proposition~\ref{prop:heunweight}. Write $g=X-\mu_X$, $Y'=Y-\mu$, $F=Y'P=PY'$, $A=(1-W)PW$, so that
+$A^*A=C(1-C)$ and $\|A\|_2^2=V$, and $S=\phi_+\phi_-^{\mathsf T}+\phi_-\phi_+^{\mathsf T}$. Indices $n'>n_0\ge n$ label the
+cross block.
+
+\emph{Commutation.} In an eigenbasis of $Y$, $\mathsf H_{lk}=(E_l+E_k-2\mu)g_{lk}$, so $[\mathsf H,P]_{lk}=(E_l+E_k-2\mu)g_{lk}(P_k-P_l)$. For
+$P_k\ne P_l$, $g_{lk}(P_k-P_l)=[X,P]_{lk}$, which vanishes except for the pair $\{\phi_+,\phi_-\}$, where $E_++E_--2\mu=0$. So
+$[\mathsf H,P]=0$. The matrix $\mathsf H$ is tridiagonal with $\mathsf H_{n,n+1}=(x_n+x_{n+1}-2\mu_X)Y_{n,n+1}$, which vanishes at $n=n_0$, so $[\mathsf H,W]=0$.
+Hence $(1-W)P\mathsf HW=(1-W)PW\,\mathsf HW=A\mathsf H_W$ and $\|A\mathsf H_W\|_2^2=\Tr\mathsf H_WA^*A\mathsf H_W=\Tr[\mathsf H_W^2C(1-C)]$; and $[\mathsf H_W,C]=W[\mathsf H,P]W=0$.
+
+\emph{An exact kernel formula.} Since $Pg=gP-[X,P]$, $P\mathsf H=PgY'+PY'g=gF+Fg-[X,P]Y'$. With $Y'\phi_\pm=\pm\delta\phi_\pm$,
+\begin{equation}
+ [X,P]Y'=-t\delta S,\qquad Y'[X,P]=t\delta S,\qquad [X,F]=[X,Y]P+Y'[X,P]=[X,Y]P+t\delta S.        \label{eq:heunkernelparts}
+\end{equation}
+On the cross block, $g_{n'}+g_n=\rho_{n'n}(x_{n'}-x_n)$ with
+\[
+ \rho_{n'n}=\frac{(x_{n'}-\mu_X)-(\mu_X-x_n)}{(x_{n'}-\mu_X)+(\mu_X-x_n)}\in(-1,1),
+\]
+since both brackets are positive, and $(x_{n'}-x_n)F_{n'n}=[X,F]_{n'n}$. Therefore
+\begin{equation}
+ \bigl((1-W)P\mathsf HW\bigr)_{n'n}=\rho_{n'n}\,([X,Y]P)_{n'n}+t\delta\,(1+\rho_{n'n})\,S_{n'n}.                    \label{eq:heunkernel}
+\end{equation}
+
+\emph{Hilbert--Schmidt bound.} Since $|\rho|<1$, \eqref{eq:heunkernel} gives
+$\|(1-W)P\mathsf HW\|_2\le\|(1-W)[X,Y]PW\|_2+2|t|\delta\,\|(1-W)SW\|_2$. With $\phi^{\rm o}=(1-W)\phi$, $\phi^{\rm i}=W\phi$ and the Cauchy--Schwarz
+inequality, $\|(1-W)SW\|_2\le\|\phi_+^{\rm o}\|\|\phi_-^{\rm i}\|+\|\phi_-^{\rm o}\|\|\phi_+^{\rm i}\|\le1$. The matrix $[X,Y]$ is
+antisymmetric and tridiagonal with entries $(x_n-x_{n+1})Y_{n,n+1}$ at $(n,n+1)$, so $\|[X,Y]\|\le2\varkappa$ (Schur test), and
+$(1-W)[X,Y]W$ has the single entry at $(n_0+1,n_0)$, of modulus at most $\varkappa$. Writing
+$(1-W)[X,Y]PW=(1-W)[X,Y](1-W)\,A+(1-W)[X,Y]W\,WPW$, the first term has Hilbert--Schmidt norm at most $2\varkappa\|A\|_2=2\varkappa\sqrt V$
+and the second, a multiple of one row of $WPW$, at most $\varkappa\|Pe_{n_0}\|\le\varkappa$. This proves \eqref{eq:heunweight}.
+
+\emph{The folded Racah chain.} The hypotheses hold by \eqref{eq:model}, \eqref{eq:H} and \eqref{eq:CD}: $x_q=q^2$ increases, $Q^2+(Q+2)^2=2\mu_Q$,
+the eigenvalues of $Y$ are $r^2$ with $R^2+(R+2)^2=2\mu_R$, and $\delta=2R+2$. For the link $(q,q+2)$, $q\ge2$,
+\[
+ 4(q+1)y_o(q)\le(q+1)(L-q)(L+q+2)=(q+1)\bigl[(L+1)^2-(q+1)^2\bigr]\le\frac{2(L+1)^3}{3\sqrt3},
+\]
+using $(L-q-1)(L+q+1)\le(L-q)(L+q+2)$; the folded link gives $4\sqrt2\,y_o(0)\le\sqrt2(L+1)^2\le\frac12(L+1)^3$ for $L\ge2$. So
+$\varkappa\le\frac12(L+1)^3$, and in the same way $|t_R|(2R+2)\le\frac12(R+1)[(L+1)^2-(R+1)^2]\le(L+1)^3/(3\sqrt3)\le\frac14(L+1)^3$ for $R\ge2$, while for the folded link
+$2|t_0|=\frac{\sqrt2}2\sqrt{L(L+2)(L-1)(L+1)}\le\frac{\sqrt2}2(L+1)^2\le\frac14(L+1)^3$ for $L\ge2$.
+Thus the right side of \eqref{eq:heunweight} is at most $(L+1)^6(\sqrt{V_L}+1)^2$. Since $[\Xi,C_L]=0$, $\Tr[\Xi^2C_L(1-C_L)]$ is the sum
+in \eqref{eq:heunweightracah} over any orthonormal basis of common eigenvectors, and $\Xi=\mathsf H_W/\Omega$. Finally
+$\Omega^2=16\mu_Q\mu_R(\Lambda_L-\mu_Q-\mu_R)\ge cL^6$ on $\cK$ and $V_L\le8+\frac4{\pi^2}\log(4L+20)$ by Theorem~\ref{thm:FM} with $p=1$. \qed
+
+\subsubsection{The Racah instance}
+The folded Racah chain is the exactly solvable instance: its Heun operator commutes with $C_L$, so the window modes are exact common modes
+paired one to one with the Heun levels, and Proposition~\ref{prop:heunweight} bounds the rest. Each part below is one core with explicit exponents.
+
+\begin{theorem}[The Racah instance]\label{thm:racah}\classP
+Fix $0<b_R<\frac19$. Let $c_*=\frac1{18}$, $a\in(c_*+b_R,\frac16)$, $X_L=L^{c_*}$ and $\Theta_L$ be as in Theorems~\ref{thm:cal} and \ref{thm:phase}, $F$ as in \eqref{eq:F},
+$e_j=\log[(1-\lambda_j)/\lambda_j]$ the logits of the eigenvalues $\lambda_j\in(0,1)$ of $C_L$, $N_{\rm eff}=\Tr C_L$, $a_L=\log L/(2\pi^2)$,
+$\mathcal N(e)=[\frac e{2\pi}\log(LF)-\arg\Gamma(\frac12+\frac{\mathrm ie}{2\pi})]/\pi$ and $c_2=\frac1{100}$. Uniformly on compact active
+filling families, for all large $L$:
+\begin{enumerate}\renewcommand{\theenumi}{(\roman{enumi})}\renewcommand{\labelenumi}{\theenumi}%
+\expandafter\renewcommand\csname p@enumi\endcsname{\thetheorem}%
+\item\label{thm:cb} \emph{Central branch (CB).} The logits in $[-c_2\log L,c_2\log L]$ and the numbers $-\pi\xi_j$, $\xi_j$ the Heun
+eigenvalues, lie within $L^{-a/2}$ of each other, in the counting sense: every interval $I\subset[-c_2\log L,c_2\log L]$ contains at least as
+many logits as $I$ shrunk by $L^{-a/2}$ contains numbers $-\pi\xi_j$, and at most as many as $I$ enlarged by $L^{-a/2}$. Ordered increasingly,
+\begin{equation}
+ e_{j+1}-e_j=a_L^{-1}\Bigl(1+O\bigl(\tfrac{\log\log L}{\log L}\bigr)\Bigr)                         \label{eq:CB}
+\end{equation}
+uniformly in the window; the branch extends beyond both endpoints. In particular CB$_{\rm c}$ of Definition~F.9 holds for every $K$.
+\item\label{thm:racahoffset} \emph{Lattice offset.} $\Theta_L(0)/\pi+N_{\rm eff}+\frac12$, and $\mathcal N(e_j)+N_{\rm eff}+\frac12$ for every
+$|e_j|\le c_2\log L$, lie within $CL^{-b_R}$ and $C(L^{-b_R}+L^{-a/2}\log L)$ of $\mathbb Z$ respectively.
+\item\label{thm:variance}\label{eq:varconstant} \emph{Variance constant.}
+$V_L=[\log(LF)+1+\gamma_E]/(2\pi^2)+O(L^{-b_R})$.
+\item\label{thm:racahtc} \emph{Case (R) of Theorem~B.12.} With $x=-\xi/2$, $\Theta(x)=-\Theta_L(-2x)$, $X=X_L/2$ and $u_r$ the
+common modes with $|\xi_j|\le X_L$, the hypotheses of Theorem~B.12 hold for $C=C_L$, the levels of $\Theta$ in $[-X,X]$ being
+exactly the $x_j=-\xi_j/2$: $\|C_L-D-C'\|_1=0$, \eqref{eq:TC} holds with any exponent $a'<a-c_*$ in place of $a$ (so any $a'<\frac19$ for $a$ close to $\frac16$), and \eqref{eq:FMalpha}
+holds for every $\sigma\in(0,1]$ with $M=M_\sigma$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Setting.} With $x_j=-\xi_j/2$, $f(\xi_j)=\nu(2\pi x_j)$ and $-\pi\xi_j=2\pi x_j$. By \eqref{eq:phase}, $\Theta=G+O(L^{-b})$ on $[-X,X]$, with
+$G$ as in Lemma~B.6 ($\varkappa=1$), $\theta_0=-\Theta_L(0)$ and every $b<\frac13-4c_*=\frac19$, and the levels of $\Theta$ there are the $x_j$ with
+$|\xi_j|\le X_L$; the weights used below are analytic in $|\operatorname{Im}s|\le\frac14$, so Lemma~B.6 holds with
+every $b_1<\min(b,\frac14)$; take $b>b_1>b_R$. By \eqref{eq:cal}, $|\lambda_j-\nu(2\pi x_j)|\le L^{-a}$ for these levels. Every eigenvalue of $C_L$ is $0$, $1$, or the
+occupation $\lambda_j$ of the common mode of a Heun level ($\Xi$ commutes with $C_L$, and its nontrivial block is an irreducible Jacobi
+matrix, so has simple spectrum). So $C_L$ commutes with the projection $\Pi$ on the $u_r$, $\|C_L-D-C'\|_1=0$, and the eigenvalues of $C'$
+are $0$, $1$ and the $\lambda_j$ with $|\xi_j|>X_L$, of total weight $\varepsilon_{\rm V}\le CL^{-1/9}\log L$ by \eqref{eq:VT}.
+
+\emph{(i)} is Lemma~B.5 with $\tilde C=C_L$ ($\delta=0$), the $\lambda_j$ with $|\xi_j|\le X_L$ as the $\tilde\lambda_r$
+($\varepsilon=L^{-a}$), the other eigenvalues as the $\mu_s$ ($\rho=\varepsilon_{\rm V}$) and $E=c_2\log L$: its conditions hold for large $L$
+as $c_2<\frac a4$, and $\eta=8L^{c_2-a}\le L^{-a/2}$, so its (i) is the counting statement. By its (iii) each logit in the window belongs to
+a level with $\pi|\xi_j|\le c_2\log L+1\le\frac a4\log L$, so $|e_j+\pi\xi_j|\le L^{-a/2}$ by \eqref{eq:cal}. By
+Proposition~B.4(ii), as applied in the proof of Theorem~\ref{thm:phase}, consecutive levels with $|\xi_j|\le\log L$ satisfy
+$\xi_{j+1}-\xi_j=2\pi(1+O(\log\log L/\log L))/\log L$; reversing the order and multiplying by $\pi$ gives \eqref{eq:CB}.
+
+\emph{(ii)} is Proposition~B.7 with $\mathfrak t=N_{\rm eff}=\sum_{|\xi_j|\le X_L}\lambda_j+k_0+\sum_{|\xi_j|>X_L}\lambda_j$
+($k_0$ the number of eigenvalues $1$), $\varepsilon_\lambda=L^{-a}$ and $\varepsilon_\mu=\varepsilon_{\rm V}$, so that
+$\varepsilon_{\mathfrak t}\le L^{-b_1}+L^{c_*-a}\log L+\varepsilon_{\rm V}\le CL^{-b_R}$: its (i) gives the first number, since
+$\Theta(0)=-\Theta_L(0)$, and its (ii), with $\varepsilon_e=L^{-a/2}$ by (i) above, the second, with error $C(\varepsilon_{\mathfrak t}+L^{-b}+L^{-a/2}\log L)\le C(L^{-b_R}+L^{-a/2}\log L)$ as $b>b_R$.
+
+\emph{(iii)} By Lemma~B.9(i),
+$\sum_{|\xi_j|\le X_L}\lambda_j(1-\lambda_j)=[\log(LF)+1+\gamma_E]/(2\pi^2)+O(L^{-b_1}+L^{c_*-a}\log L)$; $V_L$ is this sum plus $\varepsilon_{\rm V}$, and $b_1>b_R$, $a-c_*>b_R$.
+
+\emph{(iv)} Add $X\max_r|\lambda_r-\nu(2\pi x_r)|\le L^{c_*-a}$, $\|C'(1-C')\|\le\varepsilon_{\rm V}$ and Theorem~\ref{thm:FM}.
+\end{proof}
+For chains in the global class the same cores
+give Theorem~C.16 and Corollary~C.17, with the far block of Lemma~C.14 in place of \eqref{eq:VT}.
+
+\begin{corollary}[Case (R) of the constant theorems]\label{cor:racahconstants}\classP
+Let $C_L$ be the correlation matrix of the folded Racah chain on a compact active filling family, with $F=F(\alpha,\beta)$ of \eqref{eq:F}.
+Then the conclusions of Theorem~B.16 (with $Z_{n,L}$ of \eqref{eq:replicaK}), Theorem~B.18, Theorem~B.19,
+Proposition~B.21 with $b_*=\frac19$ (so the oscillation is the leading correction for $n>9$), Theorem~B.24,
+Theorem~B.25 and Corollary~B.26 hold for $C_L$, and Corollary~B.26 and Theorem~\ref{thm:racah}(ii) are the
+same statement modulo $1$. In the paper's terms this is case (R), beside the cases (G) and (H).
+\end{corollary}
+\begin{proof}
+The proofs of these statements in Appendix~B of the paper use, for a case, the hypotheses of Theorem~B.12, the offset,
+and, for the finite-size corrections, only the occupation comparison \eqref{eq:exactoccupationerror} of Lemma~B.20.
+In case (R) the first two are Theorem~\ref{thm:racah}(iv) (with $\|C_L-D-C'\|_1=0$) and Theorem~\ref{thm:racah}(ii).
+For the comparison, run the proof of Lemma~B.20 with $C_L=D\oplus C'$, the calibration of Theorem~\ref{thm:racah}(iv) and the phase of
+Theorem~\ref{thm:phase} at $c_*=\frac1{18}$ with $\theta_0=-\Theta_L(0)$, on the half window $|\xi_j|\le X_L/2$ (so that the phase is controlled on twice the window);
+the modes with $X_L/2<|\xi_j|$ go into $C'$, and Theorem~\ref{thm:vt} gives $\Tr C'(1-C')\le C\log L/X_L^2=O(L^{-1/9}\log L)$. This gives
+\eqref{eq:exactoccupationerror} for every $b<\frac19$. None of the proofs of Theorems~\ref{thm:cal}, \ref{thm:phase}, \ref{thm:racah} uses a result from
+Theorem~B.16 on, so there is no circularity.
+\end{proof}
+
+\subsubsection{The exact Heun commutant is a travel-time commutant}\label{sec:heuntt}
+For the folded Racah chain the Fermi level meets the local band edge at a simple turning point beyond the cut, as at a turning end of the class;
+the exact commutant of Section~\ref{sec:racahduality} is of the travel-time form, with the turning point as the far end.
+Write $\rho=R+1$, $\Lambda=L(L+1)$, $\mu_R=\rho^2+1$, $\mu_Q=(Q+1)^2+1$ and
+\[
+ m_t^2=\frac{(2\rho^2+3)(2\Lambda-2\rho^2-3)}{4\rho^2+7}=L^2(1-\beta^2)\bigl(1+O(L^{-1})\bigr).
+\]
+
+\begin{proposition}[Heun commutant and travel time]\label{prop:racahtt}\classP
+Let $(\alpha,\beta)\in\mathcal K$. For the link between $q$ and $q+2$ ($q\ge2$) of the folded chain, with midpoint $m=q+1$, link coefficient $a_q=y_o(q)$ and $\bar b_q=\frac12(b_q+b_{q+2})$:
+\begin{enumerate}
+\item[(i)] $4a_q^2-(\mu_R-\bar b_q)^2=\frac14(4\rho^2+7)(m_t^2-m^2)$ exactly. The Fermi level lies in the local band of the link iff $m<m_t$:
+$Y$ has a simple turning point at the Fermi level at $m_t$, beyond the cut ($Q+1<m_t$ since $\Delta>0$), and the chain is forbidden beyond it.
+\item[(ii)] For every diagonal $g$ and $T=gH+Hg$, $H=Y-\mu$, one has $[T,P]_{lk}=(E_l+E_k-2\mu)\,g_{lk}\,(P_k-P_l)$ in the eigenbasis of $Y$. For $g_H=X-\mu_Q$ the matrix $g_H$ is tridiagonal in that
+basis (Lemma~\ref{lem:duality}), so its only cross element is the Fermi pair, for which $E_{n_F}+E_{n_F+1}=2\mu_R$; hence $[T_H,P]=0$, Theorem~E.1.
+\item[(iii)] Let $\tau_{\rm cl}(q)=\frac2\pi\arcsin(q/m_t)$. Then $\cos\pi\tau_{\rm cl}(q)-\cos\pi\tau_{\rm cl}(\sqrt{\mu_Q})=-2(q^2-\mu_Q)/m_t^2$, that is
+$g_H=-\frac12m_t^2\bigl[\cos\pi\tau_{\rm cl}-\cos\pi\tau_{\rm cl}(\sqrt{\mu_Q})\bigr]$. By (i) the weights of Definition~C.2, taken on links, are
+$\varpi_m=2/\sqrt{(4\rho^2+7)(m_t^2-m^2)}$, whose normalised cumulative sum from the fold is $\tau_{\rm cl}$: with the continuum total travel time the error is $O(L^{-2})$ uniformly on $q\le(1-\varepsilon)m_t$
+(midpoint rule), with the fold node weight taken from the unfolded coefficient $y_o(0)$ (the convention $a_0:=a_1$, $w_0:=w_1$ of Definition~C.2); the folded value $\sqrt2\,y_o(0)$ would shift the cumulative weight by $O(L^{-1})$. Thus the Heun commutant is the travel-time commutant of Definition~C.2, with $\tau=1$ at the turning point and $g$ continued analytically beyond it.
+\item[(iv)] The Fermi-level link of the dual chain is
+\begin{equation}
+ t_R=a_R=\frac14\sqrt{(L-R)(L-R-1)(L+R+1)(L+R+2)}=\frac14m_t^2(1+O(L^{-2})):
+\end{equation} the amplitude $\frac12$ with which $\cos\pi\tau$
+acts as a shift on the near-Fermi eigenvectors (Lemma~C.5) is the Christoffel--Darboux coefficient \eqref{eq:CD}.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) With $m=q+1$: $16a_q^2=[\Lambda-m^2]^2-m^2$ since $(L-q)(L+q+1)=\Lambda-m^2+m$ and $(L-q-1)(L+q+2)=\Lambda-m^2-m$, and $\bar b_q=\frac12(\Lambda-m^2-1)$, so with $c=2\rho^2+3$
+and $S=\Lambda-m^2$: $\mu_R-\bar b_q=\frac12(c-S)$ and $4a_q^2-(\mu_R-\bar b_q)^2=\frac14[S^2-m^2-(S-c)^2]=\frac14[c(2\Lambda-c)-(2c+1)m^2]$. (ii) is the computation of the commutator in an eigenbasis, with $P$ diagonal.
+(iii) is $\cos2\arcsin u=1-2u^2$ and the midpoint rule for $f(m)=(m_t^2-m^2)^{-1/2}$ on cells of width $2$, whose error is $O(\sup f''\cdot L)=O(L^{-2})$ away from $m_t$. (iv) $16t_R^2=(\Lambda-\rho^2)^2-\rho^2$, the formula for $a_q$ with $m=\rho$; with $u=\Lambda-\rho^2$,
+$16t_R^2/m_t^4=(u^2-\rho^2)(4\rho^2+7)^2/[(2\rho^2+3)^2(2u-3)^2]=1+O(L^{-2})$.
+\end{proof}
+The discrete weights of Definition~C.2, summed to the last allowed link, are not canonical at a turning point: the total travel time differs from its continuum value by a term of order $L^{-1/2}\delta^{-1/2}$,
+$\delta=m_t-m_{\rm last}\in(0,2]$; this is why Definition~C.2 measures the travel time
+through a turning layer by the continuum integral.
+
+\begin{corollary}[Bispectral form of the Racah scale]\label{cor:bispracah}\classP
+Proposition~E.2 holds for the folded Racah chain, whose fold is a Dirichlet end at which $X'=0$, as \eqref{eq:bispD} forces:
+$x=q^2$, $x_-=0$ (the fold), $x_+=m_t^2$, by Proposition~\ref{prop:racahtt}(i),(iii); with $q=Q=\alpha L$, $\Delta x=4Q$, $m_t^2=L^2(1-\beta^2)$ and
+$\sin\varphi$ of \eqref{eq:fermiangle}, \eqref{eq:bispF} is $LF=2L\alpha\Delta\sin\varphi/(1-\beta^2)=4L\alpha\beta\Delta^{3/2}/[(1-\alpha^2)(1-\beta^2)]$, the scale \eqref{eq:F} of
+Theorems~\ref{thm:phase} and \ref{thm:racah}, which are proved independently of it.
+\end{corollary}
+\begin{proof}
+The proof of Proposition~E.2 uses only \eqref{eq:bispD} on the orbit, the continuum travel time and the scale of \eqref{eq:ttphase}. For
+the folded chain, \eqref{eq:bispD} with $x=q^2$ is Proposition~\ref{prop:racahtt}(i), and (iii) identifies the travel-time profile with $g_H$.
+\end{proof}
+
+\subsubsection{The Airy edge}\label{sec:racahedge}
+The folded Racah chain is an instance of Theorem~E.3 as one parity sector of a reflection-symmetric chain of the global class without the
+cut condition; the counting statistics of Result~7 are then those of the defects, $\e^{-\mathrm ik\theta}\chi_L(\theta)$, with $k$ the number
+of modes forced to occupation one (Proposition~\ref{prop:racahfinite}).
+Let $R/L$ lie in a compact subset of $(0,1)$. By Lemma~\ref{lem:unfold}(i) it is the even sector of $Y_u$, and the
+proof of Lemma~\ref{lem:unfold}(ii) verifies (S$_1$), (V) with $\mathcal V=O(L^{-1})$, (L), (O) and (F$_g$) for $(\kappa^{-2}Y_u,\kappa^{-2}\mu_R)$
+without using the cut. Beyond the turn the row bound \eqref{eq:rowedge} puts the band top below $\mu_R$, so $\sigma=-1$ and $K=(1-W)(1-P)(1-W)$ is
+the complementary hole compression of Proposition~\ref{prop:racahfinite}: $\Tr K=N_{\rm eff}-k$ and $\chi_L(\theta)=\e^{\mathrm ik\theta}\det[1+(\e^{\mathrm i\theta}-1)K]$
+by \eqref{eq:defect}. In the label $q=2n$, \eqref{eq:edgescales} reads $q_*=(\Lambda_L-\mu_R)^{1/2}+O(L^{-1})$,
+$\ell_{\rm e}=(\mu_R/2q_*)^{1/3}$ (in units of $q$), $E_A=\mu_R/\ell_{\rm e}^2$ and $u_L=(Q+1-q_*)/\ell_{\rm e}$, and $\delta_L=O(L^{-1/3})$. The
+symmetric coordinate
+\begin{equation}
+ u_L^{\rm sd}=-\frac{\Lambda_L-\mu_Q-\mu_R}{(4\mu_Q\mu_R)^{1/3}}       \label{eq:usd}
+\end{equation}
+differs from $u_L$ by $o(1)$ for bounded $u_L$ ($\mu_Q-q_*^2=2q_*\ell_{\rm e}u_L+O(\ell_{\rm e}^2+1)$ and $(4\mu_Q\mu_R)^{1/3}=E_A(1+o(1))$),
+which makes the defect law manifestly invariant under $Q\leftrightarrow R$.
+
+\begin{figure}[tbp]
+ \centering\includegraphics[width=\textwidth]{figures/w1_spectrum_variance.pdf}
+ \caption{Finite folded Racah chains compared with the limiting laws; cut fractions $(Q/L,R/L)\approx(0.4,0.5)$ in (a),(b),
+ and $R/L\approx0.6$ with $Q$ swept through the turning point in (c),(d). The chain is \eqref{eq:model}, levels $r\le R$ filled, block
+ $q\le Q$, $Q,R$ the even integers nearest $\alpha L,\beta L$. (a),(b): $(\alpha,\beta)=(0.4,0.5)$, $L=400,800,1600,2400$. (c),(d): $\beta=0.6$, $L=600,1200$;
+ with $\mu_R=R^2+2R+2$ the midgap, $q_t=(L(L+1)-\mu_R)^{1/2}$ and $\ell_{\rm e}=(\mu_R/2q_t)^{1/3}$, $Q$ is the even integer nearest
+ $q_t-1+u\ell_{\rm e}$ for eleven equally spaced $u\in[-3,2]$, and the data are plotted at the actual $u=(Q+1-q_t)/\ell_{\rm e}$.
+ (a) Occupations attached to exact Heun modes and the logistic curve \eqref{eq:mainbbepv}, with the inverse-temperature
+ normalization of Ref.~\cite{BBEPV} expressed in our units. (b) The variance after subtracting its leading logarithm, against the constant $[\log F+1+\gamma_E]/2\pi^2$ of the theorem;
+ replacing $F$ by $F/2$ gives the deliberately incorrect dashed line. (c) Largest complementary defect occupation
+ near the spectral edge. (d) Mean defects and variance against $\mathsf N_{\Ai}(u)$ and $\Tr K_u(1-K_u)$ of Result~7. Edge coordinates
+ use actual rounded midgap cuts. These are numerical illustrations of the theorems.
+ }\label{fig:spectra}
+\end{figure}
+

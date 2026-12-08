@@ -1,0 +1,261 @@
+
+\subsection{The entanglement contour of one cut}\label{sec:contour}
+
+\paragraph{Claim classes.}
+\emph{Proved}: Lemma~\ref{lem:ct-mp} (flux and diagonal sum of the order-$\frac12$ Meixner--Pollaczek polynomials, uniformly in $x$; its only external input is the fixed-parameter Darboux asymptotics of \eqref{eq:MPgen}), Lemmas~\ref{lem:ct-H}--\ref{lem:ct-amp}, \ref{lem:ct-phase}, Theorems~\ref{thm:ct-l1} (the trace-norm form), \ref{thm:ct-corner}, \ref{thm:ct-interval}, Proposition~\ref{prop:ct-forb}, Theorem~\ref{thm:ct-cumul} (the cumulative contour from the cut to the far end; its proof uses Theorem~\ref{thm:ct-corner} for $\ell\le L^\delta$ and Theorem~\ref{thm:ct-interval} beyond the elliptic stretch, and it extends the latter to intervals reaching the corner; at $\ell=n_0-1$ it is Theorem~B.12 for $h=H_n$).
+\emph{Numerical evidence}: Remark~\ref{rem:ct-num}.
+\emph{Open / conjectural}: the rate of the pointwise bulk statements, Remark~\ref{rem:ct-pointwise}.
+
+\paragraph{Setting.}
+Let $(Y_L,\mu_L,n_0)$ be in the global class, $C=C_L$, $s_n(i)=(H_n(C))_{ii}$ ($i\le n_0$), $\sigma=\min(1,n)$, $d=t(1-t)$, $h=H_n$, $\nu_r=\nu(2\pi x_r)$. With $\hat A$, $x_r$, $u_r$, $\Pi$, $D$, $C'$, $X\in[L^{c_*}/4,L^{c_*}/2]$ as in the proof of Theorem~C.13, $a<\min(m_V-\frac52c_*,2c_*)$ as in Proposition~C.15, put
+\begin{multline*}
+ s^{\rm TT}_n(i)=\sum_{|x_r|\le X}|u_r(i)|^2H_n(\nu_r),\qquad G'(x)=\log(LF) \\
+   -\operatorname{Re}\psi(\tfrac12+\mathrm ix),\qquad w_\varphi(x) \\
+   =\tfrac{\sin\varphi}{\pi}\e^{(2\varphi-\pi)x}|\Gamma(\tfrac12+\mathrm ix)|^2,
+\end{multline*}
+$P_j=P^{(1/2)}_j(\cdot;\varphi)$ with $\varphi=\theta_{n_0}$ (Definition~C.2), $\Lambda(\tau)=\log\dfrac{\sin\frac\pi2(\tau_c+\tau)}{\sin\frac\pi2(\tau_c-\tau)}$ and $c_n=\frac{1+n^{-1}}{12}=\frac1\pi\int_{\mathbb R}H_n(\nu(2\pi x))\dd x$.
+In the corner coordinate $j=n_0-i$ the block $\hat A$ has $\sigma_j(x)=-\partial_x\theta_j^{\hat A}(x)=[4a_ja_{j-1}-(x-b_j)^2]^{-1/2}$; $\Psi_j=S_jZ_j$, $\alpha_j$ and $\mathcal N_j=|\det S_j||Z_j|^2$ are those of \eqref{eq:phaseB} for the solution $u_{-1}=0,u_0=1$; $n_*=\lceil L^{1/3}\rceil$, $J'$ is that of Lemma~C.3, and $\varepsilon_R,\varepsilon_C,\varepsilon_S,\varepsilon_F$ are the quantities of \eqref{eq:phaseerror} for $M=2X_L$. All of them are $\le L^{-b}$ (Theorem~C.4).
+
+\begin{lemma}[Meixner--Pollaczek flux and diagonal sum]\label{lem:ct-mp}\classP
+There are $C_1,C$ depending only on $\eta$ such that for $\varphi\in[\eta,\pi-\eta]$, real $x$ and $n\ge C_1(1+|x|)$, with $v_j=P_j(x)$ and $\mathcal N^v_n=|\det S_n||Z^v_n|^2$ the flux of the solution $v$ of \eqref{eq:MP}, $v_{-1}=0$, $v_0=1$:
+\begin{align*}
+ \text{(a)}\quad&\mathcal N^v_n(x)=[\pi w_\varphi(x)]^{-1}\bigl(1+\vartheta_a\bigr),&|\vartheta_a|&\le C\tfrac{1+|x|}{n},\\
+ \text{(b)}\quad&\sum_{j=0}^nP_j(x)^2=\frac{\log(2(n+\frac12)\sin\varphi)-\operatorname{Re}\psi(\frac12+\mathrm ix)+\vartheta_b}{\pi w_\varphi(x)},&|\vartheta_b|&\le C\tfrac{1+|x|}{n},\\
+ \text{(c)}\quad&\pi w_\varphi P_n^2=\tfrac1n\bigl(1+\cos2\Phi_n\bigr)+O\bigl(\tfrac{1+x^2}{n^2}\bigr),&&
+\end{align*}
+$\Phi_n$ as in \eqref{eq:Darboux}. This is a statement about the explicit polynomials $P_n^{(1/2)}(x;\varphi)$ only. Its only external input is the fixed-parameter Darboux asymptotics \textup{(D)}: for fixed real $x$ and $\varphi\in(0,\pi)$, $\sqrt n\,P_n(x)-\sqrt{2/(\pi w_\varphi(x))}\cos\Phi_n\to0$ ($n\to\infty$), which is Darboux's method on the two algebraic singularities $\e^{\mp\mathrm i\varphi}$ of \eqref{eq:MPgen} (the coefficient of $z^n$ is $\sum_\pm\e^{\pm\mathrm in\varphi}n^{-1/2\mp\mathrm ix}(1-\e^{\mp2\mathrm i\varphi})^{-1/2\mp\mathrm ix}/\Gamma(\frac12\mp\mathrm ix)+O(n^{-3/2})$, \cite[18.23.7]{DLMF}; Darboux's method, e.g.\ Olver, \emph{Asymptotics and Special Functions}, Ch.~8, or Flajolet--Sedgewick, \emph{Analytic Combinatorics}, Ch.~VI), the form in which it is already used for \eqref{eq:Darboux} in Appendix~{G\,1}. Uniformity in $x$ is proved below from the transfer argument of Appendix~{G\,1}: (a), (c) by summing its tails, (b) by a uniform Cauchy estimate for the diagonal sum whose limit is identified by integrating the Wronskian identity in $x$; no derivative bound and no complex-$x$ asymptotics is needed.
+\end{lemma}
+\begin{proof}
+Constants $C$ depend only on $\eta$. Write $\nu=n+\frac12$, $a_n=\frac{n+1}{2\sin\varphi}$, $S_n=\sum_{j\le n}v_j^2$ (the diagonal sum; the matrices $S_n$ of \eqref{eq:phaseB} are written $\mathsf S_n$ here), $\Psi_n=\sqrt{a_n}(v_{n+1},v_n)^{\mathsf T}$, and recall $c_n:=\cos\theta_n=\dfrac{x\sin\varphi+\nu\cos\varphi}{\sqrt{\nu^2-1/4}}$, $r_n=\sqrt{(n+1)/n}$, $\sigma_n:=-\partial_x\theta_n=\dfrac{\sin\varphi}{\sqrt{n(n+1)}\,\sin\theta_n}$.
+
+\emph{Step 1: elliptic transfer in $x$-smooth coordinates.} Fix $M\ge1$ and $m_0=\lceil C_0(1+M)\rceil$ with $C_0$ so large that for $|x|\le M$, $n\ge m_0-1$: $|c_n|\le1-\eta'$ ($\eta'=\frac12(1-\cos\eta)$) and the quantities $e_n:=(1+|x|)n^{-2}$ satisfy $Ce_n\le\frac14$ below; we take $C_1=C_0$. Then $\sin\theta_n\ge c>0$, $c_n$ is affine in $x$, $|c_n-\cos\varphi|\le C(1+|x|)/n$, $|c_n-c_{n-1}|\le C(1+|x|)n^{-2}$, $|\partial_x(c_n-c_{n-1})|\le Cn^{-2}$, $|\partial_x\theta_n|=\sigma_n\le C/n$, and $\sin\theta_n=\sin\varphi+O((1+|x|)/n)$. Let $Z_n=\mathsf S_n^{-1}\Psi_n=|Z_n|(\cos\alpha_n,\sin\alpha_n)^{\mathsf T}$, $\alpha_n$ continuous in $n\ge m_0$ and in $x\in[-M,M]$ ($Z_n\ne0$ since $\Psi_n\neq0$). Then $\sqrt{a_n}v_n=r_n|Z_n|\cos\alpha_n$, $\mathcal N_n=r_n\sin\theta_n|Z_n|^2$, and $Z_n=\mathrm{Rot}(-\theta_n)(1+E_n)Z_{n-1}$ with
+\[
+ E_n=\mathsf S_n^{-1}\mathsf S_{n-1}-1=\begin{pmatrix}\rho_n-1&0\\ (c_{n-1}-\rho_nc_n)/\sin\theta_n&\sin\theta_{n-1}/\sin\theta_n-1\end{pmatrix},\qquad\rho_n=\frac{r_{n-1}}{r_n}=1+O(n^{-2}).
+\]
+$E_n$ is a smooth function of $(c_n,c_{n-1},\rho_n)$ that vanishes, together with $(\partial_{c_n}+\partial_{c_{n-1}})E_n$, where $c_n=c_{n-1}$, $\rho_n=1$; hence $|E_n|+|\partial_xE_n|\le Ce_n$. In complex notation $z_n=Z_n^{(1)}+\mathrm iZ_n^{(2)}$, $(1+E_n)Z\leftrightarrow(1+p_n)z+q_n\bar z$ with $|p_n|,|q_n|,|\partial_xp_n|,|\partial_xq_n|\le Ce_n$, so
+\[
+ \log z_n=\log z_{n-1}-\mathrm i\theta_n+\iota_n,\quad\iota_n=\log\bigl(1+p_n+q_n\e^{-2\mathrm i\alpha_{n-1}}\bigr),\quad\alpha_n=\alpha_{n-1}-\theta_n+\operatorname{Im}\iota_n,\quad|\iota_n|\le Ce_n .
+\]
+Put $\ell_n=\log z_{m_0}+\sum_{m_0<j\le n}\iota_j$, so $\log z_n=\ell_n-\mathrm i\sum_{m_0<j\le n}\theta_j$. Then $\ell_n\to\ell_\infty$ uniformly on $[-M,M]$ with $|\ell_\infty-\ell_n|\le C(1+|x|)/n$. Hence $|Z_n|=|Z_\infty|(1+O(\frac{1+|x|}n))$ and, with $r_n\sin\theta_n=\sin\varphi(1+O(\frac{1+|x|}n))$,
+\begin{equation}\mathcal N_n=\mathcal N_\infty\bigl(1+O(\tfrac{1+|x|}n)\bigr),\qquad\mathcal N_\infty=\sin\varphi\,|Z_\infty|^2 .\label{eq:ctmp-flux}\end{equation}
+
+\emph{Step 2: the limits (from (D)).} Fix real $x$. By (D), $\sqrt n\,v_n=\sqrt{2\sin\varphi}\,|Z_\infty|\cos\alpha_n+o(1)$ and $=B\cos\Phi_n+o(1)$, $B=\sqrt{2/(\pi w_\varphi)}$, $A:=\sqrt{2\sin\varphi}|Z_\infty|$. Put $\gamma_n=-\alpha_n-\Phi_n$; as $\alpha_n-\alpha_{n-1}\to-\varphi$ and $\Phi_n-\Phi_{n-1}\to\varphi$, $\gamma_n-\gamma_{n-1}\to0$. The two equations at $n$ and $n+1$ say $\operatorname{Re}[\zeta_n\e^{\mathrm i\Phi_n}]\to0$ and $\operatorname{Re}[\zeta_n\e^{\mathrm i\Phi_n}\e^{\mathrm i\varphi}]\to0$ for $\zeta_n=A\e^{\mathrm i\gamma_n}-B$; as $\sin\varphi\ne0$ this forces $\zeta_n\to0$, i.e.\ $A=B$ and $\gamma_n\to0$ mod $2\pi$. So $\mathcal N_\infty=\frac{B^2}{2}=[\pi w_\varphi]^{-1}$, which with \eqref{eq:ctmp-flux} is \textbf{(a)}.
+
+\emph{The phase.} $\gamma_n=-\operatorname{Im}\ell_n+\sum_{m_0<j\le n}\theta_j-\Phi_n$, and $\Phi_j-\Phi_{j-1}=\varphi-x\log\frac j{j-1}$, while $\theta_j=\varphi-\frac x{\sqrt{j(j+1)}}+O(\frac{1+x^2}{j^2})$ (the Taylor formula \eqref{eq:angletaylor}, from the explicit $c_j$), $\frac1{\sqrt{j(j+1)}}-\log\frac j{j-1}=O(j^{-2})$. So $\sum_{m_0<j\le n}\theta_j-\Phi_n=-\Phi_{m_0}+\sum_{m_0<j\le n}(\theta_j-\Phi_j+\Phi_{j-1})$ converges uniformly on $[-M,M]$ with tail $O((1+x^2)/n)$, and so does $\gamma_n\to\gamma_\infty$, $|\gamma_n-\gamma_\infty|\le C(1+x^2)/n$. $\gamma_\infty$ is continuous and, by the above, takes values in $2\pi\mathbb Z$ at every $x$; hence it is a constant $2\pi k$ on $[-M,M]$. Consequently
+\begin{equation}\alpha_n=-\Phi_n-2\pi k+O(\tfrac{1+x^2}n),\qquad \operatorname{Im}\ell_\infty(x)=-\Phi_{m_0}(x)+\sum_{j>m_0}(\theta_j-\Phi_j+\Phi_{j-1})-2\pi k,\label{eq:ctmp-phase}\end{equation}
+and \textbf{(c)} follows: $\pi w_\varphi v_n^2=\pi w_\varphi\frac{r_n\mathcal N_n}{a_n\sin\theta_n}\cos^2\alpha_n=\frac2n\cos^2\alpha_n(1+O(\frac{1+|x|}n))=\frac1n(1+\cos2\Phi_n)+O(\frac{1+x^2}{n^2})$ by (a) and \eqref{eq:ctmp-phase}.
+
+\emph{Step 3: the diagonal sum is uniformly Cauchy.} Put $D_n=\pi w_\varphi S_n-\log(2(n+\frac12)\sin\varphi)$. From $\sqrt{a_n}v_n=r_n|Z_n|\cos\alpha_n$, $\mathcal N_n=r_n\sin\theta_n|Z_n|^2$ and $r_n/a_n=2\sin\varphi/\sqrt{n(n+1)}$, exactly
+\begin{multline*}
+ \pi w_\varphi v_j^2=(1+\epsilon_j)\,\sigma_j\,(1+\cos2\alpha_j),\qquad 1 \\
+   +\epsilon_j:=\pi w_\varphi\mathcal N_j, \\
+   \quad |\epsilon_j|\le C\tfrac{1+|x|}j\ \text{by (a)},\qquad \sigma_j \\
+   =\tfrac1j\bigl(1+O(\tfrac{1+|x|}j)\bigr).
+\end{multline*}
+So for $m>n\ge m_0$, $D_m-D_n=\sum_{n<j\le m}\bigl[\pi w_\varphi v_j^2-\log\frac{j+1/2}{j-1/2}\bigr]=\sum_{n<j\le m}(1+\epsilon_j)\sigma_j\cos2\alpha_j+O(\frac{1+|x|}n)$. For the oscillating sum use $\e^{2\mathrm i\alpha_j}=\e^{2\mathrm i\alpha_{j-1}}\e^{-2\mathrm i\theta_j}(1+O(e_j))$ (Step 1) with $\theta_j\in[\eta',\pi-\eta']$: $\e^{2\mathrm i\alpha_{j-1}}=h_j(\e^{2\mathrm i\alpha_j}-\e^{2\mathrm i\alpha_{j-1}})+O(e_j)$, $h_j=(\e^{-2\mathrm i\theta_j}-1)^{-1}$, $|h_j|\le C$, $|h_{j+1}-h_j|\le Ce_j$; the weights $(1+\epsilon_j)\sigma_j$ are $\le C/j$ with increments $\le C(1+|x|)j^{-2}$ ($|\epsilon_j-\epsilon_{j-1}|\le Ce_j$ by Step 1). Abel summation gives $|\sum_{n<j\le m}(1+\epsilon_j)\sigma_j\cos2\alpha_j|\le C\frac{1+|x|}n$, hence
+\begin{equation}|D_m-D_n|\le C\tfrac{1+|x|}n\qquad(m>n\ge C_1(1+|x|)).\label{eq:ctmp-cauchy}\end{equation}
+So $D_n\to D_\infty$ uniformly on compact sets, $D_\infty$ is continuous, and $|D_n-D_\infty|\le C(1+|x|)/n$.
+
+\emph{Step 4: the limit (integrating in $x$).} By \eqref{eq:wronskian} for $v$ ($x$-independent data $v_{-1}=0$, $v_0=1$), $\Psi_n\times\partial_x\Psi_n=-S_n$; with $Z=\mathsf S^{-1}\Psi$ and $\det\mathsf S_n=-r_n\sin\theta_n$ this is the exact identity
+\[
+ \partial_x\alpha_n=\frac{Z\times\partial_xZ}{|Z|^2}=\frac{S_n+\Psi_n\times(\partial_x\mathsf S_n\mathsf S_n^{-1}\Psi_n)}{\mathcal N_n}=\frac{S_n}{\mathcal N_n}+O(\tfrac1n),
+\]
+as $\|\partial_x\mathsf S_n\mathsf S_n^{-1}\|\le C\sigma_n\le C/n$ and $|\Psi_n|^2\le C\mathcal N_n$. Fix $x_1<x_2$ and $M=\max|x_i|$. By (a), $S_n/\mathcal N_n=\pi w_\varphi S_n(1+O(\frac{1+M}n))=D_n+\log(2(n+\frac12)\sin\varphi)+O(\frac{(1+M)\log n}n)$ on $[x_1,x_2]$, so integrating,
+\[
+ \int_{x_1}^{x_2}D_n\,\dd x=\alpha_n(x_2)-\alpha_n(x_1)-(x_2-x_1)\log(2(n+\tfrac12)\sin\varphi)+O_M\bigl(\tfrac{\log n}n\bigr).
+\]
+By \eqref{eq:ctmp-phase} (with the same integer $k$ on $[x_1,x_2]$) and $\Phi_n(x_2)-\Phi_n(x_1)=-(x_2-x_1)\log(2n\sin\varphi)+\arg\Gamma(\frac12+\mathrm ix_2)-\arg\Gamma(\frac12+\mathrm ix_1)$, the right side tends to $-[\arg\Gamma(\frac12+\mathrm ix)]_{x_1}^{x_2}=-\int_{x_1}^{x_2}\operatorname{Re}\psi(\frac12+\mathrm ix)\,\dd x$. Since $D_n\to D_\infty$ uniformly there and $D_\infty$ is continuous, $D_\infty(x)=-\operatorname{Re}\psi(\frac12+\mathrm ix)$ for every $x$, and Step 3 gives \textbf{(b)}.
+\end{proof}
+\noindent\emph{Remarks.} (i) Step 4 identifies the limit of the diagonal sum by integrating the exact Wronskian identity in $x$ against the pointwise phase \eqref{eq:ctmp-phase}, so no bound on $\partial_x\alpha_n$ is needed (differentiating the transfer with a Gronwall bound, or the Cauchy-estimate route through complex $x$, where the two terms $n^{-1/2\mp\mathrm ix}$ differ in size, is longer). (ii) (c) is the squared amplitude form of \eqref{eq:Darboux}.
+
+\subsection*{A. The trace-norm form of the contour}
+
+\begin{lemma}[Derivatives of $H_n$]\label{lem:ct-H}\classP
+For $0<t<1$: $|h|\le Cd^\sigma(1+|\log d|)$, $|h'|\le Cd^{\sigma-1}(1+|\log d|)$, $|h''|\le Cd^{\sigma-2}(1+|\log d|)$, with $C=C(n)$.
+\end{lemma}
+\begin{proof}
+$H_1'=\log\frac{1-t}t$, $H_1''=-1/d$. For $n\ne1$ and $t\le\frac12$, $H_n=\frac1{1-n}[n\log(1-t)+\log(1+r^n)]$, $r=t/(1-t)$; $\log(1-t)$ is analytic at $0$, and $\log(1+r^n)=r^n\times$(analytic in $r^n$) has $k$-th derivative $O(t^{n-k}+1)$ (for $n\ge1$ the $n$-th power only improves $d^{\sigma-k}=d^{1-k}$). Use $H_n(t)=H_n(1-t)$.
+\end{proof}
+
+\begin{lemma}[Fourier weight]\label{lem:ct-fourier}\classP
+Let $\chi_0$ be as in the proof of Theorem~B.12, $\rho\in(0,\rho_0)$, $h_1=h\,\chi_0(d/\rho)$ extended by $0$ outside $[0,1]$. Then
+\[
+ \int_{\mathbb R}|\xi||\widehat{h_1}(\xi)|\dd\xi\le C\rho^{-\kappa_\sigma}(1+|\log\rho|)^{3/2},\qquad \kappa_\sigma=\max\bigl(\tfrac12,1-\sigma\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Cauchy--Schwarz with the weight $1+\rho^2\xi^2$ and Plancherel (which carries $2\pi$) give $\le\sqrt{2\pi^2/\rho}\,(\|h_1'\|_2^2+\rho^2\|h_1''\|_2^2)^{1/2}$. On $\{d\ge\rho\}$ Lemma~\ref{lem:ct-H} and the bounds $|\partial_t\chi_0(d/\rho)|\le2/\rho$, $|\partial_t^2\chi_0(d/\rho)|\le C\rho^{-2}$ on $\{\rho\le d\le2\rho\}$ give $|h_1'|\le Cd^{\sigma-1}(1+|\log d|)$, $|h_1''|\le Cd^{\sigma-2}(1+|\log d|)$ (the cut-off terms are $\le C\rho^{\sigma-2}(1+|\log\rho|)$ on a set of measure $O(\rho)$). Hence $\|h_1'\|_2^2\le C(1+|\log\rho|)^3\max(1,\rho^{2\sigma-1})$ and $\rho^2\|h_1''\|_2^2\le C\rho^{2\sigma-1}(1+|\log\rho|)^2$.
+\end{proof}
+\noindent\emph{Remark.} The sharper bound $\int|\xi||\widehat{h_1}|\le C\rho^{\sigma-1}|\log\rho|$ for every $\sigma$ does not follow this way: for $\sigma>\frac12$, $\|h_1'\|_2\to\|h'\|_2>0$. Numerically it holds for $n=1,2$ ($\propto|\log\rho|$) and for $n<1$; it is not needed.
+
+\begin{theorem}[Trace-norm travel-time contour]\label{thm:ct-l1}\classP
+Under \eqref{eq:TC}, \eqref{eq:FMalpha} (so in the global class, by Proposition~C.15), for every $n>0$ and $\sigma=\min(1,n)$,
+\[
+ \sum_{i\le n_0}\bigl|s_n(i)-s^{\rm TT}_n(i)\bigr|\le\Bigl\|H_n(C)-\sum_{|x_r|\le X}H_n(\nu_r)u_ru_r^*\Bigr\|_1\le C_nL^{-\sigma a/2}\log^2L.
+\]
+Hence for every $I\subset\{1,\dots,n_0\}$: $|\sum_{i\in I}(s_n-s_n^{\rm TT})|\le C_nL^{-\sigma a/2}\log^2L$, in particular $|s_n(n_0-j)-s_n^{\rm TT}(n_0-j)|\le C_nL^{-\sigma a/2}\log^2L$ for every $j$.
+\end{theorem}
+\begin{proof}
+Let $\rho=2L^{-a}$, $h=h_1+h_2$ as in the proof of Theorem~B.12, $C_0=D\oplus C'$. Then
+$K:=H_n(C)-\sum H_n(\nu_r)u_ru_r^*=h_2(C)+[h_1(C)-h_1(C_0)]+\sum_{|x_r|\le X}[h_1(\lambda_r)-h(\nu_r)]u_ru_r^*$, since $h_1(C')=0$ ($\mu(1-\mu)\le L^{-a}<\rho$ on $\operatorname{spec}C'$).
+(i) $h_2\ge0$, so $\|h_2(C)\|_1=\Tr h_2(C)\le CM\varepsilon_\rho\log L$, $\varepsilon_\rho=\rho^{\sigma/2}(1+|\log\rho|)$, by the proof of Theorem~B.12.
+(ii) By Fourier inversion and Duhamel, $h_1(C)-h_1(C_0)=\frac{\mathrm i}{2\pi}\int\xi\widehat{h_1}(\xi)\int_0^1\e^{\mathrm i(1-u)\xi C}(C-C_0)\e^{\mathrm iu\xi C_0}\dd u\dd\xi$ ($C$, $C_0$ are Hermitian), so $\|h_1(C)-h_1(C_0)\|_1\le\frac1{2\pi}\int|\xi||\widehat{h_1}|\,\|C-D-C'\|_1\le C\rho^{-\kappa_\sigma}(1+|\log\rho|)^{3/2}L^{-a}$ by Lemma~\ref{lem:ct-fourier}; this is $L^{-a(1-\kappa_\sigma)}$ up to logarithms, and $1-\kappa_\sigma=\min(\frac12,\sigma)\ge\frac\sigma2$, so it is $\le L^{-\sigma a/2}$ up to logarithms.
+(iii) The last sum has trace norm $\sum_r|h_1(\lambda_r)-h(\nu_r)|\le\sum_r|h_1(\lambda_r)-h_1(\nu_r)|+\sum_rh_2(\nu_r)\le C\log L\,\rho^{\sigma-1}(1+|\log\rho|)L^{-a}+C\varepsilon_\rho\log L$, as in that proof.
+The three bounds sum to $O(L^{-\sigma a/2}\log^2L)$. Finally $\sum_i|K_{ii}|\le\|K\|_1$ for any orthonormal basis.
+\end{proof}
+The bound is far from the observed $L^{-1}$ (Remark~\ref{rem:ct-num}). The route needs no pointwise information on $u_r$.
+
+\subsection*{B. Amplitude transport and norming for the travel-time block}
+
+\begin{lemma}[Amplitudes of $\hat A$]\label{lem:ct-amp}\classP
+Let $|x|\le2X_L$, $u$ the solution with $u_{-1}=0$, $u_0=1$, and $n_*<j_1\le j_2\le J'$. Then
+(a) $u_j^2=\mathcal N_j\sigma_j(x)(1+\cos2\alpha_j)$ exactly, for $n_*\le j\le J'$ (with $u_j=|Z_j|\cos\alpha_j/\sqrt{a_{j-1}}$);
+(b) $\mathcal N_{j_2}/\mathcal N_{j_1}=1+O(\varepsilon_R)$;
+(c) $\bigl|\sum_{j_1<j\le j_2}\sigma_j(x)\cos2\alpha_j\bigr|\le C(j_1^{-1}+\varepsilon_R)$;
+(d) at an eigenvalue $x_r$, $|x_r|\le X_L$: $\|u(x_r)\|_2^2=\mathcal N_{J'}\bigl(\Theta'(x_r)+O(L^{-1})\bigr)$, where $\Theta'=\partial_x\alpha_{J'}-\partial_x\beta$ and $\sum_{i>J'}u_i^2=\mathcal N_{J'}\lambda_D(x_r)$ ($=0$ at a Dirichlet end).
+\end{lemma}
+\begin{proof}
+(a) $u_j^2=|Z_j|^2\cos^2\alpha_j/a_{j-1}$ and $|Z_j|^2/(2a_{j-1})=\mathcal N_j/(2a_{j-1}r_j\sin\theta_j)=\mathcal N_j\sigma_j$, because $r_ja_{j-1}=\sqrt{a_ja_{j-1}}$ and $\partial_x\theta_j=-[2\sqrt{a_ja_{j-1}}\sin\theta_j]^{-1}$.
+(b) $Z_j=\mathrm{Rot}(-\theta_j)(1+E_j)Z_{j-1}$, $E_j=S_j^{-1}S_{j-1}-1$ with entries $O(e_j)$ (the proof of \eqref{eq:onedrift}). Expanding the quadratic form,
+$\log|Z_j|/|Z_{j-1}|=\frac12\operatorname{tr}E_j+\operatorname{Re}(q_j\e^{2\mathrm i\alpha_{j-1}})+O(e_j^2+|r_j-r_{j-1}|)$, $|q_j|\le Ce_j$, $|q_{j+1}-q_j|\le C(d_j+e_j^2+e_{j+1}^2)$; with $\det(1+E_j)=r_{j-1}\sin\theta_{j-1}/(r_j\sin\theta_j)$ this is
+$\log(\mathcal N_j/\mathcal N_{j-1})=2\operatorname{Re}(q_j\e^{2\mathrm i\alpha_{j-1}})+O(e_j^2+|\Delta r_j|)$. Summation by parts with $\e^{2\mathrm i\alpha_j}-\e^{2\mathrm i\alpha_{j-1}}=\e^{2\mathrm i\alpha_{j-1}}(\e^{-2\mathrm i\theta_j}-1)+O(e_j)$ bounds the oscillatory sum by the right side of \eqref{eq:adiabatic}, hence by $C\varepsilon_R$ (the same Abel summation as the proof of Lemma~C.5(a) and \eqref{eq:adiabatic}; the paper states this recursion only for the physical chain $Y$, and for $\hat A$ proves $|\Psi_j|\asymp|Z_{J'}|$ up to constants).
+(c) The same summation by parts applied to $\sigma_j\e^{2\mathrm i\alpha_j}$, with $\sigma_j\asymp1/j$, $\sum|\Delta\sigma_j|\le C/j_1$.
+(d) By \eqref{eq:wronskian}, $\partial_x\alpha_{J'}=\sum_{i\le J'}u_i^2/\mathcal N_{J'}+O(L^{-1})$ and $\partial_x\beta=-\sum_{i>J'}f_i^2/\mathcal N^f_{J'}+O(L^{-1})$ \eqref{eq:betaslope}; at an eigenvalue $u=cf$ and $|\det S||Z|^2$ scales by $c^2$, so $\sum_{i>J'}u_i^2/\mathcal N^u_{J'}=\lambda_D$.
+\end{proof}
+\noindent\emph{Where the amplitude formula is.} The formula $|u_r(i)|^2=\sigma_j(x_r)\Theta'(x_r)^{-1}(1+\cos2\alpha_j)(1+O(\varepsilon_R))$, is not stated for $\hat A$ in the paper (Lemma~C.3 gives coefficient differences, \eqref{eq:ttadiab}/Lemma~C.5(a) concern $Y$). It follows from Lemma~\ref{lem:ct-amp}(a),(b),(d), and the oscillatory sums it leaves are bounded by Lemma~\ref{lem:ct-amp}(c) (an $O(L^{-1}+\varepsilon_R)$ bound for the weights $\sigma_j\asymp1/L$ on a macroscopic stretch).
+
+\begin{lemma}[Derivative of the phase]\label{lem:ct-phase}\classP
+For $|x|\le y_L=b'\log L$ ($b'$ small): $\Theta'(x)=G'(x)+O(L^{-b'''})$ for every $b'''<\min(\frac13,\kappa_V)$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:ct-amp}(d), $\Theta'=\mathcal N_{J'}^{-1}\sum_{i\le J'}u_i^2+\lambda_D+O(L^{-1})$ at every $x$ (the Wronskian identity is exact in $x$). Corner: \eqref{eq:polycompare} at $n_*$ and $N=n_*$ gives $u_j^2=v_j^2(1+O(\varepsilon_C))+O(\varepsilon_C(v_j^2+v_{j+1}^2))$ and the same for $\mathcal N_{n_*}$, so $\mathcal N_{J'}^{-1}\sum_{j\le n_*}u_j^2=\pi w_\varphi\sum_{j\le n_*}P_j^2\,(1+O(\varepsilon_R+\varepsilon_C+\frac{1+x^2}{n_*}))=\log(2(n_*+\frac12)\sin\varphi)-\operatorname{Re}\psi(\frac12+\mathrm ix)+O(\cdot)$ by Lemma~\ref{lem:ct-mp}(a),(b). Elliptic stretch: Lemma~\ref{lem:ct-amp}(a)--(c) give $\sum_{n_*<j\le J'}u_j^2/\mathcal N_{J'}=\sum\sigma_j(x)+O(\varepsilon_R)$, and $\sum_{n_*<j\le J'}\sigma_j(x)=\sum\sigma_j(0)+O((1+x^2)/n_*)=\log(\Lambda_R/n_*)+O(\varepsilon_S+\frac{1+x^2}{n_*})$ (hypothesis (R) of Proposition~B.4, whose constant $\Lambda$ we write $\Lambda_R$ here to keep $\Lambda$ for the chord function; as in the proof of Theorem~C.4; at a turning end $\lambda_D$ supplies the missing $\lambda_*$ by Lemma~C.23). The sum is $\log(2\Lambda_R\sin\varphi)-\operatorname{Re}\psi=G'(x)$, since $2\Lambda_R\sin\varphi=LF$.
+\end{proof}
+
+\subsection*{C. The corner, the chord law, and the forbidden zone}
+
+\begin{theorem}[Corner contour]\label{thm:ct-corner}\classP
+For $n>0$ there is $\beta_n>0$ ($\beta_n=\min(\sigma a/2,b_1/2,2\pi\sigma b')$ up to the logarithms, $b'$ the small constant of Lemma~\ref{lem:ct-phase}) such that for $0\le j\le L^{\delta}$, $\delta$ small,
+\begin{multline*}
+ s_n(n_0-j)=\bigl(H_n(P_{\rm arc})\bigr)_{jj} \\
+   +O\bigl(L^{-\beta_n}+(j+1)^2L^{-1}\log^kL\bigr),\qquad
+ \bigl(H_n(P_{\rm arc})\bigr)_{jj} \\
+   =\int_{\mathbb R}H_n(\nu(2\pi x))\,P_j(x)^2\,w_\varphi(x)\dd x .
+\end{multline*}
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:ct-l1} replace $s_n$ by $s_n^{\rm TT}$. For $|x_r|\le y_L$, $u_r(n_0-j)^2=u_j(x_r)^2/\|u(x_r)\|^2$ with $u_j^2=v_j^2+O(\varepsilon_j(v_j^2+v_{j+1}^2))$, $\varepsilon_j=C(1+|x|)^4(j+2)(j+2+|x|)/L$ (\eqref{eq:polycompare} at $N=j+1$; the bound is additive, so the lattice sum below is taken separately for $P_j^2$ and for the error weight $P_j^2+P_{j+1}^2$, with the same rate), $\|u\|^2=\mathcal N_{J'}(\Theta'+O(L^{-1}))$ (Lemma~\ref{lem:ct-amp}(d)), $\mathcal N_{J'}=\mathcal N_{n_*}(1+O(\varepsilon_R))=[\pi w_\varphi]^{-1}(1+O(\varepsilon_C+\varepsilon_R+n_*^{-1}(1+x^2)))$ (Lemma~\ref{lem:ct-amp}(b), \eqref{eq:polycompare}, Lemma~\ref{lem:ct-mp}(a)) and $\Theta'=G'(1+O(L^{-b'''}))$ (Lemma~\ref{lem:ct-phase}). So
+$u_r(n_0-j)^2=\pi w_\varphi(x_r)P_j(x_r)^2/G'(x_r)\,(1+O(\eta_j(x_r)))$ with $\eta_j\le L^{-\beta}(1+|x|)^k+\varepsilon_j$ (polynomial in $x$ and $j$). Weights $H_n(\nu_r)\le C\e^{-2\pi\sigma|x_r|}$, at most $C\log L$ levels per unit interval and $\sum_ru_r(i)^2\le1$: the levels $|x_r|>y_L$ cost $L^{-2\pi\sigma b'}\log L$. For $|x_r|\le y_L$, Lemma~B.6(ii) applies to $\varphi(x)=H_n(\nu(2\pi x))\pi w_\varphi P_j^2/G'$: it is analytic in $|\operatorname{Im}x|\le\delta_0$ (admissibility of $H_n$, Theorem~B.19; $\Gamma(\frac12+\mathrm ix)$; $1/G'$ since $\operatorname{Re}G'\ge\frac12\log L$ there, in the proof of that lemma) and decays like $\e^{-2\pi\sigma|x|}$ on the strip $|\operatorname{Im}x|\le\delta'_0:=\min(\delta_0,\frac14)$, with constants independent of $j$: for $z=x+\mathrm iy$, $|y|\le\frac14$, Cauchy's formula for the coefficient of $u^j$ in \eqref{eq:MPgen} on $|u|=1$ (the exponents $-\frac12\mp y\pm\mathrm ix$ have real part $\ge-\frac34$, so the integrand is integrable; $\arg(1-\e^{\mathrm i(\theta+\varphi)})-\arg(1-\e^{\mathrm i(\theta-\varphi)})\in\{\varphi,\varphi-\pi\}$) gives $|P_j(z)|\le C_\varphi\e^{\max((\pi-\varphi)x,-\varphi x)}$ for every $j\ge0$, while the continuation $w_\varphi(z)=\sin\varphi\,\e^{(2\varphi-\pi)z}/\cosh\pi z$ has $|w_\varphi(z)|\le C\e^{(2\varphi-\pi)x-\pi|x|}$, so $|P_j(z)^2w_\varphi(z)|\le C_\varphi$ uniformly in $j\ge0$ and $x\in\mathbb R$. So Lemma~B.6(ii) applies with constants uniform in $j\le L^\delta$. So $\sum_r\varphi(x_r)=\frac1\pi\int\varphi G'+O(L^{-b_1/2})=\int H_n(\nu(2\pi x))P_j^2w_\varphi\dd x+O(L^{-b_1/2})$. The last identity with $(H_n(P_{\rm arc}))_{jj}$ is Lemma~G.5(a),(c) ($P_{\rm arc}=\nu(2\pi J)$, $J$ unitarily equivalent to multiplication by $x$ on $L^2(w_\varphi)$).
+\end{proof}
+\noindent The proved exponent is tiny ($a<1/9$); numerically the corner error is $O(L^{-1})$ (Remark~\ref{rem:ct-num}).
+
+\begin{theorem}[Chord law on macroscopic intervals]\label{thm:ct-interval}\classP
+Let $0<\kappa'$ and let $I=[x_1L,x_2L]\cap\mathbb N$ with $x_2\le x_0-\kappa'$ ($x_0=n_0/L$) and $x_1\ge x_-$ at a turning end ($x_1\ge0$ at a Dirichlet end, $x_-$ the turning point). With $\tau_{1,2}$ the travel-time coordinates of the endpoints (Definition~C.2), for every $n>0$
+\begin{multline*}
+ \sum_{i\in I}s_n(i)=\frac{1+n^{-1}}{12}\, \\
+   \bigl[\Lambda(\tau_2)-\Lambda(\tau_1)\bigr] \\
+   +O(L^{-\beta'}),\qquad \Lambda(\tau) \\
+   =\log\frac{\sin\frac\pi2(\tau_c+\tau)}{\sin\frac\pi2(\tau_c-\tau)}, \\
+   \quad\Lambda'(\tau) \\
+   =\frac{\pi\sin\pi\tau_c}{\cos\pi\tau-\cos\pi\tau_c},
+\end{multline*}
+with $\beta'>0$ depending on $a,\kappa_V,n$, uniformly in $x_1,x_2$ in this range (in particular as $x_1\downarrow x_-$). (At a turning end with $x_1=x_-$, $\Lambda(\tau_1)=\Lambda(0)=0$.)
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:ct-l1} it suffices to treat $\sum_{i\in I}s_n^{\rm TT}=\sum_{|x_r|\le X}H_n(\nu_r)m_r$, $m_r=\sum_{i\in I}u_r(i)^2$. First let $I$ lie in the elliptic stretch $n_*<j\le J'$ (a turning end: $i\ge L(t_-+\delta_0)$) with $j\ge\kappa'L$. By Lemma~\ref{lem:ct-amp}(a),(b),(d), $m_r=\Theta'(x_r)^{-1}[\sum_{j}\sigma_j(x_r)(1+\cos2\alpha_j)](1+O(\varepsilon_R))+O(L^{-1})$; by Lemma~\ref{lem:ct-amp}(c) the cosine sum is $O(L^{-1}+\varepsilon_R)$, and since $|\partial_x\sigma_j|\le Cj^{-2}$ on $|x|\le y_L$, $\sum_j\sigma_j(x)=\sum_j\sigma_j(0)+O(y_LL^{-1})$. By the expansion of $\sigma_j(0)=-\partial_x\theta_j^{\hat A}(0)=\Omega_Tw_n(2g_n)^{-1}(1+O(j^{-2}+L^{-1}))$ in the proof of Theorem~C.4, $\sum_{i\in I}\sigma_j(0)=\Lambda(\tau_2)-\Lambda(\tau_1)+O(L^{-1}\log L)$ ($\Omega_T\mathcal T=2\pi\sin\pi\tau_c$, $w_n/\mathcal T=\tau_n-\tau_{n-1}$, $g_n=\cos\pi\tau_n-\cos\pi\tau_c+O(L^{-2})$, and $\Lambda'$ computed from $\cot A+\cot B=\sin(A+B)/(\sin A\sin B)$). Then $\sum_rH_n(\nu_r)\Theta'(x_r)^{-1}=\sum_rH_n(\nu_r)/G'(x_r)\,(1+O(L^{-b'''}))=\frac1\pi\int H_n(\nu(2\pi x))\dd x+O(L^{-b_1})=c_n+O(\cdot)$, by Lemma~\ref{lem:ct-phase} and Lemma~B.6(ii) for $\varphi=H_n(\nu(2\pi x))/G'$ (levels with $|x_r|>y_L$ negligible as above). This is the claim. If $I$ meets the layer $[t_-,t_-+\delta_0]$, the part inside it is handled by Lemma~C.22 for the $T$-chain exactly as in the mass computation of Lemma~C.23: $\sum_{i\in I''}u_i^2=\mathcal N[\Omega_Th^{-1}\int dt/(2(\mathcal G-c_{\rm cut})\sqrt D)+O(L^{-1/3})]$ for $|x|\le L^{1/4}$, i.e. $\mathcal N[\Lambda(\tau_{\rm right})-\Lambda(\tau_{\rm left})+O(L^{-1/3})]$ in the same variable, when the left end of $I''$ is the turning point or at a fixed distance from it (the margin of Lemma~C.22); the sum over the two parts is as above.
+\emph{Uniformity as $x_1\downarrow x_-$.} Let $x_1=t_-+\eta$, $0<\eta<\delta_0$, and write $d_i=ih-t_-$. The envelope of Lemma~C.22 (applied with $m=m_-$, which has the margin) gives $u_i^2\le C\mathcal N\Omega_T\min(d_i^{-1/2},L^{1/3})$ for $i\le m_-$, so the sites with $Lt_-\le i<\min(x_1L,L(t_-+L^{-4/9}))$ carry mass $\le C\mathcal N\min(\eta,L^{-4/9})^{1/2}$, and $\Lambda(\tau)\le C\tau\le C(t-t_-)^{1/2}$ there. If $\eta\le L^{-4/9}$, the sum over $I''$ therefore differs from the one with left end $t_-$ (the case above) by $O(\mathcal NL^{-2/9})$ on both sides of the formula. If $\eta>L^{-4/9}$, on the sites $d_i\ge\eta$ one has $s_i\asymp d_i^{1/2}$ and $\epsilon_i\le C/(Ld_i)\le CL^{-5/9}$ in Lemma~G.1, whose part (iii) from $x_1L$ to $m_-$ gives $\mathfrak e\le C(L\eta^{3/2})^{-1}\le CL^{-1/3}$, so $\mathcal N_i=\mathcal N_{m_-}(1+O(L^{-1/3}))$, and part (ii) bounds the oscillatory part of $\sum_{i\in I''}u_i^2$ by $C\mathcal N(L\eta)^{-1}\le C\mathcal NL^{-5/9}$; the non-oscillatory part is $\mathcal N\Omega_T\sum_i w_i(1+O(L^{-1/3}))$, a Riemann sum of $h^{-1}\int\dd t/(2(\mathcal G-c_{\rm cut})\sqrt D)$ with error $O(L^{-1/3})$. So the layer formula holds with error $O(\mathcal NL^{-2/9})$ uniformly in $\eta$, and $\beta'\le\frac29$.
+\end{proof}
+
+\begin{proposition}[Forbidden zone]\label{prop:ct-forb}\classP
+At a turning end with turning point $x_-$ and $\delta>0$: $\sum_{i<(x_--\delta)L}s_n(i)=O(L^{-\sigma a/2}\log^2L)$.
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{thm:ct-l1} it suffices to bound $\sum_{|x_r|\le X}H_n(\nu_r)\sum_{i<(t_--\delta)L}u_r(i)^2$. For $|x|\le L^{1/4}$ the $T$-chain of Lemma~C.23 has a simple turning point at $t_-+O(L^{-3/4})$ and the margin on the forbidden side, so Lemma~C.21(b) gives $|u_i|\le|u_q|\e^{-c\sum_{i\le j<q}\sqrt{\min(d_j,\delta')}}$, and the mass of the sites $i<(t_--\delta)L$ is $\le C\mathcal N\e^{-c\sqrt\delta L}$ while $\|u\|^2=\mathcal N(\Theta'+O(L^{-1}))\ge c\mathcal N\log L$. Since $\sum_rH_n(\nu_r)\le C\log L$ the claim follows.
+\end{proof}
+
+\subsection*{D. The cumulative contour, from the cut to the far end}
+
+Put $I_n=\frac1\pi\int_{\mathbb R}H_n(\nu(2\pi x))\operatorname{Re}\psi(\tfrac12+\mathrm ix)\dd x$, so that the main term of Theorem~B.12 for $h=H_n$ is $c_n\log(LF)-I_n$, and give the sites
+beyond a turning point the travel-time coordinate $\tau=0$ (so $\Lambda=0$ there; $\Lambda(0)=0$).
+
+\begin{theorem}[Cumulative contour]\label{thm:ct-cumul}\classP
+For $n>0$ there is $\beta>0$, depending only on $a$, $\kappa_V$, $n$ and the class constants, such that uniformly for $0\le\ell<n_0$
+\[
+ \sum_{j=0}^{\ell}s_n(n_0-j)=\mathcal C_n(\ell)+O(L^{-\beta}),\qquad
+ \mathcal C_n(\ell)=\begin{cases}\displaystyle\sum_{j\le\ell}\bigl(H_n(P_{\rm arc})\bigr)_{jj},&\ell\le n_*,\\[2mm] c_n\bigl[\log(LF)-\Lambda(\tau_{n_0-\ell})\bigr]-I_n,&\ell>n_*.\end{cases}
+\]
+The branches match: $\sum_{j\le\ell}(H_n(P_{\rm arc}))_{jj}=c_n\log(2(\ell+\frac12)\sin\varphi)-I_n+O((\ell+1)^{-1})$ for all $\ell\ge0$, and $\log(LF)-\Lambda(\tau_{n_0-\ell})=\log(2(\ell+\frac12)\sin\varphi)+O((\ell+1)/L)$
+for $\ell\le n_*$; so for $L^\delta\le\ell\le n_*$ ($\delta>0$ small) either branch may be used. At $\ell=n_0-1$ the theorem is Theorem~B.12 for $h=H_n$. Taking differences, for every interval
+$I=\{n_0-\ell_2,\dots,n_0-\ell_1\}$ with $0\le\ell_1\le\ell_2<n_0$, including intervals that reach the corner, $\sum_{i\in I}s_n(i)=c_n[\Lambda(\tau_{n_0-\ell_1})-\Lambda(\tau_{n_0-\ell_2})]+O(L^{-\beta}+(\ell_1+1)^{-1})$: the chord law
+of Theorem~\ref{thm:ct-interval} holds up to the corner, which is the only correction.
+\end{theorem}
+\begin{proof}
+Constants depend on $n$ and the class constants; $y_L=b'\log L$ as in Lemma~\ref{lem:ct-phase}, and $\eta(x)=\varepsilon_R+\varepsilon_C+\varepsilon_S+(1+x^2)n_*^{-1}\le(1+x^2)L^{-b_0}$ with $b_0>0$ (Theorem~C.4).
+
+\emph{Step 0 (reduction).} By Theorem~\ref{thm:ct-l1} with $I=\{n_0-\ell,\dots,n_0\}$, $\sum_{j\le\ell}s_n(n_0-j)=\sum_{|x_r|\le X}H_n(\nu_r)m_r(\ell)+O(L^{-\sigma a/2}\log^2L)$ with $m_r(\ell)=\sum_{j\le\ell}u_r(n_0-j)^2\in[0,1]$.
+By Lemma~B.6(o) and $H_n(\nu_r)\le C\e^{-2\pi\sigma|x_r|}$, $\sum_rH_n(\nu_r)(1+|x_r|)^k\le C_k\log L$, and the levels with $|x_r|>y_L$ contribute $O(L^{-2\pi\sigma b'}\log L)$ to this sum and to the lattice sum below.
+
+\emph{Step 1 (masses).} For $|x|\le y_L$ let $u=u(x)$ be the solution with $u_{-1}=0$, $u_0=1$ and $M_\ell(x)=\mathcal N_{J'}^{-1}\sum_{j\le\ell}u_j^2$; at a level, $m_r(\ell)=M_\ell(x_r)/(\Theta'(x_r)+O(L^{-1}))$ by Lemma~\ref{lem:ct-amp}(d).
+\emph{(i) Corner, $C_1(1+|x|)\le\ell\le n_*$.} Exactly as in the proof of Lemma~\ref{lem:ct-phase} (\eqref{eq:polycompare} at $N=n_*$, Lemma~\ref{lem:ct-amp}(b), Lemma~\ref{lem:ct-mp}(a)),
+$M_\ell=\pi w_\varphi\sum_{j\le\ell}P_j^2\,(1+O(\eta))$, and Lemma~\ref{lem:ct-mp}(b) gives $M_\ell(x)=K_\ell-\operatorname{Re}\psi(\frac12+\mathrm ix)+O(\frac{1+|x|}\ell+\eta\log L)$ with $K_\ell=\log(2(\ell+\frac12)\sin\varphi)$.
+\emph{(ii) Elliptic stretch, $n_*<\ell\le J'$.} By Lemma~\ref{lem:ct-amp}(a),(b), $\sum_{n_*<j\le\ell}u_j^2/\mathcal N_{J'}=\sum_{n_*<j\le\ell}\sigma_j(x)(1+\cos2\alpha_j)(1+O(\varepsilon_R))$; by Lemma~\ref{lem:ct-amp}(c) with $(j_1,j_2)=(n_*,\ell)$
+the cosine sum is $O(n_*^{-1}+\varepsilon_R)$, $\sum_{j\le J'}\sigma_j\le C\log L$, and $\sum_{n_*<j\le\ell}|\sigma_j(x)-\sigma_j(0)|\le C(1+x^2)/n_*$ as in the proof of Lemma~\ref{lem:ct-phase}. With (i) at $\ell=n_*$:
+$M_\ell(x)=K_\ell-\operatorname{Re}\psi(\frac12+\mathrm ix)+O(\eta\log L)$ with $K_\ell=\log(2(n_*+\frac12)\sin\varphi)+\sum_{n_*<j\le\ell}\sigma_j(0)$.
+In both cases $|K_\ell|\le C\log L$.
+
+\emph{Step 2 (lattice sum).} By Lemma~\ref{lem:ct-phase}, $\Theta'=G'(1+O(L^{-b'''}))$ and $G'\ge\frac12\log L$ on $|x|\le y_L$, so $H_n(\nu_r)m_r(\ell)=\varphi_\ell(x_r)+H_n(\nu_r)\,O(L^{-b'''}+\frac{1+|x_r|}{\ell\log L}+\eta(x_r))$ with
+\[
+ \varphi_\ell(x)=H_n(\nu(2\pi x))\,\frac{K_\ell-\frac12[\psi(\frac12+\mathrm ix)+\psi(\frac12-\mathrm ix)]}{G'(x)}
+\]
+(the term $\frac{1+|x|}{\ell\log L}$ only in case (i)). By Step 0 the errors cost $O(\log L\,(L^{-b'''}+L^{-b_0}\log L)+\ell^{-1})$, the last term only in case (i). The function $\varphi_\ell$ is analytic on $|\operatorname{Re}x|\le X$,
+$|\operatorname{Im}x|\le\delta_0$ ($H_n\circ\nu(2\pi\cdot)$ by admissibility, Theorem~B.19; $\psi(\frac12\pm\mathrm ix)$ for $|\operatorname{Im}x|<\frac12$; $1/G'$ as $\operatorname{Re}G'\ge\frac12\log L$ there, as in the proof of
+Lemma~B.6), with $|\varphi_\ell|\le C\e^{-2\pi\sigma'|\operatorname{Re}x|}$ for some $\sigma'>0$ and $C$ independent of $\ell$, since $|K_\ell|\le C\log L$. The proof of Lemma~B.6(ii) uses analyticity only on $|\operatorname{Re}s|\le X$
+and the values beyond $X$ only through the decay bound. So $\sum_r\varphi_\ell(x_r)=\frac1\pi\int\varphi_\ell G'\dd x+O(L^{-b_1})=c_nK_\ell-I_n+O(L^{-b_1})$. Hence
+\[
+ \textstyle\sum_{j\le\ell}s_n(n_0-j)=c_nK_\ell-I_n+O(L^{-\beta_0}+\Id_{\ell\le n_*}\ell^{-1}),\qquad C_1(1+y_L)\le\ell\le J',
+\]
+with $\beta_0>0$ the smallest of the exponents above (up to logarithms).
+
+\emph{Step 3 (the constant on the elliptic stretch).} Let $n_*<j\le\ell$, $n=n_0-j$. On $\mathfrak B$, $g_n=\cos\pi\tau_n-\cos\pi\tau_c+O(L^{-2})$ (Definition~C.2: $\frac12(\cos\pi\tau_{n_0}+\cos\pi\tau_{n_0+1})=\cos\pi\tau_c\cos\frac{\pi\delta_c}2$),
+$g_n\asymp(j+1)/L$, and the expansions in the proof of Theorem~C.4 ($-\partial_x\theta^{\hat A}_j(0)=\Omega_Tw_n(2g_n)^{-1}(1+O(j^{-2}+L^{-1}))$, $\Omega_T\mathcal T=2\pi\sin\pi\tau_c(1+O(L^{-1}))$,
+$w_n/\mathcal T=(\tau_n-\tau_{n-1})(1+O(L^{-1}))$) give $\sigma_j(0)=\Lambda'(\tau_n)(\tau_n-\tau_{n-1})(1+O(j^{-2}+L^{-1}))$. As $\Lambda'(\tau_n)(\tau_n-\tau_{n-1})\asymp j^{-1}$ and
+$|\Lambda''(\tau)|\le C(\tau_c-\tau)^{-2}$, $|\Lambda'(\tau_n)(\tau_n-\tau_{n-1})-\int_{\tau_{n-1}}^{\tau_n}\Lambda'|\le Cj^{-2}$, so
+$\sum_{n_*<j\le\ell}\sigma_j(0)=\Lambda(\tau_{n_0-n_*-1})-\Lambda(\tau_{n_0-\ell-1})+O(n_*^{-1}+L^{-1}\log L)$, and $\Lambda(\tau_{n_0-\ell-1})=\Lambda(\tau_{n_0-\ell})+O(\ell^{-1})$. Finally
+$\tau_c-\tau_{n_0-n_*-1}=(n_*+\frac12)\delta_c(1+O(n_*^{-1}+n_*/L))$ and $\Lambda(\tau)=\log\frac{2\sin\pi\tau_c}{\pi(\tau_c-\tau)}+O(\tau_c-\tau)$, so with $LF=4\sin\varphi\sin(\pi\tau_c)/(\pi\delta_c)$ \eqref{eq:ttphase}
+\begin{multline*}
+ K_\ell=\log(2(n_*+\tfrac12)\sin\varphi) \\
+   +\log\frac{2\sin\pi\tau_c}{\pi(n_*+\frac12)\delta_c} \\
+   -\Lambda(\tau_{n_0-\ell})+O(n_*^{-1}+\tfrac{n_*}L+\tfrac{\log L}L) \\
+   =\log(LF)-\Lambda(\tau_{n_0-\ell})+O(L^{-1/3}).
+\end{multline*}
+This is the second branch for $n_*<\ell\le J'$. The same expansion of $\Lambda$ with $\tau_c-\tau_{n_0-\ell}=(\ell+\frac12)\delta_c(1+O(\ell/L))$ (the weights $\varpi_r$ vary by relative $O(L^{-1})$ per site on $\mathfrak B$) gives the second matching statement.
+
+\emph{Step 4 (the corner, $\ell\le n_*$).} Lemma~\ref{lem:ct-mp}(b) for $C_1(1+|x|)\le\ell$, the bound $\int_{|x|>R}H_n(\nu(2\pi x))\allowbreak w_\varphi P_j^2\allowbreak \dd x\le C\e^{-2\pi\sigma R}$ ($\int w_\varphi P_j^2=1$), and the tail of the main term give
+$\sum_{j\le\ell}(H_n(P_{\rm arc}))_{jj}\allowbreak =\int H_n(\nu(2\pi x))w_\varphi\sum_{j\le\ell}P_j^2\dd x=c_n\log(2(\ell+\frac12)\sin\varphi)-I_n+O((\ell+1)^{-1})$ (take $R=\ell/C_1-1$; for bounded $\ell$ both sides are bounded):
+the first matching statement. With Step 2 (case (i)) the first branch holds with error $O(L^{-\beta_0}+\ell^{-1})$, hence $O(L^{-\delta}+L^{-\beta_0})$ for $L^\delta\le\ell\le n_*$. For $\ell\le L^\delta$ sum Theorem~\ref{thm:ct-corner}
+over $j\le\ell$: the error is $O(L^{\delta-\beta_n}+L^{3\delta-1}\log^kL)$; take $\delta=\min(\beta_n/2,\frac16)$.
+
+\emph{Step 5 (beyond the elliptic stretch).} Fix $\kappa'>0$ with $\ell_1=\lfloor\kappa'L\rfloor\le J'$ and let $\ell>\ell_1$. If $n_0-\ell$ lies in the allowed region (or the left end is a Dirichlet end), Theorem~\ref{thm:ct-interval}
+for $I=\{n_0-\ell,\dots,n_0-\ell_1-1\}$ (the endpoint conventions cost $O(L^{-1})$) adds $c_n[\Lambda(\tau_{n_0-\ell_1})-\Lambda(\tau_{n_0-\ell})]$ to the value at $\ell_1$, which gives the second branch. If $n_0-\ell<Lt_-$ at a turning end, let
+$\ell_-$ be the largest $\ell'$ with $n_0-\ell'\ge Lt_-$. As $H_n\ge0$, $s_n(i)=(H_n(C))_{ii}\ge0$ and the partial sums increase in $\ell$; so the value at $\ell$ lies between the value at $\ell_-$, which is $c_n[\log(LF)-\Lambda(\tau_{n_0-\ell_-})]-I_n+O(L^{-\beta'})=c_n\log(LF)-I_n+O(L^{-\beta'}+L^{-1/2})$
+($\tau_{n_0-\ell_-}=O(L^{-1/2})$, as $\mathcal S'\asymp L(t-t_-)^{-1/2}$ in the layer, and $\Lambda(\tau)=O(\tau)$), and the value at $\ell=n_0-1$, which is $\Tr H_n(C)=c_n\log(LF)-I_n+O(L^{-b_h})$ by Theorem~B.12. With $\Lambda=0$ beyond the turning point this is the second branch.
+Collecting, $\beta=\min(\beta_0,\delta,\beta',b_h,\frac13)$ up to logarithms, with $\beta'$ of Theorem~\ref{thm:ct-interval}. The interval statement is the difference of the values at $\ell_2$ and $\ell_1-1$ (zero if $\ell_1=0$); where one of them is $\le n_*$ the first branch is replaced by the second through the matching statements, at cost $O((\ell_1+1)^{-1}+n_*/L)$, and $\Lambda(\tau_{n_0-\ell_1+1})-\Lambda(\tau_{n_0-\ell_1})=O(\ell_1^{-1})$.
+\end{proof}
+
+\begin{remark}[The scale cancellation]\label{rem:ct-sum}
+In Step 3 the intermediate scale $n_*+\frac12$ cancels between the corner and the travel-time integral, and the logarithmic divergence of $\Lambda$ at the cut becomes exactly $\log(LF)$ once the corner supplies the lattice factor
+$2\sin\varphi$: the travel-time chord law and the Meixner--Pollaczek corner are two expansions of one cumulative distribution. The proved exponent is small.
+\end{remark}
+
+\subsection*{E. Numerical evidence, negative controls, remarks}
+
+\begin{remark}[Observed rate; negative control]\label{rem:ct-num}\classN{}
+The proved exponents are not sharp. Numerically (smooth chain $a_n=1+0.3\sin(1.3n/L)$, $b_n=0.4\cos(2.1n/L)$, $\mu=0.1$, $N=2L$, $n_0=L$, and lattice trap $a_n=1$, $b_n=4(2n/N-1)^2$, $\mu=0$, cut $0.4N$, $L\le800$) the errors of Theorems~\ref{thm:ct-corner} and~\ref{thm:ct-interval} are $O(L^{-1})$ on the smooth chain and slower ($\approx L^{-0.5}$ to $L^{-0.7}$, the corner error $\approx L^{-0.7}$ at $n=2$) on the trap at $n=2$, and the $\ell^1$ error of Theorem~\ref{thm:ct-l1} decays like $L^{-1.05}$ and $L^{-1.20}$ (smooth, $n=1,2$) and $L^{-0.78}$, $L^{-0.46}$ (trap). \emph{Negative control}: the homogeneous-chain chord law with the Euclidean coordinate $n/(N+1)$ and local Fermi data in place of the travel time errs by $3.9\cdot10^{-2}$, $1.9\cdot10^{-2}$ (trap, two intervals; $N=200$--$800$, no decay) and $5\cdot10^{-3}$ (smooth interval $[0.2,0.7]n_0$), against $\le2.4\cdot10^{-3}$, $6\cdot10^{-4}$, $3\cdot10^{-4}$ for the travel-time law, so the travel-time coordinate is necessary.
+\end{remark}
+
+\begin{remark}[Pointwise bulk oscillations]\label{rem:ct-pointwise}\classO{}
+The bulk contour is not pointwise the chord law: $s_n(i)=s^{\rm CFT}_n(i)[1+\frac{12}{1+n^{-1}}\mathcal F_n(\lambda(\tau_i))\cos(2\tilde\alpha_i)+\dots]$ with $\mathcal F_n(\lambda)=\frac1\pi\int H_n(\nu(2\pi x))\cos(2\lambda x)\dd x$ ($\mathcal F_1=\frac{\lambda\coth\lambda-1}{2\lambda\sinh\lambda}$, $\mathcal F_n=\frac1{2\lambda(n-1)}[\sinh(\lambda/n)^{-1}-n/\sinh\lambda]$), $\lambda(\tau)=\Lambda(\tau)$, an $O(1)$ relative $2k_F$ oscillation produced by the far end. This follows from Lemma~\ref{lem:ct-amp} by summing $\cos2\alpha_j(x_r)$ over the lattice (the phase from the far end has no $\log L$ slope), but the error term is not proved, and it is not used above.
+\end{remark}
+
+\begin{remark}[What is and is not proved]
+(1) \emph{Proved} (Theorem~\ref{thm:ct-l1}). (2) \emph{Proved} (Lemma~\ref{lem:ct-mp}, from fixed-parameter Darboux asymptotics of the Meixner--Pollaczek polynomials). (3) \emph{Proved} for every interval, from the cut to the far end (Theorem~\ref{thm:ct-cumul}), and for the forbidden zone; the amplitude lemma behind it is supplied here. The rates are those of the paper's calibration exponents, far from the observed $L^{-1}$. Not proved: rates for pointwise statements and the form of the $\mathcal F_n$ oscillations (Remark~\ref{rem:ct-pointwise}).
+\end{remark}

@@ -1,0 +1,524 @@
+
+\subsection{The chord kernel up to both Dirichlet ends}\label{sec:chordK}
+
+\paragraph{Setting.}
+$L\ge2$, $N\in\mathbb N$, $Y$ the Jacobi matrix on $\{1,\dots,N\}$ with diagonal $b_n$ and off-diagonal $a_n$ (linking $n,n+1$, $1\le n\le N-1$), Dirichlet at both ends.
+Extend $a_0:=a_1$, $a_N:=a_{N-1}$, put $\bar a_n=\sqrt{a_{n-1}a_n}$ ($1\le n\le N$), and $(\bar a_0,b_0):=(\bar a_1,b_1)$, $(\bar a_{N+1},b_{N+1}):=(\bar a_N,b_N)$ (the conventions of Definition~C.2).
+Hypotheses, with constants $c_0,C_0,a_*,a^*,\eta_0,C_1,C_2>0$:
+\begin{itemize}
+\item[(H1)] $c_0L\le N\le C_0L$.
+\item[(H2)] $a_*\le a_n\le a^*$; $|a_{n+1}-a_n|+|b_{n+1}-b_n|\le C_1/L$; $\sum_n\bigl(|a_{n+1}-2a_n+a_{n-1}|+|b_{n+1}-2b_n+b_{n-1}|\bigr)\le C_2/L$, summed over genuine entries (those with all indices in $a_1,\dots,a_{N-1}$, $b_1,\dots,b_N$). This holds under (S$_2$) (each term $\le C/L^2$, $N\le C_0L$ terms), and also with finitely many kinks of the coefficients.
+\item[(H3)] (no turning point) $|\mu_F-b_n|\le(2-\eta_0)\bar a_n$ for $1\le n\le N$.
+\item[(H4)] $\mu_F=\frac12(E_k+E_{k+1})$ for two consecutive eigenvalues $E_k<E_{k+1}$ of $Y$; $P=\mathbf 1(Y\le\mu_F)$.
+\end{itemize}
+Put $\eta=\eta_0/2$, so that (H3) reads $|\mu_F-b_n|\le2(1-\eta)\bar a_n$.
+$C,c$ denote constants depending only on $(c_0,C_0,a_*,a^*,\allowbreak \eta_0,C_1,C_2)$; $L\ge L_0$ means $L$ larger than such a constant.
+Then the extended sequences $x_n:=(\bar a_n,b_n)$, $0\le n\le N+1$, and $(a_n)_{0\le n\le N}$ satisfy $|\Delta x_n|,|\Delta a_n|\le C/L$ everywhere, and $|\Delta^2x_j|+|\Delta^2\log a_{j-1}|\le C(L^{-2}+v_j)$ for $3\le j\le N-2$ ($\Delta f_j=f_j-f_{j-1}$, $\Delta^2f_j=f_{j+1}-2f_j+f_{j-1}$), with $v_j=|\Delta^2a_{j-1}|+|\Delta^2a_j|+|\Delta^2b_j|$ and $\sum_jv_j\le 3C_2/L$ by (H2): only genuine entries enter there. Under (S$_2$) this is $C/L^2$ at every such $j$.
+
+\paragraph{WKB quantities at complex energy.}
+Let $\delta_0=\eta a_*$ and $\mathcal Z=\{z:\ |\operatorname{Re}z-\mu_F|\le\delta_0,\ \operatorname{Im}z\ge-1/L\}$, $\langle z\rangle=1+|z-\mu_F|$.
+For $(\alpha,\beta)$ in the convex set $\mathcal K_z=\{a_*\le\alpha\le a^*,\ |\operatorname{Re}z-\beta|\le2(1-\eta/2)\alpha\}$ (which contains every $x_n$, by (H3)) put
+\[
+ \Delta(\alpha,\beta;z)=4\alpha^2-(z-\beta)^2,\qquad w=\Delta^{-1/2},\qquad \ell=-\tfrac14\log\Delta,\qquad F=\frac{z-\beta}{\Delta},
+\]
+(principal branches; legitimate by Lemma~\ref{lem:K-elem}(a)), and let $\theta(\alpha,\beta;z)$ be the analytic function with $\cos\theta=\zeta:=\frac{z-\beta}{2\alpha}$, $2\alpha\sin\theta=\Delta^{1/2}$, $\theta\in(0,\pi)$ at real $z$; equivalently $\theta(z)=\theta(\operatorname{Re}z)-\int_{\operatorname{Re}z}^zw$ ($\zeta$ and $\Delta^{1/2}/(2\alpha)$ solve $u'=vw$, $v'=-uw$, as do $\cos\theta,\sin\theta$). Note $\partial_z\theta=-w$, $\partial_z\log w=F$, $\partial_z\ell=F/2$, $e^{\ell}=w^{1/2}$.
+At site $n$: $\theta_n(z),w_n(z),\ell_n(z),F_n(z)$ (so $\theta_0=\theta_1$, $\theta_{N+1}=\theta_N$), and
+\begin{multline*}
+ \vartheta_r=\tfrac12(\theta_{r-1}+\theta_r),\ \ \Phi_k \\
+   =\sum_{r=1}^k\vartheta_r\ (\Phi_0=0),\ \ \varpi_r \\
+   =\tfrac12(w_{r-1}+w_r),\ \ S_k \\
+   =\sum_{r=1}^k\varpi_r,\ \ T=S_{N+1},\ \ \Phi_T=\Phi_{N+1}.
+\end{multline*}
+Then $\Phi_k'(z)=-S_k(z)$. At $z=\mu_F$ these are the quantities of the claim: $\mathcal T=T(\mu_F)$, $\tau_n=S_n/\mathcal T$, $c_n=w_n/\mathcal T$, and, since $\Phi_r=\sum_{i\le r}\theta_i-\frac12(\theta_r-\theta_1)$, the trapezoid phase is $\alpha_r=\frac\pi2-\Phi_r(\mu_F)$.
+For $1\le n<m\le N$ define
+\[
+ K(m,n)=\tfrac12\sqrt{c_mc_n}\Bigl[-\frac{\sin(\alpha_n-\alpha_m)}{\sin\frac{\pi(\tau_m-\tau_n)}2}+\frac{\sin(\alpha_n+\alpha_m)}{\sin\frac{\pi(\tau_m+\tau_n)}2}\Bigr].
+\]
+
+\begin{theorem}[Chord kernel]\label{thm:chordK}\classP
+Under (H1)--(H4) there is $C$, depending only on $(c_0,C_0,a_*,a^*,\allowbreak \eta_0,C_1,C_2)$, such that for all $1\le n<m\le N$,
+\[
+ |P(m,n)-K(m,n)|\le\frac C{L(m-n)} .
+\]
+\end{theorem}
+(H4) is used only through (H4$'$) $\gamma:=\operatorname{dist}(\Phi_T(\mu_F),\frac\pi2+\pi\mathbb Z)\le C_\gamma/L$: Lemma~\ref{lem:K-gamma} shows (H4)$\Rightarrow$(H4$'$), and the rest of the proof uses (H4$'$) alone (then $\mu_F\notin\operatorname{spec}Y$ is a consequence, Lemma~\ref{lem:K-G}), with $C$ also depending on $C_\gamma$.
+\begin{remark}[The kernel estimate (R6)]
+The theorem is the kernel estimate (R6) used by the calibration of Theorem~\ref{thm:calone} of \NF{calibration}, for the chains of that theorem (two Dirichlet ends, (S$_2$), no turning point, $\mu_F$ mid-gap), with $C(j,k)=P(m,n)$, $m=n_0-j$, $n=n_0-k$, and without the term $\mathrm{polylog}\,L/L^2$ ($1/L^2\le C/(L(m-n))$); it holds uniformly up to both Dirichlet ends and for all distances.
+\end{remark}
+For $L<L_0$ the bound is trivial ($|P|\le1$, $|K|\le C$), so we assume $L\ge L_0$ throughout.
+
+\emph{Structure of the proof.} (1) $P(m,n)=-\frac1\pi\operatorname{Re}\int_0^\infty G(n,m;\mu_F+\mathrm it)\,\mathrm dt$. (2) Because there are no turning points, Liouville--Green (LG) solutions with relative error $O(1/L)$ exist for \emph{all} $t\ge0$, including $t=0$; this gives $G=G^{\rm main}(1+O(1/L))$ with an envelope that integrates to $O(1/(m-n))$. (3) One integration by parts in $z$, term by term in the image (geometric) expansion of $G^{\rm main}$, produces the chord kernel as the boundary term at $z=\mu_F$; the remainders carry the derivative of an amplitude ratio, which is $O((m-n)/L)$ for the direct term and summable over the images. (4) The total phase satisfies $\Phi_T(\mu_F)\in\frac\pi2+\pi\mathbb Z+O(1/L)$ for the mid-gap Fermi level (Lemma~\ref{lem:K-gamma}, proved from the Liouville--Green solutions alone, before any use of the envelope).
+
+\subsubsection*{Elementary bounds}
+\begin{lemma}\label{lem:K-elem}
+For $z\in\mathcal Z$, $(\alpha,\beta)\in\mathcal K_z$:
+(a) $\operatorname{Re}\Delta\ge c\langle z\rangle^2$, $|\Delta|\le C\langle z\rangle^2$; hence $|\arg w|\le\frac\pi4$, $c\langle z\rangle^{-1}\le\operatorname{Re}w\le|w|\le C\langle z\rangle^{-1}$.
+(b) $c\langle z\rangle\le|\sin\theta|$, $|e^{\pm\mathrm i\theta}|\le C\langle z\rangle$, $|\cot\theta|\le C$, so $|\sin\theta|\ge c|e^{\mathrm i\theta}|$.
+(c) $\theta,\ell$ and $\log\sin\theta:=\log\Delta^{1/2}-\log2\alpha$ have first and second $(\alpha,\beta)$-derivatives bounded by $C$; $|\nabla_{\alpha,\beta}F|\le C\langle z\rangle^{-2}$.
+(d) On the half-line $z=\mu_F+\mathrm it$, $t\ge0$: $\operatorname{Im}\theta=-\int_0^t\operatorname{Re}w(\mu_F+\mathrm is)\,\mathrm ds\le-c\log(1+t)$, $|\operatorname{Im}w(\mu_F+\mathrm is)|\le Cs$; and on $\mathcal Z$, $\operatorname{Im}\theta\le0$ if $\operatorname{Im}z\ge0$, $|\operatorname{Im}\theta|\le C/L$ if $\operatorname{Im}z<0$.
+\end{lemma}
+\begin{proof}
+(a) With $z=x+\mathrm iy$, $\operatorname{Re}\Delta=4\alpha^2-(x-\beta)^2+y^2\ge4a_*^2(1-(1-\eta/2)^2)+y^2$ and $\langle z\rangle\le1+\delta_0+|y|$; $|\Delta|\le4\alpha^2+|z-\beta|^2$. $\arg\Delta\in(-\frac\pi2,\frac\pi2)$ gives $|\arg w|\le\frac\pi4$.
+(b) $|\sin\theta|=|\Delta|^{1/2}/2\alpha\ge c\langle z\rangle$, $|\cos\theta|=|\zeta|\le C\langle z\rangle$, $|e^{\pm\mathrm i\theta}|\le|\cos\theta|+|\sin\theta|$.
+(c) $\partial_\beta\theta=\frac1{2\alpha\sin\theta}$, $\partial_\alpha\theta=\frac{\zeta}{\alpha\sin\theta}$, $\partial\sin\theta=\cos\theta\,\partial\theta$, $|\zeta|/|\sin\theta|\le C$; differentiating once more produces only such ratios. $\ell=-\frac14\log\Delta$ with $\partial_\beta\Delta=2(z-\beta)$, $\partial_\alpha\Delta=8\alpha$, $|z-\beta|/|\Delta|^{1/2}\le C$. $\partial_\beta F=-(4\alpha^2+(z-\beta)^2)/\Delta^2$, $\partial_\alpha F=-8\alpha(z-\beta)/\Delta^2$.
+(d) $\partial_t\theta(x+\mathrm it)=-\mathrm iw$, $\theta(x)$ real for real $x$, and $\operatorname{Re}w\ge c/(1+s)$; $\operatorname{Im}w(\mu_F)=0$, $|\partial_sw|=|wF|\le C$; for $\operatorname{Im}z\in[-1/L,0)$, $|\operatorname{Im}\theta|\le C/L$.
+\end{proof}
+Consequences used below: by (c) and Taylor's formula along the segment $[x_{j-1},x_j]\subset\mathcal K_z$, $|\Delta\theta_j|,|\Delta\ell_j|\le C/L$ for all $j$ and, for $3\le j\le N-2$, $|\Delta^2\theta_j|+|\Delta^2\ell_j|\le C(L^{-2}+|\Delta^2\bar a_j|+|\Delta^2b_j|)\le C(L^{-2}+v_j)$ (second-order Taylor at $x_j$: $F(x_{j+1})-2F(x_j)+F(x_{j-1})=\nabla F(x_j)\cdot\Delta^2x_j+O(|\Delta x_j|^2+|\Delta x_{j+1}|^2)$, and $\Delta^2\bar a_j=\frac12(\Delta^2a_{j-1}+\Delta^2a_j)\sqrt{\cdot}+O(L^{-2})$); $|F_r-F_s|\le C\frac{|r-s|}L\langle z\rangle^{-2}$ and $|F_r|\le C\langle z\rangle^{-1}$.
+
+\subsubsection*{Liouville--Green solutions, uniformly in $\operatorname{Im}z\ge0$}
+Let $f_\pm(j)=e^{\ell_j\pm\mathrm i\Phi_j}=\sqrt{w_j}\,e^{\pm\mathrm i\Phi_j}$, $0\le j\le N+1$, and $r^\pm_j=a_{j-1}f_\pm(j-1)+(b_j-z)f_\pm(j)+a_jf_\pm(j+1)$, $1\le j\le N$. Put $v_j=|\Delta^2a_{j-1}|+|\Delta^2a_j|+|\Delta^2b_j|$ ($\Delta^2x_i=x_{i+1}-2x_i+x_{i-1}$), $\varepsilon_j=L^{-2}+v_j$ for $3\le j\le N-2$ and $\varepsilon_j=L^{-1}$ for $j\in\{1,2,N-1,N\}$; by (H2), $\sum_j\varepsilon_j\le C/L$.
+
+\begin{lemma}[Residual]\label{lem:K-res}
+$|r^\pm_j|\le C\bar a_j|f_\pm(j)|\,|e^{\mathrm i\theta_j}|\,\varepsilon_j$ for $z\in\mathcal Z$, $1\le j\le N$.
+\end{lemma}
+\begin{proof}
+Let $\lambda_j=\frac12\log(a_j/a_{j-1})$, so $a_{j-1}=\bar a_je^{-\lambda_j}$, $a_j=\bar a_je^{\lambda_j}$, and $b_j-z=-2\bar a_j\cos\theta_j$. Using $\vartheta_j=\theta_j-\frac12\Delta\theta_j$, $\vartheta_{j+1}=\theta_j+\frac12\Delta\theta_{j+1}$,
+\begin{multline*}
+ \rho_j:=\frac{r^+_j}{\bar a_jf_+(j)}=e^{-\mathrm i\theta_j}(e^{Y^-}-1) \\
+   +e^{\mathrm i\theta_j}(e^{Y^+}-1),\quad
+ Y^-=-\lambda_j \\
+   -\Delta\ell_j+\tfrac{\mathrm i}2\Delta\theta_j,\quad Y^+=\lambda_j \\
+   +\Delta\ell_{j+1}+\tfrac{\mathrm i}2\Delta\theta_{j+1}.
+\end{multline*}
+$|Y^\pm|\le C/L$, and $|e^{-\mathrm i\theta_j}|\le e^{2C/L}|e^{\mathrm i\theta_j}|$ (Lemma~\ref{lem:K-elem}(d)), so $\rho_j=e^{-\mathrm i\theta}Y^-+e^{\mathrm i\theta}Y^++O(|e^{\mathrm i\theta}|L^{-2})$. Since $Y^++Y^-=\Delta^2\ell_j+\frac{\mathrm i}2\Delta^2\theta_j+\mathrm i\Delta\theta_j$ and $\mathrm ie^{\mathrm i\theta}\Delta\theta+\sin\theta\,\Delta\theta=\mathrm i\cos\theta\,\Delta\theta$,
+\[
+ e^{-\mathrm i\theta}Y^-+e^{\mathrm i\theta}Y^+=e^{\mathrm i\theta}(Y^++Y^-)-2\mathrm i\sin\theta\,Y^-
+ =e^{\mathrm i\theta_j}\bigl(\Delta^2\ell_j+\tfrac{\mathrm i}2\Delta^2\theta_j\bigr)+2\mathrm i\sin\theta_j\,Q_j,
+\]
+$Q_j=\lambda_j+\Delta\ell_j+\frac12\cot\theta_j\Delta\theta_j$. As $\ell=-\frac12\log(2\bar a)-\frac12\log\sin\theta$, and by Lemma~\ref{lem:K-elem}(c) (Taylor at $x_j$ for both $\log\sin\theta$ and $\theta$, $|\cot\theta|\le C$) $\Delta\log\sin\theta_j=\cot\theta_j\Delta\theta_j+O(L^{-2})$, we get $Q_j=\lambda_j-\frac12\Delta\log\bar a_j+O(L^{-2})=\frac14\Delta^2(\log a)_{j-1}+O(L^{-2})$. For $3\le j\le N-2$ all of $\Delta^2\ell_j,\Delta^2\theta_j,Q_j$ are $O(L^{-2}+v_j)$; otherwise $O(L^{-1})$. With $|\sin\theta|\le C|e^{\mathrm i\theta}|$ this is the claim for $f_+$. For $f_-$ replace $(\theta,\vartheta)$ by $(-\theta,-\vartheta)$: $Q_j$ is unchanged and $|e^{\mathrm i\theta}|\le e^{2C/L}\max|e^{\pm\mathrm i\theta}|$ as before.
+\end{proof}
+
+\begin{lemma}[LG solutions]\label{lem:K-LG}
+For $z\in\mathcal Z$ let $u_\pm$ solve $a_{j-1}u_{j-1}+(b_j-z)u_j+a_ju_{j+1}=0$ ($1\le j\le N$) on $\{0,\dots,N+1\}$ with $(u_+(0),u_+(1))=(f_+(0),f_+(1))$ and $(u_-(N),u_-(N+1))=(f_-(N),f_-(N+1))$. Then for $0\le n\le N+1$
+\[
+ u_\pm(n)=f_\pm(n)(1+\epsilon_\pm(n)),\qquad|\epsilon_\pm(n)|\le C/L .
+\]
+\end{lemma}
+\begin{proof}
+Let $\kappa_j=a_j(f_+(j)f_-(j+1)-f_-(j)f_+(j+1))=-2\mathrm ia_j\sqrt{w_jw_{j+1}}\sin\vartheta_{j+1}$, $0\le j\le N$. Since $\vartheta_{j+1}=\theta_j+O(1/L)$ and $|\cos|\le C|e^{\mathrm i\theta_j}|$ on the segment, Lemma~\ref{lem:K-elem}(b) gives $|\sin\vartheta_{j+1}|\ge c|e^{\mathrm i\theta_j}|\ne0$; with $|w_j/w_{j+1}|\le C$ and Lemma~\ref{lem:K-res},
+\[
+ \mu_j:=\Bigl|\frac{f_+(j)f_-(j)}{\kappa_j}\Bigr|\max_\pm\Bigl|\frac{r^\pm_j}{f_\pm(j)}\Bigr|\le C\varepsilon_j,\qquad\textstyle\sum_j\mu_j\le C\bigl(N/L^2+4/L+\sum_jv_j\bigr)\le C/L .
+\]
+Variation of parameters: let $F_j=\begin{pmatrix}f_+(j)&f_-(j)\\ f_+(j+1)&f_-(j+1)\end{pmatrix}$ ($\det F_j=\kappa_j/a_j$) and $c(j)=F_j^{-1}(u_j,u_{j+1})^{\mathsf T}$, $c(0)=(1,0)$. The first row of $F_jc(j-1)$ is $u_j$, and by the recursion for $u$ and for $f_\pm$, $a_j\bigl(u_{j+1}-\sum_\pm c_\pm(j-1)f_\pm(j+1)\bigr)=-\sum_\pm c_\pm(j-1)r^\pm_j$; hence
+\[
+ c_+(j)-c_+(j-1)=\frac{f_-(j)}{\kappa_j}\textstyle\sum_\pm c_\pm(j-1)r^\pm_j,\qquad c_-(j)-c_-(j-1)=-\frac{f_+(j)}{\kappa_j}\textstyle\sum_\pm c_\pm(j-1)r^\pm_j .
+\]
+Put $E_j=f_-(j)/f_+(j)=e^{-2\mathrm i\Phi_j}$, $e_j=|E_j/E_{j-1}|=e^{2\operatorname{Im}\vartheta_j}$ and $d_j=E_jc_-(j)$. Writing $f_-(j)r^\pm_j/\kappa_j$, $f_+(j)r^\pm_j/\kappa_j$ through $f_+(j)f_-(j)/\kappa_j$ and $r^\pm_j/f_\pm(j)$,
+\[
+ c_+(j)=c_+(j-1)(1+O(\mu_j))+d_{j-1}O(e_j\mu_j),\qquad d_j=\frac{E_j}{E_{j-1}}d_{j-1}(1+O(\mu_j))+c_+(j-1)O(\mu_j),
+\]
+with $|O(x)|\le x$. By Lemma~\ref{lem:K-elem}(d), $\operatorname{Im}\vartheta_j\le C/L$, so $\prod_j\max(1,e_j)\le e^{2(N+1)C/L}\le C$ (it is $1$ when $\operatorname{Im}z\ge0$). Induction gives $\max(|c_+(j)|,|d_j|)\le C$, then $|c_+(n)-1|\le C\sum\mu_j$ and $|d_n|\le C\sum\mu_j$. For $n\le N$, $u_n/f_+(n)-1=(c_+(n)-1)+d_n$; for $n=N+1$, $u_{N+1}/f_+(N+1)-1=(c_+(N)-1)+d_N E_{N+1}/E_N$. This is the claim for $u_+$. For $u_-$ apply this to the reflected chain $n\mapsto N+1-n$: it satisfies (H1)--(H3) with the same conventions, its $\Phi'_{n'}$ equals $\Phi_T-\Phi_n$, and $u_-=e^{-\mathrm i\Phi_T}u'_+$.
+\end{proof}
+
+\subsubsection*{The total phase at the mid-gap Fermi level}
+\begin{lemma}\label{lem:K-gamma}
+Under (H1)--(H4), $\gamma=\operatorname{dist}(\Phi_T(\mu_F),\frac\pi2+\pi\mathbb Z)\le C/L$.
+\end{lemma}
+\begin{proof}
+Only Lemmas~\ref{lem:K-elem} and \ref{lem:K-LG} are used; in particular nothing about $\gamma$, $q$ or the envelope. Let $\varphi(n;z)$ be the Dirichlet solution, $\varphi(0)=0$, $\varphi(1)=1$; then $a_1\cdots a_N\varphi(N+1;z)=\det(z-Y)$ (with the convention $a_N=a_{N-1}$ of the recursion at row $N$), so its zeros are the (simple, real) eigenvalues. On the box $\mathfrak B=\{|\operatorname{Re}z-\mu_F|\le\delta_0/2,\ |\operatorname{Im}z|\le1/L\}\subset\mathcal Z$ put $\psi_L=u_+-\beta_Lu_-$, $\beta_L=u_+(0)/u_-(0)$. By Lemma~\ref{lem:K-LG}, $u_+(0)=f_+(0)=f_-(0)$ and $u_-(0)=f_-(0)(1+O(1/L))$, so $\beta_L=1+O(1/L)$ and $\psi_L(0)=0$; and with $|\operatorname{Im}\Phi_T|\le C$ on $\mathfrak B$ (Lemma~\ref{lem:K-elem}(d))
+\[
+ \psi_L(1)=2\mathrm i\sqrt{w_1}\bigl(\sin\theta_1+O(1/L)\bigr)\ne0,\qquad \psi_L(N+1)=2\mathrm i\sqrt{w_{N+1}}\bigl(\sin\Phi_T+O(1/L)\bigr),
+\]
+($\Phi_1=\theta_1$). So $\varphi=\psi_L/\psi_L(1)$ and
+\[
+ \varphi(N+1;z)=h(z)\bigl(\sin\Phi_T(z)+\delta(z)\bigr),\qquad h=\frac{\sqrt{w_{N+1}/w_1}}{\sin\theta_1},\quad|\delta|\le C/L\text{ on }\mathfrak B,
+\]
+$h$ and $\delta$ analytic, real on the real axis, $h\ne0$. By Cauchy's estimate on discs of radius $1/L$, $|\delta'(E)|\le C$ for real $E\in J=[\mu_F-\delta_0/4,\mu_F+\delta_0/4]$. On $J$, $\Phi_T$ is real, $-\Phi_T'=T\in[c_1N,C_1'N]$, $|\Phi_T''|\le CN$.
+\emph{Eigenvalues in $J$.} A zero of $\varphi(N+1;\cdot)$ in $J$ has $|\sin\Phi_T|\le C/L$, so lies in some $J_l=\{E\in J:|\Phi_T(E)-l\pi|\le2C'/L\}$ (with $C'=C$: then $\sin(2C'/L)\ge\frac4\pi\frac CL>\frac CL$ since $\sin s\ge\frac{2s}\pi$ on $[0,\frac\pi2]$, and $\sin\Phi_T$ is $\ge\sin(2C'/L)$ in modulus off $J_l$); on $J_l$, $|(\sin\Phi_T+\delta)'|\ge\frac12c_1N-C>0$, and $\sin\Phi_T+\delta$ has opposite signs at the two ends of $J_l$. So the eigenvalues in $J$ are exactly one $E^{(l)}\in J_l$ for each $l$ with $J_l\subset J$, with $\Phi_T(E^{(l)})=l\pi+O(1/L)$, and $E^{(l-1)}-E^{(l)}\le(\pi+4C'/L)/(c_1N)\le C/N$.
+\emph{The neighbours of $\mu_F$ lie in $J$.} Since $\mu_F$ is the centre of $J$, which has radius $\delta_0/4>C/N$ for $L\ge L_0$, there are eigenvalues of $Y$ in $J$ on both sides of $\mu_F$: let $E^-<\mu_F<E^+$ be the nearest ones. By the spacing bound they are consecutive in $J$, $E^+-E^-\le C/N$; and no eigenvalue of $Y$ lies in $(E^-,E^+)\subset J$. Hence $E^-,E^+$ are the two eigenvalues of $Y$ adjacent to $\mu_F$, i.e.\ by (H4) $E^-=E_k$, $E^+=E_{k+1}$ and $\mu_F=\frac12(E^-+E^+)$ (this is where the midpoint is used). With $E^-=E^{(l)}$, $E^+=E^{(l-1)}$ and Taylor's formula at the midpoint,
+$\Phi_T(\mu_F)=\frac12\bigl(\Phi_T(E^-)+\Phi_T(E^+)\bigr)+O(N\cdot N^{-2})=(l-\frac12)\pi+O(1/L)$.
+\end{proof}
+
+\subsubsection*{The Green function}
+For $z\in\mathcal Z$ put $q=e^{-2\mathrm i\Phi_T}$, $g=\sqrt{w_nw_m}:=e^{\ell_n+\ell_m}$, $X_1=\Phi_m-\Phi_n$, $X_2=\Phi_m+\Phi_n$ and
+\[
+ \Psi_1=X_1,\ \Psi_2=2\Phi_T-X_1,\ \Psi_3=X_2,\ \Psi_4=2\Phi_T-X_2,\qquad(\epsilon_1,\dots,\epsilon_4)=(1,1,-1,-1),
+\]
+\[
+ G^{\rm main}(n,m;z)=\mathrm ig\,\frac{\sum_{i=1}^4\epsilon_ie^{-\mathrm i\Psi_i}}{1-q}=-2g\frac{\sin\Phi_n\,\sin(\Phi_T-\Phi_m)}{\sin\Phi_T}.
+\]
+$\Psi_i'=-D_i$ with $D_1=S_m-S_n$, $D_2=2T-D_1$, $D_3=S_m+S_n$, $D_4=2T-D_3$. Each $D_i=\sum_rk_r\varpi_r$ with integer $k_r\ge0$ of total mass $K_1=m-n$, $K_2=2N+2-m+n$, $K_3=m+n$, $K_4=2N+2-m-n$, all $\ge m-n$.
+
+\begin{lemma}[Envelope; the denominator]\label{lem:K-env}
+Let $\gamma=\operatorname{dist}(\Phi_T(\mu_F),\frac\pi2+\pi\mathbb Z)$ and assume $\gamma\le C_\gamma/L$. This hypothesis is Lemma~\ref{lem:K-gamma}, which precedes this lemma and is proved from Lemmas~\ref{lem:K-elem} and \ref{lem:K-LG} alone, so there is no circularity. On $z=\mu_F+\mathrm it$, $t\ge0$: $|g|\le C(1+t)^{-1}$; $|e^{-\mathrm i\Psi_i}|\le(1+t)^{-cK_i}$ (in particular $\le(1+t)^{-c(m-n)}$); $|q|\le(1+t)^{-2c(N+1)}$; and $|1-q|\ge\frac12$.
+\end{lemma}
+\begin{proof}
+$\Psi_i(\mu_F)$ is real and $\operatorname{Im}\Psi_i(\mu_F+\mathrm it)=-\int_0^t\operatorname{Re}D_i\le-cK_i\log(1+t)$ by Lemma~\ref{lem:K-elem}(a). Likewise $|q|=e^{2\operatorname{Im}\Phi_T}$. Further $\arg q=-2\Phi_T(\mu_F)-2\int_0^t\operatorname{Im}S_T(\mu_F+\mathrm is)\,\mathrm ds=\pi+\epsilon(t)$ (mod $2\pi$) with $|\epsilon(t)|\le2\gamma+C(N+1)t^2$ by Lemma~\ref{lem:K-elem}(d). If $t\le A/N$, $A=\log2/c$, then $|\epsilon|\le C/L\le\frac\pi2$ and $|1-q|\ge\operatorname{Re}(1-q)=1+|q|\cos\epsilon\ge1$. If $t\ge A/N$ then $|q|\le\frac12$ (use $\log(1+t)\ge t/2$ for $t\le1$), so $|1-q|\ge\frac12$.
+\end{proof}
+
+\begin{lemma}[$G$ versus $G^{\rm main}$]\label{lem:K-G}
+For $1\le n<m\le N$ and $z=\mu_F+\mathrm it$, $t\ge0$,
+\[
+ |G(n,m;z)-G^{\rm main}(n,m;z)|\le\frac CL\,|g|\sum_{i=1}^4|e^{-\mathrm i\Psi_i}|\le\frac C{L}(1+t)^{-1-c(m-n)},
+\]
+where $G(n,m;z)=(Y-z)^{-1}(n,m)$ (for $t=0$, $\mu_F\notin\operatorname{spec}Y$).
+\end{lemma}
+\begin{proof}
+With the Wronskian $W[u,v]=a_k(u_kv_{k+1}-u_{k+1}v_k)$ (independent of $k$ for solutions), the solutions $\psi_L=u_+-\beta_Lu_-$, $\psi_R=u_--\beta_Ru_+$, $\beta_L=u_+(0)/u_-(0)$, $\beta_R=u_-(N+1)/u_+(N+1)$ vanish at $0$, resp.\ $N+1$, so they satisfy rows $1$ and $N$ of $(Y-z)\psi=0$, and a direct check of row $m$ gives $G(n,m)=\psi_L(n)\psi_R(m)/W[\psi_L,\psi_R]$ for $n\le m$, provided $W[\psi_L,\psi_R]=(1-\beta_L\beta_R)W[u_+,u_-]\ne0$. By Lemma~\ref{lem:K-LG} and $f_+(0)=f_-(0)$: $\beta_L=(1+\epsilon_-(0))^{-1}$, $\beta_R=q(1+\epsilon_+(N+1))^{-1}$; $W[u_+,u_-]$ at $k=0$ equals $\kappa_0+O(1/L)=-\mathrm i+O(1/L)$ ($\kappa_0=-2\mathrm ia_0w_1\sin\theta_1=-\mathrm ia_0/\bar a_1=-\mathrm i$, and $|a_0f_+(0)f_-(1)|,|a_0f_+(1)f_-(0)|\le C|w_1||e^{\pm\mathrm i\theta_1}|\le C$); and $1-\beta_L\beta_R=(1-q)(1+O(1/L))$ by $|1-q|\ge\frac12$. Now $G^{\rm main}=\psi^0_L(n)\psi^0_R(m)/(\kappa_0(1-q))$ with $\psi^0_L=f_+-f_-$, $\psi^0_R=f_--qf_+$, and $\psi^0_L(n)\psi^0_R(m)=g\sum_i\epsilon_ie^{-\mathrm i\Psi_i}$; expanding $\psi_L(n)\psi_R(m)$ gives the same four terms, each times $(1+O(1/L))$. Hence (in particular $\mu_F\notin\operatorname{spec}Y$, since $\psi_L\propto\psi_R$ would be an eigenvector) $G=G^{\rm main}(1+O(1/L))+\frac{O(1/L)}{|1-q|}|g|\sum|e^{-\mathrm i\Psi_i}|$, and Lemma~\ref{lem:K-env} gives the bounds.
+\end{proof}
+
+\begin{lemma}[Resolvent formula]\label{lem:K-res-int}
+For $n\ne m$ and $\mu\notin\operatorname{spec}Y$: $G(n,m;\mu+\mathrm it)=O(t^{-2})$ as $t\to\infty$, so $t\mapsto\operatorname{Re}G(n,m;\mu+\mathrm it)$ is absolutely integrable on $[0,\infty)$, and
+\[
+ P(m,n)=-\frac1\pi\operatorname{Re}\int_0^\infty G(n,m;\mu+\mathrm it)\,\mathrm dt .
+\]
+\end{lemma}
+\begin{proof}
+Let $Y\phi_l=E_l\phi_l$ be an orthonormal real eigenbasis; $\sum_l\phi_l(n)\phi_l(m)=\delta_{nm}=0$. Then
+$\operatorname{Re}G=\sum_l\phi_l(n)\phi_l(m)\frac{E_l-\mu}{(E_l-\mu)^2+t^2}$, which is $O(t^{-2})$, and $\operatorname{Im}G=t\sum_l\frac{\phi_l(n)\phi_l(m)}{(E_l-\mu)^2+t^2}=-t^{-1}\sum_l\phi_l(n)\phi_l(m)\frac{(E_l-\mu)^2}{(E_l-\mu)^2+t^2}=O(t^{-3})$. $G$ is continuous on $[0,\infty)$ since $\mu\notin\operatorname{spec}Y$, so $\operatorname{Re}G$ is absolutely integrable. As $\int_0^\infty\frac{E-\mu}{(E-\mu)^2+t^2}\mathrm dt=\frac\pi2\operatorname{sgn}(E-\mu)$, the right side is $\sum_l\phi_l(n)\phi_l(m)(\mathbf 1_{E_l<\mu}-\frac12)=P(m,n)-\frac12\delta_{mn}$.
+\end{proof}
+
+By Lemmas~\ref{lem:K-res-int} and \ref{lem:K-G}, with $P^{\rm main}(m,n):=-\frac1\pi\operatorname{Re}\int_0^\infty G^{\rm main}(n,m;\mu_F+\mathrm it)\,\mathrm dt$,
+\begin{equation}\label{eq:K-step1}
+ |P(m,n)-P^{\rm main}(m,n)|\le\frac CL\int_0^\infty(1+t)^{-1-c(m-n)}\mathrm dt\le\frac C{L(m-n)} .
+\end{equation}
+
+\subsubsection*{Integration by parts: the chord kernel as a boundary term}
+For $p\ge0$ let $\Psi_{i,p}=\Psi_i+2p\Phi_T$, $D_{i,p}=D_i+2pT$ (mass $K_{i,p}=K_i+2p(N+1)$), so that for $t>0$, $G^{\rm main}=\mathrm ig\sum_{i,p}\epsilon_ie^{-\mathrm i\Psi_{i,p}}$. For $\operatorname{Re}D,\operatorname{Re}T>0$ and $|q|\le1$, $q\ne1$ with $\inf_{s}|1-qe^{-2sT}|>0$, put
+\[
+ \mathcal I(q,D,T)=\int_0^\infty\frac{e^{-sD}}{1-qe^{-2sT}}\,\mathrm ds\quad\Bigl(=\sum_{p\ge0}\frac{q^p}{D+2pT}\ \text{ if }|q|<1\Bigr).
+\]
+Let $z_0=\mu_F$, $q_0=q(\mu_F)$ ($|q_0|=1$, $|q_0+1|=2\sin\gamma$), and all of $g,\Psi_i,D_i,T$ below without argument are taken at $\mu_F$ (real, $D_i,T>0$). Define
+\[
+ B(q_0)=\frac g\pi\sum_{i=1}^4\epsilon_i\operatorname{Im}\Bigl(e^{-\mathrm i\Psi_i}\,\mathcal I(q_0,D_i,T)\Bigr).
+\]
+
+\begin{proposition}\label{prop:K-ibp}
+$|P^{\rm main}(m,n)-B(q_0)|\le C/(L(m-n))$.
+\end{proposition}
+\begin{proof}
+\emph{Integration by parts.} On $\ell_\epsilon=\{\mu_F+\mathrm it:t\ge\epsilon\}$, $|q|\le r_\epsilon<1$, so the $(i,p)$-series converges absolutely and uniformly with an integrable majorant, and since $\frac{\mathrm d}{\mathrm dz}e^{-\mathrm i\Psi}=\mathrm iDe^{-\mathrm i\Psi}$ and $g/D\to0$, $e^{-\mathrm i\Psi}\to0$ at $\infty$,
+\[
+ \int_{\ell_\epsilon}g\,e^{-\mathrm i\Psi_{i,p}}\mathrm dz=-\frac{g\,e^{-\mathrm i\Psi_{i,p}}}{\mathrm iD_{i,p}}\Big|_{z_\epsilon}-\int_{\ell_\epsilon}\Bigl(\frac g{\mathrm iD_{i,p}}\Bigr)'e^{-\mathrm i\Psi_{i,p}}\mathrm dz,\qquad z_\epsilon=\mu_F+\mathrm i\epsilon.
+\]
+\emph{Remainders.} $D'/D-g'/g=\sum_r\frac{k_r\varpi_r}D\bigl(\frac{\varpi_r'}{\varpi_r}-\frac{g'}g\bigr)$, $\sum_r|k_r\varpi_r|\le\sqrt2|D|$ and $|w_{r-1}|+|w_r|\le\sqrt2|w_{r-1}+w_r|$ (Lemma~\ref{lem:K-elem}(a)); $g'/g=\frac12(F_n+F_m)$ and $\varpi_r'/\varpi_r$ is a $w$-weighted mean of $F_{r-1},F_r$. Hence
+\begin{multline*}
+ \Bigl|\Bigl(\frac gD\Bigr)'\Bigr| \\
+   =\Bigl|\frac gD\Bigr|\Bigl|\frac{g'}g-\frac{D'}D\Bigr| \\
+   \le\frac C{K_{i,p}}\cdot\frac{CV_{i,p}}{(1+t)^2}, \\
+   \qquad V_{i,p}:=\min\Bigl(1,\frac{\operatorname{diam}(\operatorname{supp}k\cup\{n,m\}\cup(\operatorname{supp}k-1))}L\Bigr),
+\end{multline*}
+using $|g|\le C/(1+t)$, $|D|\ge\operatorname{Re}D\ge cK/(1+t)$, $|F_r-F_s|\le C\frac{|r-s|}L(1+t)^{-2}$. With $|e^{-\mathrm i\Psi_{i,p}}|\le(1+t)^{-cK_{i,p}}$,
+\[
+ \int_0^\infty\Bigl|\Bigl(\frac g{D_{i,p}}\Bigr)'\Bigr||e^{-\mathrm i\Psi_{i,p}}|\,\mathrm dt\le\frac{CV_{i,p}}{K_{i,p}}\int_0^\infty(1+t)^{-2-cK_{i,p}}\mathrm dt\le\frac{CV_{i,p}}{K_{i,p}^2}.
+\]
+The supports are: $(1,0)$: sites $n,\dots,m$, $V\le C(m-n)/L$; $(3,0)$: sites $0,\dots,m$, $V\le Cm/L$; $(4,0)$: sites $n,\dots,N+1$, $V\le C(N+1-n)/L\le CK_4/L$; $(2,0)$: $V\le1$, $K_2\ge N+1$; $p\ge1$: $V\le1$, $K_{i,p}\ge2p(N+1)$. The sum over $(i,p)$ is therefore
+\[
+ \le C\Bigl[\frac{1}{L(m-n)}+\frac{m}{L(m+n)^2}+\frac1{LK_4}+\frac1{N^2}+\sum_{p\ge1}\frac1{p^2N^2}\Bigr]\le\frac C{L(m-n)}
+\]
+by (H1) and $K_4\ge m-n$. These bounds do not depend on $\epsilon$, so by dominated convergence the remainder sum on $\ell_\epsilon$ converges, as $\epsilon\to0$, to an absolutely convergent sum bounded by $C/(L(m-n))$.
+
+\emph{Boundary terms.} At $z_\epsilon$, $\sum_pg\,e^{-\mathrm i\Psi_{i,p}}/D_{i,p}=g\,e^{-\mathrm i\Psi_i}\,\mathcal I(q,D_i,T)|_{z_\epsilon}$ (termwise integration of a geometric series, $|q(z_\epsilon)|<1$). As $\epsilon\to0$ the integrand of $\mathcal I$ converges pointwise; it is dominated by $2e^{-sc}$: for $s\ge s_0=\log2/(2\min\operatorname{Re}T)$ ($\le C/N$) since then $|qe^{-2sT}|\le\frac12$, and for $s\le s_0$ since $\arg(q e^{-2sT})=\arg q(z_\epsilon)-2s\operatorname{Im}T(z_\epsilon)\to\pi\pm2\gamma$ uniformly, so $\operatorname{Re}(qe^{-2sT})\le0$ for small $\epsilon$. Thus the boundary terms tend to $g\,e^{-\mathrm i\Psi_i}\mathcal I(q_0,D_i,T)$ at $\mu_F$. Finally $\int_{\ell_\epsilon}G^{\rm main}\to\int_{\ell_0}G^{\rm main}$ ($G^{\rm main}$ is bounded near $\mu_F$ since $|1-q|\ge\frac12$).
+
+\emph{Assembly.} $\int_0^\infty G^{\rm main}\,\mathrm dt=-\mathrm i\int_{\ell_0}G^{\rm main}\mathrm dz$ and $\int_{\ell_0}G^{\rm main}=-\sum_i\epsilon_i\,g\,e^{-\mathrm i\Psi_i}\mathcal I(q_0,D_i,T)+\mathcal R$, $|\mathcal R|\le C/(L(m-n))$. Taking $-\frac1\pi\operatorname{Re}$ of $-\mathrm i(\cdot)$ gives $P^{\rm main}=B(q_0)+O(C/(L(m-n)))$.
+\end{proof}
+
+\begin{lemma}[The image sum]\label{lem:K-image}
+$B(-1)=K(m,n)$, and $|B(q_0)-B(-1)|\le\frac g\pi|q_0+1|\bigl(\frac\pi T+\frac1{D_2}+\frac1{D_4}\bigr)\le\frac C{L(m-n)}$.
+\end{lemma}
+\begin{proof}
+For $q=-1$ the alternating series may be integrated termwise (its partial sums are bounded by $1$): $\mathcal I(-1,D,T)=A(D):=\sum_{p\ge0}\frac{(-1)^p}{D+2pT}$, and $0<A(D)\le1/D$. With $x=D/T\in(0,2)$, pairing $p\leftrightarrow k=-(p+1)$ and the partial-fraction expansion $\sum_{k\in\mathbb Z}\frac{(-1)^k}{y+k}=\frac\pi{\sin\pi y}$ (symmetric summation), $A(D)+A(2T-D)=\frac1T\sum_{k\in\mathbb Z}\frac{(-1)^k}{x+2k}=\frac\pi{2T\sin(\pi D/2T)}$. With $q_0=-1$: $e^{-\mathrm i\Psi_2}=-e^{\mathrm iX_1}$, $e^{-\mathrm i\Psi_4}=-e^{\mathrm iX_2}$, so
+\begin{multline*}
+ B(-1) \\
+   =\frac g\pi\Bigl[-\sin X_1\bigl(A(D_1)+A(2T-D_1)\bigr)+\sin X_2\bigl(A(D_3)+A(2T-D_3)\bigr)\Bigr] \\
+   =\frac g{2T}\Bigl[-\frac{\sin X_1}{\sin\frac{\pi D_1}{2T}}+\frac{\sin X_2}{\sin\frac{\pi D_3}{2T}}\Bigr],
+\end{multline*}
+which is $K(m,n)$: $g/T=\sqrt{c_mc_n}$, $D_1/T=\tau_m-\tau_n$, $D_3/T=\tau_m+\tau_n$, $X_1=\alpha_n-\alpha_m$, $\sin X_2=\sin(\pi-\alpha_n-\alpha_m)$.
+For the perturbation: on the arc of the unit circle from $-1$ to $q_0$ (where $\operatorname{Re}q\le0$, so $|1-qe^{-2sT}|\ge1$), $|\partial_q\mathcal I|=|\int e^{-s(D+2T)}(1-qe^{-2sT})^{-2}|\le\frac1{2T}$, and the arc has length $\le\frac\pi2|q_0+1|$; so $|\mathcal I(q_0,D,T)-A(D)|\le\frac{\pi|q_0+1|}{4T}$. For $i=2,4$ also $|q_0-(-1)|\,A(D_i)\le|q_0+1|/D_i$. Summing the four terms gives the first bound. For the second: $g\le C$, $|q_0+1|\le2\gamma\le C/L$ (Lemma~\ref{lem:K-gamma}), $T,D_2\ge cN$, $D_4\ge cK_4\ge c(m-n)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:chordK}]
+Lemma~\ref{lem:K-gamma} gives the hypothesis of Lemma~\ref{lem:K-env}. Then \eqref{eq:K-step1}, Proposition~\ref{prop:K-ibp} and Lemma~\ref{lem:K-image}: $|P-K|\le|P-P^{\rm main}|+|P^{\rm main}-B(q_0)|+|B(q_0)-B(-1)|\le C/(L(m-n))$.
+\end{proof}
+
+\paragraph{Remarks.}
+(1) \emph{Why this works where Lemma~C.10 does not.} No turning point means the LG approximation is valid with relative error $O(1/L)$ on the whole half-line $\mu_F+\mathrm i[0,\infty)$, \emph{including} the real axis; so no Helffer--Sj\"ostrand cut-off at $\operatorname{Im}z\sim\log L/L$ is needed, and both Dirichlet ends enter exactly through $\beta_L,\beta_R$. The image term is $O(1)$ relative to the direct term near the left end and is kept exactly.
+
+(2) \emph{Where $1/(L(m-n))$ comes from.} Two sources only: the LG relative error integrated against the envelope $(1+t)^{-1-c(m-n)}$, and the one integration by parts of the direct term, whose amplitude ratio $\sqrt{w_nw_m}/(S_m-S_n)$ has $z$-derivative $O((m-n)/L)$ relative (the factor that cancels the dispersion of $\Phi_m-\Phi_n$). Images cost $O(L^{-2})$ in total, the near-right-end image $O(1/(L(2N+2-m-n)))$.
+
+(3) \emph{Constants.} $C$ depends only on $c_0,C_0,a_*,a^*,\eta_0,C_1,C_2$; the second-difference part of (H2) is used only in Lemma~\ref{lem:K-res} (the residual $L^{-2}+v_j$ on interior sites, summed over $N\asymp L$ sites), through $\sum_j\mu_j\le C/L$ in Lemma~\ref{lem:K-LG}; so (S$_2$) enters only summed.
+
+(4) \emph{The Fermi level} \classN. (H4) enters the proof only through $\gamma=O(1/L)$ (Lemma~\ref{lem:K-gamma}); the proof does not treat any other position of $\mu_F$ in the gap, since Lemma~\ref{lem:K-env} needs $|1-q|\ge\frac12$. The mid-gap condition is necessary for the bound: on the chain $a_n=a(n/L)$, $a=1+0.3\sin(2x+0.4)+0.2x$, $b=0.3\cos(x+0.7)$, with $\mu_F$ in the gap above the level $0.2$ and $L=400$, $\max L(m-n)|P-K|=0.22$ at the midpoint, and $126,\,304,\,476$ at the fractional gap positions $0.4,\,0.25,\,0.1$. The variant of the kernel with the twisted image sum $B(q_0)$ of Proposition~\ref{prop:K-ibp} for other $\mu_F$ in the gap is numerical evidence only (that $P=B(q_0)+O(1/(L(m-n)))$ there is not proved: Lemma~\ref{lem:K-env} and the $\epsilon\to0$ limit of Proposition~\ref{prop:K-ibp} use $|q_0+1|=2\sin\gamma\le C/L$, and $|1-q|\ge c$ needs $\gamma\le\frac\pi2-c$). A kinked profile ((S$_2$) violated at finitely many interior sites) satisfies (H2) and is covered by the theorem, since the proof uses the second differences only through $\sum_j\mu_j\le C/L$ (Remark~(3)). Chains with only $\sum_jv_j\le CL^{-\kappa_V}$, $\kappa_V<1$ (hypothesis (V) of [P]), are not covered; that case is \classO.
+
+\subsection{The ring}\label{sec:fkr}
+
+\paragraph{Result.}
+For a periodic Jacobi chain with cyclic $(S_1)$, $(S_2)$ coefficients, no turning point, and a closed filling with $\mu_F$ mid-gap, the Fermi projection is at \emph{all} distances the ring chord kernel
+(Theorem~\ref{thm:fkr-kernel}): with $d$ the cyclic distance,
+\[
+ P(x,y)=\mathcal K_{\rm arc}(x,y)+O\Bigl(\frac1{L\,d(x,y)}\Bigr),\qquad
+ \mathcal K_{\rm arc}(x,y)=-\sqrt{c_xc_y}\,\frac{\sin(\Xi_x-\Xi_y)}{\sin\pi(\tau_x-\tau_y)},
+\]
+computed along either arc from $y$ to $x$. The kernel carries an overall \emph{minus} sign, the same as $K(m,n)$ of Theorem~\ref{thm:chordK}; for the homogeneous ring it is the exact
+$P(x,y)=\frac{(-1)^d}N\frac{\sin(\pi n_Fd/N)}{\sin(\pi d/N)}$, $d=x-y$. There are no images: the image series of Theorem~\ref{thm:chordK} is replaced by the geometric series in the
+ring phase. The far-field covariance of two arcs and the variance for every even number of cuts on a ring follow from it in \NF{master_cuts}
+(Proposition~\ref{prop:fkr-cov}, Theorem~\ref{thm:fkr-var}).
+
+The proof follows that of Theorem~\ref{thm:chordK}, with one difference in structure. The ring Green function is built from the two Liouville--Green solutions $u_+$ (data at the left end of the window)
+and $u_-$ (data at the right end), together with the $2\times2$ monodromy matrix $\mathcal M$ in that basis (Lemma~\ref{lem:fkr-mono}), \emph{not} from the Floquet solutions: the Floquet
+eigenvectors need not be, and cannot be shown to be, $f_\pm(1+O(1/L))$ at the closed-shell energy, where the monodromy is $-\Id+O(1/L)$, the two Floquet multipliers $\e^{\pm\mathrm i\Phi}$
+coincide to $O(1/L)$, and the eigenvectors of the monodromy mix at order one if its off-diagonal entries are only of the size $1/L$ that the a priori bound gives. The formula
+$G_{\rm ring}=[u_+(x)u_-(y)/(1-\e^{\mathrm i\Phi})+u_-(x)u_+(y)/(\e^{-\mathrm i\Phi}-1)]/W$ with $u_\pm$ the Floquet solutions is exact but is not used.
+\subsubsection{Setting}
+Let $Y$ be a periodic Jacobi matrix on $\mathbb Z/N$, $(Yu)_n=a_nu_{n+1}+a_{n-1}u_{n-1}+b_nu_n$, $a_n>0$ the coefficient of the link $(n,n+1)$, $\bar a_n=\sqrt{a_{n-1}a_n}$, all
+indices cyclic, $\Delta^2x_n=x_{n+1}-2x_n+x_{n-1}$. Hypotheses, with constants $c_0,C_0,a_*,a^*,\eta_0,C_1,C_2>0$:
+\begin{itemize}
+\item[(R1)] $c_0L\le N\le C_0L$; $a_*\le a_n\le a^*$; $|\Delta a_n|+|\Delta b_n|\le C_1/L$; $|\Delta^2a_n|+|\Delta^2b_n|\le C_2/L^2$ for all $n\in\mathbb Z/N$ (cyclic $(S_1)$, $(S_2)$).
+\item[(R2)] (no turning point) $|\mu_F-b_n|\le2(1-\eta_0)\bar a_n$ for all $n$.
+\item[(R3)] (closed shell, mid-gap) $\mu_F=\frac12(E_{n_F}+E_{n_F+1})$ and the filling $n_F$ is \emph{closed}: $E_{n_F},E_{n_F+1}$ lie in different doublets of Lemma~\ref{lem:ringlevels}(i) (the definition of a closed shell in \NF{ring_two_cuts}, before Lemma~\ref{lem:ringdiv}; equivalently $N-n_F$ odd); $P=\Id(Y\le\mu_F)$.
+\end{itemize}
+(R1), (R2) put $(Y,\mu_F)$ in the ring class (Definition~\ref{def:ringclass}; stated there with $N=L$, here $N\asymp L$, which changes nothing) with $\mu:=\mu_F$, $\kappa_V=1$, $\varepsilon_\circ\le C/L$. Constants $C,c$ depend only on the constants above; $L\ge L_0$.
+Cyclic relabelling of the sites preserves (R1)--(R3), and changes neither $P$ (up to the relabelling) nor any quantity below that is defined through an arc.
+
+\paragraph{Liouville--Green quantities on the ring.} Label the sites $1,\dots,N$ and extend every $N$-periodic sequence to $0\le j\le N+1$ by $x_0=x_N$, $x_{N+1}=x_1$. Let
+$\delta_0=\eta a_*$, $\eta=\eta_0/2$, $\mathcal Z=\{z:|\operatorname{Re}z-\mu_F|\le\delta_0,\ \operatorname{Im}z\ge-1/L\}$, and define $\theta_j(z),w_j(z),\ell_j(z),F_j(z)$ for $z\in\mathcal Z$ from $(\bar a_j,b_j)$
+exactly as in Section~\ref{sec:chordK} (the definitions use only the local pair $(\bar a_j,b_j)$). Put
+\begin{multline*}
+ \vartheta_r=\tfrac12(\theta_{r-1}+\theta_r),\ \ \Phi_k \\
+   =\sum_{r=1}^k\vartheta_r,\ \ \varpi_r \\
+   =\tfrac12(w_{r-1}+w_r),\ \ S_k=\sum_{r=1}^k\varpi_r\ (0\le k\le N+1),\qquad
+ \Phi:=\Phi_N=\sum_{n=1}^N\theta_n, \\
+   \quad S:=S_N=\sum_{n=1}^Nw_n,
+\end{multline*}
+so $\Phi_k'=-S_k$, $\Phi'=-S$, $\Phi_{N+1}=\Phi+\Phi_1$. At $z=\mu_F$ these are the quantities of Section~\ref{sec:ring}: $c_n=w_n/S$, $\tau_n=S_n/S$, $\Xi_n=\sum_{r\le n}\theta_r-\frac12\theta_n$; since
+$\Phi_n=\Xi_n+\frac12\theta_0$ we have $\Phi_n-\Phi_m=\Xi_n-\Xi_m$. Let
+\begin{multline*}
+ f_\pm(j)=\sqrt{w_j}\,\e^{\pm\mathrm i\Phi_j}\ (0\le j\le N+1),\qquad\lambda(z) \\
+   =\e^{\mathrm i\Phi(z)},\qquad\text{so}\qquad f_\pm(N+k) \\
+   =\lambda^{\pm1}f_\pm(k)\ (k=0,1).
+\end{multline*}
+On the half-line $z=\mu_F+\mathrm it$, $t\ge0$ (Lemma~\ref{lem:K-elem}, whose proof uses only the pair $(\bar a_j,b_j)\in\mathcal K_z$): $|w_j|\le C/(1+t)$, $\operatorname{Re}w_j\ge c/(1+t)$, hence $\operatorname{Re}\varpi_r\ge c/(1+t)$ and
+$\operatorname{Re}S_k\ge ck/(1+t)$; $\operatorname{Im}\theta_j\le0$, so $|\e^{-\mathrm i\vartheta_r}|\le1\le|\e^{\mathrm i\vartheta_r}|$, $|\lambda|\ge1$; and $|\sin\vartheta_r|\ge c|\e^{\mathrm i\vartheta_r}|$.
+
+\paragraph{Phases and masses.} For $1\le n<m\le N$ put $d=m-n$ and, with $g=\sqrt{w_nw_m}$, $X=\Phi_m-\Phi_n$,
+\[
+ \Psi_A=X,\quad\Psi_B=\Phi-X,\quad\Psi_C=2\Phi-\Phi_n-\Phi_m,\quad\Psi_D=\Phi_n+\Phi_m ,
+\]
+and $\Psi_{A,p}=\Psi_A+p\Phi$, $\Psi_{B,p}=\Psi_B+p\Phi$. Then $\Psi'=-D$ with $D_A=S_m-S_n$, $D_B=S-D_A$, $D_C=2S-S_n-S_m$, $D_D=S_n+S_m$, and each $D$ is $\sum_rk_r\varpi_r$ with integers $k_r\ge0$ of total
+\emph{mass} $\mathfrak m_A=d$, $\mathfrak m_B=N-d$, $\mathfrak m_C=2N-n-m$, $\mathfrak m_D=n+m$ (for $D_{i,p}=D_i+pS$ the mass is $\mathfrak m_i+pN$). On $z=\mu_F+\mathrm it$, by $\operatorname{Re}\varpi\ge c/(1+t)$,
+\begin{equation}\label{eq:fkr-env}
+ |\e^{-\mathrm i\Psi_i}|=\e^{-\int_0^t\operatorname{Re}D_i}\le(1+t)^{-c\,\mathfrak m_i},\qquad|g|\le\frac C{1+t}.
+\end{equation}
+
+\subsubsection{Liouville--Green solutions, the closed shell and the monodromy}
+
+\begin{lemma}[LG solutions on the ring]\label{lem:fkr-LG}
+Assume (R1), (R2). For $z\in\mathcal Z$: (a) $|r^\pm_j|\le C\bar a_j|f_\pm(j)||\e^{\mathrm i\theta_j}|L^{-2}$ for \emph{all} $1\le j\le N$, where $r^\pm_j=a_{j-1}f_\pm(j-1)+(b_j-z)f_\pm(j)+a_jf_\pm(j+1)$. (b) Let $u_\pm$ solve
+$a_{j-1}u_{j-1}+(b_j-z)u_j+a_ju_{j+1}=0$ ($1\le j\le N$) on $\{0,\dots,N+1\}$ (with $a_0:=a_N$) with $(u_+(0),u_+(1))=(f_+(0),f_+(1))$ and $(u_-(N),u_-(N+1))=(f_-(N),f_-(N+1))$. Then
+$u_\pm(n)=f_\pm(n)(1+\epsilon_\pm(n))$, $|\epsilon_\pm(n)|\le C/L$ for $0\le n\le N+1$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:K-res} and Lemma~\ref{lem:K-LG} are proved from Lemma~\ref{lem:K-elem} and the bounds $|\Delta x_j|\le C/L$ (all $j$), $|\Delta^2x_j|+|\Delta^2\log a_{j-1}|\le C/L^2$, which in the chord-kernel section
+are assumed only summed ((H2): $\varepsilon_j=L^{-2}+v_j$), only for $3\le j\le N-2$ (genuine entries), and cost $\varepsilon_j=L^{-1}$ at the four end sites. On the ring they hold for every $j$ by (R1) with the periodic extension above (the extended sequences
+$\theta_j,\ell_j$ are Taylor-expanded along segments $[x_{j-1},x_{j+1}]\subset\mathcal K_z$, cyclically). So $\varepsilon_j=L^{-2}$ for all $j$, which is (a), and $\sum_j\mu_j\le CN/L^2\le C/L$ in the proof of Lemma~\ref{lem:K-LG}
+(the variation-of-parameters argument and its Gronwall step are unchanged). The solution $u_-$ is obtained from the reflected ring $n'=N+1-n$ (coefficients $a'_{j'}=a_{N-j'}$, $b'_{j'}=b_{N+1-j'}$, extended periodically), which satisfies (R1), (R2) and the same conventions; its quantities are $\theta'_{j'}=\theta_{N+1-j'}$ and $\vartheta'_{r}=\vartheta_{N+2-r}$, so
+\[
+ \Phi'_{n'}=\sum_{r=1}^{n'}\vartheta_{N+2-r}=\Phi_{N+1}-\Phi_n,\qquad f'_+(n')=\sqrt{w_n}\,\e^{\mathrm i(\Phi_{N+1}-\Phi_n)}=\e^{\mathrm i\Phi_{N+1}}f_-(n),
+\]
+and hence $u_-(n)=\e^{-\mathrm i\Phi_{N+1}}u'_+(n')$ (the data $(u'_+(0),u'_+(1))=(f'_+(0),f'_+(1))$ are the data $(u_-(N+1),u_-(N))$ up to the factor $\e^{\mathrm i\Phi_{N+1}}$), so the bound for $u_-$ is the bound for $u'_+$.
+\end{proof}
+
+\begin{lemma}[Closed shell]\label{lem:fkr-gamma}
+Assume (R1)--(R3). Then $\Phi(\mu_F)=\pi(2j_0+1)+\gamma$ for an integer $j_0$ and $|\gamma|\le C_\gamma/L$.
+\end{lemma}
+\begin{proof}
+Since $\mu_F$ is the midpoint of the consecutive eigenvalues $E_{n_F}<E_{n_F+1}$ (strict, as they lie in different doublets), they are the nearest eigenvalues of $Y$ below and above $\mu_F$. The window $[\mu_F-\delta_1,\mu_F+\delta_1]$ contains eigenvalues on both sides of $\mu_F$: $\Phi'=-S$ with $cL\le S\le CL$ gives solutions $E^*_m$ of $\Phi(E)\in2\pi\mathbb Z$ in every subinterval of length $C/L$, and each $I_m$ with $E^*_m$ in the window contains two eigenvalues (Lemma~\ref{lem:ringlevels}(i), with $\mu:=\mu_F$). Hence $E_{n_F},E_{n_F+1}\in[\mu_F-\delta_1,\mu_F+\delta_1]$, and Lemma~\ref{lem:ringlevels} applies to them with $\mu:=\mu_F$. By (R3) and Lemma~\ref{lem:ringlevels}(i), $E_{n_F}\in I_{m_0}$ and $E_{n_F+1}\in I_{m'}$ with $m'>m_0$; every $I_m$ in the window contains exactly two eigenvalues and the $I_m$ are ordered, so
+$m'=m_0+1$ (the two levels are consecutive). The $I_m$ have radius $C\varepsilon_\circ/L\le C/L^2$, $\Phi(E^*_m)\in2\pi\mathbb Z$ and $\Phi'=-S$ with $cL\le S\le CL$, so $\Phi(E_{n_F})=2\pi k_0+O(1/L)$ and $\Phi(E_{n_F+1})=2\pi(k_0-1)+O(1/L)$.
+Hence $0<E_{n_F+1}-E_{n_F}\le C/L$, $|\Phi''|\le CL$, and since $\mu_F$ is the midpoint, $\Phi(\mu_F)=\frac12[\Phi(E_{n_F})+\Phi(E_{n_F+1})]+O(L\cdot L^{-2})=2\pi k_0-\pi+O(1/L)$.
+\end{proof}
+(This is where the closed shell and the mid-gap choice enter, in place of the mid-gap phase lemma, Lemma~\ref{lem:K-gamma}, of the chord kernel. Lemma~\ref{lem:ringlevels} rests on the Floquet facts (F1), (F2) of Section~\ref{sec:ring}; nothing else of Floquet theory is used here.)
+
+\begin{lemma}[The ring phase on the Fermi half-line]\label{lem:fkr-lambda}
+Assume (R1)--(R3), and let $z=\mu_F+\mathrm it$, $t\ge0$. Then $|\lambda|\ge1$, $|1-\lambda^{-1}|\ge\frac12$ and $|1-\lambda|\ge\frac12|\lambda|$ (so $|1-\lambda|\ge\frac12$); at $t=0$, $\lambda=-\e^{\mathrm i\gamma}$.
+\end{lemma}
+\begin{proof}
+$\frac{\dd}{\dd t}\Phi(\mu_F+\mathrm it)=-\mathrm iS(\mu_F+\mathrm it)$, so $\operatorname{Im}\Phi=-\int_0^t\operatorname{Re}S\le-cN\log(1+t)$ and $\operatorname{Re}\Phi=\Phi(\mu_F)+\int_0^t\operatorname{Im}S$, with $|\operatorname{Im}S(\mu_F+\mathrm is)|\le CNs$ ($S$ is real on the real axis and $|S'|=|\sum w_jF_j|\le CN$).
+By Lemma~\ref{lem:fkr-gamma}, $\lambda=-\e^{-\operatorname{Im}\Phi}\e^{\mathrm i(\gamma+\rho)}$ with $|\rho|\le CNt^2$. If $t\le c_1N^{-1/2}$ then $|\gamma+\rho|\le\frac\pi2$ and $\operatorname{Re}(1-\lambda)=1+|\lambda|\cos(\gamma+\rho)\ge1$, $\operatorname{Re}(1-\lambda^{-1})\ge1$.
+In this case $|1-\lambda|\ge\max(1,|\lambda|-1)\ge\frac12|\lambda|$ and $|1-\lambda^{-1}|\ge1$.
+If $t>c_1N^{-1/2}$ then $|\lambda|\ge\e^{c\sqrt N}\ge3$ for $L\ge L_0$, so $|1-\lambda|\ge|\lambda|-1\ge\frac23|\lambda|$ and $|1-\lambda^{-1}|\ge\frac23$.
+\end{proof}
+
+\paragraph{The monodromy in the LG basis.} Let $u_\pm$ be as in Lemma~\ref{lem:fkr-LG}, $U_\pm(k)=(u_\pm(k),u_\pm(k+1))^{\mathsf T}$, $U(k)=[U_+(k)\,|\,U_-(k)]$ ($k=0,N$), and
+\begin{multline*}
+ \mathcal M:=U(0)^{-1}U(N)=\begin{pmatrix}\mathcal M_{++}&\mathcal M_{+-}\\ \mathcal M_{-+}&\mathcal M_{--}\end{pmatrix},\\
+   \qquad W:=a_k\bigl(u_+(k)u_-(k+1)-u_+(k+1)u_-(k)\bigr)\ \ (0\le k\le N),
+\end{multline*}
+so $U_s(N)=\sum_{s'}\mathcal M_{s's}U_{s'}(0)$ (the coefficient matrix by which the solutions at the end of the window are expressed through those at the beginning). $W$ is independent of $k$ because the $u_\pm$ solve rows $1,\dots,N$ and $a_N=a_0$.
+
+\begin{lemma}[Monodromy]\label{lem:fkr-mono}
+Assume (R1)--(R3), $z=\mu_F+\mathrm it$, $t\ge0$. Then
+(a) $\det\mathcal M=1$ and $W=-\mathrm i(1+O(1/L))$;
+(b) $\mathcal M_{++}=\lambda(1+e_1)$, $\mathcal M_{--}=\lambda^{-1}(1+e_4)$, $|e_1|+|e_4|\le C/L$, and $|\mathcal M_{+-}|\le C|\lambda|^{-1}L^{-1}$, $|\mathcal M_{-+}|\le C|\lambda|L^{-1}$;
+(c) $\mathcal D:=\det(1-\mathcal M)=2-\operatorname{tr}\mathcal M$ satisfies $\mathcal D=(1-\lambda)(1-\lambda^{-1})(1+O(1/L))$ and $|\mathcal D|\ge c\,|\lambda|\ge c$.
+\end{lemma}
+\begin{proof}
+Write $F_\pm=(f_\pm(0),f_\pm(1))^{\mathsf T}$, $\omega_0=\det[F_+|F_-]=-2\mathrm i\sqrt{w_0w_1}\sin\vartheta_1$, $\mathrm{Err}_+=(f_+(0)\epsilon_+(N),\allowbreak f_+(1)\epsilon_+(N+1))^{\mathsf T}$, $\mathrm{Err}_-=(f_-(0)\epsilon_-(0),\allowbreak f_-(1)\epsilon_-(1))^{\mathsf T}$.
+By Lemma~\ref{lem:fkr-LG} and $f_\pm(N+k)=\lambda^{\pm1}f_\pm(k)$,
+\begin{multline*}
+ U_+(0)=F_+,\quad U_-(0)=F_-+\mathrm{Err}_-,\quad U_+(N) \\
+   =\lambda(F_++\mathrm{Err}_+), \\
+   \quad U_-(N)=\lambda^{-1}F_-\qquad(\text{exactly, by the choice of the data}).
+\end{multline*}
+The four products $f_+(0)f_-(1)$, $f_+(1)f_-(0)$, $f_+(0)f_+(1)$, $f_-(0)f_-(1)$ have modulus $\le\sqrt{|w_0w_1|}\,|\e^{\mathrm i\vartheta_1}|\le C|\omega_0|$ (since $|\sin\vartheta_1|\ge c|\e^{\mathrm i\vartheta_1}|$ and $|\e^{-\mathrm i\vartheta_1}|\le|\e^{\mathrm i\vartheta_1}|$);
+in particular every $2\times2$ determinant $\det[\,\cdot\,|\,\cdot\,]$ built from one factor $F_\pm$ or $\mathrm{Err}_\pm$ and one more such vector, with at least one $\mathrm{Err}$, is $O(|\omega_0|/L)$ (e.g.\
+$\det[F_+|\mathrm{Err}_+]=f_+(0)f_+(1)(\epsilon_+(N+1)-\epsilon_+(N))$). Put $\omega=\det U(0)=\omega_0+\det[F_+|\mathrm{Err}_-]=\omega_0(1+O(1/L))$ and use Cramer's rule in $U(N)=U(0)\mathcal M$:
+\begin{multline*}
+ \mathcal M_{++}=\frac{\det[U_+(N)|U_-(0)]}{\omega},\ \ \mathcal M_{-+} \\
+   =\frac{\det[U_+(0)|U_+(N)]}{\omega},\ \ \mathcal M_{+-} \\
+   =\frac{\det[U_-(N)|U_-(0)]}\omega,\ \ \mathcal M_{--} \\
+   =\frac{\det[U_+(0)|U_-(N)]}\omega .
+\end{multline*}
+Inserting the displayed forms: $\mathcal M_{++}=\lambda\,[\omega_0+\det[F_+|\mathrm{Err}_-]+\det[\mathrm{Err}_+|F_-]+\det[\mathrm{Err}_+|\mathrm{Err}_-]]/\omega=\lambda(1+O(1/L))$, $\mathcal M_{--}=\lambda^{-1}\omega_0/\omega$, $\mathcal M_{-+}=\lambda\det[F_+|\mathrm{Err}_+]/\omega=\lambda\,O(1/L)$,
+$\mathcal M_{+-}=\lambda^{-1}\det[F_-|\mathrm{Err}_-]/\omega=\lambda^{-1}O(1/L)$. This is (b). For (a): $\det U(k)=W/a_k$ and $a_N=a_0$ give $\det\mathcal M=1$; and $W=a_0\omega=a_0\omega_0(1+O(1/L))$ with
+$a_0\omega_0=-2\mathrm ia_0\sqrt{w_0w_1}\sin\vartheta_1=-\mathrm i\,(a_0/\bar a_1)(1+O(1/L))=-\mathrm i(1+O(1/L))$, because $2\bar a_1w_1\sin\theta_1=1$, $w_0/w_1=1+O(1/L)$, $\sin\vartheta_1/\sin\theta_1=1+O(1/L)$ ($|\cot\theta|\le C$, $|\vartheta_1-\theta_1|\le C/L$) and $a_0/\bar a_1=\sqrt{a_N/a_1}=1+O(1/L)$.
+(c) By (a), $(1+e_1)(1+e_4)-\mathcal M_{+-}\mathcal M_{-+}=1$, so $e_1+e_4=\epsilon_d:=\mathcal M_{+-}\mathcal M_{-+}-e_1e_4=O(L^{-2})$, and
+\[
+ \mathcal D=2-\lambda(1+e_1)-\lambda^{-1}(1+e_4)=(1-\lambda)(1-\lambda^{-1})-(\lambda-\lambda^{-1})e_1-\lambda^{-1}\epsilon_d .
+\]
+By Lemma~\ref{lem:fkr-lambda}, $|\lambda-\lambda^{-1}|=|1-\lambda^{-1}||1+\lambda|\le5|1-\lambda||1-\lambda^{-1}|$ and $|1-\lambda||1-\lambda^{-1}|=|1-\lambda|^2/|\lambda|\ge\frac14|\lambda|\ge\frac14$. Hence $|\mathcal D-(1-\lambda)(1-\lambda^{-1})|\le(C/L)|(1-\lambda)(1-\lambda^{-1})|$.
+\end{proof}
+
+\subsubsection{The periodic Green function}
+For $z=\mu_F+\mathrm it$ put (for $1\le n<m\le N$, in the notation above)
+\begin{equation}\label{eq:fkr-Gmain}
+ G^{\rm main}(n,m;z)=\mathrm ig\,\Bigl[\frac{\e^{-\mathrm i\Psi_A}}{1-\lambda^{-1}}+\frac{\e^{-\mathrm i\Psi_B}}{1-\lambda^{-1}}\Bigr]
+ =\mathrm ig\sum_{p\ge0}\bigl(\e^{-\mathrm i\Psi_{A,p}}+\e^{-\mathrm i\Psi_{B,p}}\bigr)\quad(t>0),
+\end{equation}
+that is, $\mathrm ig[f$-products$]$: $\mathrm ig\,\e^{-\mathrm iX}/(1-\lambda^{-1})$ is the direct arc $(n,m]$ and $\mathrm ig\,\e^{-\mathrm i(\Phi-X)}/(1-\lambda^{-1})=-\mathrm ig\,\e^{\mathrm iX}/(1-\lambda)$ is the arc around the ring; the geometric series converges for $t>0$ because $|\lambda^{-1}|<1$.
+
+\begin{lemma}[Green function of the ring]\label{lem:fkr-G}
+Assume (R1)--(R3), $1\le n<m\le N$ with $\frac N2\le n+m\le\frac{3N}2$. Then for every $t\ge0$ and $z=\mu_F+\mathrm it$, $\mu_F\notin\operatorname{spec}Y$ and
+\begin{multline*}
+ |G(n,m;z) \\
+   -G^{\rm main}(n,m;z)|\le\frac{C|g|}L\sum_{i\in\{A,B,C,D\}}|\e^{-\mathrm i\Psi_i}|\le\frac C{L}(1+t)^{-1-c\,\mathfrak m_{\min}}, \\
+   \qquad\mathfrak m_{\min}=\min(d,N-d,\tfrac N2),
+\end{multline*}
+where $G(n,m;z)=(Y-z)^{-1}(n,m)$ on $\mathbb Z/N$.
+\end{lemma}
+\begin{proof}
+\emph{Exact formula.} Let $u_\pm$, $\mathcal M$, $W$ be as above and $\mathcal D=\det(1-\mathcal M)$. Suppose $\mathcal D\ne0$ (Lemma~\ref{lem:fkr-mono}(c)). A vector $\varphi$ on $\mathbb Z/N$ with $(Y-z)\varphi=0$ is a solution on $\{0,\dots,N+1\}$ with $\varphi(0)=\varphi(N)$,
+$\varphi(N+1)=\varphi(1)$; writing it as $U(0)\gamma$ in the basis $u_\pm$ this reads $U(0)(1-\mathcal M)\gamma=0$, so $\gamma=0$: $z\notin\operatorname{spec}Y$, also for $t=0$.
+Let $g_m=G(\cdot,m;z)$ on $\{0,\dots,N+1\}$ (periodically extended: $g_m(0)=g_m(N)$, $g_m(N+1)=g_m(1)$). On $[0,m]$ it solves the homogeneous recursion, so $g_m=u^L:=a_+u_++a_-u_-$ there, and on $[m,N+1]$, $g_m=u^R=u^L+\delta$ with
+$\delta$ a solution, $\delta(m)=0$ (continuity), and row $m$ gives $a_m\delta(m+1)=1$; hence $\delta(k)=W^{-1}[u_+(m)u_-(k)-u_-(m)u_+(k)]$. The periodicity conditions $u^L(0)=u^R(N)$, $u^L(1)=u^R(N+1)$ read
+$[U(0)-U(N)]a=(\delta(N),\delta(N+1))^{\mathsf T}=W^{-1}U(N)(-u_-(m),u_+(m))^{\mathsf T}$, i.e. $a=W^{-1}(1-\mathcal M)^{-1}\mathcal M\,(-u_-(m),u_+(m))^{\mathsf T}$. Since $\det\mathcal M=1$, $(1-\mathcal M)^{-1}\mathcal M=(\mathcal M^{-1}-1)^{-1}
+=\mathcal D^{-1}\begin{pmatrix}\mathcal M_{++}-1&\mathcal M_{+-}\\ \mathcal M_{-+}&\mathcal M_{--}-1\end{pmatrix}$, and so, for $n\le m$,
+\begin{multline}\label{eq:fkr-Gexact}
+ G(n,m;z) \\
+   =\frac1{W\mathcal D}\Bigl[-(\mathcal M_{++}-1)u_+(n)u_-(m)+(\mathcal M_{--}-1)u_-(n)u_+(m)\Bigr.\\
+   \Bigl.+\mathcal M_{+-}u_+(n)u_+(m)-\mathcal M_{-+}u_-(n)u_-(m)\Bigr] \\
+   =:\frac{T_1+T_2+T_3+T_4}{W\mathcal D}.
+\end{multline}
+\emph{Comparison.} By Lemma~\ref{lem:fkr-mono}: $\mathcal M_{++}-1=(\lambda-1)(1+\rho_1)$ and $\mathcal M_{--}-1=(\lambda^{-1}-1)(1+\rho_2)$ with $|\rho_i|\le C/L$ (use $|\lambda|/|1-\lambda|\le2$ and $|\lambda^{-1}|/|1-\lambda^{-1}|=1/|1-\lambda|\le2$);
+$\mathcal D=(1-\lambda)(1-\lambda^{-1})(1+O(1/L))$; $W^{-1}=\mathrm i(1+O(1/L))$; $u_\pm=f_\pm(1+O(1/L))$ and $f_+(n)f_-(m)=g\,\e^{-\mathrm iX}$, $f_-(n)f_+(m)=g\,\e^{\mathrm iX}$. Hence
+\[
+ \frac{T_1}{W\mathcal D}=\frac{\mathrm ig\,\e^{-\mathrm iX}}{1-\lambda^{-1}}\bigl(1+O(\tfrac1L)\bigr),\qquad\frac{T_2}{W\mathcal D}=-\frac{\mathrm ig\,\e^{\mathrm iX}}{1-\lambda}\bigl(1+O(\tfrac1L)\bigr),
+\]
+and these main terms are $G^{\rm main}$ by \eqref{eq:fkr-Gmain}; their sizes are $\le2|g||\e^{-\mathrm i\Psi_A}|$ and $\le2|g||\e^{\mathrm iX}||\lambda|^{-1}=2|g||\e^{-\mathrm i\Psi_B}|$ (Lemma~\ref{lem:fkr-lambda}). For the other two terms, with $|\mathcal D|\ge c|\lambda|$,
+\begin{multline*}
+ \frac{|T_3|}{|W\mathcal D|}\le\frac{C|\lambda|^{-1}L^{-1}\,|g||\e^{\mathrm i(\Phi_n+\Phi_m)}|}{|\lambda|} \\
+   =\frac{C|g|}L|\e^{-\mathrm i\Psi_C}|,\qquad
+ \frac{|T_4|}{|W\mathcal D|} \\
+   \le\frac{C|\lambda|L^{-1}\,|g||\e^{-\mathrm i(\Phi_n+\Phi_m)}|}{|\lambda|} \\
+   =\frac{C|g|}L|\e^{-\mathrm i\Psi_D}|
+\end{multline*}
+(here $|\lambda|^{-2}|\e^{\mathrm i(\Phi_n+\Phi_m)}|=|\e^{-\mathrm i\Psi_C}|$). The last bound is \eqref{eq:fkr-env}, with masses $d$, $N-d$, $2N-n-m\ge\frac N2$, $n+m\ge\frac N2$.
+\end{proof}
+(The condition $\frac N2\le n+m\le\frac{3N}2$ says that the seam between the sites $N$ and $1$ is at distance $\ge N/4$ from both sites; it is what makes the terms $T_3$, $T_4$, which feel the seam, negligible.
+It is no restriction, by cyclic relabelling: see the proof of Theorem~\ref{thm:fkr-kernel}.)
+
+\begin{lemma}[Resolvent formula]\label{lem:fkr-res}
+For $n\ne m$ and $\mu\notin\operatorname{spec}Y$: $P(m,n)=-\frac1\pi\operatorname{Re}\int_0^\infty G(n,m;\mu+\mathrm it)\,\dd t$ with an absolutely convergent integral.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:K-res-int}: its proof uses only an orthonormal real eigenbasis of the real symmetric matrix $Y$ (here the ring matrix).
+\end{proof}
+
+\subsubsection{Integration by parts and the image sum}
+For $\operatorname{Re}D,\operatorname{Re}S>0$, $|q|\le1$ with $\inf_{s\ge0}|1-q\e^{-sS}|>0$ put $\mathcal I(q,D,S)=\int_0^\infty\frac{\e^{-sD}}{1-q\e^{-sS}}\dd s\;(=\sum_{p\ge0}\frac{q^p}{D+pS}$ if $|q|<1)$.
+Let $q_0=\e^{-\mathrm i\Phi(\mu_F)}=-\e^{-\mathrm i\gamma}$ ($|q_0|=1$, $|q_0+1|\le|\gamma|\le C/L$); $g,\Psi_i,D_i,S$ below are taken at $z=\mu_F$ (real, $D_i,S>0$). Put
+\[
+ P^{\rm main}(m,n)=-\frac1\pi\operatorname{Re}\int_0^\infty G^{\rm main}(n,m;\mu_F+\mathrm it)\,\dd t,\qquad B(q_0)=\frac g\pi\sum_{i\in\{A,B\}}\operatorname{Im}\bigl(\e^{-\mathrm i\Psi_i}\,\mathcal I(q_0,D_i,S)\bigr).
+\]
+
+\begin{proposition}[Integration by parts]\label{prop:fkr-ibp}
+Assume (R1)--(R3), $1\le n<m\le N$, $d=m-n\le N/2$. Then $|P^{\rm main}(m,n)-B(q_0)|\le C/(L\,d)$.
+\end{proposition}
+\begin{proof}
+\emph{Integration by parts.} Let $\ell_\epsilon=\{\mu_F+\mathrm it:t\ge\epsilon\}$. There $|q|=|\lambda|^{-1}\le r_\epsilon<1$, so by \eqref{eq:fkr-env} the series \eqref{eq:fkr-Gmain} converges absolutely with an integrable majorant.
+Since $\frac{\dd}{\dd z}\e^{-\mathrm i\Psi}=\mathrm iD\e^{-\mathrm i\Psi}$, $g/D\to0$ and $\e^{-\mathrm i\Psi}\to0$ at $\infty$,
+\[
+ \int_{\ell_\epsilon}g\,\e^{-\mathrm i\Psi_{i,p}}\dd z=-\frac{g\,\e^{-\mathrm i\Psi_{i,p}}}{\mathrm iD_{i,p}}\Big|_{z_\epsilon}-\int_{\ell_\epsilon}\Bigl(\frac g{\mathrm iD_{i,p}}\Bigr)'\e^{-\mathrm i\Psi_{i,p}}\dd z,\qquad z_\epsilon=\mu_F+\mathrm i\epsilon,\quad i\in\{A,B\}.
+\]
+\emph{Remainders.} Exactly as in Proposition~\ref{prop:K-ibp}: $D'/D-g'/g=\sum_r\frac{k_r\varpi_r}D\bigl(\frac{\varpi_r'}{\varpi_r}-\frac{g'}g\bigr)$ with $\sum_r|k_r\varpi_r|\le\sqrt2|D|$, $g'/g=\frac12(F_n+F_m)$, $\varpi_r'/\varpi_r$ a $w$-weighted mean of $F_{r-1},F_r$
+and $|F_r-F_s|\le C\frac{|r-s|}L(1+t)^{-2}$ (cyclic distance; $F$ is $N$-periodic). Hence
+$|(g/D_{i,p})'|\,|\e^{-\mathrm i\Psi_{i,p}}|\le C\,V_{i,p}\,\mathfrak m_{i,p}^{-1}(1+t)^{-2-c\mathfrak m_{i,p}}$ with $V_{i,p}=\min(1,\operatorname{diam}(\operatorname{supp}k\cup\{n,m\})/L)$, whose integral over $t$ is $\le CV_{i,p}/\mathfrak m_{i,p}^2$.
+The supports: $(A,0)$: $\{n,\dots,m\}$, $V\le Cd/L$, $\mathfrak m=d$; $(B,0)$: the arc $(m,n+N]$ (its two ends $m$ and $n+N\equiv n$ carry $g$), $V\le C(N-d)/L$, $\mathfrak m=N-d\ge N/2$; $p\ge1$: $V\le1$, $\mathfrak m_{i,p}\ge pN$. The sum over $(i,p)$ is
+\[
+ \le C\Bigl[\frac1{L\,d}+\frac1{L(N-d)}+\sum_{p\ge1}\frac2{p^2N^2}\Bigr]\le\frac C{L\,d}\qquad(N\asymp L,\ d\le N),
+\]
+independently of $\epsilon$; by dominated convergence the remainder terms converge, as $\epsilon\to0$, to an absolutely convergent sum with the same bound.
+
+\emph{Boundary terms.} At $z_\epsilon$, $\sum_p g\,\e^{-\mathrm i\Psi_{i,p}}/D_{i,p}=g\,\e^{-\mathrm i\Psi_i}\,\mathcal I(q,D_i,S)|_{z_\epsilon}$ (termwise integration of a geometric series). As $\epsilon\to0$ the integrand of $\mathcal I$ converges pointwise and is dominated by $2\e^{-cs}$:
+for $s\ge s_0=\log2/\min\operatorname{Re}S$ ($\le C/N$) $|q\e^{-sS}|\le\frac12$; for $s\le s_0$, $\arg(q\e^{-sS})=-\operatorname{Re}\Phi(z_\epsilon)-s\operatorname{Im}S(z_\epsilon)\to\pi-\gamma$ uniformly, so $\operatorname{Re}(q\e^{-sS})\le0$ and $|1-q\e^{-sS}|\ge1$ for small $\epsilon$ (recall $|\gamma|<\pi/2$).
+So the boundary terms tend to $g\,\e^{-\mathrm i\Psi_i}\mathcal I(q_0,D_i,S)$. Finally $G^{\rm main}$ is bounded near $\mu_F$ ($|1-\lambda^{-1}|\ge\frac12$), so $\int_{\ell_\epsilon}G^{\rm main}\to\int_{\ell_0}G^{\rm main}$.
+
+\emph{Assembly.} $\int_0^\infty G^{\rm main}\dd t=-\mathrm i\int_{\ell_0}G^{\rm main}\dd z$ and $\int_{\ell_0}G^{\rm main}=-\sum_{i\in\{A,B\}}g\,\e^{-\mathrm i\Psi_i}\mathcal I(q_0,D_i,S)+\mathcal R$, $|\mathcal R|\le C/(L\,d)$. Taking $-\frac1\pi\operatorname{Re}$ of $-\mathrm i(\cdot)$ gives
+$P^{\rm main}=B(q_0)+O(1/(Ld))$, because $-\frac1\pi\operatorname{Re}(\mathrm iw)=\frac1\pi\operatorname{Im}w$.
+\end{proof}
+
+\begin{lemma}[The image sum on the ring]\label{lem:fkr-image}
+In the setting of Proposition~\ref{prop:fkr-ibp}, with $\mathcal K_{\rm arc}(m,n):=-\sqrt{c_nc_m}\,\sin(\Xi_m-\Xi_n)/\sin\pi(\tau_m-\tau_n)$:
+$B(-1)=\mathcal K_{\rm arc}(m,n)$ and $|B(q_0)-B(-1)|\le C/L^2$, where $B(-1)$ is $B(q)$ with $q_0$ replaced by $-1$ in $\mathcal I$ and in $\e^{-\mathrm i\Psi_B}=q_0\e^{\mathrm iX}\to-\e^{\mathrm iX}$.
+\end{lemma}
+\begin{proof}
+For $q=-1$ the alternating series may be integrated termwise (bounded partial sums): $\mathcal I(-1,D,S)=A(D):=\sum_{p\ge0}\frac{(-1)^p}{D+pS}\in(0,1/D]$. With $y=D/S\in(0,1)$ and $\sum_{k\in\mathbb Z}\frac{(-1)^k}{y+k}=\frac\pi{\sin\pi y}$ (symmetric summation), pairing $p\leftrightarrow k=-(p+1)$,
+\[
+ A(D)+A(S-D)=\frac1S\sum_{k\in\mathbb Z}\frac{(-1)^k}{y+k}=\frac\pi{S\sin(\pi D/S)} .
+\]
+Now $D_B=S-D_A$, $D_A/S=\tau_m-\tau_n$, $\operatorname{Im}(\e^{-\mathrm iX}A(D_A))=-\sin X\,A(D_A)$ and $\operatorname{Im}(-\e^{\mathrm iX}A(D_B))=-\sin X\,A(D_B)$, so
+$B(-1)=-\frac g\pi\sin X\,[A(D_A)+A(D_B)]=-\frac gS\frac{\sin X}{\sin\pi(\tau_m-\tau_n)}$, with $g/S=\sqrt{c_nc_m}$, $X=\Phi_m-\Phi_n=\Xi_m-\Xi_n$.
+For the perturbation: on the arc $q=\e^{-\mathrm i\phi}$ from $-1$ to $q_0$ ($\phi$ from $\pi$ to $\pi+\gamma$, $\operatorname{Re}q\le0$, so $|1-q\e^{-sS}|\ge1$) $|\partial_q\mathcal I|=|\int\e^{-s(D+S)}(1-q\e^{-sS})^{-2}\dd s|\le1/S$, and the arc has length $|\gamma|$. Hence
+$|\mathcal I(q_0,D,S)-A(D)|\le|\gamma|/S$, and
+\[
+ |B(q_0)-B(-1)|\le\frac g\pi\Bigl[\frac{|\gamma|}S+|q_0|\frac{|\gamma|}S+|q_0+1|A(D_B)\Bigr]\le C\frac1L\Bigl(\frac1L+\frac1{N-d}\Bigr)\le\frac C{L^2},
+\]
+using $|\gamma|\le C/L$ (Lemma~\ref{lem:fkr-gamma}), $S\ge cN$, $D_B\ge c(N-d)\ge cN/2$, $g\le C$.
+\end{proof}
+
+\begin{lemma}[Change of arc]\label{lem:fkr-arc}
+Let $1\le n<m\le N$ and let $\mathcal K_{\rm arc'}$ be the expression $-\sqrt{c_nc_m}\sin(\Xi'-\Xi'')/\sin\pi(\tau'-\tau'')$ computed along the complementary arc $(m,n+N]$, i.e.\ with $\Xi_m-\Xi_n$ replaced by $\Phi-(\Xi_m-\Xi_n)$ and $\tau_m-\tau_n$ by $1-(\tau_m-\tau_n)$. Then $|\mathcal K_{\rm arc'}-\mathcal K_{\rm arc}|\le C/(L\,d_{\rm cyc})$, $d_{\rm cyc}=\min(m-n,N-m+n)$.
+\end{lemma}
+\begin{proof}
+Write $X=\Xi_m-\Xi_n$, $\tau_a=\tau_m-\tau_n$. By Lemma~\ref{lem:fkr-gamma}, $\sin(\Phi-X)=-\sin\gamma\cos X+\cos\gamma\sin X$ and $\sin\pi(1-\tau_a)=\sin\pi\tau_a$, so
+$\mathcal K_{\rm arc'}=\cos\gamma\,\mathcal K_{\rm arc}+\sqrt{c_nc_m}\sin\gamma\cos X/\sin\pi\tau_a$. Since $\min(\tau_a,1-\tau_a)\ge c\,d_{\rm cyc}/L$ (the $\varpi_r$ are $\ge c$), $\sin\pi\tau_a\ge c\,d_{\rm cyc}/L$, hence $|\mathcal K_{\rm arc}|\le C/d_{\rm cyc}$ and
+$|\mathcal K_{\rm arc'}-\mathcal K_{\rm arc}|\le\gamma^2C/d_{\rm cyc}+(C/L)(C/L)/(c\,d_{\rm cyc}/L)\le C/(Ld_{\rm cyc})$.
+\end{proof}
+
+\begin{theorem}[Ring chord kernel]\label{thm:fkr-kernel}\classP
+Assume (R1)--(R3). There is $C$, depending only on the constants of (R1), (R2) and on $C_\gamma$ of Lemma~\ref{lem:fkr-gamma}, such that for all sites $x\ne y$ of the ring, with $d=d_{\rm cyc}(x,y)$ and $\mathcal K_{\rm arc}(x,y)$ computed along \emph{either} of the two arcs from $y$ to $x$,
+\[
+ \bigl|P(x,y)-\mathcal K_{\rm arc}(x,y)\bigr|\le\frac C{L\,d},\qquad\mathcal K_{\rm arc}(x,y)=-\sqrt{c_xc_y}\,\frac{\sin(\Xi_x-\Xi_y)}{\sin\pi(\tau_x-\tau_y)}
+\]
+(with $\Xi_x-\Xi_y=\sum_{r\in\rm arc}\vartheta_r$, $\tau_x-\tau_y=\frac1S\sum_{r\in\rm arc}\varpi_r$ over the arc, quantities at $\mu_F$). In particular $|P(x,y)-\mathcal K_{\rm arc}(x,y)|\le C/(\kappa L^2)$ whenever $d\ge\kappa L$.
+\end{theorem}
+\begin{proof}
+All quantities in the statement are invariant under cyclic relabelling, as are (R1)--(R3). Fix the \emph{shorter} arc, of length $d\le N/2$; by relabelling it is $(n,m]$ with $n=\lceil(N-d)/2\rceil$, $m=n+d$, so that $n+m\in\{N,N+1\}$ and $1\le n<m\le N$.
+By Lemma~\ref{lem:fkr-res} (at $\mu=\mu_F\notin\operatorname{spec}Y$, Lemma~\ref{lem:fkr-G}),
+$|P(m,n)-P^{\rm main}(m,n)|\le\frac1\pi\int_0^\infty|G-G^{\rm main}|\dd t\le\frac CL\int_0^\infty(1+t)^{-1-c\mathfrak m_{\min}}\dd t\le\frac C{L\,\mathfrak m_{\min}}\le\frac C{Ld}$ by Lemma~\ref{lem:fkr-G} ($\mathfrak m_{\min}\ge\min(d,N/2)=d$).
+Proposition~\ref{prop:fkr-ibp} and Lemma~\ref{lem:fkr-image} give $|P^{\rm main}-\mathcal K_{\rm arc}(m,n)|\le C/(Ld)+C/L^2\le C'/(Ld)$ (as $d\le N\le CL$). This is the claim for the short arc, and Lemma~\ref{lem:fkr-arc} gives it for the other arc.
+\end{proof}
+\begin{remark}[Role of the hypotheses]
+(R3) enters only through $|q_0+1|=O(1/L)$ and $|1-\lambda|,|1-\lambda^{-1}|\ge\frac12$ on the Fermi half-line (Lemmas~\ref{lem:fkr-gamma}, \ref{lem:fkr-lambda}); the doublet structure of the \emph{levels} is used only to get $\gamma=O(1/L)$.
+At a gap position $\mu_F=E_{n_F}+f(E_{n_F+1}-E_{n_F})$ with $f$ fixed away from $\frac12$ the phase $\gamma\asymp1$ and Lemma~\ref{lem:fkr-image} fails ($B(q_0)$ is the twisted sum $\sum_pq_0^p/(D+pS)$, which is not a trigonometric kernel); for an open shell ($E_{n_F},E_{n_F+1}$ in one doublet) $\mu_F$ is at $\Phi\in2\pi\mathbb Z+O(1/L)$, $\lambda\approx1$, $1-\lambda$ is small and $\mathcal D$ is not bounded below. Both are checked numerically to fail by a factor $\asymp N$ (Remark~\ref{rem:fkr-num}).
+Only $(S_1),(S_2)$ and (R2) were used; the proof does not extend to the larger class $(S_1)+(V)$ of Definition~\ref{def:ringclass} without redoing the LG residual (the residual is then $\asymp|\Delta^2a_j|+L^{-2}$, giving LG errors $O(\varepsilon_\circ)$ in Lemma~\ref{lem:fkr-LG}, which would make the bound $C\varepsilon_\circ/(Ld)+C/(Ld)$ for the kernel); this is not claimed.
+\end{remark}
+
+\begin{remark}[What was cited, and the class]\label{rem:fkr-open}
+(1) The proof cites Lemmas~\ref{lem:K-elem}, \ref{lem:K-res}, \ref{lem:K-LG} and \ref{lem:K-res-int} with the adaptation of Lemma~\ref{lem:fkr-LG} ($\varepsilon_j=L^{-2}$ at every site, periodic extension, reflection for $u_-$).
+(2) Lemma~\ref{lem:fkr-gamma} uses Lemma~\ref{lem:ringlevels}(i), which rests on the Floquet facts (F1), (F2) of Section~\ref{sec:ring} (\cite[Ch.~7]{Teschl}; \cite{vMoerbeke}). Nothing else of Floquet theory is used.
+(3) The class is $(S_1)+(S_2)$ cyclic, with $\varepsilon_\circ=O(1/L)$, not the full ring class with $(V)$.
+\end{remark}
+
+\begin{remark}[Numerical evidence on other fillings]\label{rem:fkr-num}\classN{}
+ (exact diagonalisation, double precision). Ring $a_n=A((n+\frac12)/N)$, $b_n=B(n/N)$ with $A=1+0.2\cos2\pi x$, $B=0.3\sin2\pi x$ (profile A); $n_F$ the closed filling ($N-n_F$ odd) nearest to the level count at $\mu_0=0.2$, and $\mu_F$ the midpoint of the gap. Outside the hypotheses of Theorem~\ref{thm:fkr-kernel} the bound fails by a factor $\asymp N$: $\max_{x\ne y}L\,d\,|P-\mathcal K_{\rm arc}|$ is $402.3,\,804.8,\,1609.0$ for the kernel with the wrong overall sign, $177.7,\,357.7,\,717.8$ for $\mu_F$ at a quarter of the closed gap, and $432.4,\,872.5,\,1748.7$ for the open filling $n_F+1$ (similarly $n_F-1$), at $N=400,800,1600$.
+\end{remark}

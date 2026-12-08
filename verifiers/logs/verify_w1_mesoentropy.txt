@@ -1,0 +1,36 @@
+E_1 = 0.247509; model weight max_x |x|/(2 cosh pi x) = 0.1055
+[1] [T,P]: cut independence and L^2 ||[T,P]|| (full N x N commutator, three cuts)
+  harm N=1000: ||[T,P]|| L^2 = 0.7299; max difference between the commutators of three cuts = <1e-12
+  harm N=2000: ||[T,P]|| L^2 = 0.7263; max difference between the commutators of three cuts = <1e-12
+PASS [T,P] is the same matrix for the three cuts (difference < 1e-10, prop:mesocomm(i))
+PASS L^2 ||[T,P]|| in [0.726,0.730]: bounded and not zero (the exponent 2 is attained)
+[2]-[4] per cut: s, Lambda, ||[Ahat,C]|| L s, ||[Ahat,C]|| Lambda/s^2, central calibration error*Lambda (|x|<=2.5, n_win modes), weight, HS^2/log Lambda, variance and entropy error*Lambda
+  harm N= 1000 d=0.0262 s=0.511 Lambda= 101.5: eL_s=0.0068 eps*Lam/s^2=0.0052 cal*Lam=0.34 (n=7) wt=0.0967 HS2/log=0.0056 var*Lam=0.98 S*Lam=0.84 [ctl cal*Lam=5.3]
+  harm N= 2000 d=0.0162 s=0.411 Lambda= 102.8: eL_s=0.0043 eps*Lam/s^2=0.0032 cal*Lam=0.44 (n=7) wt=0.0993 HS2/log=0.0055 var*Lam=0.88 S*Lam=0.75 [ctl cal*Lam=5.6]
+  harm N= 4000 d=0.0100 s=0.327 Lambda= 102.1: eL_s=0.0027 eps*Lam/s^2=0.0019 cal*Lam=0.56 (n=6) wt=0.1048 HS2/log=0.0054 var*Lam=0.98 S*Lam=0.86 [ctl cal*Lam=5.4]
+  harm N= 8000 d=0.0062 s=0.260 Lambda= 102.1: eL_s=0.0017 eps*Lam/s^2=0.0012 cal*Lam=0.61 (n=6) wt=0.1062 HS2/log=0.0052 var*Lam=0.97 S*Lam=0.86 [ctl cal*Lam=5.1]
+  nonq N= 1500 d=0.0212 s=0.407 Lambda= 100.8: eL_s=0.0006 eps*Lam/s^2=0.0006 cal*Lam=0.58 (n=6) wt=0.1046 HS2/log=0.0054 var*Lam=0.78 S*Lam=0.73 [ctl cal*Lam=5.4]
+  nonq N= 3000 d=0.0132 s=0.327 Lambda= 102.4: eL_s=0.0003 eps*Lam/s^2=0.0003 cal*Lam=0.59 (n=6) wt=0.1052 HS2/log=0.0053 var*Lam=1.01 S*Lam=0.94 [ctl cal*Lam=5.4]
+  nonq N= 6000 d=0.0082 s=0.261 Lambda= 102.0: eL_s=0.0002 eps*Lam/s^2=0.0001 cal*Lam=0.64 (n=6) wt=0.1066 HS2/log=0.0052 var*Lam=0.95 S*Lam=0.88 [ctl cal*Lam=5.0]
+  harm N= 1000 d=0.0752 s=0.783 Lambda= 400.1: eL_s=0.0173 eps*Lam/s^2=0.0144 cal*Lam=0.62 (n=9) wt=0.1059 HS2/log=0.0048 var*Lam=1.30 S*Lam=1.09 [ctl cal*Lam=14.2]
+  harm N= 2000 d=0.0432 s=0.636 Lambda= 400.5: eL_s=0.0107 eps*Lam/s^2=0.0083 cal*Lam=0.70 (n=10) wt=0.1030 HS2/log=0.0049 var*Lam=0.60 S*Lam=0.33 [ctl cal*Lam=17.8]
+  harm N= 4000 d=0.0260 s=0.512 Lambda= 402.5: eL_s=0.0067 eps*Lam/s^2=0.0050 cal*Lam=0.58 (n=10) wt=0.0923 HS2/log=0.0050 var*Lam=1.04 S*Lam=0.67 [ctl cal*Lam=20.0]
+  harm N= 8000 d=0.0158 s=0.408 Lambda= 400.3: eL_s=0.0041 eps*Lam/s^2=0.0030 cal*Lam=0.60 (n=10) wt=0.1049 HS2/log=0.0048 var*Lam=1.02 S*Lam=0.86 [ctl cal*Lam=16.0]
+  nonq N= 1500 d=0.0579 s=0.627 Lambda= 404.0: eL_s=0.0029 eps*Lam/s^2=0.0032 cal*Lam=0.74 (n=9) wt=0.1036 HS2/log=0.0049 var*Lam=0.79 S*Lam=0.56 [ctl cal*Lam=17.7]
+  nonq N= 3000 d=0.0346 s=0.509 Lambda= 404.2: eL_s=0.0014 eps*Lam/s^2=0.0014 cal*Lam=0.64 (n=10) wt=0.0948 HS2/log=0.0050 var*Lam=0.90 S*Lam=0.64 [ctl cal*Lam=19.9]
+  nonq N= 6000 d=0.0211 s=0.408 Lambda= 402.0: eL_s=0.0007 eps*Lam/s^2=0.0006 cal*Lam=0.61 (n=10) wt=0.1049 HS2/log=0.0048 var*Lam=1.02 S*Lam=0.80 [ctl cal*Lam=16.2]
+PASS [Ahat,C]: ||.|| L s <= 0.017 and ||.|| Lambda/s^2 <= 0.014 for s down to 0.26 (prop:mesocomm: both O(1))
+PASS (Cal): central calibration error <= 0.74/Lambda over >= 6 modes, uniform in s
+PASS (Wt): weight in [0.0923,0.1066] against the lattice value 0.1055; HS^2/log Lambda <= 0.0056
+PASS variance and von Neumann entropy of thm:mesoentropy: errors <= 1.30/Lambda and 1.09/Lambda, no growth as s decreases
+PASS Lambda~100: s=0.51 -> 0.26 changes cal*Lambda 0.34->0.61, var*Lambda 0.98->0.97, S*Lambda 0.84->0.86
+PASS Lambda~400: s=0.78 -> 0.41 changes cal*Lambda 0.62->0.61, var*Lambda 1.30->1.02, S*Lambda 1.09->0.80
+PASS negative control (a): rescaling the argument of nu by 1.25 multiplies the calibration error by >= 7.8
+[5] near-cut kernel of P at Lambda=100 (both indices within N_d/2 of the cut); "all" = partner n' anywhere
+  harm N=1000: s=0.511 N_d=26  sup|P|r=0.399  sup|dP|r/s=0.718  sup|HP|r^2/s=0.724  corner entry error L s/(M+1) <= 2.14  | all: sup|P|r=2.386
+  harm N=2000: s=0.411 N_d=32  sup|P|r=0.395  sup|dP|r/s=0.703  sup|HP|r^2/s=0.714  corner entry error L s/(M+1) <= 2.69  | all: sup|P|r=3.002
+  harm N=4000: s=0.327 N_d=39  sup|P|r=0.397  sup|dP|r/s=0.701  sup|HP|r^2/s=0.715  corner entry error L s/(M+1) <= 3.13  | all: sup|P|r=3.785
+  harm N=8000: s=0.260 N_d=49  sup|P|r=0.397  sup|dP|r/s=0.698  sup|HP|r^2/s=0.713  corner entry error L s/(M+1) <= 2.57  | all: sup|P|r=4.789
+PASS near-cut kernel constants flat in s: sup|P|r <= 0.40, sup|dP|r/s <= 0.72, sup|HP|r^2/s <= 0.72, entry error L s/(M+1) <= 3.13 (s from 0.51 to 0.26)
+PASS negative control: with the partner anywhere sup|P|r grows by 2.01 while s falls by 1.96 (the kernel hypothesis is local); local value changes by 0.994
+all checks passed

@@ -1,0 +1,99 @@
+== 1. doublets: splitting of the shells counted from the top (one simple level, then pairs)
+smooth N=100: 5 shells in the window, max splitting * N^2 = 5.919e-06, min shell gap * N = 11.634
+PASS 1 smooth N=100: shells are separated: min gap * N >= 1 while splitting * N <= 0.1
+smooth N=200: 10 shells in the window, max splitting * N^2 < 1e-09, min shell gap * N = 11.595
+PASS 1 smooth N=200: shells are separated: min gap * N >= 1 while splitting * N <= 0.1
+smooth N=400: 20 shells in the window, max splitting * N^2 < 1e-09, min shell gap * N = 11.573
+PASS 1 smooth N=400: shells are separated: min gap * N >= 1 while splitting * N <= 0.1
+smooth N=800: 40 shells in the window, max splitting * N^2 < 1e-09, min shell gap * N = 11.535
+PASS 1 smooth N=800: shells are separated: min gap * N >= 1 while splitting * N <= 0.1
+kink N=100: 4 shells in the window, max splitting * N^2 = 3.242e+00, min shell gap * N = 15.459
+PASS 1 kink N=100: shells are separated: min gap * N >= 1 while splitting * N <= 0.1
+kink N=200: 8 shells in the window, max splitting * N^2 = 3.303e+00, min shell gap * N = 15.454
+PASS 1 kink N=200: shells are separated: min gap * N >= 1 while splitting * N <= 0.1
+kink N=400: 15 shells in the window, max splitting * N^2 = 3.302e+00, min shell gap * N = 15.449
+PASS 1 kink N=400: shells are separated: min gap * N >= 1 while splitting * N <= 0.1
+kink N=800: 31 shells in the window, max splitting * N^2 = 3.319e+00, min shell gap * N = 15.431
+PASS 1 kink N=800: shells are separated: min gap * N >= 1 while splitting * N <= 0.1
+PASS 1 smooth N=100: analytic ring, splitting * N^2 = 5.9e-06 < 1e-4 (exponentially small)
+PASS 1 smooth N=200: analytic ring, splitting * N^2 < 1e-6 (round-off level)
+PASS 1 smooth N=400: analytic ring, splitting * N^2 < 1e-6 (round-off level)
+PASS 1 smooth N=800: analytic ring, splitting * N^2 < 1e-6 (round-off level)
+PASS 1 kink ring: splitting * N^2 in [2, 4] for every N (attains the O(L^-2 + L^-1 V) order): 3.242 .. 3.319
+PASS 1 N=100: closed filling (N-n_F odd) puts E_nF, E_nF+1 in different doublets
+PASS 1 N=100: open filling (N-n_F even) puts them in one doublet
+PASS 1 N=101: closed filling (N-n_F odd) puts E_nF, E_nF+1 in different doublets
+PASS 1 N=101: open filling (N-n_F even) puts them in one doublet
+PASS 1 N=200: closed filling (N-n_F odd) puts E_nF, E_nF+1 in different doublets
+PASS 1 N=200: open filling (N-n_F even) puts them in one doublet
+PASS 1 N=201: closed filling (N-n_F odd) puts E_nF, E_nF+1 in different doublets
+PASS 1 N=201: open filling (N-n_F even) puts them in one doublet
+== 2. closed shells: N^2 ||[T,P]||;  3. open shells: ||[T,P]||/omega;  4. rigidity;  5. node equations
+smooth N=100: closed N^2||[T,P]|| = 3.971   open ||[T,P]||/omega = 0.5015, N^2||[T,P]|| = 593.6
+smooth N=200: closed N^2||[T,P]|| = 3.966   open ||[T,P]||/omega = 0.5008, N^2||[T,P]|| = 1185.8
+smooth N=400: closed N^2||[T,P]|| = 3.878   open ||[T,P]||/omega = 0.5004, N^2||[T,P]|| = 2373.4
+smooth N=800: closed N^2||[T,P]|| = 3.884   open ||[T,P]||/omega = 0.5002, N^2||[T,P]|| = 4745.3
+kink N=100: closed N^2||[T,P]|| = 3.395   open ||[T,P]||/omega = 0.4997, N^2||[T,P]|| = 775.9
+kink N=200: closed N^2||[T,P]|| = 3.396   open ||[T,P]||/omega = 0.4997, N^2||[T,P]|| = 1553.6
+kink N=400: closed N^2||[T,P]|| = 3.383   open ||[T,P]||/omega = 0.4998, N^2||[T,P]|| = 3108.6
+kink N=800: closed N^2||[T,P]|| = 3.358   open ||[T,P]||/omega = 0.4999, N^2||[T,P]|| = 6218.6
+PASS 2 smooth: closed-shell N^2 ||[T,P]|| bounded (3.88..3.97 < 6) and not decaying (> 1)
+PASS 2 smooth: closed-shell N^2 ||[T,P]|| converges (last two within 3%)
+PASS 3 smooth (negative regression): open shell ||[T,P]||/omega in [0.48, 0.52]: 0.5015 .. 0.5002
+PASS 3 smooth (negative regression): open-shell N^2 ||[T,P]|| / N is flat in N (ratio N=800 to N=100: 0.999), i.e. it grows like N; the closed one does not
+PASS 2 kink: closed-shell N^2 ||[T,P]|| bounded (3.36..3.40 < 6) and not decaying (> 1)
+PASS 2 kink: closed-shell N^2 ||[T,P]|| converges (last two within 3%)
+PASS 3 kink (negative regression): open shell ||[T,P]||/omega in [0.48, 0.52]: 0.4997 .. 0.4999
+PASS 3 kink (negative regression): open-shell N^2 ||[T,P]|| / N is flat in N (ratio N=800 to N=100: 1.002), i.e. it grows like N; the closed one does not
+PASS 4 N=200 d=2 closed: ||[T_G,P]||/((d-1) omega/2) = 1.0024 -> 1.000
+PASS 4 N=200 d=2 open: ||[T_G,P]||/((d-1) omega/2) = 2.0057 -> 2.000
+PASS 4 N=200 d=3 closed: ||[T_G,P]||/((d-1) omega/2) = 1.0030 -> 1.000
+PASS 4 N=200 d=3 open: ||[T_G,P]||/((d-1) omega/2) = 1.5055 -> 1.500
+PASS 4 N=400 d=2 closed: ||[T_G,P]||/((d-1) omega/2) = 1.0012 -> 1.000
+PASS 4 N=400 d=2 open: ||[T_G,P]||/((d-1) omega/2) = 2.0026 -> 2.000
+PASS 4 N=400 d=3 closed: ||[T_G,P]||/((d-1) omega/2) = 1.0016 -> 1.000
+PASS 4 N=400 d=3 open: ||[T_G,P]||/((d-1) omega/2) = 1.5026 -> 1.500
+PASS 5 N=200: correct sign: node error < 1e-13, [T,W] < 1e-13
+PASS 5 N=200 (negative regression): opposite sign of phi: node error 4.1e-05, [T,W] = 3.6e-05 >= 1e-8 and >1e5 times larger
+PASS 5 N=400: correct sign: node error < 1e-13, [T,W] < 1e-13
+PASS 5 N=400 (negative regression): opposite sign of phi: node error 1.0e-05, [T,W] = 8.8e-06 >= 1e-8 and >1e5 times larger
+PASS 5 N=800: correct sign: node error < 1e-13, [T,W] < 1e-13
+PASS 5 N=800 (negative regression): opposite sign of phi: node error 2.6e-06, [T,W] = 2.2e-06 >= 1e-8 and >1e5 times larger
+== 6-9. ring 'two' (cuts at 0.20 N and 0.55 N, closed shell): corner scales, calibration, variance, logit lattice
+N=200: LF = 130.60, 96.50; N*(Om1, Om2, OmT) = 22.6297, 22.6217, 22.8205; calibration max|lam - nu(2 pi x)| = 6.10e-04 (wrong orientation 0.99); Var - sum_i Var_1(l_i) = -1.72e-05, one-corner +0.311; offset residual K=2 1.4e-04, K=1 1.60; #logits |e|<=6: 7 vs integral 6.95
+N=400: LF = 261.16, 193.41; N*(Om1, Om2, OmT) = 22.7437, 22.7410, 22.8378; calibration max|lam - nu(2 pi x)| = 2.80e-04 (wrong orientation 0.99); Var - sum_i Var_1(l_i) = -1.21e-05, one-corner +0.347; offset residual K=2 8.0e-05, K=1 1.77; #logits |e|<=6: 8 vs integral 7.80
+N=800: LF = 522.90, 386.10; N*(Om1, Om2, OmT) = 22.7728, 22.7716, 22.8195; calibration max|lam - nu(2 pi x)| = 1.65e-04 (wrong orientation 0.99); Var - sum_i Var_1(l_i) = -5.48e-06, one-corner +0.382; offset residual K=2 3.5e-05, K=1 2.11; #logits |e|<=6: 9 vs integral 8.64
+N=1600: LF = 1045.76, 772.62; N*(Om1, Om2, OmT) = 22.8005, 22.8000, 22.8237; calibration max|lam - nu(2 pi x)| = 8.14e-05 (wrong orientation 0.99); Var - sum_i Var_1(l_i) = -2.87e-06, one-corner +0.417; offset residual K=2 2.2e-05, K=1 2.31; #logits |e|<=6: 10 vs integral 9.48
+PASS 6 N=200: equal corner scales: |Om_i/Om_T - 1| N = 1.74 < 5 and N^2 |Om_1 - Om_2| = 1.60 < 5
+PASS 7 N=200: calibration max|lam - nu(2 pi x)| (6.1e-04) < 0.25 / N and the opposite orientation is far (0.99 > 0.2)
+PASS 8 N=200: variance residual -1.7e-05: |res| N < 0.02; one-corner prediction misses by 0.311 > 0.05 (negative regression)
+PASS 9 N=200: logit offset N_2(e_{q+1}) = q + 1/2 - N_eff to 1.4e-04 (< 0.1/N); the one-corner phase misses by 1.60 > 0.5; #logits - integral rho = +0.05 (|.| < 1.5)
+PASS 6 N=400: equal corner scales: |Om_i/Om_T - 1| N = 1.70 < 5 and N^2 |Om_1 - Om_2| = 1.10 < 5
+PASS 7 N=400: calibration max|lam - nu(2 pi x)| (2.8e-04) < 0.25 / N and the opposite orientation is far (0.99 > 0.2)
+PASS 8 N=400: variance residual -1.2e-05: |res| N < 0.02; one-corner prediction misses by 0.347 > 0.05 (negative regression)
+PASS 9 N=400: logit offset N_2(e_{q+1}) = q + 1/2 - N_eff to 8.0e-05 (< 0.1/N); the one-corner phase misses by 1.77 > 0.5; #logits - integral rho = +0.20 (|.| < 1.5)
+PASS 6 N=800: equal corner scales: |Om_i/Om_T - 1| N = 1.68 < 5 and N^2 |Om_1 - Om_2| = 0.92 < 5
+PASS 7 N=800: calibration max|lam - nu(2 pi x)| (1.7e-04) < 0.25 / N and the opposite orientation is far (0.99 > 0.2)
+PASS 8 N=800: variance residual -5.5e-06: |res| N < 0.02; one-corner prediction misses by 0.382 > 0.05 (negative regression)
+PASS 9 N=800: logit offset N_2(e_{q+1}) = q + 1/2 - N_eff to 3.5e-05 (< 0.1/N); the one-corner phase misses by 2.11 > 0.5; #logits - integral rho = +0.36 (|.| < 1.5)
+PASS 6 N=1600: equal corner scales: |Om_i/Om_T - 1| N = 1.66 < 5 and N^2 |Om_1 - Om_2| = 0.79 < 5
+PASS 7 N=1600: calibration max|lam - nu(2 pi x)| (8.1e-05) < 0.25 / N and the opposite orientation is far (0.99 > 0.2)
+PASS 8 N=1600: variance residual -2.9e-06: |res| N < 0.02; one-corner prediction misses by 0.417 > 0.05 (negative regression)
+PASS 9 N=1600: logit offset N_2(e_{q+1}) = q + 1/2 - N_eff to 2.2e-05 (< 0.1/N); the one-corner phase misses by 2.31 > 0.5; #logits - integral rho = +0.52 (|.| < 1.5)
+PASS 7 calibration error decreases with N: 6.1e-04 -> 8.1e-05
+PASS 8 variance residual decreases like 1/N: 1.7e-05 -> 2.9e-06
+== 10. division Q = ad_H^2 g - omega^2 c = {H,B1} + R (Lemma ringdiv), generic phi, c0, mu_F;  11. one-step expansion (Lemma ringone)
+smooth N=100: ||B1|| N^2 = 66.80, max|R| N^3 = 59.39, sum|R| / (L^-2 + L^-1 V) = 1.25
+smooth N=200: ||B1|| N^2 = 68.74, max|R| N^3 = 30.59, sum|R| / (L^-2 + L^-1 V) = 0.62
+smooth N=400: ||B1|| N^2 = 69.65, max|R| N^3 = 15.43, sum|R| / (L^-2 + L^-1 V) = 0.31
+smooth N=800: ||B1|| N^2 = 70.08, max|R| N^3 = 7.75, sum|R| / (L^-2 + L^-1 V) = 0.16
+kink N=100: ||B1|| N^2 = 59.23, max|R| N^3 = 1651.17, sum|R| / (L^-2 + L^-1 V) = 4.82
+kink N=200: ||B1|| N^2 = 60.03, max|R| N^3 = 3306.68, sum|R| / (L^-2 + L^-1 V) = 4.10
+kink N=400: ||B1|| N^2 = 60.39, max|R| N^3 = 6639.14, sum|R| / (L^-2 + L^-1 V) = 3.72
+kink N=800: ||B1|| N^2 = 60.57, max|R| N^3 = 13314.80, sum|R| / (L^-2 + L^-1 V) = 3.53
+PASS 10 smooth: ||B1|| N^2 bounded (66.8..70.1 < 100) and sum|R| <= 6 (L^-2 + L^-1 V) (1.25)
+PASS 10 kink: ||B1|| N^2 bounded (59.2..60.6 < 100) and sum|R| <= 6 (L^-2 + L^-1 V) (4.82)
+PASS 10 smooth: max|R| N^3 decays (R = O(L^-4) for analytic rings)
+PASS 10 kink (negative control: the kink is visible in R, not in B1): max|R| N^3 grows while sum|R| / (L^-2 + L^-1 V) stays bounded
+PASS 11 one-step map: p = -i delta/(lam-1) + (rho-1) lam/(lam-1), q = (i delta + rho - 1) lam/(lam-1) to O(delta^2 + (rho-1)^2) (max ratio 0.5, 0.5); Im p = delta/2 + O(delta^2 + |rho-1|) (0.9); det K = rho sin(th)/sin(th+delta) (< 1e-14)
+RESULT=PASS

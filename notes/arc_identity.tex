@@ -1,0 +1,52 @@
+\subsection{Proof of the arc identity}\label{sec:arcnote}
+The statement is Lemma~G.5; the proof is given here.
+\begin{proof}[Proof of Lemma~G.5]\label{lem:arcidentity-proof}
+\emph{(a)} Write $c=\cos\varphi$, $s=\sin\varphi$. Since $\partial_t\log G=(c+2xs-t)/(1-2ct+t^2)$,
+the coefficient of $t^n$ in $(1-2ct+t^2)\partial_tG=(c+2xs-t)G$ is
+$(n+1)p_{n+1}-[(2n+1)c+2xs]p_n+np_{n-1}=0$, which is \eqref{eq:MP}; $p_n$ has degree $n$ and is real.
+Orthonormality of the $p_n$ in $L^2(w_\varphi\,dx)$ is the classical orthogonality of the Meixner--Pollaczek polynomials with $\lambda=\tfrac12$ (\cite[\S18.19]{DLMF}: weight $\e^{(2\varphi-\pi)x}|\Gamma(\tfrac12+ix)|^2$, norm $\pi/\sin\varphi$, which $w_\varphi$ divides out); and $w_\varphi(x)=s\,\e^{(2\varphi-\pi)x}/\cosh\pi x\le2\e^{-2\mu|x|}$, $\mu=\min(\varphi,\pi-\varphi)$.
+As $\int \e^{\epsilon|x|}(1+x^2)w_\varphi\,dx<\infty$
+for small $\epsilon>0$, a function in $L^2((1+x^2)w_\varphi)$ orthogonal to all polynomials has a Fourier
+transform (against $(1+x^2)w_\varphi$) analytic in a strip with all derivatives zero at $0$, hence zero; so
+polynomials are dense in both $L^2(w_\varphi)$ and $L^2((1+x^2)w_\varphi)$. The map $Ue_n=p_n$ is unitary, and
+$UJ_0U^{-1}$ is multiplication by $x$ on polynomials, a core of the self-adjoint $M_x$; so $J_0$ is
+essentially self-adjoint with closure $J=U^{-1}M_xU$.
+
+\emph{(b)} Fix $x$ and put $g(\theta)=G(x,\e^{i\theta})$. For $\tfrac12\le r\le1$,
+$|G(x,r\e^{i\theta})|\le C_x|\theta+\varphi|^{-1/2}|\theta-\varphi|^{-1/2}$, since
+$|1-r\e^{i\alpha}|^2\ge2\sin^2(\alpha/2)$ and $|\arg(1-r\e^{i\alpha})|\le\pi/2$; so
+$p_m=\frac1{2\pi}\int_{-\pi}^{\pi}g(\theta)\e^{-im\theta}d\theta$ by Cauchy and dominated convergence.
+Since $|g|\le C|\theta\mp\varphi|^{-1/2}$, $|g'|\le C|\theta\mp\varphi|^{-3/2}$ near $\pm\varphi$, discarding
+the $1/m$-neighbourhoods of $\pm\varphi$ and integrating by parts once gives $p_m=O_x(m^{-1/2})$. With
+$|P_{\rm arc}(n,m)|\le(\pi|n-m|)^{-1}$ the row sum converges absolutely.
+Using $P_{\rm arc}(n,m)=\frac1{2\pi}\int_\varphi^{2\pi-\varphi}\e^{i(n-m)\theta}d\theta$ and Abel's theorem
+($r\uparrow1$, same majorant),
+\[
+ \sum_mP_{\rm arc}(n,m)p_m=\frac1{2\pi}\int_\varphi^{2\pi-\varphi}\e^{in\theta}G(x,\e^{-i\theta})\,d\theta
+ =\frac1{2\pi i}\int_{\Gamma_-}F\,dt,\qquad F(t)=t^{-n-1}G(x,t),
+\]
+where $t=\e^{-i\theta}$ and $\Gamma_-$ is the counter-clockwise unit-circle arc from $\e^{i\varphi}$ to
+$\e^{-i\varphi}$ through $-1$. Let $\Gamma_+$ be the counter-clockwise arc from $\e^{-i\varphi}$ to
+$\e^{i\varphi}$ through $1$; Cauchy's formula gives $\int_{\Gamma_+}F+\int_{\Gamma_-}F=2\pi i\,p_n$.
+The function $G$ is analytic on $\mathcal O=\mathbb C\setminus(R_+\cup R_-)$, $R_\pm=\{r\e^{\pm i\varphi}:r\ge1\}$,
+because $(1-\e^{i\varphi}t)^{-1/2+ix}$ is cut along $R_-$ and $(1-\e^{-i\varphi}t)^{-1/2-ix}$ along $R_+$.
+Let $S_1=\{|t|>1,|\arg t|<\varphi\}$ and $S_2=\{|t|>1,\varphi<\arg t<2\pi-\varphi\}$. On $R_+$ the argument
+of $1-\e^{-i\varphi}t$ is $+\pi$ from $S_1$ and $-\pi$ from $S_2$; on $R_-$ the argument of $1-\e^{i\varphi}t$
+is $-\pi$ from $S_1$ and $+\pi$ from $S_2$; the other factor and $t^{-n-1}$ are continuous across the ray.
+Hence the boundary values of $F$ satisfy $F^{(2)}=\lambda F^{(1)}$ on both rays, with
+$\lambda=-\e^{-2\pi x}$ (on $R_+$:
+$\e^{(-1/2-ix)(-2\pi i)}=\e^{i\pi}\e^{-2\pi x}$; on $R_-$: $\e^{(-1/2+ix)(2\pi i)}=\e^{-i\pi}\e^{-2\pi x}$). Near $\e^{\pm i\varphi}$,
+$|F|\le C|t-\e^{\pm i\varphi}|^{-1/2}$, and $|F|\le C|t|^{-n-2}$ for large $|t|$. Cauchy's theorem on
+$S_1$ and $S_2$ truncated at $|t|=R\to\infty$ (excising small discs at $\e^{\pm i\varphi}$) yields, with
+$I_\pm^{(i)}=\int_1^\infty F^{(i)}(r\e^{\pm i\varphi})\e^{\pm i\varphi}dr$,
+$\int_{\Gamma_+}F=I_-^{(1)}-I_+^{(1)}$ and $\int_{\Gamma_-}F=I_+^{(2)}-I_-^{(2)}=-\lambda\int_{\Gamma_+}F$.
+Thus $\int_{\Gamma_-}F=\e^{-2\pi x}\int_{\Gamma_+}F$, so $\int_{\Gamma_-}F=2\pi i\,p_n/(1+\e^{2\pi x})$,
+which is (b).
+
+\emph{(c)} For fixed $m$, $P_{\rm arc}e_m\in\ell^2$, so $UP_{\rm arc}e_m=\sum_kP_{\rm arc}(m,k)p_k$ in
+$L^2(w_\varphi)$. By (b) the partial sums converge pointwise to $(1+\e^{2\pi x})^{-1}p_m$, hence
+(a.e.-convergent subsequence) $UP_{\rm arc}e_m=(1+\e^{2\pi x})^{-1}Ue_m$. Both $P_{\rm arc}$ and
+$U^{-1}(1+\e^{2\pi x})^{-1}U$ are bounded and agree on every $e_m$, so they coincide, which is
+\eqref{eq:arcspectral}.
+\end{proof}
+

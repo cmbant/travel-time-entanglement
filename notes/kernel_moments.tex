@@ -1,0 +1,326 @@
+
+\subsection{Moments of the cross block from the chord kernel}\label{sec:mo}
+
+\paragraph{Setting.} As in \NF{chord_variance}: (H1)--(H4) of \NF{chord_kernel} with \emph{pointwise} (S$_2$) (every second difference of $a,b$ is $\le C/L^2$; the summed form of (H2), which allows kinks, does not give the pointwise bounds $|\Delta^2c_n|\le CL^{-3}$, $|\Delta^2\vartheta|\le CL^{-2}$ used below), its travel-time data $\tau_n,c_n,\alpha_n=\frac\pi2-\Phi_n,\vartheta_r$ at $\mu_F$,
+a $K$-cut configuration with cut links $(n_i,n_i+1)$, $n_{i+1}-n_i\ge\kappa L$, $n_1,N-n_K\ge\kappa L$, and at cut $i$: $t_i=\tau_{n_i+1/2}$, $\varphi_i=\vartheta_{n_i+1}$,
+$\hat c_i=\frac12(c_{n_i}+c_{n_i+1})$, the sign $s_i$ and the scale $\ell_i$ of \eqref{eq:mkscaleI}. $B=\Id_AP\Id_{A^c}$, so $BB^*=C_A(1-C_A)$ and $0\le BB^*\le\frac14$.
+For an integer $p\ge1$ put $h_p(t)=(t(1-t))^p$, $\nu(e)=(1+\e^e)^{-1}$,
+\begin{multline*}
+ \langle h_p\rangle=\int_{\mathbb R}h_p(\nu(e))\dd e \\
+   =B(p,p)=\frac{\Gamma(p)^2}{\Gamma(2p)},\qquad c(h_p) \\
+   =-\frac1\pi\int_{\mathbb R}\frac{\operatorname{Re}\psi(\frac12+\mathrm is)}{(4\cosh^2\pi s)^p}\dd s, \\
+   \qquad
+ T_{h_p}(\ell)=\frac{\langle h_p\rangle}{2\pi^2}\,\ell \\
+   +c(h_p),
+\end{multline*}
+the single-corner main term of \eqref{eq:tracecore} ($\langle h_p\rangle=1,\frac16,\frac1{30},\frac1{140}$; $c(h_1)=\frac{1+\gamma_E}{2\pi^2}$; $c(h_2)=0.0148596500$, $c(h_3)=0.0030827622$, $c(h_4)=0.0006727801$).
+$C,c$ depend only on $K$, $\kappa$ and the constants of (H1)--(H4) (with $C_\gamma$), never on $p$; $L\ge L_0$.
+
+\begin{theorem}[Moments from the chord kernel]\label{thm:mo-main}\classP
+In this setting, for every $K$-cut configuration and every integer $p\ge1$,
+\[
+ \Tr(BB^*)^p=\sum_{i=1}^KT_{h_p}(\ell_i)+O\Bigl(\frac{C^p(\log L)^{2p}}L\Bigr).
+\]
+Equivalently, with $u_p:=c(h_p)-\langle h_p\rangle c(h_1)$ (the corner part of $h_p-\langle h_p\rangle h_1$, which has zero Landau--Widom weight),
+$\Tr(BB^*)^p-\langle h_p\rangle\Tr BB^*=Ku_p+O(C^p(\log L)^{2p}/L)$. For $p=1$ the rate is $O(L^{-1}\log L)$ (Theorem~\ref{thm:cv}).
+\end{theorem}
+\classN\ The power of $\log L$ appears to grow with $p$: the remainder contains the first Fisher--Hartwig mode, of exact order $(\log L)^{2p-1}/L$ (Remark~\ref{rem:mo-sharp}, numerical), so $2p-1\le b_p$ and $b_p\le2p$ (the theorem) would be the
+range of the optimal exponent, and no bound $O(C^pL^{-1}(\log L)^b)$ with $b$ independent of $p$ would hold.
+
+\emph{Structure of the proof.} (1) $P\to\mathcal K$ costs $O(pL^{-1}\log L)$ (Lemma~\ref{lem:mo-red}). (2) On the doubled lattice the chord kernel factors exactly through the phase-free
+half-density Cauchy kernel $M$ and the chirality matrices $J^*J=1+U$ (Lemma~\ref{lem:mo-chiral}), so $\Tr(\mathcal K_B\mathcal K_B^*)^p=\mathcal N_p+\mathcal O_p$ with
+$\mathcal N_p=\Tr(MM^*)^p$ phase-free. (3) $\mathcal N_p$ is split exactly into a continuum integral $\mathcal R_p$, regularised by deleting the $2K$ ``pure'' cycles that live on the two
+cells adjacent to an endpoint, and a sum of lattice defects (Lemma~\ref{lem:mo-cell}); $\mathcal R_p$ depends on the lattice only through these adjacent cells, and its dependence on them
+is exactly logarithmic with the Landau--Widom slope (Lemmas~\ref{lem:mo-dilate}, \ref{lem:mo-R}); the defects are local and freeze (Lemma~\ref{lem:mo-D}). (4) Every word of
+$\mathcal O_p$ with an oscillating insertion localises at the cuts after a two-fold summation by parts at each insertion; words that close at one cut freeze to a function of $\varphi_i$,
+all others are $O(C^p(\log L)^{2p-1}/L)$ (Lemma~\ref{lem:mo-decor}, Proposition~\ref{prop:mo-O}). (5) What remains is an $L$-independent continuous function of $(t_i,s_i,\varphi_i)$; the $o(1)$ theorem
+(Theorem~C.41) forces it to vanish (Lemma~\ref{lem:mo-ident}). Steps (1)--(4) are the new estimates; step (5) upgrades an $o(1)$ theorem to a rate and needs no
+continuum evaluation.
+
+\subsubsection*{The doubled lattice}
+Let $\Gamma=\mathbb R/2\mathbb Z$ (representatives in $[-1,1)$). A \emph{point} is $\mathfrak x=(x,\sigma)$, $1\le x\le N$, $\sigma=\pm$, at $u_{\mathfrak x}=-\sigma\tau_x$, with \emph{cell}
+$Q_{\mathfrak x}=-\sigma I_x$, $I_x=[\tau_{x-1/2},\tau_{x+1/2}]$, $|I_x|=q_x$; for $S\subset\{1,\dots,N\}$, $\tilde S=S\times\{\pm\}$. The cells tile $\Gamma$ minus two \emph{holes}
+$(-\tau_{1/2},\tau_{1/2})$, $(\tau_{N+1/2},2-\tau_{N+1/2})$ of length $O(L^{-1})$. By the paragraph ``Cells'' of \NF{chord_variance}: the midpoint of $I_x$ is $\tau_x+O(L^{-2})$;
+$q_x=c_x(1+O(L^{-2}))$ at distance $\ge3$ from the ends and $q_x=c_x(1+O(L^{-1}))$ at the four end sites. The closure of $\bigcup_{\mathfrak x\in\tilde A}Q_{\mathfrak x}$ plus the holes it
+surrounds is a union $S$ of closed arcs whose endpoints are exactly $\mathcal E=\{\pm t_1,\dots,\pm t_K\}$ ($2K$ distinct points at mutual distance $\ge c_\kappa$, and at distance $\ge c_\kappa$ from $0$, $1$);
+$S'$ is the closure of its complement. With $\Pi(u,v)=\frac{\mathrm i}{4\sin\frac{\pi(u-v)}2}$ (eq.~\eqref{eq:cg-Pi}; the sign ambiguity on $\Gamma$ cancels in every cycle below) put
+\[
+ M(\mathfrak x,\mathfrak y)=\sqrt{c_xc_y}\,\Pi(u_{\mathfrak x},u_{\mathfrak y})\ \ (\mathfrak x\in\tilde A,\ \mathfrak y\in\widetilde{A^c}),\qquad (J_Sf)(x)=\e^{\mathrm i\alpha_x}f(x,+)+\e^{-\mathrm i\alpha_x}f(x,-)\ \ (x\in S).
+\]
+
+\begin{lemma}[Chirality split]\label{lem:mo-chiral}
+$\mathcal K_B:=\Id_A\mathcal K\Id_{A^c}=J_AMJ_{A^c}^*$ exactly, and $J_S^*J_S=1+U_S$ with $U_S=\bigoplus_{x\in S}U_x$, $U_x=\begin{psmallmatrix}0&-\e^{2\mathrm i\Phi_x}\\-\e^{-2\mathrm i\Phi_x}&0\end{psmallmatrix}$
+(rows and columns $\sigma=+,-$). Hence, with $\mathcal N_p:=\Tr(MM^*)^p$ and $\mathcal O_p:=\Tr(\mathcal K_B\mathcal K_B^*)^p-\mathcal N_p$,
+\[
+ \Tr(\mathcal K_B\mathcal K_B^*)^p=\Tr\bigl[(M(1+U_{A^c})M^*(1+U_A))^p\bigr]=\mathcal N_p+\mathcal O_p ,
+\]
+$\mathcal O_p$ being the sum of the $4^p-1$ words with at least one factor $U$.
+\end{lemma}
+\begin{proof}
+$(J_AMJ_{A^c}^*)(x,y)=\sqrt{c_xc_y}\sum_{\sigma,\sigma'}\e^{\mathrm i\sigma\alpha_x-\mathrm i\sigma'\alpha_y}\Pi(-\sigma\tau_x,-\sigma'\tau_y)$, which is the chord kernel by the computation in the proof of
+Lemma~C.61 of \NF{gluing} (there with cell averages; here with point values, so with no error term). $(J^*J)((x,\sigma),(x,\sigma'))=\e^{\mathrm i(\sigma'-\sigma)\alpha_x}$, and
+$\e^{\mp2\mathrm i\alpha_x}=-\e^{\pm2\mathrm i\Phi_x}$. The trace identity is cyclicity.  (to $4\cdot10^{-16}$).
+\end{proof}
+
+\begin{lemma}[Reduction to the kernel]\label{lem:mo-red}
+$|\Tr(BB^*)^p-\Tr(\mathcal K_B\mathcal K_B^*)^p|\le Cp\,4^{-p}L^{-1}\log L$ for $p\le L^{1/2}$.
+\end{lemma}
+\begin{proof}
+By Theorem~\ref{thm:chordK}, $\|B-\mathcal K_B\|_2^2\le\sum_{\rm pairs}C(Ld)^{-2}\le CK L^{-2}\log L$ (at most $Kd$ pairs at distance $d$), and $\|B\|_2^2=\Tr C_A(1-C_A)\le CK\log L$ (Theorem~\ref{thm:cv}).
+So $\|BB^*-\mathcal K_B\mathcal K_B^*\|_1\le\|B-\mathcal K_B\|_2(\|B\|_2+\|\mathcal K_B\|_2)\le CL^{-1}\log L$ and $\|\mathcal K_B\|\le\frac12+CL^{-1}(\log L)^{1/2}$. Telescoping,
+$|\Tr X^p-\Tr Y^p|\le p\max(\|X\|,\|Y\|)^{p-1}\|X-Y\|_1$, and $(\frac14+CL^{-1}\sqrt{\log L})^{p-1}\le C4^{-p}$ for $p\le L^{1/2}$. .
+\end{proof}
+For $p>L^{1/2}$ Theorem~\ref{thm:mo-main} is trivial (both sides are $\le CK4^{-p}\log L$ and $C^p(\log L)^{2p}/L\ge1$), so we assume $p\le L^{1/2}$.
+
+\subsubsection*{Majorants and profiles}
+Put $d(\mathfrak x)=\operatorname{dist}_\Gamma(u_{\mathfrak x},\mathcal E)$, $\rho(\mathfrak x)=1+Ld(\mathfrak x)$, and for $z\in\Gamma$ the \emph{profile} $\pi_z(\mathfrak x)=(1+L|u_{\mathfrak x}-z|_\Gamma)^{-1}$;
+$h(\mathfrak x,\mathfrak y)=(1+L|u_{\mathfrak x}-u_{\mathfrak y}|_\Gamma)^{-1}$, and $\tilde h=h$ on $(\tilde A\times\widetilde{A^c})\cup(\widetilde{A^c}\times\tilde A)$, $\tilde h=0$ otherwise.
+
+\begin{lemma}[Profiles]\label{lem:mo-prof}
+(a) For $\mathfrak x\in\tilde A$, $\mathfrak y\in\widetilde{A^c}$: $|u_{\mathfrak x}-u_{\mathfrak y}|_\Gamma\ge d(\mathfrak x)+d(\mathfrak y)$, hence $\tilde h(\mathfrak x,\mathfrak y)\le C(\rho(\mathfrak x)+\rho(\mathfrak y))^{-1}$,
+and $|M(\mathfrak x,\mathfrak y)|\le C\tilde h(\mathfrak x,\mathfrak y)$; $|\Delta_y^aM(\mathfrak x,(y,\sigma))|\le C\tilde h(\mathfrak x,(y,\sigma))^{1+a}$ for $a=1$, and for $a=2$ at sites $y$ at distance $\ge3$ from the ends.
+(b) For $z\in\Gamma$ and $n\ge0$: $h^n\pi_z\le(C\log L)^n\pi_z$ pointwise, $h^n(\mathfrak x,\mathfrak y)\le(C\log L)^{n-1}h(\mathfrak x,\mathfrak y)$ ($n\ge1$).
+(c) $\sum_{\mathfrak x}\pi_z\le C\log L$, $\sum_{\mathfrak x}\pi_z^2\le C$, $\sum_{\mathfrak x}\pi_z\pi_{z'}\le C\frac{\log L}{L|z-z'|_\Gamma}$, $\sum_{\mathfrak x,\mathfrak y}\tilde h^{3}\le CK$, and
+$\sum_{\mathfrak x}(\tilde h^{2p})(\mathfrak x,\mathfrak x)\le(C\log L)^{2p}$.
+(d) \textup{(Runs.)} Let $\tilde H$ be the operator with kernel $\tilde h$, so $\tilde H^k(\mathfrak p,\mathfrak q)$ sums the weights of alternating walks of $k$ edges. For $k\ge1$ and $\mathfrak p,\mathfrak q$ of the parity for which $\tilde H^k\ne0$,
+$\tilde H^k(\mathfrak p,\mathfrak q)\le(C\log L)^{k-1}\min\{(\rho(\mathfrak p)+\rho(\mathfrak q))^{-1},\,h(\mathfrak p,\mathfrak q)\}$, and for $R\ge1$, $\sum_{\rho(\mathfrak z)\ge R}\tilde h(\mathfrak p,\mathfrak z)\tilde h(\mathfrak z,\mathfrak q)\le C/R$.
+\end{lemma}
+\begin{proof}
+(a) Membership in $S$ or $S'$ changes along $\Gamma$ only at $\mathcal E$ (the holes are interior to arcs), so both arcs from $u_{\mathfrak x}$ to $u_{\mathfrak y}$ meet $\mathcal E$. Distinct points are $\ge c/L$ apart,
+$|\sin\frac{\pi w}2|\ge|w|_\Gamma$ and $\sqrt{c_xc_y}\le C/L$ give the bound on $M$; a difference in $y$ is $c_y\partial_\tau$ of a function homogeneous of degree $-1$ in $u-v$, plus terms with
+$\Delta c$, $\Delta^2c$ ($\le CL^{-2}$, $CL^{-3}$, the latter by pointwise (S$_2$)). (b), (c), (d) The $2N$ points have gaps $\ge c/L$, so each sum is at most $C$ times the corresponding integral in the variable
+$Lu$; $\int_{|w|\le CL}\frac{\dd w}{(1+|w-r|)(1+|w|)}\le\frac{C\log L}{1+r}$ gives (b) by induction, and the first three bounds of (c). By (a), $\tilde h^3\le C(\rho(\mathfrak x)+\rho(\mathfrak y))^{-3}$ and there
+are $\le CK$ points per unit of $\rho$. Finally $(\tilde h^{2p})(\mathfrak x,\mathfrak x)\le\sum_{\mathfrak y}\tilde h(\mathfrak x,\mathfrak y)(h^{2p-1})(\mathfrak y,\mathfrak x)\le(C\log L)^{2p-2}\sum_{\mathfrak y}\tilde h(\mathfrak x,\mathfrak y)\pi_{u_{\mathfrak x}}(\mathfrak y)
+\le(C\log L)^{2p-1}\rho(\mathfrak x)^{-1}$, by (b) and (a), and $\sum_{\mathfrak x}\rho(\mathfrak x)^{-1}\le CK\log L$ (number of points per unit of $\rho$ at most $CK$).
+\emph{(d)} $\tilde H^k\le H^k$ and (b) give the bound with $h$. For the other, $k=1$ is (a); if it holds for $k$, then, as there are $\le CK$ points with $\rho(\mathfrak z)\in[r,r+1)$, $\tilde H^{k+1}(\mathfrak p,\mathfrak q)\le(C\log L)^{k-1}CK\sum_{r\ge0}\frac1{(a+r)(b+r)}\le\frac{(C\log L)^k}{a+b}$, $a=\rho(\mathfrak p)$, $b=\rho(\mathfrak q)\ge1$, $r\le CL$. The tail is the same sum over $r\ge R$.
+\end{proof}
+A \emph{cycle} is $\gamma=(\mathfrak x_1,\mathfrak y_1,\dots,\mathfrak x_p,\mathfrak y_p)\in\tilde A^p\times\widetilde{A^c}^p$ (vertices $\mathfrak z_1,\dots,\mathfrak z_{2p}$, edges between cyclically consecutive vertices); its
+weight is $W(\gamma)=\prod_sM(\mathfrak x_s,\mathfrak y_s)\overline{M(\mathfrak x_{s+1},\mathfrak y_s)}$, so $\mathcal N_p=\sum_\gamma W(\gamma)$, and $\bar W(\gamma)=\prod_{\rm edges}\tilde h\ge C^{-2p}|W(\gamma)|$.
+By Lemma~\ref{lem:mo-prof}(c), $\sum_\gamma\bar W(\gamma)\le(C\log L)^{2p}$ (the powers $(\log L)^{2p}$ below are therefore not sharp).
+
+\subsubsection*{The non-oscillating part: cells and the continuum}
+Let $F(u)=\prod_s\Pi(u_s,v_s)\Pi(v_s,u_{s+1})$ for $u=(u_1,v_1,\dots,u_p,v_p)$ (well defined on $\Gamma^{2p}$, and $W(\gamma)=\prod_{\mathfrak z\in\gamma}c_{\mathfrak z}\cdot F(u_\gamma)$ with $u_\gamma$ the positions).
+For $e\in\mathcal E$ let $Q_e\subset S$, $Q_e'\subset S'$ be the two cells adjacent at $e$ (the cells of $n_i$ and $n_i+1$, or their mirror images), $B_e=Q_e^p\times Q_e'^p$ (all $u_s\in Q_e$, all $v_s\in Q'_e$),
+and call the cycle $\gamma_e$ with all vertices on these two cells \emph{pure}. For a cycle put $I(\gamma)=\int_{\prod_sQ_{\mathfrak z_s}}F$.
+
+\begin{lemma}[Cell regularisation]\label{lem:mo-cell}
+(i) $F$ is absolutely integrable on $\mathcal D:=(S^p\times S'^p)\setminus\bigcup_eB_e$, with $\int_{\mathcal D}|F|\le C^p\log L$. (ii) With $\tilde S,\tilde S'$ the unions of the cells of $\tilde A$, $\widetilde{A^c}$,
+\[
+ \mathcal R_p:=\int_{(\tilde S^p\times\tilde S'^p)\setminus\bigcup_eB_e}F=\sum_{\gamma\ \text{not pure}}I(\gamma)\quad\text{(absolutely convergent)},
+\]
+and $\mathcal R_p$ depends on the cells only through the $4K$ adjacent cells $Q_e,Q'_e$ (and the holes). (iii) $\mathcal N_p=\mathcal R_p+\mathcal D_p$, $\mathcal D_p:=\sum_eW(\gamma_e)+\sum_{\gamma\ \text{not pure}}(W(\gamma)-I(\gamma))$.
+\end{lemma}
+\begin{proof}
+(i) $|F|\le\prod_{\rm edges}C|u-v|_\Gamma^{-1}$ and, as in Lemma~\ref{lem:mo-prof}(a), $|u-v|\ge r(u)+r(v)$, $r=\operatorname{dist}(\cdot,\mathcal E)$, along every edge. A point of $\mathcal D$ either has a vertex with
+$r\ge\lambda:=\min_e\min(|Q_e|,|Q'_e|)\ge c/L$, or has all vertices within $\lambda$ of $\mathcal E$ and then (not lying in a single $B_e$, and points of $S$, $S'$ within $\lambda$ of $e$ lying in $Q_e$, $Q'_e$)
+vertices near two different endpoints, hence two edges of length $\ge c_\kappa$. Along an edge $|u-v|^{-1}\le(r(u)+r(v))^{-1}$, and each value of $r$ is taken at $\le4K$ points; the Carleman kernel
+$(r+r')^{-1}$ on $(0,\infty)$ satisfies $\int(r_1+r_2)^{-1}\cdots(r_{n}+r_1)^{-1}\dd r_2\cdots\dd r_n=\frac{a_n}{r_1}$, $a_n=\frac1{2\pi}\int(\frac\pi{\cosh\pi\xi})^n\dd\xi\le\pi^n$ (Mellin transform). So the first kind
+contributes $\le2p\,C^p\int_{r(u_1)\ge\lambda}\frac{\dd u_1}{r(u_1)}\le C^p\log L$, and the second $\le C^p$.
+(ii) The products of cells of non-pure cycles partition the domain up to null sets; Fubini. The domain changes with the cells only through the boxes $B_e$. (iii) is (ii) and $\mathcal N_p=\sum_\gamma W(\gamma)$.
+\end{proof}
+
+\begin{lemma}[Dilations: the Landau--Widom slope]\label{lem:mo-dilate}
+Let $k(w,w')=\frac{\mathrm i}{2\pi(w-w')}$ on $\mathbb R$, $G(w)=\prod_sk(w_s,w'_s)k(w'_s,w_{s+1})$ (so $G>0$ for $w_s<0<w'_s$), $B(a,b)=[-a,0]^p\times[0,b]^p$, and for boxes put
+$\Lambda(B\to B')=\int_{B'\setminus B}G-\int_{B\setminus B'}G$ (finite; additive along chains of boxes). Then
+\begin{multline*}
+ \Lambda\bigl(B(a,b)\to B(\lambda a,\lambda b)\bigr)=A_p\log\lambda, \\
+   \quad A_p=\frac{\langle h_p\rangle}{4\pi^2},\qquad
+ \bigl|\Lambda\bigl(B(a,b)\to B(\sqrt{ab},\sqrt{ab})\bigr)\bigr|\le p\, \\
+   2^{-2p}|\log\tfrac ab| .
+\end{multline*}
+\end{lemma}
+\begin{proof}
+Substitute $w_s=-\e^{x_s}$, $w'_s=\e^{y_s}$: $G\prod_s\e^{x_s+y_s}=\prod_{\rm edges}\kappa(x-y)$ with $\kappa(z)=\frac1{4\pi\cosh(z/2)}$, and $B(a,b)=\{x_s\le\log a,\ y_s\le\log b\}$. The measure
+$\mu=\prod\kappa\,\dd x\dd y$ is invariant under the diagonal translation $z\mapsto z+t\mathbf 1$; for any equivariant selector $\Sigma$ ($\Sigma(z+t\mathbf1)=\Sigma(z)+t$, here the largest coordinate), writing
+$z=z'+t\mathbf 1$ with $z'_1=0$, $\mu(\Sigma\in[X,X+\ell))=\ell\int_{z'_1=0}\prod\kappa=\ell\,(\kappa^{*2p})(0)=\frac\ell{2\pi}\int\hat\kappa^{2p}$, with $\hat\kappa(\xi)=\frac1{2\cosh\pi\xi}$. For $a=b$,
+$B(\lambda a,\lambda a)\setminus B(a,a)=\{\max\in(\log a,\log a+\log\lambda]\}$, so $\Lambda=\frac{\log\lambda}{2\pi}\int(4\cosh^2\pi\xi)^{-p}\dd\xi=\frac{\log\lambda}{4\pi^2}\int h_p(\nu(e))\dd e$ ($e=2\pi\xi$,
+$\nu(1-\nu)=(4\cosh^2\frac e2)^{-1}$); for $a\ne b$ shift the $x$- and $y$-coordinates separately (the same computation with $\Sigma=\max(x_s,y_s+\log\frac ab)$). For the second bound,
+$B(a,b)\triangle B(m,m)$, $m=\sqrt{ab}$, lies in the union over the $2p$ coordinates of the slabs where that coordinate lies in an interval of length $\frac12|\log\frac ab|$; integrating out the others,
+$\int\le\|\kappa\|_\infty\|\kappa\|_1^{2p-1}$ per unit length, with $\|\kappa\|_1=\frac12$, $\|\kappa\|_\infty=\frac1{4\pi}$. 
+\end{proof}
+
+\begin{lemma}[The continuum part]\label{lem:mo-R}
+There are a constant $\kappa_p$ and, for each sign pattern $s$, a function $F_p(t;s)$, continuous on $\{c_\kappa\le t_1<\dots<t_K\le1-c_\kappa,\ t_{i+1}-t_i\ge c_\kappa\}$ and independent of $L$ and of the chain, such that
+\[
+ \mathcal R_p=\frac{\langle h_p\rangle}{2\pi^2}\sum_{i=1}^K\log\frac1{\hat c_i}+F_p(t;s)+O\Bigl(\frac{C^p(\log L)^{2p}}L\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+\emph{Holes.} Filling the holes (domain $S^p\times S'^p\setminus\bigcup B_e$) changes $\mathcal R_p$ by the integral over cycles with a vertex in a hole; the hole has length $O(L^{-1})$ and is at distance
+$\ge c_\kappa$ from $\mathcal E$, where the kernel integrated over the other vertices is $\le C^p$ (the Carleman bound in the proof of Lemma~\ref{lem:mo-cell}(i)): $O(C^pL^{-1})$.
+\emph{Reference cells.} Fix $\delta_0=c_\kappa/8$ and let $Q_e^0\subset S$, $Q_e'^0\subset S'$ be the intervals of length $\delta_0$ adjacent at $e$; $F_p^0(t;s)$ is the integral of $F$ over
+$S^p\times S'^p\setminus\bigcup_eB_e^0$. It depends only on $(t,s)$ and is continuous: transport the domain by a smooth family of diffeomorphisms of $\Gamma$ that depend continuously on $t$, map the arcs of $S$ to the arcs of $S$ and are translations in $\delta_0$-neighbourhoods of $\mathcal E$ (the integrand $F$ is invariant under translations and the pulled-back integrand is dominated uniformly on compact sets by the bound of Lemma~\ref{lem:mo-cell}(i) at $L$ replaced by $1/\delta_0$), then use dominated convergence. Since
+$B_e\subset B_e^0$, the difference of the two domains is $\bigcup_e(B_e^0\setminus B_e)$ and $\mathcal R_p=F^0_p+\sum_e\int_{B_e^0\setminus B_e}F+O(C^pL^{-1})$.
+\emph{One endpoint.} In the coordinate $w=\pm(u-e)$ oriented so that $S$ lies at $w<0$ (the reflection $u\mapsto2e-u$ changes the sign of each factor $\Pi$, and a cycle has $2p$ of them),
+$F=G\prod_{\rm edges}(1+\omega(w-w'))$, $\omega(z)=\frac{\pi z/2}{\sin(\pi z/2)}-1\in[0,Cz^2]$. Hence $|F-G|\le C^pG\,r_{\max}^2$ ($r_{\max}$ the largest $|w_s|$), and $\int_{B(a,a)}Gr_{\max}^2\le C^pa^2$ by
+Lemma~\ref{lem:mo-dilate} (scale by scale). So $\int_{B^0_e\setminus B_e}F=\Lambda(B_e\to B_e^0)+\kappa_p+O(C^pL^{-2})$ with $\kappa_p=\int_{B(\delta_0,\delta_0)}(F-G)$, and by Lemma~\ref{lem:mo-dilate}
+$\Lambda(B_e\to B_e^0)=A_p\log\frac{\delta_0}{\sqrt{|Q_e||Q'_e|}}+O(p2^{-2p}|\log\frac{|Q_e|}{|Q'_e|}|)$. Finally $|Q_e|=q_{n_i}$, $|Q_e'|=q_{n_i+1}$ (or the reverse), $\sqrt{q_{n_i}q_{n_i+1}}=\hat c_i(1+O(L^{-2}))$ and
+$q_{n_i}/q_{n_i+1}=1+O(L^{-1})$. Summing over the $2K$ endpoints ($\pm t_i$ carry the same cells) and $2A_p=\frac{\langle h_p\rangle}{2\pi^2}$: $F_p=F_p^0+2K\kappa_p+\frac{\langle h_p\rangle}{2\pi^2}K\log\delta_0$. Here $\kappa_p=\kappa_p(\delta_0)$ and $F_p^0=F_p^0(\delta_0)$ depend on the auxiliary $\delta_0$, but $F_p$ does not: $\mathcal R_p$ does not involve $\delta_0$, and the other terms on the right of the identity above do not, so the combination $F_p^0+2K\kappa_p+\frac{\langle h_p\rangle}{2\pi^2}K\log\delta_0$ is the same for every admissible $\delta_0\le c_\kappa/8$ (the $\delta_0$-dependence of $F_p^0$ and $\kappa_p$ is exactly $-A_p\cdot2K\log\delta_0$).
+\end{proof}
+
+\begin{lemma}[Freezing at an endpoint]\label{lem:mo-freeze}
+Fix $e=\pm t_i$, put $\hat c=\hat c_i$, and let $\mathcal W_e$ be the window of the points within lattice distance $\kappa L/8$ of $e$. After the reflection $u\mapsto2e-u$ if necessary (it changes no cycle weight, since a cycle has $2p$ factors $\Pi$), $S$ lies at $u<e$. Index the cells of $\mathcal W_e$ by $n\in\mathbb Z$, $|n|\le\kappa L/8$ ($n<0$ on the side of $S$, the cell $n=-1$, resp.\ $0$,
+being $Q_e$, resp.\ $Q'_e$); $w_n=n+\frac12$ are the \emph{frozen midpoints}. The \emph{frozen model} is the lattice $\mathbb Z+\frac12$ with unit cells $[n,n+1]$, unit weights and the kernel $k$ of Lemma~\ref{lem:mo-dilate}; $M^0(\mathfrak x,\mathfrak y)=k(w_{\mathfrak x},w_{\mathfrak y})$, and $W^0$, $I^0$, $\gamma^0$ are the objects of the frozen model for the cycle with the same indices. Then:\\
+\textup{(i) Geometry.} There is $g\in C^2$ with $g'''$ bounded and piecewise constant, $g(0)=0$, such that the cell of index $n$ is $e+\hat c\,g([n,n+1])$ and, for $|w|\le\kappa L/8$,
+$|g'-1|\le C(|w|+1)/L$, $|g''|\le C/L$, $|g'''|\le CL^{-2}$.\\
+\textup{(ii) Weights and points.} The site $z$ of index $n$ has $c_z=\hat c\,g'(w_n)(1+O(L^{-2}))$ and $u_z=e+\hat c\,(g(w_n)+\theta_z)$ with $|\theta_z|\le C/L$, $|\theta_z-\theta_{z'}|\le CL^{-2}(|n-n'|+1)$ (so the points are the images of the frozen midpoints up to a nearly uniform shift of size $O(L^{-1})$, not up to $O(L^{-2})$) and $|\Delta^2\theta|\le CL^{-2}$.\\
+\textup{(iii) Transport.} With $S_e=\sqrt{g'(w)g'(w')}\,\frac{w-w'}{g(w)-g(w')}$, $\omega$ as in Lemma~\ref{lem:mo-R} and $1+\Omega_e=S_e\,(1+\omega(\hat c\,(g(w)-g(w'))))$ on the edge $(w,w')$, for every cycle $\gamma\subset\mathcal W_e$ of extent $D=\max_s|n_s|+1$, with $\Psi=\prod_{\rm edges}(1+\Omega_e)-1$,
+$I(\gamma)=\int_{\prod Q^0}G\,(1+\Psi)$ \emph{exactly}, $|\Omega_e|\le C|w-w'|^2L^{-2}$, and $|\Psi|\le C^pD^2L^{-2}$, $\sum_i|\partial_i\Psi|\le C^pDL^{-2}$, $\sum_{ij}|\partial_{ij}\Psi|\le C^pL^{-2}$.\\
+\textup{(iv) Cycles.} $|W(\gamma)-W(\gamma^0)|\le C^p\bar W(\gamma)D^2L^{-2}$ and
+\[
+ \bigl|(W-I)(\gamma)-(W-I)(\gamma^0)\bigr|\le C^p\bar W(\gamma)\Bigl[\frac{D^2}{L^2}\sum_{\rm edges}\tilde h^2+\frac1{L^2}\Bigr].
+\]
+\textup{(v) Kernels.} For $\mathfrak x,\mathfrak y\in\mathcal W_e$ of opposite types, $M(\mathfrak x,\mathfrak y)=M^0(\mathfrak x,\mathfrak y)(1+E)$ with, for $a\in\{0,1,2\}$ and $\Delta_{\mathfrak y}$ the lattice difference in the index of $\mathfrak y$, $|\Delta_{\mathfrak y}^aE|\le C(1+|w_{\mathfrak x}-w_{\mathfrak y}|)^{2-a}L^{-2}$; hence $|\Delta^a_{\mathfrak y}(M-M^0)|\le C\tilde h^{1+a}(1+|w_{\mathfrak x}-w_{\mathfrak y}|)^2L^{-2}$.
+\end{lemma}
+\begin{proof}
+\emph{(a) Cell lengths.} Let $q_j=\beta_{j+1}-\beta_j$ be the length, in units of $\hat c$, of the cell $[j,j+1]$ of the site $z$ ($\beta_j$ the frozen coordinate of the cell boundaries); $q_j=(c_{z-1}+2c_z+c_{z+1})/(4\hat c)$. By (H2) and (S$_2$) (the window is far from the ends), $c\le Lc_z\le C$, $|\Delta c|\le CL^{-2}$, $|\Delta^2c|\le CL^{-3}$, hence $|q_j-1|\le C(|j|+1)/L$, $|q_{j+1}-q_j|\le C/L$, $|q_{j+2}-2q_{j+1}+q_j|\le CL^{-2}$.
+\emph{(b) The map $g$} (part (i)). Let $g$ be the $C^2$ cubic spline through $(j,\beta_j)$, $|j|\le\kappa L/4$. Its second derivatives $m_j$ at the knots solve $m_{j-1}+4m_j+m_{j+1}=6(q_j-q_{j-1})$; diagonal dominance gives $|m_j|\le C/L$, and the same system for the differences $m_{j+1}-m_j$ (data $6\Delta^2q$) gives $|m_{j+1}-m_j|\le CL^{-2}$, up to an edge error $O(\e^{-cL})$ (the Green function of the system decays like $(2-\sqrt3)^{|j|}$). So $g''=O(L^{-1})$ and $g'''=m_{j+1}-m_j=O(L^{-2})$ on each interval; $\int_j^{j+1}g'=q_j$ gives $g'=q_j+O(L^{-1})$.
+\emph{(c) The cross-ratio} $S_e$. Put $h=w-w'$. Trapezoid error: $\frac{g(w)-g(w')}h=\frac12(g'(w)+g'(w'))-\frac{h^2}{12}g'''(\xi)$, and $\sqrt{ab}=\frac{a+b}2-O((a-b)^2)$ with $|g'(w)-g'(w')|\le C|h|/L$. Hence $|S_e-1|\le Ch^2L^{-2}$; the same expansion for the first and second derivatives (only $|g'''|\le CL^{-2}$ is used, not its continuity) gives $|\partial S_e|\le C|h|L^{-2}$, $|\partial^2S_e|\le CL^{-2}$. Also $\omega(z)\le Cz^2$ with $z=\hat c(g(w)-g(w'))\asymp|h|/L$, and likewise for its derivatives. This is (iii) for one edge, and $|\Psi|\le(1+C D^2L^{-2})^{2p}-1\le C^pD^2L^{-2}$ since $D^2/L^2\le\kappa^2/64$; the derivative bounds are the same with the product rule.
+\emph{(d) Exact transport.} In the coordinates $u=e+\hat cg(w)$, $\Pi(u,v)=k(w,w')\,\frac{w-w'}{\hat c\,(g(w)-g(w'))}\,(1+\omega)$ and $\mathrm du=\hat c\,g'(w)\,\mathrm dw$. Every vertex lies on two edges, so $\prod_{\mathfrak z}\hat cg'(w_{\mathfrak z})=\prod_{\rm edges}\hat c\sqrt{g'(w)g'(w')}$, and each edge contributes $k(w,w')\,S_e\,(1+\omega)=k(w,w')(1+\Omega_e)$: $\prod_{\mathfrak z}\hat cg'(w_{\mathfrak z})\prod_{\rm edges}\Pi=G(w)\prod_{\rm edges}(1+\Omega_e)$. Integrating over $\prod Q$ gives the identity of (iii).
+\emph{(e) Weights and points} (part (ii)). $q_z=c_z(1+O(L^{-2}))$ because $c_z-q_z\hat c=-\frac14\Delta^2c$, and $q_z=\hat c\int_{\rm cell}g'=\hat cg'(w_n)+O(\hat cL^{-2})$ since $g'-g'(w_n)$ is odd up to $g'''$. The midpoint of the cell is $u_z+\frac18(c_{z+1}-c_{z-1})$ (Cells, \NF{chord_variance}), and the midpoint of $e+\hat cg([n,n+1])$ is $e+\hat c(g(w_n)+\frac18g''(w_n)+O(L^{-2}))$ (the average of the endpoints $g(w_n\pm\frac12)$). So $\theta_z=\frac18g''(w_n)-\frac{c_{z+1}-c_{z-1}}{8\hat c}+O(L^{-2})$. Each term is $O(L^{-1})$, and its variation between two sites is $\le C|n-n'|L^{-2}$ ($g'''=O(L^{-2})$, $\Delta^2c=O(L^{-3})$ by pointwise (S$_2$), divided by $\hat c\asymp L^{-1}$); the $O(L^{-2})$ remainder is bounded by $CL^{-2}$ with no better control of its variation, which is enough: an edge joins points with $|w-w'|\ge1$, so
+$\frac{\theta_z-\theta_{z'}}{g(w)-g(w')}=O(L^{-2})$. The uniform part of $\theta$ drops out of every difference $u-v$.
+\emph{(f) Cycles}, part (iv). By (d), (e): $W(\gamma)=G(w^0)\,(1+\Psi(w^0))\,(1+O(pL^{-2}))$, where $w^0$ is the vector of frozen midpoints, and $W(\gamma^0)=G(w^0)$; so $|W(\gamma)-W(\gamma^0)|\le C^p\bar W(|\Psi|+L^{-2})\le C^p\bar WD^2L^{-2}$ ($D\ge1$). Next $I(\gamma)-I(\gamma^0)=\int_{Q^0}G\Psi$ by (iii), so
+$(W-I)(\gamma)-(W-I)(\gamma^0)=\bigl[G\Psi(w^0)-\int_{Q^0}G\Psi\bigr]+O(C^p\bar WL^{-2})$.
+\emph{No edge joins adjacent cells:} $G\Psi$ is $C^{1,1}$ on $Q^0$, the first-order Taylor terms at the centre integrate to zero, and the bracket is at most $\frac14\sum_{ij}\sup|\partial_{ij}(G\Psi)|$ (all $|\delta_i|\le\frac12$). Now $\sum_i|\partial_iG|\le4G\sum_{\rm edges}\tilde h$ and $\sum_{ij}|\partial_{ij}G|\le CG(\sum\tilde h)^2$ (every $|w-w'|\ge1$, so $|w-w'|^{-1}\le2\tilde h$; $G$ varies on $Q^0$ by a factor $\le C^p$ because the edges join cells separated by at least one cell), and $\partial_{ij}(G\Psi)=\Psi\partial_{ij}G+\partial_iG\partial_j\Psi+\partial_jG\partial_i\Psi+G\partial_{ij}\Psi$. By (iii), the bracket is at most $C^p\bar W[D^2L^{-2}(\sum\tilde h)^2+DL^{-2}\sum\tilde h+L^{-2}]$, and $(\sum\tilde h)^2\le2p\sum\tilde h^2$, $D\sum\tilde h\le\frac12\sum(1+D^2\tilde h^2)$. \emph{Some edge joins adjacent cells} (then $\tilde h\ge c$ there and $\sum\tilde h^2\ge c$): bound the two differences separately: $|W(\gamma)-W(\gamma^0)|\le C^p\bar WD^2L^{-2}$ as above, and $|I(\gamma)-I(\gamma^0)|\le\sup|\Psi|\int_{Q^0}|G|\le C^pD^2L^{-2}\cdot C^p\bar W$ (the Carleman path bound $\pi^{n-1}q$ of Lemma~\ref{lem:mo-cell}(i) gives $\int_{Q^0}|G|\le C^p\bar W$ for non-pure cycles). Both are within the right-hand side of (iv).
+\emph{(g) Kernels}, part (v). $M(\mathfrak x,\mathfrak y)=\sqrt{c_xc_y}\,\Pi(u_x,u_y)=M^0\cdot\frac{\sqrt{c_xc_y}}{\hat c\sqrt{g'g'}}\cdot S_e\cdot\frac{1+\omega}{1+(\theta_x-\theta_y)/(g(w_x)-g(w_y))}$. The first factor is $1+O(L^{-2})$ with $\Delta^a$-differences $O(L^{-2})$ (it is a quotient of the form $c_z/(\hat cg')$ whose error is a bounded combination of $\Delta^2c$ and $g'''$), the second is $1+O(h^2L^{-2})$ with $\Delta_{\mathfrak y}^a$ of size $O((1+|h|)^{2-a}L^{-2})$ by (c), the third factor $1+O(L^{-2})$ with differences $O(L^{-2}/(1+|h|))$ by (e). Then $\Delta^a(M^0E)$ by Leibniz and $|\Delta^a_{\mathfrak y}M^0|\le C\tilde h^{1+a}$ give the bound.
+\end{proof}
+
+\begin{lemma}[The defects]\label{lem:mo-D}
+(a) For every non-pure cycle, $|W(\gamma)-I(\gamma)|\le C^p\bar W(\gamma)\bigl[\sum_{\rm edges}\tilde h^2+L^{-1}\sum_{\rm edges}\tilde h+L^{-1}\Id_{\gamma\ \text{meets an end site}}\bigr]$.
+(b) There is a universal constant $d_p$ (the defect sum of the frozen model, absolutely convergent) such that $\mathcal D_p=2Kd_p+O(C^p(\log L)^{2p}/L)$.
+\end{lemma}
+\begin{proof}
+(a) If no edge joins two adjacent cells, $F$ is smooth on $\prod_sQ_{\mathfrak z_s}$ and comparable there to its value at the points; Taylor's formula at the cell midpoints (first-order terms vanish) gives
+$|\int_{\prod Q}F-\prod q\,F(\text{midpoints})|\le C^p\prod q\,|F|(\sum_{\rm edges}\tilde h)^2$, and $(\sum\tilde h)^2\le2p\sum\tilde h^2$; moving the evaluation points from the midpoints to $u_{\mathfrak z}$ ($O(L^{-2})$) costs
+$C^p\bar WL^{-1}\sum\tilde h$, and $\prod q$ versus $\prod c$ costs $C^p\bar W(pL^{-2}+L^{-1}\Id_{\rm end})$. If an edge joins adjacent cells (then $\tilde h\ge c$ there), bound $|W|$ and $|I|$ separately by $C^p\bar W$
+(the cell integral of $|u-v|^{-1}$ over two adjacent cells is $\le C$ times $q^2$ times the point value).
+(b) Sum (a) over non-pure cycles, designating an edge $(\mathfrak x,\mathfrak y)$: $\sum_\gamma\bar W\tilde h_{\rm des}^2\le\sum_{\mathfrak x,\mathfrak y}\tilde h(\mathfrak x,\mathfrak y)^3(h^{2p-1})(\mathfrak y,\mathfrak x)\le(C\log L)^{2p-2}\sum\tilde h^4\le C^p(\log L)^{2p-2}$
+(Lemma~\ref{lem:mo-prof}); the terms with $L^{-1}$ sum to $C^p(\log L)^{2p}L^{-1}$. \emph{Locality.} The windows $\mathcal W_e$ of the $2K$ endpoints are pairwise disjoint (they are defined by lattice distance $\le\kappa L/8$, the cuts are $\ge\kappa L$ apart, and the two points $(x,\pm)$ of a site lie in the windows of $e$ and $-e$ respectively). Call the inner window of $e$ the points at lattice distance $\le\kappa L/16$ of $e$. If the two ends of the designated edge do not lie in the inner window of one endpoint, then $\tilde h_{\rm des}\le CL^{-1}$ and these cycles give $C^p(\log L)^{2p}L^{-2}$. If it lies in the inner window of $e$ but $\gamma$ has a vertex $\mathfrak z\notin\mathcal W_e$, then $h(\mathfrak z,\mathfrak x)\le CL^{-1}$ and
+$\sum_{\mathfrak z}h(\mathfrak y,\mathfrak z)\le C\log L$, so these give $C^p(\log L)^{2p}L^{-1}$. Every cycle not contained in a single $\mathcal W_e$ has, for each of its edges, one of these two properties, so $\mathcal D_p=\sum_e\mathcal D_p^{(e)}+O(C^p(\log L)^{2p}L^{-1})$, $\mathcal D_p^{(e)}$ the sum over cycles inside
+$\mathcal W_e$ (pure cycle included). \emph{Freezing.} By Lemma~\ref{lem:mo-freeze}(iv), $|\mathcal D_p^{(e)}-\sum_{\gamma^0\subset\mathcal W^0}(W-I)(\gamma^0)|$ is at most $C^p$ times
+$\sum_{\gamma\subset\mathcal W_e}\bar W[D^2L^{-2}\sum\tilde h^2+L^{-2}]$. With $D^2\le\sum_s\rho_e(\mathfrak z_s)^2$ ($\rho_e$ the lattice distance to $e$ plus one) and a designated edge,
+$\sum_{\mathfrak x,\mathfrak y}\tilde h^3\sum_{\mathfrak z\in\mathcal W_e}h(\mathfrak y,\mathfrak z)\rho_e(\mathfrak z)^2h(\mathfrak z,\mathfrak x)(C\log L)^{2p-2}\le C^p(\log L)^{2p-2}L$ (the sum over $\mathfrak z$ of $\rho_e^2h\,h$ is $\le CL$, the terms $\mathfrak z\in\{\mathfrak x,\mathfrak y\}$ give $\sum\tilde h^3\rho_e^2\le CL$), so the first term is $C^p(\log L)^{2p-2}L^{-1}$; the second is $C^p(\log L)^{2p}L^{-2}$. The pure cycle: $W(\gamma_e)=(4\pi^2)^{-p}(1+O(L^{-2}))$, its frozen value.
+\emph{The frozen model.} Its points are $-(a+\frac12)$ (type $\tilde A$) and $b+\frac12$ (type $\widetilde{A^c}$), $a,b\ge0$, and $\tilde h^0(\mathfrak x,\mathfrak y)\asymp T(r,r')=(r+r')^{-1}$, $r=a+\frac12$, $r'=b+\frac12$: a Hilbert-type operator on $\ell^2(\mathbb N+\frac12)$, $\|T\|\le\pi$. The defect bound of (a) holds in it (without the $L^{-1}$ terms), so $\sum_{\gamma^0}|W^0-I^0|\le C^p\sum_{x,y}T^3(x,y)\,T^{2p-1}(y,x)\le C^p\pi^{2p-1}\sum_{r,r'}(r+r')^{-3}<\infty$ (pointwise $T^{2p-1}(y,x)=\langle\delta_y,T^{2p-1}\delta_x\rangle\le\|T\|^{2p-1}\le\pi^{2p-1}$, a matrix element between unit vectors): $d_p$ is absolutely convergent. \emph{Tail.} Lattice sums of products of the convex decreasing functions $(r+r')^{-1}$ are dominated by the integrals over the intervals $[j,j+1]$, so $T^n(r,r')\le K^n(r,r')$, the $n$-th power of the Carleman kernel. By the Mellin transform, $K^n(r,r')=(rr')^{-1/2}\frac1{2\pi}\int(\frac\pi{\cosh\pi\xi})^n\e^{\mathrm i\xi\log(r/r')}\dd\xi$; shifting the contour to $|\operatorname{Im}\xi|=\frac12-\delta$ (where $|\cosh|\ge\sin\pi\delta\ge2\delta$) gives, for $0<\delta\le\frac14$,
+\[
+ T^n(r,r')\le K^n(r,r')\le(C/\delta)^n\,\frac1{\max(r,r')}\Bigl(\frac{\max(r,r')}{\min(r,r')}\Bigr)^{\delta}\qquad(n\ge1).
+\]
+(With $\delta=0$ the bound $C^n/\max(r,r')$ would be false in general: the pole of order $n$ of $\cosh^{-n}$ at $\xi=\pm\mathrm i/2$ gives $(\log\frac{\max}{\min})^{n-1}/\max$.) The cycles of the frozen model with a vertex at $r_{\mathfrak z}>R=\kappa L/8$ and a designated edge $(\mathfrak x,\mathfrak y)$ are bounded by $\sum T^a(\mathfrak z,\mathfrak x)T(\mathfrak x,\mathfrak y)^3T^b(\mathfrak y,\mathfrak z)$, $a+b=2p-1$ ($T^0=\delta$); inserting the bound, the sum over $\mathfrak z$ with $r_{\mathfrak z}>R$ is dominated by $r_{\mathfrak z}\asymp R$ and is $\le(C/\delta)^{2p-1}R^{-1+2\delta}$, while the sum over $\mathfrak x,\mathfrak y$ converges ($\sum T^3(r_xr_y)^{-\delta}<\infty$). With $\delta=1/\log L$ the frozen cycles leaving the window contribute $\le(C\log L)^{2p-1}L^{-1}$ ($R^{2\delta}\le\e^2$). Hence the frozen window sum differs from $d_p$ by $(C\log L)^{2p-1}L^{-1}$. The $2K$ endpoints have the same
+frozen model (reflection).
+\end{proof}
+
+\begin{proposition}[The non-oscillating part]\label{prop:mo-N}
+$\mathcal N_p=\frac{\langle h_p\rangle}{2\pi^2}\sum_i\log\frac1{\hat c_i}+F_p(t;s)+2Kd_p+O(C^p(\log L)^{2p}/L)$. In particular $\mathcal N_p-\langle h_p\rangle\mathcal N_1=(F_p-\langle h_p\rangle F_1)(t;s)+2K(d_p-\langle h_p\rangle d_1)+O(\cdot)$: the logarithms cancel.
+\end{proposition}
+\begin{proof}
+Lemmas~\ref{lem:mo-cell}(iii), \ref{lem:mo-R}, \ref{lem:mo-D}(b).
+\end{proof}
+
+\subsubsection*{The oscillating part}
+A word of $\mathcal O_p$ is $\Tr\prod_s[MU_{A^c}^{\epsilon_{2s-1}}M^*U_A^{\epsilon_{2s}}]$, $\epsilon\in\{0,1\}^{2p}\setminus\{0\}$. Written out it is a sum over cyclic sequences of $2p$ \emph{vertices}, each a site $z$ with an incoming point $\mathfrak z^{\rm in}$ and an outgoing point $\mathfrak z^{\rm out}$, joined by the $2p$ kernel factors $M$ or $\overline M$ between $\mathfrak z^{\rm out}$ and the next $\mathfrak z^{\rm in}$. For an \emph{ordinary} vertex $\mathfrak z^{\rm out}=\mathfrak z^{\rm in}$; a \emph{$U$-vertex} is a site $y$ with incoming chirality $\sigma$, $\mathfrak y^{\rm in}=(y,\sigma)$, $\mathfrak y^{\rm out}=(y,-\sigma)$, carrying the phase $-\e^{2\mathrm i\sigma\Phi_y}$: it jumps from $u=-\sigma\tau_y$ to its mirror image $-u$ (and $\rho(\mathfrak y^{\rm in})=\rho(\mathfrak y^{\rm out})$ since $\mathcal E=-\mathcal E$). Let $m\ge1$ be the number of $U$-vertices. A \emph{segment} is a maximal run of sites of $A^c$, resp.\ $A$, between consecutive cuts or chain ends (length $\ge\kappa L$).
+
+\begin{lemma}[Decorated chains]\label{lem:mo-decor}
+Fix a word with $m\ge1$ $U$-vertices.\\
+\textup{(a) Summation by parts.} Apply Lemma~\ref{lem:cv-abel} twice in each $U$-variable $y_r$ over its segment, in turn, with $\psi_y=\sigma\Phi_y$, $\nu_y=\sigma\vartheta_y$, the other variables held fixed. The word is then a sum of at most $C^p$ terms. In each, every $U$-vertex is either a \emph{boundary vertex} (one of the at most five sites nearest to an end of its segment, summed directly with the bound for a fixed site, with a coefficient built from $g,\Delta g$, bounded by $C$; at a chain end the summation by parts is applied only from the fourth site on, so that every second difference used is at distance $\ge3$ from the end, where (S$_2$) and Lemma~\ref{lem:mo-prof}(a) apply) or a \emph{bulk vertex}, summed over the segment with a product of second differences in place of $\e^{2\mathrm i\sigma\Phi_y}$ (the phase stays on the vertex). Each summand is bounded by $C^p\mathcal W$, where
+\[
+ \mathcal W=\prod_{\rm edges}\tilde h_e\ \prod_{\text{bulk }r}\bigl(1+\rho(\mathfrak y_r)\bigr)^{-2}.
+\]
+\textup{(b) Chains.} Order the $U$-vertices cyclically and let $n_r\ge0$ be the number of ordinary vertices between $y_r$ and $y_{r+1}$ ($\sum_rn_r=2p-m$). Then the sum of $\mathcal W$ over the ordinary vertices is at most
+$\prod_r\tilde H^{n_r+1}(\mathfrak y_r^{\rm out},\mathfrak y_{r+1}^{\rm in})\prod_{\rm bulk}(1+\rho)^{-2}$, and by Lemma~\ref{lem:mo-prof}(d) at most $(C\log L)^{2p-m}\prod_r\min\{(\rho_r+\rho_{r+1})^{-1},h(\mathfrak y_r^{\rm out},\mathfrak y_{r+1}^{\rm in})\}\prod_{\rm bulk}(1+\rho_r)^{-2}$.\\
+\textup{(c) Locality.} For a $U$-vertex let $e_r\in\mathcal E$ be a point nearest to $\mathfrak y_r^{\rm in}$ ($\mathfrak y^{\rm out}_r$ is then within $\rho_r/L$ of $-e_r$); call the assignment of labels \emph{returning} if $e_{r+1}=-e_r$ for all $r$ (then $m$ is even and all labels lie in $\{e,-e\}$ for one endpoint $e$, i.e.\ one cut; for the $U$-vertices with $\rho_r\le cL$ this means that the incoming chiralities alternate, $\sigma_{r+1}=-\sigma_r$, see Proposition~\ref{prop:mo-O}(ii)). Summing the bound of (b) over the positions of the $U$-vertices with a given labelling gives
+$C^p(C\log L)^{2p-m}\prod_r\rho_r^{-3}$ summed over $\rho_r\ge1$ (so $\le C^p(C\log L)^{2p-m}$) if the labelling is returning, and $\le C^p(C\log L)^{2p-m}L^{-1}$ otherwise.
+\end{lemma}
+\begin{proof}
+(a) \emph{Differences of the kernel factors.} Let $\mathfrak x,\mathfrak y$ be points of opposite types at which the sites move by $\Delta_x,\Delta_y$ ($a,b\le2$ differences, the second only at sites at distance $\ge3$ from the ends). $M(\mathfrak x,\mathfrak y)=\sqrt{c_xc_y}\,\Pi(u_x,u_y)$ with $\Pi$ homogeneous of degree $-1$ in $u_x-u_y$, $u_y$ moves by $c_y\asymp L^{-1}$ per site, $\Delta c=O(L^{-2})$, $\Delta^2c=O(L^{-3})$, $\Delta^2u=O(L^{-2})$. Hence $|\Delta_x^a\Delta_y^bM|\le C\tilde h^{1+a+b}$, where every factor $L^{-1}$ (a difference landing on $c$ or $\Delta^2u$) is absorbed using $L^{-1}\le2\tilde h$, $\tilde h\ge(1+L)^{-1}$. Also $|g|\le C$, $|\Delta g|\le CL^{-1}$, $|\Delta^2g|\le CL^{-2}$ ($|\sin\nu|\ge\sin\eta'$, (S$_2$)). Now Lemma~\ref{lem:cv-abel} writes the sum over $y_r$ as boundary terms at the four sites near the two ends (fixed sites, coefficients $\le C$) plus $\sum_y\e^{2\mathrm i\psi_y}\Delta(\Delta(Ag)g)_y$ with $A$ the product of the two kernel factors at $y_r$ (and of whatever has been transformed before). Expand by Leibniz: this is a sum of $\le C$ terms, each distributing the two differences over the two adjacent kernel factors (including a factor between two $U$-vertices, which then carries differences in both variables, still $\le C\tilde h^{1+a+b}$) or over $g$, $c_y$, each factor $\le C\tilde h_e$ for an adjacent edge $e$. Since $\tilde h_e\le C/(1+\rho(\mathfrak y))$ for every edge at $\mathfrak y$ (Lemma~\ref{lem:mo-prof}(a), $\rho(\mathfrak p)\ge1$), a difference in $y_r$ costs $\le C(1+\rho(\mathfrak y_r))^{-1}$ in addition to the factor $\tilde h_e$ already present; two differences cost $(1+\rho)^{-2}$. Processing the $U$-variables one after the other, the bounds are uniform in the other variables.\\
+(b) The sum over the $n_r$ ordinary vertices between two consecutive switching vertices of the product of the $n_r+1$ edge factors is $\tilde H^{n_r+1}(\mathfrak y_r^{\rm out},\mathfrak y_{r+1}^{\rm in})$; apply Lemma~\ref{lem:mo-prof}(d).\\
+(c) Boundary vertices at a cut have $\rho\le C$ and weight $\le C$; boundary vertices at a chain end have $\rho\ge cL$ (the end is at distance $\ge c_\kappa$ from $\mathcal E$), so the factor $(\rho_{r-1}+\rho_r)^{-1}$ of the adjacent run is $\le C/L$ (such terms are counted as non-returning). \emph{Returning:} $\min\{\cdot\}\le(\rho_r+\rho_{r+1})^{-1}\le(\rho_r\rho_{r+1})^{-1/2}$, and the product over the $m$ runs is $\prod_r\rho_r^{-1}$; with the weight $(1+\rho_r)^{-2}$ of a bulk vertex we get $\prod\rho_r^{-3}$, and there are $\le CK$ sites per unit of $\rho$. \emph{Not returning:} some run joins $\mathfrak y_r^{\rm out}$ (within $\rho_r/L$ of $-e_r$) to $\mathfrak y_{r+1}^{\rm in}$ (within $\rho_{r+1}/L$ of $e_{r+1}\ne-e_r$), and $|e_{r+1}+e_r|\ge c_\kappa$. If $\rho_r,\rho_{r+1}\le c'L$ then $h(\mathfrak y_r^{\rm out},\mathfrak y_{r+1}^{\rm in})\le C/L$; otherwise one of the weights is $(1+\rho)^{-2}\le CL^{-2}$ and $\sum_{\rho\ge c'L}(1+\rho)^{-2}\le C/L$ (for a boundary vertex at a cut, $\rho\le C$, the first case applies).
+\end{proof}
+
+\begin{proposition}[The oscillating part]\label{prop:mo-O}
+There is a function $o_p$, continuous on $(0,\pi)$, independent of $L$, of the chain, of $\Phi_{n_i}$ and of $s_i$, such that $\mathcal O_p=\sum_io_p(\varphi_i)+O(C^p(\log L)^{2p}/L)$.
+\end{proposition}
+\begin{proof}
+\emph{(i) Non-returning labellings.} By Lemma~\ref{lem:mo-decor}(a),(c), the terms of all words with a non-returning labelling contribute $O(C^p(\log L)^{2p-1}L^{-1})$ in total ($m\ge1$, at most $4^p$ words). These include all words with an odd number of $U$ (an odd number of switches at a cut): they carry the absolute phases $\e^{\pm2\mathrm i\Phi_{n_i}}$, and this is the exponent $2p-1$ of the Fisher--Hartwig remainder of Remark~\ref{rem:mo-sharp}.
+\emph{(ii) Returning labellings: restriction to the window and chirality balance.} In a returning term all $U$-vertices belong to one cut; restrict the ordinary vertices to the window $\mathcal W_e$ ($e$ the endpoint of the labelling). $U$-vertices with $\rho_r\ge cL$ contribute $\prod\rho^{-3}\le CL^{-2}$; a $U$-vertex with $\rho_r<cL$ lies in the inner window of $\pm e$, hence $h(\mathfrak y,\mathfrak z)\le CL^{-1}$ for every point $\mathfrak z\notin\mathcal W_e$ (including points near another cut, where $\rho(\mathfrak z)$ is small). A run through such an ordinary vertex $\mathfrak z$ therefore costs, by Lemma~\ref{lem:mo-prof}(b),(d), $\sum_{\mathfrak z\notin\mathcal W_e}\tilde H^a(\mathfrak y,\mathfrak z)\tilde H^b(\mathfrak z,\mathfrak y')\le(C\log L)^{n_r}L^{-1}$ ($a+b=n_r+1$): the run bound with $(\rho+\rho')^{-1}$ replaced by $L^{-1}$, which is still summable against the weights $\rho^{-2}$. In total $O(C^p(C\log L)^{2p}L^{-1})$. \emph{Chirality balance.} For $\rho_r<cL$, $\mathfrak y_r^{\rm in}=(y_r,\sigma_r)$ is at $u=-\sigma_r\tau_{y_r}$, close to $-\sigma_rt_i$, so its label is $e_r=-\sigma_rt_i$ (one sign for each chirality); $e_{r+1}=-e_r$ means $\sigma_{r+1}=-\sigma_r$, so $\sum_r\sigma_r=0$. The product of the $U$-phases $\prod_r(-\e^{2\mathrm i\sigma_r\Phi_{y_r}})$ is then a product over pairs $(r,r')$ with $\sigma_r=-\sigma_{r'}$ of $-\e^{2\mathrm i\sigma_r(\Phi_{y_r}-\Phi_{y_{r'}})}$: it depends on phase \emph{differences} only, never on the absolute $\Phi_{n_i}$. This is why $o_p$ does not depend on $\Phi_{n_i}$ and why the replacement $\Phi_y-\Phi_{y'}\to(y-y')\varphi_i$ of (iii) suffices.
+\emph{(iii) Freezing.} In a returning term replace the kernel factors by the frozen kernels $M^0$ of Lemma~\ref{lem:mo-freeze}(v) on the two mirror windows (the mirror window of $e$ is the window of $-e$; the mirror map is a reflection, and the frozen model is reflection invariant), $\vartheta_y$ by $\varphi_i$ in $g$, and $\Phi_y-\Phi_{y'}$ by $(y-y')\varphi_i$. Telescope over the $\le2p+m$ replaced factors; the summands of Lemma~\ref{lem:mo-decor}(a) are products of factors from the finite list $\{M,\Delta M,\Delta^2M,g,\Delta g,\Delta^2g,\text{phases}\}$, so each replacement is controlled as follows.
+\emph{Kernels.} By Lemma~\ref{lem:mo-freeze}(v) the replacement of $\Delta^aM$ costs a relative error $\le C(\rho_p+\rho_q)^2L^{-2}\le C(\rho_p+\rho_q)/L$ ($\rho\le C\kappa L$; $|w_x-w_y|\le\rho_x+\rho_y$ in the window). Attributing it to a vertex and using $\sum_{\mathfrak z}\tilde h(\mathfrak p,\mathfrak z)\rho(\mathfrak z)\tilde h(\mathfrak z,\mathfrak q)\le CK\sum_{r\le CL}\frac r{(\rho_p+r)(\rho_q+r)}\le C\log L$, the cost is $\le C^p(C\log L)^{2p-m+1}L^{-1}$; for a $U$-vertex the relative error $\rho/L$ against the weight $\rho^{-3}$ sums to $O(L^{-1})$.
+\emph{Frequencies and phases.} $|\vartheta_y-\varphi_i|\le C\rho_y/L$ and $|\Phi_y-\Phi_{y'}-(y-y')\varphi_i|\le C(\rho_y^2+\rho_{y'}^2)/L$ (first differences of $\vartheta$ are $\le C/L$), so the relative error of each $U$-vertex phase and of $g$ is $\le\min(2,C\rho^2/L)$, and the differences $\Delta g,\Delta^2g$ (absent in the frozen model, where $g$ is constant) are $\le C/L$; with the weight $\rho^{-3}$ of Lemma~\ref{lem:mo-decor}(c) we get $\sum_{\rho\ge1}\rho^{-3}\min(1,\rho^2/L)\le CL^{-1}\log L$ and $\sum\rho^{-3}\cdot L^{-1}\le CL^{-1}$ per vertex. This is why the summation by parts is two-fold: after one, the weight would be $\rho^{-2}$ and $\sum\rho^{-2}\min(1,\rho^2/L)\asymp L^{-1/2}$.
+\emph{(iv) The frozen series.} The sum over all words and all returning labellings of the frozen terms is $o_p(\varphi_i)$: the frozen model is the half-line sine kernel of the infinite homogeneous chain at Fermi momentum $\varphi_i$ in chirality form, the same Lemma~\ref{lem:mo-decor}(a)--(c) hold in it with $L=\infty$ in the weights (the boundary terms at infinity vanish), each term is bounded by $C^p\prod\rho^{-3}\cdot(\text{run sums})$ with convergent frozen run sums (Carleman bound $\|T\|\le\pi$ and Lemma~\ref{lem:mo-D}), so the series converges absolutely, uniformly for $\varphi$ in compact subsets of $(0,\pi)$ ($|g|\le C(\eta')$), and its terms are continuous in $\varphi$. The frozen series restricted as in (ii) (ordinary vertices in $\mathcal W_e$, $U$-vertices with $\rho<cL$) differs from the full frozen series by $O(C^p(C\log L)^{2p}L^{-1})$: the $U$-vertices with $\rho\ge cL$ give the tail $\sum_{\rho\ge cL}\rho^{-3}\le CL^{-2}$, and a frozen run through an ordinary vertex with $r>\kappa L/8$ is bounded by the tail estimate of Lemma~\ref{lem:mo-D}(b) (Carleman powers with $\delta=1/\log L$), at most $(C\log L)^{n_r+1}L^{-1}$ per run. It depends on $\varphi_i$ only, and by reflection not on $s_i$ nor on the sign of the endpoint.
+\end{proof}
+
+\subsubsection*{Identification of the constants}
+The non-returning terms of Lemma~\ref{lem:mo-decor}(c) (an odd number of switches at a cut, e.g.\ one $U$-vertex coupling $e$ to $-e$ and a run returning through the far field) carry the absolute phases $\e^{\pm2\mathrm i\Phi_{n_i}}$; they are the source of the remainder of Remark~\ref{rem:mo-sharp}, numerically of exact order $(\log L)^{2p-1}/L$.
+
+\begin{lemma}[Rate upgrade]\label{lem:mo-ident}
+Suppose that for every chain of the class and every $K$-cut configuration $\Tr(BB^*)^p-\sum_iT_{h_p}(\ell_i)=\mathcal A(t;s)+\sum_i\mathcal B(\varphi_i)+\mathcal E_L$ with $\mathcal A$, $\mathcal B$ continuous, independent of $L$
+and of the chain, and $\mathcal E_L\to0$ uniformly. Then $\mathcal A+\sum_i\mathcal B\equiv0$ on the separated configurations, i.e.\ $\Tr(BB^*)^p-\sum_iT_{h_p}(\ell_i)=\mathcal E_L$.
+\end{lemma}
+\begin{proof}
+$h_p$ is admissible (Definition~B.11: $\sigma=1$, $h_p(\nu(2\pi s))=(4\cosh^2\pi s)^{-p}$ analytic in $|\operatorname{Im}s|\le\frac14$ with exponential decay), so by Theorem~C.41
+(two Dirichlet ends, (S$_2$), $\mu_F$ mid-gap; it uses Theorem~C.64, the single-cut theory and Theorem~\ref{thm:mkvar}, not the present section) the left side is $o(1)$ uniformly over the class.
+Homogeneous chains ($a_n=1$, $b_n=0$, $\mu_F$ mid-gap at filling $n_F$) lie in the class with uniform constants when $\varphi=\arccos(\mu_F/2)$ stays in a compact subset of $(0,\pi)$; they have $\tau_n=\frac n{N+1}$, all
+$\varphi_i=\varphi$, and realise a dense set of $(t,\varphi)$ as $N,n_F,n_i$ vary. Along such sequences $\mathcal A(t_L;s)+K\mathcal B(\varphi_L)\to0$, so by continuity $\mathcal A(t;s)+K\mathcal B(\varphi)=0$ for all
+$(t,s,\varphi)$. For $K=1$ this makes $\mathcal B$ constant ($=-\mathcal A^{(1)}$, independent of $\varphi$), and then for every $K$, $\mathcal A(t;s)+\sum_i\mathcal B(\varphi_i)=\mathcal A(t;s)+K\mathcal B=0$ for arbitrary $\varphi_i$.
+\end{proof}
+Only homogeneous chains enter: for $K=1$ the input is the single-cut theory of the homogeneous Dirichlet chain alone (Theorem~B.12 with Proposition~C.15); for $K\ge2$ it is
+Theorem~C.41 on homogeneous chains. (Alternatively, for $K\ge2$, the exact continuum gluing identity of Lemma~C.46, applied to the cell-regularised traces --- whose
+divergent pure parts are the same operators on both sides --- gives $(F_p-\langle h_p\rangle F_1)(\tilde A)=\sum_r(F_p-\langle h_p\rangle F_1)(\text{arc}_r)$, and a single arc is reduced to a fixed one by a
+M\"obius map and $\delta_0\to0$; we do not need this.)
+
+\begin{proof}[Proof of Theorem~\ref{thm:mo-main}]
+Lemmas~\ref{lem:mo-red}, \ref{lem:mo-chiral} and Propositions~\ref{prop:mo-N}, \ref{prop:mo-O} give
+$\Tr(BB^*)^p=\frac{\langle h_p\rangle}{2\pi^2}\sum_i\log\frac1{\hat c_i}+F_p(t;s)+2Kd_p+\sum_io_p(\varphi_i)+O(C^p(\log L)^{2p}/L)$. By \eqref{eq:mkscaleI},
+$\ell_i=\log\frac1{\hat c_i}+\log\sin\varphi_i+\log\frac{4\sin\pi t_i}\pi-\sum_{j\ne i}s_is_jG(t_i,t_j)$ with $G(t,t')=\log|\sin\frac{\pi(t'-t)}2|-\log\sin\frac{\pi(t+t')}2$. So the hypothesis of
+Lemma~\ref{lem:mo-ident} holds with $\mathcal A=F_p+2Kd_p-Kc(h_p)-\frac{\langle h_p\rangle}{2\pi^2}\sum_i[\log\frac{4\sin\pi t_i}\pi-\sum_{j\ne i}s_is_jG(t_i,t_j)]$,
+$\mathcal B(\varphi)=o_p(\varphi)-\frac{\langle h_p\rangle}{2\pi^2}\log\sin\varphi$, $\mathcal E_L=O(C^p(\log L)^{2p}/L)$. The zero-weight form follows with Theorem~\ref{thm:cv}.
+\end{proof}
+
+\subsubsection*{Sharpness, analytic functionals, and the von Neumann entropy}
+\begin{remark}[The remainder is a Fisher--Hartwig mode; the power of $\log L$ grows with $p$]\label{rem:mo-sharp}\classN{}
+For $K=1$ (profiles A and homogeneous, two cut positions, $N=800,1600,3200$) the remainders of the normalised moments are, to $\le2.3\%$ of their size for $p=1,\dots,6$,
+\begin{multline*}
+ \Tr(4BB^*)^p \\
+   -4^pT_{h_p}(\ell)=-2\cos(2\pi\Tr C_A)\,R_p(\ell),\qquad R_p(\ell) \\
+   =-\operatorname*{Res}_{s=\mathrm i/2}\Bigl[f_p'(s)\,\e^{2\mathrm i\ell s}\frac{\Gamma(\frac12-\mathrm is)}{\Gamma(\frac12+\mathrm is)}\Bigr], \\
+   \ f_p \\
+   =\cosh^{-2p}(\pi s),
+\end{multline*}
+the first Poisson mode of the phase lattice of eigenvalues ($\Theta'(s)=\ell-\operatorname{Re}\psi(\frac12+\mathrm is)$; the zero of $\Gamma(\frac12-\mathrm is)/\Gamma(\frac12+\mathrm is)$ at $s=\frac{\mathrm i}2$ lowers the pole order to $2p$, so $\e^{\ell}R_p$ is a polynomial of degree $2p-1$ in $\ell$).
+$R_p$ is real and, for fixed $p$, $R_p(\ell)=\frac{2p\,(2\ell)^{2p-1}}{\pi^{2p}(2p-1)!}\e^{-\ell}(1+O(\ell^{-1}))$, $\e^{-\ell}=(LF)^{-1}$. This asymptotic form is valid only for $\ell\gg p^2$ (the subleading terms of the degree-$(2p-1)$ polynomial carry factors $p^2/\ell$; at $N\le3200$ it is a poor approximation for $p\ge3$). So the remainder of $\Tr(BB^*)^p$ is of exact order $(\log L)^{2p-1}/L$ whenever
+$\cos(2\pi\Tr C_A)\not\to0$; for $p=1$ it is $-\frac{2\ell}{\pi^2LF}\cos(2\pi\Tr C_A)$, the oscillating $\log L/L$ term suspected in Remark~\ref{rem:cv-num} (so the rate of Theorem~\ref{thm:cv} is sharp).
+The phase is $\Tr C_A\bmod1$, which $BB^*$ does not determine. Controls: a pure $1/L$ law fitted at $N=800$ misses the $N=3200$ remainder by $\ge59\%$ for $p=4,5,6$.
+Consequences (since the formula is numerical): (a) a bound $O(C^pL^{-1}(\log L)^b)$ with $b$ independent of $p$ is false for $p\ge2$ (in particular $O(L^{-1}\log^2L)$); (b) for $\ell\gg p^2$ the optimal per-moment remainder
+is plausibly $\asymp(2\ell/\pi)^{2p-1}/((2p-1)!\,L)$, whose factorial is what a summation over $p$ would need. \classO: a proof of the factorial form, and of the formula itself.
+\end{remark}
+
+\begin{corollary}[Analytic symmetric functionals]\label{cor:mo-analytic}\classP
+Let $\tilde h$ be analytic on a neighbourhood of $[0,\frac14]$ with $\tilde h(0)=0$, and $h(t)=\tilde h(t(1-t))$. Then, with $c>0$ depending on the neighbourhood,
+\[
+ \Tr h(C_A)=\sum_{i=1}^KT_h(\ell_i)+O\Bigl(\exp\Bigl(-c\,\frac{\log L}{\log\log L}\Bigr)\Bigr).
+\]
+This covers $\operatorname{Re}\log\chi_A(\theta)=\frac12\Tr\log(1-4\sin^2\frac\theta2\,BB^*)$ for $|\theta|<\pi$, i.e.\ $\log|\chi_A(\theta)|=-b^2\ell_\Sigma+K\log[G(1+b)G(1-b)]+O(\e^{-c_\theta\log L/\log\log L})$,
+$b=\frac\theta{2\pi}$, and the R\'enyi entropies $S^{(n)}_A$ for integer $n\ge2$ ($t^n+(1-t)^n$ is a polynomial in $t(1-t)$, $\ge2^{1-n}$ on $[0,\frac14]$).
+\end{corollary}
+\begin{proof}
+$g(d)=\tilde h(d)/d$ is analytic on the same neighbourhood; let $g_m$ be its Chebyshev truncation of degree $m$ on $[0,\frac14]$, $\|g-g_m\|\le C\varrho^{-m}$, and $q=dg_m=\sum_{p\le m+1}a_pd^p$, $|a_p|\le C\gamma^m$.
+Then $|\Tr(h-q)(C_A)|\le C\varrho^{-m}\Tr BB^*\le CK\varrho^{-m}\log L$, the same for $\sum_iT_{\tilde h-q}$, and Theorem~\ref{thm:mo-main} gives $|\Tr q(BB^*)-\sum_iT_q(\ell_i)|\le\sum_p|a_p|C^p(\log L)^{2p}L^{-1}\le(C'\log^2L)^{m+2}L^{-1}$.
+Take $m=\lfloor\log L/(2\log(C'\log^2L))\rfloor$.
+\end{proof}
+This rate is far from the truth ($L^{-(1-2|b|)}$ for $\chi$, $L^{-1/n}$ with an explicit oscillating term for $S^{(n)}$, Remark~\ref{rem:mkcgstatus}(b)), and numerically it cannot be much improved from moments with
+$p$-uniform logarithms: by Remark~\ref{rem:mo-sharp}, summing the true per-moment remainders requires the factorial in $(2\ell/\pi)^{2p-1}/(2p-1)!$; with it, the same argument would give $L^{-1+c}$.
+Non-analytic $h$ (non-integer R\'enyi index, the von Neumann entropy: $\tilde h(d)\sim d\log\frac1d$ at $0$) need in addition the fractional moments of Proposition~B.15 for the eigenvalues near $0$;
+with Theorem~\ref{thm:mo-main} this gives only a rate $o(1)$ of logarithmic type, worse than the power $L^{-b}$, $b<\frac{12}{19}$, of the single-cut route.
+
+\begin{remark}[The von Neumann entropy at a sharp rate]\label{rem:mo-vn}\classO{}
+The obstruction is not the chord kernel or the chirality split but the summation over $p$: the moments are the Taylor coefficients of the resolvent $\Tr\,BB^*(z-BB^*)^{-1}$ at $z=\infty$, and their remainders
+grow like $(\log L)^{2p-1}$ with the oscillating phase $\cos(2\pi\Tr C_A)$, so no moment-by-moment bound sums to a power rate near the spectral edges, and $S_1$ needs $z$ down to $|z|\approx L^{-2}$
+($\tilde h(d)=d\log\frac1d+\dots$). A route to $O(L^{-1}\log^aL)$ for $S_1$ would control $\Tr[BB^*(BB^*+\tau)^{-1}]$ for $\tau\ge L^{-2}$ non-perturbatively: a parametrix built from the frozen local resolvents at
+each cut (the half-line sine kernel in chirality form, which is diagonalised by the Mellin transform exactly as in Lemma~\ref{lem:mo-dilate}) glued to the continuum Hardy resolvent of $\Gamma$, with the
+oscillating terms of Lemma~\ref{lem:mo-decor}(c) (odd numbers of switches) kept as an explicit Fisher--Hartwig correction of size $(LF)^{-1}$ times powers of $\log(1/\tau)$. The localisation and
+freezing estimates of this section are the ingredients of the error bounds of such a parametrix; the factorial bookkeeping is replaced by the Mellin diagonalisation. This is not done here.
+\end{remark}
+
+\begin{remark}[Numerical evidence for the powers of $\log$]\label{rem:mo-num}\classN{}
+Computation (profiles A, B of \NF{chord_kernel}; six configurations with $K=1,2,3$; $N=200,\dots,3200$):
+$N|\Tr(BB^*)^p-\sum_iT_{h_p}(\ell_i)|\le0.024(\log N)^{2p-1}$ for $p=2,3,4$ (raw values $N|{\rm rem}|\le10.4,7.0,3.0$ at $N=3200$, growing slowly with $N$ as the $(\log N)^{2p-1}$ law predicts).
+\end{remark}
+

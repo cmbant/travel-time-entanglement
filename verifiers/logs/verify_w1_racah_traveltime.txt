@@ -1,0 +1,28 @@
+== (1) exact algebra: Heun commutant and Leonard duality
+PASS L=200: [T_H, P] = 0 and X tridiagonal in the Y-eigenbasis : ||[T_H,P]||/||T_H|| = <1e-12; off-tridiagonal / max = <1e-12
+PASS L=400: [T_H, P] = 0 and X tridiagonal in the Y-eigenbasis : ||[T_H,P]||/||T_H|| = <1e-12; off-tridiagonal / max = <1e-12
+PASS L=800: [T_H, P] = 0 and X tridiagonal in the Y-eigenbasis : ||[T_H,P]||/||T_H|| = <1e-12; off-tridiagonal / max = <1e-12
+== (2) exact link identity, turning point, dual link
+PASS L=200, (alpha,beta)=(0.4,0.5): link identity to 2e-14; last allowed link m = 173 vs m_t = 173.20; cut Q+1 = 81 < m_t : t_R/(m_t^2/4) - 1 = 6.88e-05 (x L^2 = 2.75)
+PASS L=200: t_R = m_t^2/4 (1 + O(L^-2))
+PASS L=400, (alpha,beta)=(0.3,0.6): link identity to 6e-15; last allowed link m = 319 vs m_t = 319.87; cut Q+1 = 121 < m_t : t_R/(m_t^2/4) - 1 = 1.62e-05 (x L^2 = 2.59)
+PASS L=400: t_R = m_t^2/4 (1 + O(L^-2))
+PASS L=1000, (alpha,beta)=(0.4,0.5): link identity to 6e-15; last allowed link m = 865 vs m_t = 866.02; cut Q+1 = 401 < m_t : t_R/(m_t^2/4) - 1 = 2.77e-06 (x L^2 = 2.77)
+PASS L=1000: t_R = m_t^2/4 (1 + O(L^-2))
+== (3) g_H as the cosine of the travel time, and the discrete travel time
+PASS L=200: g_H = -(m_t^2/2)(cos pi tau_cl - cos pi tau_cl(c)) exactly; discrete tau - tau_cl: 2.4e-02 (discrete total), 1.3e-05 (continuum total) : |g_H + (m_t^2/2) g_cl|/m_t^2 = 2.4e-16
+PASS L=400: g_H = -(m_t^2/2)(cos pi tau_cl - cos pi tau_cl(c)) exactly; discrete tau - tau_cl: 1.0e-02 (discrete total), 3.2e-06 (continuum total) : |g_H + (m_t^2/2) g_cl|/m_t^2 = 2.4e-16
+PASS L=800: g_H = -(m_t^2/2)(cos pi tau_cl - cos pi tau_cl(c)) exactly; discrete tau - tau_cl: 5.2e-03 (discrete total), 8.2e-07 (continuum total) : |g_H + (m_t^2/2) g_cl|/m_t^2 = 2.4e-16
+PASS L=1600: g_H = -(m_t^2/2)(cos pi tau_cl - cos pi tau_cl(c)) exactly; discrete tau - tau_cl: 1.2e-02 (discrete total), 2.0e-07 (continuum total) : |g_H + (m_t^2/2) g_cl|/m_t^2 = 3.0e-16
+== (4) discrete travel-time commutant of the Racah chain (approximate), exact Heun g (exact)
+PASS discrete T (unfolded link at q=0): ||[A,C]|| L <= 0.4 and the weights ||B~ A^p||, p <= 4, are bounded : ||[A,C]|| = 3.8e-04, 1.5e-04, 7.7e-05, 1.8e-04; max_p S_p = 0.106, 0.094, 0.106, 0.105
+PASS negative regression: the folded first link as local coefficient makes S_3 grow like L^(1/2) : S_3 = 0.140, 0.189, 0.273, 0.389; exponent 0.50
+PASS exact Heun g: ||[A,C]|| = 0 and S_1..S_5 bounded : S_p at L=1600: 0.105, 0.053, 0.042, 0.048, 0.069
+== (5) generic smooth chain with a simple turning point beyond the cut: smooth travel-time profile
+PASS node-centred smooth profile: ||[A,C]|| L <= 0.03 (falls like 1/L) and S_p bounded for p <= 4 : ||[A,C]|| = 1.7e-04, 8.5e-05, 4.4e-05, 2.2e-05, 1.1e-05; S_1..S_4 at L=1600: 0.105, 0.054, 0.043, 0.047
+PASS near-Fermi matrix elements of g are the shift model up to O(1/L) : max|g_lk|(|l-k|>=2) = 4.2e-03, 1.9e-03, 9.0e-04, 4.3e-04, 2.1e-04; |g_(k,k+1)| - 1/2: 3.2e-02, 1.6e-02, 7.9e-03, 4.0e-03, 2.0e-03
+PASS negative regression: tau measured from the first site (not the node) makes S_3 grow like L^(1/2) : S_3 = 0.145, 0.203, 0.290, 0.411, 0.581
+== (6) delocalisation and kernel decay at the Airy layer (folded Racah chain)
+PASS N max_n phi_k^2 near the Fermi level grows like L^0.35 (L^(1/3) at the Airy layer) : values 6.8, 8.7, 11.0, 14.0, 17.6
+PASS kernel decay constant C_0 (prefix rows) grows like L^0.17; C_1..C_3 bounded : C_0 = 1.36, 1.53, 1.74, 1.95, 2.20; max C_1..C_3 = 0.79
+ALL PASS

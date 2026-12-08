@@ -1,0 +1,29 @@
+  trap N=500: n_*=425.87 ell_e=3.537 sigma=+1  u_L=-0.954: dTr=2.0e-03 dS=3.9e-03 dVar=1.4e-03  u_L=-0.105: dTr=1.0e-03 dS=3.4e-03 dVar=9.5e-04  u_L=+1.025: dTr=1.3e-04 dS=7.9e-04 dVar=1.3e-04  wrong-ell dTr=4.5e-02
+  trap N=1000: n_*=852.75 ell_e=4.455 sigma=+1  u_L=-0.953: dTr=1.3e-03 dS=2.6e-03 dVar=8.9e-04  u_L=-0.055: dTr=6.1e-04 dS=2.1e-03 dVar=5.7e-04  u_L=+1.067: dTr=7.3e-05 dS=4.6e-04 dVar=7.3e-05  wrong-ell dTr=4.6e-02
+  trap N=2000: n_*=1705.90 ell_e=5.614 sigma=+1  u_L=-0.961: dTr=8.3e-04 dS=1.6e-03 dVar=5.6e-04  u_L=-0.070: dTr=3.9e-04 dS=1.3e-03 dVar=3.7e-04  u_L=+0.998: dTr=5.5e-05 dS=3.3e-04 dVar=5.5e-05  wrong-ell dTr=4.7e-02
+  trap N=4000: n_*=3413.39 ell_e=7.071 sigma=+1  u_L=-0.974: dTr=5.6e-04 dS=1.1e-03 dVar=3.7e-04  u_L=+0.016: dTr=2.2e-04 dS=7.9e-04 dVar=2.1e-04  u_L=+1.006: dTr=3.3e-05 dS=2.0e-04 dVar=3.3e-05  wrong-ell dTr=4.9e-02
+PASS [1] trap: max errors decay, log-log slopes Tr -0.62, S_1 -0.63, var -0.63
+PASS [1] trap: at N=4000 max |Tr K - N_Ai| = 5.6e-04, |S_1 - Tr H_1(K_u)| = 1.1e-03, |var - Tr K_u(1-K_u)| = 3.7e-04
+PASS [2] trap: wrong edge length 1.25 ell_e, trace error at u=-1 = 0.045, 0.046, 0.047, 0.049 (no decay)
+  kraw N=500: n_*=454.67 ell_e=3.392 sigma=+1  u_L=-0.934: dTr=3.8e-03 dS=6.9e-03 dVar=2.5e-03  u_L=-0.050: dTr=9.6e-04 dS=3.3e-03 dVar=8.9e-04  u_L=+1.129: dTr=1.6e-04 dS=1.0e-03 dVar=1.6e-04  wrong-ell dTr=4.1e-02
+  kraw N=1000: n_*=909.17 ell_e=4.264 sigma=+1  u_L=-1.096: dTr=3.6e-03 dS=5.5e-03 dVar=2.1e-03  u_L=+0.077: dTr=5.2e-04 dS=1.9e-03 dVar=5.0e-04  u_L=+1.015: dTr=1.2e-04 dS=7.2e-04 dVar=1.2e-04  wrong-ell dTr=5.8e-02
+  kraw N=2000: n_*=1818.17 ell_e=5.370 sigma=+1  u_L=-1.056: dTr=2.1e-03 dS=3.4e-03 dVar=1.3e-03  u_L=+0.061: dTr=3.4e-04 dS=1.3e-03 dVar=3.3e-04  u_L=+0.992: dTr=7.9e-05 dS=4.8e-04 dVar=7.9e-05  wrong-ell dTr=5.5e-02
+  kraw N=4000: n_*=3636.17 ell_e=6.765 sigma=+1  u_L=-0.986: dTr=1.2e-03 dS=2.1e-03 dVar=7.7e-04  u_L=+0.049: dTr=2.2e-04 dS=8.2e-04 dVar=2.1e-04  u_L=+0.936: dTr=5.6e-05 dS=3.3e-04 dVar=5.6e-05  wrong-ell dTr=4.9e-02
+PASS [1] kraw: max errors decay, log-log slopes Tr -0.57, S_1 -0.59, var -0.58
+PASS [1] kraw: at N=4000 max |Tr K - N_Ai| = 1.2e-03, |S_1 - Tr H_1(K_u)| = 2.1e-03, |var - Tr K_u(1-K_u)| = 7.7e-04
+PASS [2] kraw: wrong edge length 1.25 ell_e, trace error at u=-1 = 0.041, 0.058, 0.055, 0.049 (no decay)
+  hahn N=500: n_*=427.26 ell_e=2.805 sigma=-1  u_L=-0.984: dTr=3.9e-03 dS=7.0e-03 dVar=2.6e-03  u_L=+0.086: dTr=9.1e-04 dS=3.4e-03 dVar=8.7e-04  u_L=+1.156: dTr=1.4e-04 dS=8.9e-04 dVar=1.4e-04  wrong-ell dTr=4.6e-02
+  hahn N=1000: n_*=854.31 ell_e=3.532 sigma=-1  u_L=-1.079: dTr=2.8e-03 dS=4.7e-03 dVar=1.7e-03  u_L=+0.053: dTr=6.2e-04 dS=2.3e-03 dVar=5.8e-04  u_L=+0.902: dTr=1.5e-04 dS=8.5e-04 dVar=1.5e-04  wrong-ell dTr=5.7e-02
+  hahn N=2000: n_*=1707.92 ell_e=4.453 sigma=-1  u_L=-0.993: dTr=1.5e-03 dS=2.8e-03 dVar=1.0e-03  u_L=-0.094: dTr=4.9e-04 dS=1.6e-03 dVar=4.5e-04  u_L=+1.028: dTr=7.5e-05 dS=4.6e-04 dVar=7.5e-05  wrong-ell dTr=4.9e-02
+  hahn N=4000: n_*=3415.13 ell_e=5.610 sigma=-1  u_L=-1.004: dTr=1.1e-03 dS=1.9e-03 dVar=6.8e-04  u_L=+0.065: dTr=2.5e-04 dS=9.1e-04 dVar=2.3e-04  u_L=+0.957: dTr=5.3e-05 dS=3.2e-04 dVar=5.3e-05  wrong-ell dTr=5.1e-02
+PASS [1] hahn: max errors decay, log-log slopes Tr -0.66, S_1 -0.65, var -0.65
+PASS [1] hahn: at N=4000 max |Tr K - N_Ai| = 1.1e-03, |S_1 - Tr H_1(K_u)| = 1.9e-03, |var - Tr K_u(1-K_u)| = 6.8e-04
+PASS [2] hahn: wrong edge length 1.25 ell_e, trace error at u=-1 = 0.046, 0.057, 0.049, 0.051 (no decay)
+  trap N=500 u_L=-0.105: lambda_1..7 = 3.7e-02 8.6e-05 1.4e-07 2.0e-10 2.7e-13 3.3e-16 3.7e-19  max ratio 2.3e-03  |S_1/2 - Tr H_1/2(K_u)| = 5.4e-03
+  trap N=1000 u_L=-0.055: lambda_1..7 = 3.4e-02 7.8e-05 1.3e-07 2.1e-10 3.2e-13 4.6e-16 6.4e-19  max ratio 2.3e-03  |S_1/2 - Tr H_1/2(K_u)| = 3.4e-03
+  trap N=2000 u_L=-0.070: lambda_1..7 = 3.5e-02 8.5e-05 1.6e-07 2.7e-10 4.5e-13 7.3e-16 1.1e-18  max ratio 2.4e-03  |S_1/2 - Tr H_1/2(K_u)| = 2.1e-03
+  trap N=4000 u_L=+0.016: lambda_1..7 = 2.9e-02 6.6e-05 1.2e-07 2.1e-10 3.5e-13 5.9e-16 9.7e-19  max ratio 2.2e-03  |S_1/2 - Tr H_1/2(K_u)| = 1.3e-03
+PASS [3] geometric decay: max lambda_(j+1)/lambda_j (j<=6) = 2.4e-03 over N, K_0: 2.4e-03 (j<=4)
+PASS [3] S_1/2 error decays, slope -0.68, 1.3e-03 at N=4000
+runtime 9 s
+ALL PASS

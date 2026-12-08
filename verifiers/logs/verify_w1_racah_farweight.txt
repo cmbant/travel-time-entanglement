@@ -1,0 +1,43 @@
+== (1) prop:heunweight proof: exact commutation and the kernel identity
+PASS L=40 (Q,R)=(16,20): [H,P]=[H,W]=0 and identity : [H,P] <1e-12, [H,W] <1e-12, identity <1e-11, max|rho| 0.9494
+PASS L=40: negative regression, identity without the rank-two term fails : residual 0.599
+PASS L=200 (Q,R)=(80,100): [H,P]=[H,W]=0 and identity : [H,P] <1e-12, [H,W] <1e-12, identity <1e-11, max|rho| 0.9904
+PASS L=200: negative regression, identity without the rank-two term fails : residual 0.197
+PASS L=200 (Q,R)=(140,40): [H,P]=[H,W]=0 and identity : [H,P] <1e-12, [H,W] <1e-12, identity <1e-11, max|rho| 0.9724
+PASS L=200: negative regression, identity without the rank-two term fails : residual 0.374
+PASS L=800 (Q,R)=(240,480): [H,P]=[H,W]=0 and identity : [H,P] <1e-12, [H,W] <1e-12, identity <1e-11, max|rho| 0.9983
+PASS L=800: negative regression, identity without the rank-two term fails : residual 0.052
+PASS L=1600 (Q,R)=(640,800): [H,P]=[H,W]=0 and identity : [H,P] <1e-12, [H,W] <1e-12, identity <1e-11, max|rho| 0.9988
+PASS L=1600: negative regression, identity without the rank-two term fails : residual 0.037
+== (2) Tr[H^2 C(1-C)] <= (L+1)^6 (sqrt V + 1)^2 on every even cut
+PASS L=24: kappa <= (L+1)^3/2, |t_R|(2R+2) <= (L+1)^3/4 : kappa/(L+1)^3 = 0.3597, max |t_R|(2R+2)/(L+1)^3 = 0.1799
+PASS L=24: 144 cuts, ||(1-W)PHW||_HS^2 = Tr[H^2 C(1-C)] and the two bounds : max ratio to (L+1)^6(sqrtV+1)^2: 0.0194; to general form: 0.0391; trace identity <1e-12
+PASS L=40: kappa <= (L+1)^3/2, |t_R|(2R+2) <= (L+1)^3/4 : kappa/(L+1)^3 = 0.3707, max |t_R|(2R+2)/(L+1)^3 = 0.1853
+PASS L=40: 400 cuts, ||(1-W)PHW||_HS^2 = Tr[H^2 C(1-C)] and the two bounds : max ratio to (L+1)^6(sqrtV+1)^2: 0.0238; to general form: 0.0433; trace identity 7.3e-12
+PASS L=64: kappa <= (L+1)^3/2, |t_R|(2R+2) <= (L+1)^3/4 : kappa/(L+1)^3 = 0.3760, max |t_R|(2R+2)/(L+1)^3 = 0.1880
+PASS L=64: 1024 cuts, ||(1-W)PHW||_HS^2 = Tr[H^2 C(1-C)] and the two bounds : max ratio to (L+1)^6(sqrtV+1)^2: 0.0239; to general form: 0.0422; trace identity 2.6e-11
+== (3) thm:vt: far weight sum_{|xi|>X} lambda(1-lambda) <= X^-2 (L+1)^6 Omega^-2 (sqrt V+1)^2
+PASS (0.4,0.5) L=200: tail bound (bound/X^2 with bound=6.5) : X=1.00: 2.29e-02, X=2.00: 4.19e-04, X=4.00: 1.99e-07, X=1.05: 2.29e-02; sum xi^2 d = 0.0930
+PASS (0.4,0.5) L=400: tail bound (bound/X^2 with bound=6.7) : X=1.00: 2.48e-02, X=2.00: 7.14e-04, X=4.00: 2.02e-07, X=1.06: 2.48e-02; sum xi^2 d = 0.1113
+PASS (0.4,0.5) L=800: tail bound (bound/X^2 with bound=7.0) : X=1.00: 8.97e-03, X=2.00: 3.49e-04, X=4.00: 2.63e-07, X=1.07: 8.97e-03; sum xi^2 d = 0.1168
+PASS (0.4,0.5) L=1600: tail bound (bound/X^2 with bound=7.2) : X=1.00: 1.59e-02, X=2.00: 9.13e-04, X=4.00: 1.75e-06, X=1.08: 1.59e-02; sum xi^2 d = 0.1297
+PASS (0.3,0.6) L=200: tail bound (bound/X^2 with bound=8.3) : X=1.00: 1.21e-02, X=2.00: 1.59e-04, X=4.00: 1.16e-06, X=1.05: 1.21e-02; sum xi^2 d = 0.1011
+PASS (0.3,0.6) L=400: tail bound (bound/X^2 with bound=8.9) : X=1.00: 3.91e-03, X=2.00: 1.42e-03, X=4.00: 1.18e-06, X=1.06: 3.91e-03; sum xi^2 d = 0.1009
+PASS (0.3,0.6) L=800: tail bound (bound/X^2 with bound=9.2) : X=1.00: 8.18e-03, X=2.00: 2.93e-04, X=4.00: 2.53e-06, X=1.07: 8.18e-03; sum xi^2 d = 0.1147
+PASS (0.3,0.6) L=1600: tail bound (bound/X^2 with bound=9.5) : X=1.00: 1.52e-02, X=2.00: 8.29e-04, X=4.00: 1.38e-06, X=1.08: 1.52e-02; sum xi^2 d = 0.1277
+PASS (0.7,0.2) L=200: tail bound (bound/X^2 with bound=16.1) : X=1.00: 6.21e-02, X=2.00: 8.49e-04, X=4.00: 5.00e-06, X=1.05: 6.21e-02; sum xi^2 d = 0.0779
+PASS (0.7,0.2) L=400: tail bound (bound/X^2 with bound=16.8) : X=1.00: 2.53e-03, X=2.00: 2.53e-03, X=4.00: 3.73e-07, X=1.06: 2.53e-03; sum xi^2 d = 0.0937
+PASS (0.7,0.2) L=800: tail bound (bound/X^2 with bound=17.5) : X=1.00: 6.03e-03, X=2.00: 1.73e-04, X=4.00: 3.66e-06, X=1.07: 6.03e-03; sum xi^2 d = 0.1087
+PASS (0.7,0.2) L=1600: tail bound (bound/X^2 with bound=18.1) : X=1.00: 5.19e-02, X=2.00: 6.73e-04, X=4.00: 3.99e-06, X=1.08: 1.42e-02; sum xi^2 d = 0.1235
+INFO (0.4, 0.5): [numerical evidence only] fitted slope of sum xi^2 lambda(1-lambda) against log(LF): 0.0167 (lattice-sum prediction 1/(6 pi^2) = 0.0169; four L values, offset fluctuations not removed)
+INFO (0.3, 0.6): [numerical evidence only] fitted slope of sum xi^2 lambda(1-lambda) against log(LF): 0.0135 (lattice-sum prediction 1/(6 pi^2) = 0.0169; four L values, offset fluctuations not removed)
+INFO (0.7, 0.2): [numerical evidence only] fitted slope of sum xi^2 lambda(1-lambda) against log(LF): 0.0219 (lattice-sum prediction 1/(6 pi^2) = 0.0169; four L values, offset fluctuations not removed)
+== (4) thm:FM via prop:FMjacobi on the dual chain
+PASS L=24: X in psi basis is tridiagonal with |entries| = |Y|; cross-ratio <= (Q+5)/4 : beyond-tridiagonal 1.8e-15, ||X_psi|-|Y|| 9.5e-15, max gamma/((Q+5)/4) 0.800
+PASS L=40: X in psi basis is tridiagonal with |entries| = |Y|; cross-ratio <= (Q+5)/4 : beyond-tridiagonal 2.3e-15, ||X_psi|-|Y|| 1.0e-14, max gamma/((Q+5)/4) 0.821
+PASS L=200: X in psi basis is tridiagonal with |entries| = |Y|; cross-ratio <= (Q+5)/4 : beyond-tridiagonal 3.1e-14, ||X_psi|-|Y|| 2.1e-13, max gamma/((Q+5)/4) 0.923
+== (5) Racah chain as a smooth critical cut (thm:lwsmooth(i)): (S), (F), (N) for Y/L^2 near the cut
+PASS (0.4,0.5): min a_n, L*max|Delta|, (F) margin eta_0, L*dist(mu, spec) : 0.161,1.18,0.598,1.005; 0.160,1.20,0.596,1.00125; 0.160,1.20,0.595,1.0003125 at L=400,1600,6400
+PASS (0.3,0.6): min a_n, L*max|Delta|, (F) margin eta_0, L*dist(mu, spec) : 0.201,0.88,0.795,1.205; 0.200,0.90,0.792,1.20125; 0.199,0.90,0.791,1.2003125 at L=400,1600,6400
+PASS (0.7,0.2): min a_n, L*max|Delta|, (F) margin eta_0, L*dist(mu, spec) : 0.071,1.69,0.154,0.405; 0.070,1.70,0.156,0.40125; 0.069,1.70,0.157,0.4003125 at L=400,1600,6400
+ALL PASS

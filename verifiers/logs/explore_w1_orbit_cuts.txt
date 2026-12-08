@@ -1,0 +1,41 @@
+[1]-[2] decomposition residuals S_A - sum_j S(C^(j)_{A_j}) (and Renyi-2, variance); cuts: 2 on orbit 1, 1 in the barrier, 1 on orbit 2
+  L=300 asym=0.37 mu=0.6 dist(mu,spec)=3.6e-02 orbits=[0.19  0.327 0.677 0.803] segs=[(0.22, 0.29), (0.45, 0.73)]: dS1=-1.3e-13  dS2=-1.7e-14  dvar=-8.4e-15
+  L=300 asym=0.37 mu=0.6 dist(mu,spec)=3.6e-02 orbits=[0.19  0.327 0.677 0.803] segs=[(0.0, 0.24), (0.29, 0.42), (0.7, 1.0)]: dS1=-7.8e-14  dS2=-1.2e-14  dvar=-6.2e-15
+  L=300 asym=0.37 mu=0.6 dist(mu,spec)=3.6e-02 orbits=[0.19  0.327 0.677 0.803] segs=[(0.23, 0.4), (0.55, 0.72)]: dS1=-2.7e-14  dS2=-7.1e-15  dvar=-3.3e-15
+  L=300 asym=1.3 mu=0.6 dist(mu,spec)=3.6e-02 orbits=[0.183 0.33  0.683 0.797] segs=[(0.22, 0.29), (0.45, 0.73)]: dS1=-7.2e-14  dS2=-1.3e-14  dvar=-6.7e-15
+  L=300 asym=1.3 mu=0.6 dist(mu,spec)=3.6e-02 orbits=[0.183 0.33  0.683 0.797] segs=[(0.0, 0.24), (0.29, 0.42), (0.7, 1.0)]: dS1=-1.1e-13  dS2=-1.2e-14  dvar=-5.7e-15
+  L=300 asym=1.3 mu=0.6 dist(mu,spec)=3.6e-02 orbits=[0.183 0.33  0.683 0.797] segs=[(0.23, 0.4), (0.55, 0.72)]: dS1=-1.5e-13  dS2=-2.6e-14  dvar=-1.2e-14
+  L=600 asym=0.37 mu=0.6 dist(mu,spec)=4.5e-03 orbits=[0.19  0.327 0.677 0.803] segs=[(0.22, 0.29), (0.45, 0.73)]: dS1=+1.1e-13  dS2=+5.3e-15  dvar=+3.0e-15
+  L=600 asym=0.37 mu=0.6 dist(mu,spec)=4.5e-03 orbits=[0.19  0.327 0.677 0.803] segs=[(0.0, 0.24), (0.29, 0.42), (0.7, 1.0)]: dS1=+3.0e-13  dS2=+8.9e-15  dvar=+4.7e-15
+  L=600 asym=0.37 mu=0.6 dist(mu,spec)=4.5e-03 orbits=[0.19  0.327 0.677 0.803] segs=[(0.23, 0.4), (0.55, 0.72)]: dS1=+5.0e-14  dS2=-3.6e-15  dvar=-1.8e-15
+  L=600 asym=1.3 mu=0.6 dist(mu,spec)=7.6e-03 orbits=[0.185 0.332 0.683 0.798] segs=[(0.22, 0.29), (0.45, 0.73)]: dS1=+1.5e-13  dS2=+1.6e-14  dvar=+8.8e-15
+  L=600 asym=1.3 mu=0.6 dist(mu,spec)=7.6e-03 orbits=[0.185 0.332 0.683 0.798] segs=[(0.0, 0.24), (0.29, 0.42), (0.7, 1.0)]: dS1=-1.5e-13  dS2=-2.0e-14  dvar=-9.0e-15
+  L=600 asym=1.3 mu=0.6 dist(mu,spec)=7.6e-03 orbits=[0.185 0.332 0.683 0.798] segs=[(0.23, 0.4), (0.55, 0.72)]: dS1=+5.7e-14  dS2=+5.3e-15  dvar=+2.4e-15
+  L=1200 asym=0.37 mu=0.6 dist(mu,spec)=1.2e-02 orbits=[0.19  0.327 0.677 0.804] segs=[(0.22, 0.29), (0.45, 0.73)]: dS1=+2.3e-13  dS2=+8.0e-15  dvar=+2.7e-15
+  L=1200 asym=0.37 mu=0.6 dist(mu,spec)=1.2e-02 orbits=[0.19  0.327 0.677 0.804] segs=[(0.0, 0.24), (0.29, 0.42), (0.7, 1.0)]: dS1=+1.2e-13  dS2=+1.1e-14  dvar=+6.3e-15
+  L=1200 asym=0.37 mu=0.6 dist(mu,spec)=1.2e-02 orbits=[0.19  0.327 0.677 0.804] segs=[(0.23, 0.4), (0.55, 0.72)]: dS1=+3.2e-13  dS2=+3.1e-14  dvar=+1.5e-14
+  L=1200 asym=1.3 mu=0.6 dist(mu,spec)=2.1e-04 orbits=[0.185 0.332 0.683 0.798] segs=[(0.22, 0.29), (0.45, 0.73)]: dS1=-1.8e-13  dS2=-1.3e-15  dvar=-1.1e-15
+  L=1200 asym=1.3 mu=0.6 dist(mu,spec)=2.1e-04 orbits=[0.185 0.332 0.683 0.798] segs=[(0.0, 0.24), (0.29, 0.42), (0.7, 1.0)]: dS1=+6.3e-14  dS2=-4.0e-15  dvar=-2.4e-15
+  L=1200 asym=1.3 mu=0.6 dist(mu,spec)=2.1e-04 orbits=[0.185 0.332 0.683 0.798] segs=[(0.23, 0.4), (0.55, 0.72)]: dS1=-4.4e-13  dS2=-2.6e-14  dvar=-1.3e-14
+  max residual = 4.4e-13
+[3] mutual information between X on orbit 1 and Y on orbit 2 (and a control with both on orbit 1)
+  L=300: I(X:Y) across orbits = -7.4e-14   same orbit control = 0.169
+  L=600: I(X:Y) across orbits = -2.6e-14   same orbit control = 0.149
+  L=1200: I(X:Y) across orbits = +1.6e-13   same orbit control = 0.149
+[4] negative control: resonance.  Lower barrier (h = 50, L = 100), symmetric wells: the levels near 0.6 are tunnelling doublets (splitting ~1e-5); mu between the two members of a doublet, A = the left half (one barrier cut).  The decomposition predicts S_A = 0; the hybridised doublet split by the cut gives S_A ~ log 2.
+  doublet 0.608539, 0.608555 (splitting 1.6e-05); log 2 = 0.6931
+  L=100 asym=0.0 mu=0.6085468216245531 dist(mu,spec)=8.0e-06 orbits=[0.15 0.42 0.57 0.84] segs=[(0.0, 0.5)]: dS1=+6.9e-01  dS2=+6.9e-01  dvar=+2.5e-01
+  resonant residual dS1 = +0.6932 (non-resonant residuals above: <= 4e-13)
+[5] lower barriers: residuals against L (mu = mid-gap nearest 0.6, asym = 0.37)
+  h=50  L=100 asym=0.37 mu=0.6062188978539385 dist(mu,spec)=2.7e-02 orbits=[0.15 0.43 0.57 0.84] segs=[(0.22, 0.29), (0.45, 0.73)]: dS1=+3.1e-03  dS2=+9.8e-04  dvar=+4.5e-04
+  h=50  L=200 asym=0.37 mu=0.6081461770203161 dist(mu,spec)=1.5e-02 orbits=[0.15  0.43  0.575 0.84 ] segs=[(0.22, 0.29), (0.45, 0.73)]: dS1=+2.4e-03  dS2=+7.1e-04  dvar=+3.3e-04
+  h=50  L=400 asym=0.37 mu=0.5870994835080114 dist(mu,spec)=1.4e-02 orbits=[0.15  0.428 0.578 0.84 ] segs=[(0.22, 0.29), (0.45, 0.73)]: dS1=+5.1e-05  dS2=+1.2e-05  dvar=+5.6e-06
+  h=50  L=800 asym=0.37 mu=0.5973682685719837 dist(mu,spec)=6.6e-03 orbits=[0.15  0.429 0.578 0.841] segs=[(0.22, 0.29), (0.45, 0.73)]: dS1=+1.4e-07  dS2=+2.5e-08  dvar=+1.2e-08
+  h=60  L=100 asym=0.37 mu=0.565794142734978 dist(mu,spec)=5.3e-02 orbits=[0.15 0.39 0.6  0.83] segs=[(0.22, 0.29), (0.45, 0.73)]: dS1=+1.5e-05  dS2=+4.1e-06  dvar=+1.9e-06
+  h=60  L=200 asym=0.37 mu=0.6149888483790622 dist(mu,spec)=4.7e-02 orbits=[0.155 0.4   0.605 0.83 ] segs=[(0.22, 0.29), (0.45, 0.73)]: dS1=+2.7e-08  dS2=+7.3e-09  dvar=+3.3e-09
+  h=60  L=400 asym=0.37 mu=0.6160620082441868 dist(mu,spec)=2.2e-02 orbits=[0.158 0.4   0.605 0.832] segs=[(0.22, 0.29), (0.45, 0.73)]: dS1=+1.3e-13  dS2=+4.0e-14  dvar=+2.0e-14
+  h=60  L=800 asym=0.37 mu=0.5912282778210696 dist(mu,spec)=1.0e-02 orbits=[0.158 0.4   0.606 0.834] segs=[(0.22, 0.29), (0.45, 0.73)]: dS1=-2.6e-13  dS2=-3.5e-14  dvar=-1.6e-14
+  h=80  L=100 asym=0.37 mu=0.5776514434019795 dist(mu,spec)=8.5e-02 orbits=[0.16 0.37 0.63 0.82] segs=[(0.22, 0.29), (0.45, 0.73)]: dS1=+1.8e-10  dS2=+5.5e-11  dvar=+2.3e-11
+  h=80  L=200 asym=0.37 mu=0.5811178935162881 dist(mu,spec)=2.3e-02 orbits=[0.165 0.37  0.635 0.82 ] segs=[(0.22, 0.29), (0.45, 0.73)]: dS1=+7.0e-14  dS2=+3.1e-15  dvar=+1.0e-15
+  h=80  L=400 asym=0.37 mu=0.6125783053149096 dist(mu,spec)=2.2e-02 orbits=[0.168 0.37  0.632 0.822] segs=[(0.22, 0.29), (0.45, 0.73)]: dS1=-1.6e-13  dS2=-1.6e-14  dvar=-7.4e-15
+  h=80  L=800 asym=0.37 mu=0.5979365250499173 dist(mu,spec)=9.0e-03 orbits=[0.169 0.37  0.635 0.824] segs=[(0.22, 0.29), (0.45, 0.73)]: dS1=-8.4e-14  dS2=+8.0e-15  dvar=+4.0e-15

@@ -1,0 +1,44 @@
+PASS [1] sum_k (-1)^k/(x+2k) = pi/(2 sin(pi x/2)), x in (0,2): max error 3.0e-12
+PASS [1] A(D)+A(2T-D) = pi/(2T sin(pi D/2T)): error 2.1e-14
+   profile A L= 100 N= 100  L*err over t = [0.395 0.214 0.21  0.179 0.207 0.169 0.165 0.165 0.165]
+   profile A L= 200 N= 140  L*err over t = [0.302 0.197 0.184 0.18  0.209 0.171 0.167 0.167 0.167]
+   profile A L= 400 N= 400  L*err over t = [0.402 0.217 0.204 0.181 0.21  0.172 0.168 0.168 0.168]
+   profile A L= 800 N= 800  L*err over t = [0.402 0.217 0.195 0.181 0.21  0.172 0.168 0.168 0.168]
+PASS [2] profile A: max L*sup|u/f-1| = 0.402 < 0.8 over L, N, t in [-1/L, 1e6], both u_+ and u_-
+PASS [2] profile A: flat in L at every t (L=100 -> 800: worst ratio 1.02)
+PASS [2] profile A: no growth in t from 0 to 1e6 (L*err at t=0: 0.217, at t=1e6: 0.168)
+   profile B L= 100 N= 100  L*err over t = [1.169 0.825 0.803 0.498 0.549 0.469 0.443 0.443 0.443]
+   profile B L= 200 N= 140  L*err over t = [0.778 0.666 0.647 0.435 0.455 0.459 0.443 0.442 0.442]
+   profile B L= 400 N= 400  L*err over t = [1.196 0.865 0.788 0.505 0.561 0.468 0.442 0.442 0.442]
+   profile B L= 800 N= 800  L*err over t = [1.194 0.856 0.716 0.501 0.557 0.468 0.442 0.442 0.442]
+PASS [2] profile B: max L*sup|u/f-1| = 1.196 < 2.0 over L, N, t in [-1/L, 1e6], both u_+ and u_-
+PASS [2] profile B: flat in L at every t (L=100 -> 800: worst ratio 1.04)
+PASS [2] profile B: no growth in t from 0 to 1e6 (L*err at t=0: 0.865, at t=1e6: 0.443)
+   profile A L= 100 N= 100  no-turning-point margin 0.92  L*gamma 0.035  max L(m-n)|P-K| 0.204
+   profile A L= 200 N= 140  no-turning-point margin 0.95  L*gamma 0.026  max L(m-n)|P-K| 0.156
+   profile A L= 400 N= 520  no-turning-point margin 0.88  L*gamma 0.065  max L(m-n)|P-K| 0.263
+   profile A L= 800 N= 800  no-turning-point margin 0.91  L*gamma 0.044  max L(m-n)|P-K| 0.221
+PASS [3] profile A: max over all pairs and sizes of L(m-n)|P-K| = 0.263 < 1.00
+PASS [3] profile A: flat in L (N = L: L=100: 0.204 ... L=800: 0.221)
+   profile B L= 100 N= 100  no-turning-point margin 0.68  L*gamma 0.214  max L(m-n)|P-K| 0.395
+   profile B L= 200 N= 140  no-turning-point margin 0.65  L*gamma 0.258  max L(m-n)|P-K| 0.682
+   profile B L= 400 N= 520  no-turning-point margin 0.66  L*gamma 0.264  max L(m-n)|P-K| 0.326
+   profile B L= 800 N= 800  no-turning-point margin 0.66  L*gamma 0.241  max L(m-n)|P-K| 0.434
+PASS [3] profile B: max over all pairs and sizes of L(m-n)|P-K| = 0.682 < 1.00
+PASS [3] profile B: flat in L (N = L: L=100: 0.395 ... L=800: 0.434)
+   profile kink L= 100 N= 100  no-turning-point margin 0.82  L*gamma 0.094  max L(m-n)|P-K| 0.200
+   profile kink L= 200 N= 140  no-turning-point margin 0.81  L*gamma 0.166  max L(m-n)|P-K| 0.334
+   profile kink L= 400 N= 520  no-turning-point margin 0.82  L*gamma 0.103  max L(m-n)|P-K| 0.194
+   profile kink L= 800 N= 800  no-turning-point margin 0.82  L*gamma 0.004  max L(m-n)|P-K| 0.183
+PASS [4] profile kink: max over all pairs and sizes of L(m-n)|P-K| = 0.334 < 1.00
+PASS [4] profile kink: flat in L (N = L: L=100: 0.200 ... L=800: 0.183)
+   L=400 gap fraction 0.50: gamma 0.000  max L(m-n)|P-K| = 0.218
+   L=400 gap fraction 0.40: gamma 0.314  max L(m-n)|P-K| = 125.598
+   L=400 gap fraction 0.25: gamma 0.785  max L(m-n)|P-K| = 304.032
+   L=400 gap fraction 0.10: gamma 1.257  max L(m-n)|P-K| = 476.107
+PASS [5] negative control: off-midpoint mu_F fails (0.22 at the midpoint vs 126 / 304 / 476 at 0.4 / 0.25 / 0.1)
+   L=200: image sign +: 0.213   image sign -: 211.125
+   L=400: image sign +: 0.218   image sign -: 424.676
+   L=800: image sign +: 0.221   image sign -: 851.877
+PASS [6] negative control: the wrong image sign fails (error 211.13 / 424.68 / 851.88 vs 0.213 / 0.218 / 0.221)
+RESULT: PASS

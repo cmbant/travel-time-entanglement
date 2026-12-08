@@ -1,0 +1,165 @@
+
+\subsection{The sharp Sturm phase at a turning end}\label{sec:sharpturn}
+
+\paragraph{Claim classes.}
+\emph{Proved} (no external input): Lemma~\ref{lem:turnmass-sharp} (the turning-layer mass to $O(1)$, by a discrete virial identity on the recurrence, hence the scalar mass form (M)$_T$ and the second equality of Lemma~\ref{lem:farphase}), Lemma~\ref{lem:turnslope} (the far-end slope is $\log(\Lambda/t_{J'})$ up to $O(L^{-1})$) and the exact identity \eqref{eq:conformal}, Theorem~\ref{thm:sharpturn} (the sharp phase, error $L^{-1}(1+M)^2\log L$) and Corollary~\ref{cor:Dprime}, for $C^4$ layers; Lemmas~\ref{lem:elliptic}--\ref{lem:slopeJ} (the proofs of \NF{sharp_phase} restricted to $j\le J'$; their inputs are Lemma~\ref{lem:S2hyp} of \NF{sharp_phase}, stated at a turning end, and Lemma~\ref{lem:tcT1} of \NF{calibration_turning}). The variant of Theorem~\ref{thm:sharpturn} with only (S$_1$), (V) on the orbit bulk (error $+(1+M)\mathcal V$) is proved\ for chains whose smooth layers end at distance $\ge cL$ from the cut. Its inputs are proved in \NF{sharp_phase}: Lemma~\ref{lem:calinputsS1} (first differences and \eqref{eq:calUps2} under (S$_1$)), Lemma~\ref{lem:S2hyp} (stated there at a simple turning left end, with $J'$, including the summed second differences with the term $\mathcal V$), the general-class bound of Lemma~\ref{lem:slope2} and the general-class paragraph of Proposition~\ref{prop:DeltaTT}; the restriction of Lemmas~\ref{lem:cornerJ} and \ref{lem:slopeJ} to these inputs is written in their proofs.
+\emph{Proved given (G), for turning-layer profiles precompact in $C^5$} (given GBVA's Theorem~3.8; (G$_T$) holds then, paragraph \emph{The input (G$_T$)}): the first equality of Lemma~\ref{lem:farphase} (the Maslov constant $\beta_L$ in the far-end phase) and Corollary~\ref{cor:GB} (the Maslov locking (G$_B$) of the block; its envelope half needs only $C^4$ layers).
+\emph{Numerical evidence} ($L\le1600$, four turning profiles): the Airy phase of the far end (the only support of (G$_T$) for $C^4$ layers), and negative controls.
+\emph{Proved given (G), for turning-layer profiles precompact in $C^5$}: the exponents $b_k$ of Corollary~\ref{cor:exp}(ii), through \NF{calibration_turning} and \NF{far_weight_higher}.
+
+\paragraph{Setting.}
+Global class of Definition~C.1; (S$_2$) on the orbit bulk, layers $C^4$; $\mu_F$ mid-gap; the cut $n_0$ in the orbit bulk ($L(t_-+\kappa)\le n_0$); the \emph{left end of the orbit} $t_-$ is a \emph{simple turning end} (the block $n<n_0$ runs towards it); the right end is a Dirichlet or a turning end (it enters the block only through $\mathcal T$, Lemma~\ref{lem:farend}).
+The layers are one of two choices (layers are optional away from the turning end, Definition~C.1; the travel-time data below are those of the choice made): (a) the block-side junction at distance $\ge cL$ from the cut, $n_0-n_-\ge\frac\kappa2L-1$ (always available: $n_-=\lceil L(t_-+2\delta_0)\rceil$ qualifies since $\delta_0\le\kappa/4$); or (b) a single layer, $n_-=n_+$, when $A,B\in C^4([0,\ell_0])$, so that there is no junction at all. Choice (b) is the one the far weights of order $k=3,4$ need (Theorem~\ref{thm:higherfar-turn} of \NF{far_weight_higher}); with it the defect of the weights on the layer sites adds $O(L^{-1}\log L)$ to the slope of Lemma~\ref{lem:slopeJ}, as in Lemma~\ref{lem:slope2}, which Theorem~\ref{thm:sharpturn} absorbs.
+Notation of Theorem~\ref{thm:sharpTT} and of Definition~C.2: $\hat A$ on $0\le j\le J=n_0-1$ ($j=n_0-n$), $Z_j=S_j^{-1}\Psi_j$, $\varphi=\theta_{n_0}$, $\Lambda=\frac{2\sin\pi\tau_c}{\pi\delta_c}$, $t(\tau)=\Lambda\sin\frac{\pi(\tau_c-\tau)}2/\sin\frac{\pi(\tau_c+\tau)}2$ (Lemma~\ref{lem:c1map}), $t_k=t(\tau_{n_0-k})$, $LF=2\Lambda\sin\varphi$, $\gamma_{\rm cut}=\Omega_T\mathcal T/(2\pi\sin\pi\tau_c)$.
+$J'=n_0-m_-$, $m_-=\lceil L(t_-+\delta_0)\rceil$ (Lemma~C.3); $m:=n_0-J'=m_-$ is the site of $J'$ in the chain coordinate; $\tau_m=\tau_{n_0-J'}\in(0,\tau_c-c\kappa)$, so $c\Lambda\le t_{J'}\le\Lambda$.
+$u$ is the solution of $(\hat A-x)u=0$ with $u_{-1}=0$, $u_0=1$; $f$ the solution with $f_{J+1}=0$, $f_J=1$ (the Dirichlet end $n=0$ of the chain; $T$ restricted to $n\le n_0$ is $\Omega_T\hat A$ since $[T,W]=0$); $\alpha^u$, $\beta$ continuous lifts of the angles of $Z^u_{J'}$, $Z^f_{J'}$, and $\Theta:=\alpha^u-\beta$ is the phase of Theorem~C.4 (proof of Proposition~B.4, (D$'$)): continuous, increasing, with $\pi$-levels exactly the eigenvalues of $\hat A$ in $[-2X_L,2X_L]$. Only the \emph{increments} of $\Theta$ are determined by the statements below.
+
+\paragraph{The input (G$_T$).}
+$T=gH+Hg$ is, near the turning end, a Jacobi chain: in the layer $T_{n,n+1}=\alpha(n/L,h)=(\mathcal G(t)+\mathcal G(t+h)-2c_{\rm cut})A(t)$, $T_{nn}=\beta(n/L,h)=2(\mathcal G(t)-c_{\rm cut})(B(t)-\mu_F)$, $h=L^{-1}$, $c_{\rm cut}=\frac12(\mathcal G_{n_0}+\mathcal G_{n_0+1})$, $C^3$ in $t$ uniformly in $h$ (Lemma~C.19), $\alpha\ge c$ on $[0,t_-+2\delta_0]$ (as $g\ge c$ there), with the margin of (O) on the far zone (proof of Lemma~C.23); for real $|E|\le\delta_1$ the symbol $\bar D^T_E=4(\bar a^T)^2-(E-\beta)^2$ ($\bar a^T_n=\sqrt{T_{n-1,n}T_{n,n+1}}$) has one simple zero $t^T_*(E)$ in the layer, $|t^T_*(E)-t_-|\le C(|E|+L^{-1})$. The block has the chain's band type at the turn ($g>0$), so $\theta_{\rm t}$ and $\beta_L=\frac\pi4-\frac{\theta_{\rm t}}2$ are those of the chain.
+\begin{itemize}
+\item[(G$_T$)] \emph{(Airy form for the travel-time chain.)} Hypothesis (G) of \NF{turning_layer} holds for the chain $T$ at its turning end: with $\zeta^T_E$ the Langer variable of $\bar\theta^T_E=\arccos\frac{E-\beta}{2\bar a^T}$ ($\frac23\zeta^{3/2}=\int_{t^T_*(E)}^t\bar\theta^T_E$), there are real solutions $f_1,f_2$ of $(T-E)f=0$ with $f_i(n)=g^T(t_n)[\mathcal A_i(x_n)+r_i(n)]$, $|r_i|\le cL^{-1}\mathrm M(x_n)$, $\mathcal A_1=\mathrm{Ai}$, $\mathcal A_2=\mathrm{Bi}$, $x_n=-L^{2/3}\zeta^T_E(t_n)$, uniformly in $|E|\le\delta_1$.
+\end{itemize}
+\emph{Status: (G$_T$) holds given (G) if the profiles $A,B$ of the turning layer are precompact in $C^5$ as $L$ varies.} The theorem of GBVA in Geronimo's form, checked in Section~\ref{sec:fkt} (paragraph \emph{(G) in the source}), applies to $T$ on a corridor about $t_-$:
+(i) in the convention there (link to the left of the site) $T$ has $a^T(t,h)=(\mathcal G(t-h)+\mathcal G(t)-2c_{\rm cut})A(t-h)\ge c$ and $b^T(t,h)=2(\mathcal G(t)-c_{\rm cut})(B(t)-\mu_F)$, and $a^T(t+\frac h2,h)=(\mathcal G(t-\frac h2)+\mathcal G(t+\frac h2)-2c_{\rm cut})A(t-\frac h2)=\bar a^T_n(1+O(h^2))$, the site-centred hopping of $T$;
+(ii) the theorem needs four continuous $t$-derivatives, and $\mathcal G$ has one fewer than $D$ (Lemma~C.19: $\mathcal G=\Phi(\omega_0^2(t-t_-)H_-^2)$ with $H_-$ built from $D(t)/(t-t_-)$), so for profiles precompact in $C^5$ the coefficients of $T$ are precompact in $C^4$; the parameters $c_{\rm cut}$, $\mu_F$, $\omega_0$, $t_-$ lie in compact sets, and the subsequence argument of Appendix~{G\,3} gives constants uniform in $L$;
+(iii) the turn is simple: at $E=0$, $b^T+2a^T(\cdot+\frac h2)=2g(B+2\bar A-\mu_F)+O(h^2)$ ($g=\mathcal G-c_{\rm cut}\ge c$), whose derivative at its zero is $2g(B+2\bar A)'+O(h)$, bounded away from $0$ by (O); likewise for $|E|\le\delta_1$ small; a band-bottom turn reduces to this one through $(-1)^n$, as $g>0$ keeps the band type;
+(iv) recessiveness comes from the chain, as for (G) (proof of Lemma~\ref{lem:farphase}(b)).
+With $C^4$ profiles only, $\mathcal G$ is only $C^3$ and (G$_T$) remains a hypothesis. Numerically the Airy phase of $T$ is confirmed.
+
+\paragraph{Corner and elliptic part up to $J'$.}
+\begin{lemma}[Hypotheses of Proposition~\ref{prop:sharp} on ${[0,J']}$]\label{lem:elliptic}\classP
+For $1\le M\le2X_L$ and $2n_1\le n_*\le k_*=\lfloor\delta L\rfloor$ the block $\hat A$ satisfies (C2), (D) for $j\le n_*$, and (E), (V) on $n_1\le j\le J'$ (sums in (V) over $j\le J'-1$, resp.\ $j\le J'$), with a class constant $K_0$; Lemma~\ref{lem:calinputs}(i)--(iii), Lemma~\ref{lem:calphase}, Lemma~\ref{lem:c1angles}(a) hold for $r_0\le k\le J'$ with $J$ replaced by $J'$, the bound of Lemma~\ref{lem:slope2} holds as $|\sum_{k=r_0}^{J'}r_k|\le CL^{-1}$ with choice (a) and $\le CL^{-1}\log L$ with choice (b), and the exceptional index set $E_J$ does not occur; $f_{J'}:=-\partial\theta^{\hat A}_{J'}(0)\le C/L$, $|\partial^2\theta^{\hat A}_{J'}|\le CL^{-2}$. Under choice (a) the pointwise bound $C(\frac1{k^2L}+\frac1{L^2})$ also holds, because layer and junction indices have $k\ge cL$.
+\end{lemma}
+\begin{proof}
+(C2), (D), (E), (V) on $0\le j\le J'$ are Lemma~\ref{lem:S2hyp} of \NF{sharp_phase}, stated at a simple turning left end with this $J'$. Lemma~\ref{lem:calinputs}(i)--(iii), Lemma~\ref{lem:calphase} and Lemma~\ref{lem:c1angles}(a) on $r_0\le k\le J'$ are Lemma~\ref{lem:tcT1} of \NF{calibration_turning} with $\delta_1=\delta_0$ (then every site $n\ge m_-$ is in $\mathfrak B$ and (F$_g$) gives the ellipticity with $\eta_0$). The sum $\sum_{r_0}^{J'}r_k$ is the general-class bound of Lemma~\ref{lem:slope2}, which is stated up to $J'$; its only layer input is the weight defect below.
+\emph{The one change.} In Lemma~\ref{lem:slope2} the cancellation in $B_k$ uses $c_n=\frac12(p_k+p_{k+1})+O(L^{-3})$ \eqref{eq:c1weights}; on the sites $m_-\le n\le n_-$ ($\tau$ the continuum integral of $D$, $c_n=w_n/\mathcal T$ the discrete weight) this holds only with $O(L^{-2})$ (the site-centred symbol differs from $D$ at relative order $L^{-1}$). The defect enters $r_k$ as $O(\frac1{kL})$. With choice (a) of the Setting these indices have $k\ge n_0-n_-\ge cL$ (at most $J'$ of them), so it contributes $O(L^{-1})$ to $\sum r_k$, which is the allowed size; with choice (b) every $k\le J'$ is such an index and it contributes $O(L^{-1}\log L)$ (the general bound of Lemma~\ref{lem:slope2}). All other bounds are unchanged: on the layer sites $c_n-p_k=O(L^{-2})$ still holds, and with (b) the profile is $C^3$ in $n/L$ on the whole elliptic range. $f_{J'}=(2\sqrt{a_{J'}a_{J'-1}}\sin\theta_{J'})^{-1}\le C/L$ as $a^{\hat A}_{J'}\asymp L$, and $\partial^2\theta=-\cot\theta(\partial\theta)^2$.
+\end{proof}
+
+\begin{lemma}[Sharp phase of the corner solution up to $J'$]\label{lem:cornerJ}\classP
+Under Lemma~\ref{lem:elliptic}, for $|x|,|x'|\le M$, $n_*=k_*$, with $\varepsilon_L=C[(1+M)^2\log(2+M)+(1+M)\log L]/L$,
+\[
+ \alpha^u_{J'}(x)-\alpha^u_{J'}(x')=(x-x')\mathcal I'_L+\tfrac12(x^2-x'^2)\mathcal Q'_L-\arg\Gamma(\tfrac12+\mathrm ix)+\arg\Gamma(\tfrac12+\mathrm ix')+O(\varepsilon_L),
+\]
+\begin{multline*}
+ \mathcal I'_L=\log(2m_{n_*}\sin\varphi)-\tfrac12\partial\theta^{\rm MP}_{n_*}+\sum_{j=j_0}^{n_*}(-\partial\theta_j+\partial\theta^{\rm MP}_j) \\
+   +\sum_{n_*<j<J'}(-\partial\theta_j)+\tfrac12(-\partial\theta_{J'}),\qquad |\mathcal Q'_L|\le C\frac{\log L}L ,
+\end{multline*}
+and $\mathcal Q'_L$ is the same expression with $\partial^2$ and $-\frac{\cot\varphi}{m_{n_*}}$ in place of $\log(2m_{n_*}\sin\varphi)$, as in \eqref{eq:IQ}; compared with \eqref{eq:IQ} the sum stops at $J'$ and the endpoint weight $\frac32$ is replaced by $\frac12$.
+\end{lemma}
+\begin{proof}
+Steps 1 and 2 of the proof of Proposition~\ref{prop:sharp} involve $j\le n_*$ only. Step 3: Lemma~\ref{lem:onestep}, \eqref{eq:adiabatic2} with $N=J'$ (its error $e_{n_*+1}+e_{J'}+\sum|\Delta^2\theta_j|+\sum(|\Delta\eta_j|+e_j^2)\le C((1+M)n_*^{-2}+L^{-1})$ by Lemma~\ref{lem:elliptic}) gives $\alpha^u_{J'}-\alpha^u_{n_*}=-\sum_{n_*<j\le J'}\theta_j+\frac12(\theta_{J'}-\theta_{n_*})+\frac12\sum\eta_j\cot\theta_j+O(\cdot)$; (by Lemma~\ref{lem:S2hyp}: $e_{n_*+1}+e_{J'}\le C((1+M)n_*^{-2}+L^{-1})$, $\sum_{n_*<j<J'}|\Delta^2\theta_j|+\sum_{n_*<j\le J'}|\Delta\eta_j|\le K_0((1+M)n_*^{-2}+L^{-1})$, $\sum_{j>n_*}e_j^2\le C((1+M)^2n_*^{-3}+L^{-1})$, and $\sum_{j>n_*}|\eta_j||\cot\theta_j(x)-\cot\theta_j(0)|\le CM(n_*^{-2}+L^{-1}\log L)$; with $n_*=k_*$ all are $\le C(1+M)L^{-1}\log L$; under (S$_1$), (V) add $\mathcal V$); so, in place of \eqref{eq:regular}, the endpoint term is $-\frac12\theta_{J'}|_0^x$ (weight $-1+\frac12$, no $\beta_*$). The rest of Step 3 and the Taylor expansion at $x=0$ are unchanged, with the remainders at $j=J'$ costing $CM^3L^{-3}$ and, for the endpoint term, $x\partial\theta_{J'}=O(M/L)$. For $\mathcal Q'_L$: with $n_*=k_*$, $|\frac{\cot\varphi}{m_{n_*}}|+|\partial^2\theta^{\rm MP}_{n_*}|+\sum_{n_*<j\le J'}|\partial^2\theta_j|\le C/L$ ($|\partial^2\theta_j|\le Cj^{-2}$ by (E)), and $\sum_{j_0}^{n_*}|\partial^2\theta_j-\partial^2\theta^{\rm MP}_j|\le C\sum_j(jL)^{-1}\le C\log L/L$ (Lemma~\ref{lem:calinputsS1}(ii)).
+\end{proof}
+
+\begin{lemma}[The slope up to $J'$]\label{lem:slopeJ}\classP
+For $\lceil L^{1/2}\rceil\le n_*\le k_*$,
+\[
+ \mathcal I'_L=\log\bigl(2\sin\varphi\,t_{J'}\bigr)+(\gamma_{\rm cut}-1)\log L+O\bigl(L^{-1}+n_*^{-2}\bigr)
+\]
+with choice (a) of the Setting, and with error $O(L^{-1}\log L+n_*^{-2})$ with choice (b).
+\end{lemma}
+\begin{proof}
+The proof of Proposition~\ref{prop:DeltaTT} with $J$ replaced by $J'$. Write $f_k=-\partial\theta^{\hat A}_k(0)$, $\ell_k=\log\frac{t_k}{t_{k-1}}$, $\lambda_k=\log\frac{m_k}{m_{k-1}}$, $e_k=[f_k-\ell_k]-[f^{\rm MP}_k-\lambda_k]$. Then $\mathcal I'_L=\log(2\sin\varphi\,t_{J'})+\log\frac{m_{k_1-1}}{t_{k_1-1}}+\sum_{j<k_1}(f_j-f^{\rm MP}_j)+\mathsf T'(n_*)+\sum_{k=k_1}^{J'}e_k-\frac12f_{J'}$, with $\mathsf T'(n_*)=\frac12f^{\rm MP}_{n_*}+\sum_{n_*<j\le J'}(f^{\rm MP}_j-\lambda_j)=O(n_*^{-2}+L^{-1})$ (the Dirichlet $O(J^{-1})$ becomes $O(J'^{-1})=O(L^{-1})$, $J'\ge\frac\kappa2L-1$; and $\sum_{k_1}^{J'}\ell_k=\log(t_{J'}/t_{k_1-1})$ is kept, not reduced by $|\log(t_J/\Lambda)|\le C/L$, which fails here) (the same telescoping and $f^{\rm MP}_j=m_j^{-1}+O(m_j^{-3})$, $\lambda_j=m_j^{-1}+\frac12m_j^{-2}+O(m_j^{-3})$), $|t_{k_1-1}-m_{k_1-1}|\le C/L$, and $\sum_{k_1}^{J'}e_k=(\gamma_{\rm cut}-1)\Sigma+O(L^{-1})$ (choice (a); $O(L^{-1}\log L)$ with choice (b)) by Lemma~\ref{lem:slope2} (Lemma~\ref{lem:elliptic}), $\Sigma=\sum_{k_1}^{J'}c_n\mathsf h(s_k)\hat S_k=\log(t_{J'}/t_{k_1-1})+O(1)=\log L+O(1)$ since $c\Lambda\le t_{J'}\le\Lambda$; $|\gamma_{\rm cut}-1|\le C/L$ (Lemma~\ref{lem:gammacut}(i)). $\Sigma=\log(t_{J'}/t_{k_1-1})+O(1)$ uses $\sum_k|c_n\mathsf h(s_k)\hat S_k-\ell_k|\le C$, item (3) of the general-class paragraph of the proof of Proposition~\ref{prop:DeltaTT}, whose sums run over $k\le J'$. Under (S$_1$), (V) with choice (a) the same lines, with Lemma~\ref{lem:calinputsS1}(ii) for $|f_j-f^{\rm MP}_j|\le C/L$, give error $O(L^{-1}+\mathcal V+n_*^{-2})$.
+\end{proof}
+
+\paragraph{The far end.}
+\begin{lemma}[The far-end phase from the Airy form]\label{lem:farphase}\classP\ (given (G), $C^5$ layer; via (G$_T$))
+Let $\Phi^T_m(E)$ be the phase from the left end of Definition~\ref{def:fkt-data} for the chain $T$ ($\Phi^T_m(E)=\theta_{\rm t}m+L\int_{t^T_*(E)}^{m/L}(\bar\theta^T_E-\theta_{\rm t})\dd t$) and $S^T_m(E)=-\partial_E\Phi^T_m(E)=L\int_{t^T_*(E)}^{m/L}(\bar D^T_E)^{-1/2}\dd t$. For $|x|,|x'|\le2X_L$, with $E=x\Omega_T$,
+\[
+ \beta(x)-\beta(x')=\Phi^T_m(x\Omega_T)-\Phi^T_m(x'\Omega_T)+O(L^{-1})=-(x-x')\,\Omega_TS^T_m(0)+O\bigl((1+M)^2L^{-1}\bigr).
+\]
+\end{lemma}
+\begin{proof}
+\emph{(a) Reversal.} The reversed chain of Lemma~G.2 (for $\tilde a_j=a^{\hat A}_{J-1-j}$, $\tilde b_j=b^{\hat A}_{J-j}$; reversed index $\tilde j\leftrightarrow$ site $n=\tilde j+1$, so $\tilde J=J-J'\leftrightarrow n=m$, and $\tilde f_{-1}=f_{n=0}=0$) is the chain $T-E$ in the chain coordinate $n$, with the solution $\tilde f=f$; the Pr\"ufer angles are invariant under the scaling $\hat A-x=\Omega_T^{-1}(T-E)$. By Lemma~G.2, $\beta=-\tilde\alpha$ (mod $\pi$ and as continuous lifts in $x$), $\tilde\alpha(x)$ the Pr\"ufer angle at the site $m$ of the physical solution of $(T-E)f=0$, $f_0=0$.
+\emph{(b) Maslov form.} Lemma~\ref{lem:fkt2-rec} (its proof uses (G) for the chain, the monotone growth of $|f|$ on the forbidden side from the Dirichlet end, Lemma~C.20(a), which holds for $T$ by the margin inherited in the proof of Lemma~C.23, and the Casoratian of $f_1,f_2$) gives, for $T$ under (G$_T$), (C): $f_n=R(E)\bar D^T_E(n/L)^{-1/4}[\cos(\beta_L-\Phi^T_n(E))+\eta_n]$, $|\eta_n|\le CL^{-1}(1+s_n^{-3/2})$ for $s_n=n/L-t^T_*(E)\ge L^{-1/2}$, uniformly in $|E|\le\delta_1$.
+\emph{(c) Pr\"ufer offset.} Lemma~\ref{lem:fkt2-off} (``(C) holds iff $\gamma_L\in\beta_L+\pi\mathbb Z+O(L^{-1})$ uniformly'', for $T$) gives $\tilde\alpha(x)=\beta_L-\Phi^T_m(E)+k\pi+O(L^{-1})$ since $s_m\ge\delta_0/2$; $\tilde\alpha+\Phi^T_m$ is continuous in $E$, so the integer $k$ does not depend on $E$.
+(a)--(c) give the first equality. For the second: $\Phi^T_m$ is $C^2$ in $E$ with $\partial_E\Phi^T_m=-S^T_m$ and $|\partial_ES^T_m|\le CL$ (write $\bar D^T_E(t^T_*+\sigma)=\sigma e(\sigma,E)$, $e\ge c$ smooth, $S^T_m=L\int_0^{m/L-t^T_*(E)}\sigma^{-1/2}e^{-1/2}\dd\sigma$, as in the proof of Lemma~\ref{lem:fkt-eig}(i)); with $E=x\Omega_T$, $\Omega_T\asymp L^{-1}$, Taylor's formula gives $-x\Omega_TS^T_m(0)+O(x^2L^{-2}\cdot L)$.
+\end{proof}
+\begin{lemma}[The turning-layer mass of the block chain]\label{lem:turnmass-sharp}\classP
+At a simple turning left end with $C^4$ layer profiles, the mass hypothesis $(\mathrm M)_T$ holds: $\sum_{i>J'}f_i^2/(|\det S_{J'}||Z^f_{J'}|^2)=\Omega_T[S^T_m(x\Omega_T)+O(1)]$ uniformly for $|x|\le2X_L$, and the second equality of Lemma~\ref{lem:farphase},
+\[
+ \beta(x)-\beta(x')=-(x-x')\,\Omega_TS^T_m(0)+O\bigl((1+M)^2L^{-1}\bigr),
+\]
+holds with no external input.
+\end{lemma}
+\begin{proof}
+Lemma~C.22 of the paper gives the mass of a solution through a simple turn to $O(1)$ (part (d) of its proof, a discrete virial identity on the recurrence with a multiplier smooth through the turn). Apply it to the reversed block chain $T-x\Omega_T$ on the layer, as in the proof of Lemma~C.23 ($h=L^{-1}$; the links and diagonal of $T$ are $C^3$ in $t$ for $C^4$ profiles, Lemma~C.19, and $C^1$-close to their $h=0$ values). This is $(\mathrm M)_T$, and \eqref{eq:betaslope} yields $\partial_x\beta(x)=-\Omega_TS^T_m(x\Omega_T)+O(L^{-1})$; integrating from $x'$ to $x$ with $|\partial_ES^T_m|\le CL$ gives the second equality of Lemma~\ref{lem:farphase}.
+\end{proof}
+
+\begin{lemma}[The slope of the far end]\label{lem:turnslope}\classP
+In the setting above (no (G$_T$) needed),
+\[
+ \Omega_TS^T_m(0)=\int_0^{\tau_m}\frac{\pi\sin\pi\tau_c\,\dd\tau}{\cos\pi\tau-\cos\pi\tau_c}+O(L^{-1})=\log\frac\Lambda{t_{J'}}+O(L^{-1}).
+\]
+The second equality is the exact identity
+\begin{equation}\label{eq:conformal}
+ \int_0^{\tau}\frac{\pi\sin\pi\tau_c\,\dd\tau'}{\cos\pi\tau'-\cos\pi\tau_c}=\log\frac{\sin\frac\pi2(\tau_c+\tau)}{\sin\frac\pi2(\tau_c-\tau)}=\log\frac{t(0)}{t(\tau)},\qquad t(0)=\Lambda .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\eqref{eq:conformal}: $\frac{\dd}{\dd\tau}\log\frac{\sin\frac\pi2(\tau_c+\tau)}{\sin\frac\pi2(\tau_c-\tau)}=\frac\pi2[\cot\frac\pi2(\tau_c+\tau)+\cot\frac\pi2(\tau_c-\tau)]=\frac{\pi\sin\pi\tau_c}{\cos\pi\tau-\cos\pi\tau_c}$, since $\cot a+\cot b=\frac{\sin(a+b)}{\sin a\sin b}$ and $2\sin a\sin b=\cos(a-b)-\cos(a+b)$.
+First equality. In the layer $a_n=A(n/L)$, $b_n=B(n/L)$; with $g_n=\mathcal G(n/L)-c_{\rm cut}$, $\bar a^T_n=2g_n\bar a_n(1+O(h^2))$ (since $(g_{n-1}+g_n)(g_n+g_{n+1})=4g_n^2(1+O(h^2))$ for $\mathcal G\in C^3$ and $a_{n-1}a_n=A((n-\frac12)h)^2(1+O(h^2))$), $\beta_n=2g_n(B(nh)-\mu_F)$, so
+\[
+ \bar D^T_0(t)=4g(t)^2\tilde D(t)+h^2r(t,h),\qquad\tilde D(t)=4A(t-\tfrac h2)^2-(\mu_F-B(t))^2=D(t)+O(h),
+\]
+smooth, with $r$ bounded in $C^1$. \emph{Comparison of Abel integrals.} If $D_1,D_2\in C^2$ have simple zeros $t_1,t_2$, $D_i'\ge c$, and $\|D_1-D_2\|_{C^1}\le\eta$, then for $w\in C^1$ and $x-t_i\ge\delta_0$: $|\int_{t_1}^xwD_1^{-1/2}-\int_{t_2}^xwD_2^{-1/2}|\le C\eta$. (Indeed $|t_1-t_2|\le C\eta$, $\int_{t_i}^xwD_i^{-1/2}=2\int_0^{\sqrt{x-t_i}}w(t_i+s^2)e_i(t_i+s^2)^{-1/2}\dd s$ with $e_i(t)=D_i(t)/(t-t_i)=\int_0^1D_i'(t_i+\lambda(t-t_i))\dd\lambda\ge c$, and $\|e_1-e_2\|_\infty\le C\eta$.) With $\eta=O(h)$, $D_1=\bar D^T_0$, $D_2=4g^2D$, $w=1$ (and $t^T_*$, $t_-$ the zeros),
+$S^T_m(0)=L\int_{t_-}^{m/L}\frac{\dd t}{2g\sqrt D}+O(1)=\frac{\mathcal T}2\int_0^{\tau_m}\frac{\dd\tau}{\cos\pi\tau-c_{\rm cut}}+O(1)$ ($\dd\tau=L\dd t/(\mathcal T\sqrt D)$ in the layer, $\mathcal G=\cos\pi\tau$). Now $c_{\rm cut}=\cos\pi\tau_c-\kappa_0$, $\kappa_0=\cos\pi\tau_c(1-\cos\frac{\pi\delta_c}2)=O(L^{-2})$, and $\cos\pi\tau-\cos\pi\tau_c\ge c$ on $[0,\tau_m]$ ($\tau_c-\tau_m\ge c\kappa$), so $\frac1{\cos\pi\tau-c_{\rm cut}}=\frac1{\cos\pi\tau-\cos\pi\tau_c}(1+O(L^{-2}))$. Finally $\Omega_T\mathcal T=2\pi\sin\pi\tau_c\,\gamma_{\rm cut}$, $\gamma_{\rm cut}=1+O(L^{-1})$ (Lemma~\ref{lem:gammacut}(i)), $\Omega_T\asymp L^{-1}$.
+\end{proof}
+
+\paragraph{The theorem.}
+\begin{theorem}[Sharp phase at a turning end]\label{thm:sharpturn}\classP\ (no external input)
+In the setting above, for $0<c_*<\frac12$, $X_L=L^{c_*}$, $1\le M\le2X_L$, $|x|,|x'|\le M$, $L\ge L_0$,
+\[
+ \Theta(x)-\Theta(x')=(x-x')\log(LF)-\arg\Gamma(\tfrac12+\mathrm ix)+\arg\Gamma(\tfrac12+\mathrm ix')+O\Bigl(\frac{(1+M)^2\log L}L\Bigr),
+\]
+and if only (S$_1$), (V) are assumed on the orbit bulk, the same holds with error $O\bigl(\frac{(1+M)^2\log L}L+(1+M)\mathcal V\bigr)$.
+In particular \eqref{eq:ttphase} of Theorem~C.4 holds at a turning end with the exponent $b_{\rm ph}=1-2c_*$ on the window $c_*<\frac12$ (the paper has every $b<\frac13-2c_*$ on $c_*<\frac16$), and for $M\le c\log L$ the error is $O(L^{-1}(\log L)^3)$. The spacing and counting statements of Corollary~\ref{cor:spacing2} hold on the same window.
+\end{theorem}
+\begin{proof}
+$\Theta=\alpha^u_{J'}-\beta$. By Lemma~\ref{lem:cornerJ} and Lemma~\ref{lem:turnmass-sharp} (the unconditional second equality of Lemma~\ref{lem:farphase}),
+$\Theta(x)-\Theta(x')=(x-x')[\mathcal I'_L+\Omega_TS^T_m(0)]+\frac12(x^2-x'^2)\mathcal Q'_L-\arg\Gamma(\frac12+\mathrm ix)+\arg\Gamma(\frac12+\mathrm ix')+O(\varepsilon_L+\mathcal V+(1+M)^2L^{-1})$.
+By Lemmas~\ref{lem:slopeJ} and \ref{lem:turnslope} (and the Fubini bound of Lemma~\ref{lem:slope2} under (S$_1$), (V)), $\mathcal I'_L+\Omega_TS^T_m(0)=\log(2\sin\varphi\,t_{J'})+\log\frac\Lambda{t_{J'}}+(\gamma_{\rm cut}-1)\log L+O(L^{-1}\log L+\mathcal V)=\log(LF)+O(L^{-1}\log L+\mathcal V)$ (either choice of the layer): \emph{the turning layer returns exactly the part $\log(\Lambda/t_{J'})$ of the slope that the elliptic range leaves out}, which at a Dirichlet end is $O(L^{-1})$ (Proposition~\ref{prop:DeltaTT}). Then $|x-x'||\mathcal I'_L+\Omega_TS^T_m(0)-\log LF|\le CM(\log L/L+\mathcal V)$, $\frac12|x^2-x'^2||\mathcal Q'_L|\le CM^2\log L/L$ (Lemma~\ref{lem:cornerJ}) and $\varepsilon_L\le C(1+M)^2\log L/L$. The spacing: the proof of Corollary~\ref{cor:spacing2} uses only the phase.
+\end{proof}
+
+\begin{corollary}[The far-end hypothesis (D$'$) of Proposition~B.4]\label{cor:Dprime}\classP
+At a turning left end $\beta(x)-\beta(x')=-\lambda_*(x-x')+O((1+M)^2L^{-1})$, $\lambda_*=\log(\Lambda/t_{J'})$ (Lemma~C.23 gives this for $|x|\le L^{1/4}$; here $|x|,|x'|\le2X_L$ on the whole window $c_*<\frac12$).
+\end{corollary}
+
+\begin{corollary}[Maslov locking of the block, hypothesis (G$_B$) of \NF{calibration_turning}]\label{cor:GB}\classP\ (given (G), $C^5$ layer, for the locking; the envelope needs only $C^4$)
+For every eigenvector $\hat Au=xu$ with $|x|\le X_L$, (G$_B$) holds with $p=1$: there is $\ell\in\mathbb Z$ with $|\Psi_{J'}-\ell\pi-x\log\frac{t_{J'}}\Lambda-\varepsilon_{J'}|\le E_B=C(1+|x|)^2(\log L)L^{-1}$, and $\sum_{k>J'}|u_k|\le C\mathfrak aL^{1/2}$.
+\end{corollary}
+\begin{proof}
+\emph{(a) The two phases at the site $m=n_0-J'$.} On the layer $T_{n,n+1}=(g_n+g_{n+1})a_n$ and $T_{nn}=2g_n(b_n-\mu_F)$, with $g_n=\mathcal G(n/L)-c_{\rm cut}\ge c$ and $\mathcal G\in C^3$ (Lemma~C.19). The first-order terms cancel in $(g_{n-1}+g_n)(g_n+g_{n+1})=4g_n^2(1+O(h^2))$, so $\bar a^T_n=2g_n\bar a_n(1+O(h^2))$. At $E=0$ the factor $2g_n$ cancels in the angle: $\cos\bar\theta^T_0=\cos\bar\theta_{\mu_F}(1+O(h^2))$, with both sides built from site-centred hoppings. Hence the turning points differ by $O(h^2)$ (the turn is simple), and $|\bar\theta^T_0-\bar\theta_{\mu_F}|\le Ch^2(t-t_-)^{-1/2}$ beyond both of them. So $|\Phi^T_m(0)-\Phi_m(\mu_F)|\le CL\cdot h^2=CL^{-1}$; this is the same computation as in the proof of Lemma~\ref{lem:turnslope}, there for the travel time.
+\emph{(b) Locking.} By Lemma~\ref{lem:calprufer}(ii), with $J'$ in place of $J$ (Lemma~\ref{lem:elliptic}), $\beta^{\rm cmp}_{J'}=\alpha^u_{J'}+O(\mathcal E)$ ($\beta^{\rm cmp}_{J'}$ is the comparison phase $\beta_{J'}$ of \NF{calibration}, Lemma~\ref{lem:calprufer}; renamed here because $\beta(x)$ is the Pr\"ufer angle of the far-end solution), where $\mathcal E\le C(1+|x|)^2(\log L)L^{-1}$ for $|x|\le X_L$.
+At an eigenvalue $u$ is a multiple of the far-end solution $f$, so $\alpha^u_{J'}=\beta(x)+\ell_1\pi$.
+By Lemma~\ref{lem:farphase} (its proof gives the first equality with the constant: $\beta(x)=-\beta_L+\Phi^T_m(x\Omega_T)+\ell_2\pi+O(L^{-1})$), Taylor's formula in $E=x\Omega_T$, and Lemma~\ref{lem:turnslope},
+$\beta(x)=-\beta_L+\Phi^T_m(0)+x\log\frac{t_{J'}}\Lambda+\ell_2\pi+O((1+|x|)^2L^{-1})$.
+With $\alpha_m=\beta_L-\Phi_m(\mu_F)$ (Definition~\ref{def:fkt-data}) and (a), and with $\ell=\ell_1+\ell_2$,
+$\Psi_{J'}=\alpha_m+\beta^{\rm cmp}_{J'}=\ell\pi+x\log\frac{t_{J'}}\Lambda+O(\mathcal E+(1+|x|)^2L^{-1})$.
+Finally $|\varepsilon_{J'}|\le C(1+|x|)^2/J'$ by (R7) of \NF{calibration}, and $J'\ge cL$.
+\emph{(c) Envelope.} Reverse: $\tilde u_n=u_{n_0-n}$ solves $(T-x\Omega_T)\tilde u=0$ with $\tilde u_0=0$ (Lemma~G.2). Its flux at $m$ in the units of $T$ is $\mathcal N=\Omega_T\,r_{J'}\sin\theta^{\hat A}_{J'}|Z^u_{J'}|^2\asymp\mathfrak a^2/L$, since $|Z^u_{J'}|\asymp\mathfrak a$ (Lemma~\ref{lem:calprufer}(i),(ii) up to $J'$), $\sin\theta^{\hat A}_{J'}\ge c$ and $\Omega_T\asymp L^{-1}$.
+Lemma~C.22 for the chain $T$ (a Jacobi chain with $C^3$ coefficients on the layer and the margin of the proof of Lemma~C.23; no Airy input) gives $\tilde u_n^2\le C\mathcal N\min(d_n^{-1/2},L^{1/3})$, with $d_n$ the distance of $n/L$ from the turn of $T$ at $x\Omega_T$. Summing over the three zones:
+\begin{itemize}
+\item the allowed sites, $d_n\ge L^{-2/3}$: $\sum C\mathfrak aL^{-1/2}d_n^{-1/4}\le C\mathfrak aL^{-1/2}\cdot L\int_0^1s^{-1/4}\dd s=C\mathfrak aL^{1/2}$;
+\item the $O(L^{1/3})$ sites of the Airy corridor: $C\mathfrak aL^{-1/3}$ each, so $C\mathfrak a$ in total;
+\item the forbidden side, by Lemma~C.21(b) and Cauchy--Schwarz: $C\mathfrak a$.
+\end{itemize}
+So $\sum_{k>J'}|u_k|=\sum_{n<m}|\tilde u_n|\le C\mathfrak aL^{1/2}$.
+\end{proof}
+
+\begin{remark}[A Dirichlet block side with a turning far side]\label{rem:farside}\classP
+If the left end is a Dirichlet end and only the \emph{right} end is a turning end, with the layer of the turning end only on the far side ($n_-=0$, no layer on the block side, and $n_+-n_0\ge\frac\kappa2L-1$; always available since $n_0\le L(t_+-\kappa)$ and $\delta_0\le\kappa/4$), Theorem~\ref{thm:sharpS2} holds as stated, with (S$_2$) needed on $n\le n_0+1$ only. Every block quantity ($a^{\hat A}_j,b^{\hat A}_j$, $p_k$ for $k\le J$, $\delta_c=\varpi_{n_0+1}/\mathcal T$, $\tau_{n_0\pm1}$, $\Omega_T$) is built from $a_n,b_n,w_n$, $n\le n_0+1$, and the number $\mathcal T\asymp L$: since $n_+\ge n_0+2$ every $\varpi_r$, $r\le n_0+1$, is a discrete weight, and $\sin\pi\tau_c\ge c$ by (C). So (a) is Proposition~\ref{prop:sharp} with Lemma~\ref{lem:S2hyp} (its summed bounds involve $\Delta^2a_n,\Delta^2b_n$, $n\le n_0+1$, only); (b) is Proposition~\ref{prop:DeltaTT} with the pointwise bound of Lemma~\ref{lem:slope2} (no layer site in the block), Lemma~\ref{lem:gammacut}(i) and Proposition~\ref{prop:sharp}(ii); (c) is Theorem~\ref{thm:sharpTT}; the right end enters only through $\mathcal T$ (Lemma~\ref{lem:farend}). The layer choice matters: with a single layer reaching the cut the weights on the block sites are trapezoid weights only up to $O(L^{-2})$, and (b) then holds only with error $O(L^{-1}\log L)$ (the general bound of Lemma~\ref{lem:slope2}), while (c) still holds (Theorem~\ref{thm:sharpTT}).
+\end{remark}
+
+\begin{corollary}[Consequence for the exponent of Proposition~B.21 at turning ends]\label{cor:exp}\classP\ ((ii) given (G), $C^5$ layers, through Corollary~\ref{cor:tcexp}; for $k=3$ with a block-side turning end it assumes a single layer with $A,B\in C^4([0,\ell_0])$, for $k=4$ a single $C^5$ layer and (S$_3$))
+With Theorem~\ref{thm:sharpturn} the phase line at a turning end is $b_{\rm ph}=1-2c_*$ (window $c_*<\frac12$), as in Remark~\ref{rem:pphase}(1) with $p=2$. (i) \emph{The phase alone does not improve the main-paper exponent:} for $\kappa_V=1$, the current operator-norm calibration line $1/4-c_*$ and the first far weight $2c_*$ meet at $c_*=1/12$, $b=1/6$, also on the phase line $1/3-2c_*$. Replacing only the phase by $1-2c_*$ therefore leaves the optimum unchanged. (ii) With the sharp phase, the calibration $L^{-1}$ of the turning class on the window (Theorem~\ref{thm:tcRed} of \NF{calibration_turning}, given (G), for $|x|\le L^{c_1}$, $c_1<\frac13$) and the far weights of order $k=2,3$ at turning ends (Theorem~\ref{thm:higherfar-turn} of \NF{far_weight_higher}), the exponents are $b_k=\frac{4k}{4k+7}$ at turning ends: Corollary~\ref{cor:tcexp} of \NF{calibration_turning}, the oscillating R\'enyi term being the leading correction for $n>\frac{4k+7}{4k}$ ($\frac{11}4,\frac{15}8,\frac{19}{12}$ for $k=1,2,3$, and $\frac{23}{16}$ for $k=4$ with a smooth single layer at a block-side turning end).
+\end{corollary}
+
+\paragraph{Numerical evidence: the Airy phase of the far end, negative controls.}
+\classN\ Chains, in the order in which results are quoted below: two chains with two turning ends, a chain with a turning end on the block side only, a chain with a Dirichlet block side and a turning far side, and a control chain with two Dirichlet ends; $L=200,\dots,1600$, $|x|\le3$, $J'=n_0-\lceil L(z_l+0.1)\rceil$.
+[1] \emph{Negative controls for Theorem~\ref{thm:sharpturn}:} for $L\max_{|x|\le3}|\Theta(x)-\Theta(0)-[x\log LF-\arg\Gamma(\frac12+\mathrm ix)+\arg\Gamma(\frac12)]|$ (the proved bound is $(1+M)^2\log L$): dropping the far-end slope $\lambda_*$ leaves an error $2$--$3.2$ that does not decay with $L$.
+[2] Far-end phase: $L\max|\beta(x)-\beta(0)-(\Phi^T_m(x\Omega_T)-\Phi^T_m(0))|=2$--$4$, flat, with $\Phi^T$ built from the coefficients of $T$ (site-centred symbol, turning point solved for each $E$); $L|\beta'(0)+\lambda_*|\le0.8$; the opposite sign of $\Phi^T$ gives $4$--$6$ (O(1)).
+All are floating-point evidence for $L\le1600$.
+
+\paragraph{What remains.}
+\classO\ (1) For turning layers that are only $C^4$: the Maslov constant $\beta_L$ of the first equality of Lemma~\ref{lem:farphase} (and so Corollary~\ref{cor:GB}) needs (G$_T$), which Lemma~\ref{lem:farphase} uses \emph{only} through the Maslov form (C) of the physical solution of $T$ and the Pr\"ufer offset, so a proof of (C) for $T$ by any route suffices; the phase increments (Theorem~\ref{thm:sharpturn}, Corollary~\ref{cor:Dprime}) need no such input (Lemma~\ref{lem:turnmass-sharp}). (2) The layer cancellation ($\Lambda$) for $L^{1/3}\lesssim|x|\le X_L$ (Lemma~\ref{lem:tcSigma} of \NF{calibration_turning} covers $|x|\le L^{c_1}$, $c_1<\frac13$, which is all the exponents need).
+

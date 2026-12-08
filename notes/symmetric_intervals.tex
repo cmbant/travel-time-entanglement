@@ -1,0 +1,413 @@
+
+\subsection{Symmetric intervals: parity sectors and folded travel time}\label{sec:symint}
+
+\paragraph{Setting.}
+Let $Y$ be a Jacobi matrix on $\ell^2\{1,\dots,N\}$ with Dirichlet ends, $Y_{nn}=b_n$, $Y_{n,n+1}=a_n$, that is reflection symmetric,
+$a_{N-n}=a_n$, $b_{N+1-n}=b_n$, $(Rf)_n=f_{N+1-n}$. Let $\mu_F$, $P=\Id(Y<\mu_F)$, $n_F=\operatorname{rank}P$ be as in Definition~C.2, and let
+$A=\{n_1<n\le N-n_1\}$ be centred, with cut links $(n_1,n_1+1)$ and $(N-n_1,N-n_1+1)$, $W=\Id_A$, $C_A=WPW|_{\ell^2(A)}$. We call $Y$ a \emph{symmetric chain of the global class}
+if it is in the global class (Definition~C.1, $L=N+1$), with the cut $n_1$ admissible there and $n_1\le(\frac12-\kappa)L$. By the symmetry its two ends are of the
+same kind: two Dirichlet ends (with or without layers), or two simple turning ends (a symmetric lattice trap), with the far zones $\mathcal E_t$ and the weights $\rho$ of
+Lemma~C.5; ``no layers'' is the special case $\mathcal E_t=\emptyset$, $\rho\equiv1$.
+Its layers (if any) are symmetric, $n_+=N+1-n_-$ and $n_+^0=N+1-n_-^0$, and their profiles are bond-centred and even: $a_n=\tilde A(\frac{n+1/2}L)$, $b_n=B(\frac nL)$ with $\tilde A(1-t)=\tilde A(t)$ and $B(1-t)=B(t)$; Definition~C.2 is used with $D=4\tilde A^2-(\mu_F-B)^2$ on the layers. (Such layers and profiles exist: for large $L$, with $\delta_0$ replaced by $\delta_0/2$ if necessary, shrink the layers to $n_-=\lceil L(t_-+2\delta_0)\rceil$, $n_-^0=\lceil L(t_--\delta_0)\rceil$ and their mirror images, and symmetrise, $\tilde A(t)=\frac12[A(t-\frac1{2L})+A(1-t-\frac1{2L})]$ and $B\mapsto\frac12[B(t)+B(1-t)]$, which agree with $a_n$, $b_n$ at the grid points by $a_{N-n}=a_n$, $b_{N+1-n}=b_n$. The discriminant $4A^2-(\mu_F-B)^2$ with $a_n=A(n/L)$ is not invariant under $t\mapsto1-t$ unless $A'=0$ on the layers, since $A(1-t)=A(t-\frac1L)$ at the grid points; then $\tau_{N+1-n}+\tau_n-1\ne0$ in general, of order $L^{-1}$, and $[T_s,\Id_A]\ne0$.) This changes $D$ by $O(L^{-1})$ in $C^3$ and nothing else in the paper's proofs: they use the layer discriminant only (a) in the definition of $\tau$, $\dd\tau=L\,\dd t/(\mathcal T\sqrt D)$, and of $\mathcal G$ beyond the turn, and in the equation \eqref{eq:trapode}, all exact for any $C^4$ discriminant with simple zeros; (b) through the site symbol, $4a_na_{n-1}-B_n^2=D(n/L)+O(L^{-1})$ in Lemma~C.19 and at the junctions (Section~{C\,8\,a}), and $D_n=D(t)+O(h)$, $a_n-a_{n-1}=hA'+O(h^2)$ in Step~$5'$ of the proof of Lemma~C.7; with $a_n=\tilde A(\frac{n+1/2}L)$ these hold with $\tilde A$ in place of $A$, the first two even with $O(L^{-2})$, since $\sqrt{a_na_{n-1}}=\tilde A(\frac nL)+O(h^2)$ and $a_n-a_{n-1}=h\tilde A'(\frac nL)+O(h^3)$; (c) in Lemma~C.22, whose link function is now $\alpha(t,h)=\tilde A(t+\frac h2)$, with $\alpha(\cdot,h)-\alpha(\cdot,0)=O(h)$ in $C^1$, so its last sentence applies with $D=4\tilde A^2-(\mu_F-B)^2$; and the margins of (O) hold for $D$ with $c_0/2$, as $D-D^{\rm lit}=O(h)$ in $C^1$. Lemmas~C.23, C.5, C.52 and Proposition~C.12 use $D$ only through $\tau$ and $\mathcal G$. Now $D(1-t)=D(t)$, $t_+=1-t_-$, the discrete weights satisfy $\varpi_{N+2-r}=\varpi_r$, and so the travel time of Definition~C.2 satisfies, exactly, $\tau_{N+1-n}=1-\tau_n$, $w_{N+1-n}=w_n$, $\theta_{N+1-n}=\theta_n$, $\mathcal G_{N+1-n}=\mathcal G_n$.
+Put $M=\lfloor N/2\rfloor$, $M'=M+(N\bmod2)$.
+
+\paragraph{Folded sectors.} With $e^{\pm}_i=(\delta_i\pm\delta_{N+1-i})/\sqrt2$ ($1\le i\le M$) and, for odd $N$, $e^+_{M+1}=\delta_{M+1}$, the matrix $Y$ is block diagonal,
+$Y=Y_+\oplus Y_-$, with $Y_\pm$ Jacobi matrices on the half chain $i=1,\dots,M'$ (outer end first, the centre last), with the coefficients $a_i,b_i$ of $Y$ except at the centre:
+\begin{center}\small
+\begin{tabular}{p{0.2\textwidth}p{0.36\textwidth}p{0.36\textwidth}}
+ & $Y_+$ (even sector) & $Y_-$ (odd sector)\\\hline
+ $N=2M$ & $b_M\to b_M+a_M$ & $b_M\to b_M-a_M$\\
+ $N=2M+1$ & $M'=M+1$, link $(M,M+1)$ is $\sqrt2\,a_M$ & $M'=M$, no link $a_M$ (a Dirichlet node at $M+1$)
+\end{tabular}\end{center}
+(for $N=2M+1$ the two contributions of $\delta_{M+1}$ to $Ye^-_M$ cancel and add to $\sqrt2\,a_Me^+_{M+1}$ in $Ye^+_M$, as in Lemma~\ref{lem:unfold}(i) of \NF{racah_chain}).
+
+\begin{theorem}[Parity splitting]\label{thm:si-split}\classP
+(i) $R$ commutes with $Y$, $P$, $W$ and $C_A$; $C_A=C^+\oplus C^-$ with $C^\pm=\Id_{A_\pm}P_\pm\Id_{A_\pm}$, $P_\pm=\Id(Y_\pm<\mu_F)$ and $A_\pm=\{n_1<i\le M'\}$ the \emph{suffix} of the half chain
+(a one-cut problem with the cut at the link $(n_1,n_1+1)$ and A on the side of the centre). In particular $\Tr h(C_A)=\Tr h(C^+)+\Tr h(C^-)$ for every $h$.
+(ii) Numbered by increasing energy, the $k$-th eigenvector of $Y$ has parity $(-1)^{N-k}$; hence $n_F^++n_F^-=n_F$ with $|n_F^+-n_F^-|\le1$ (the sector ranks), the levels of $Y_\pm$ interlace, and the sector midgaps
+$\mu_\pm=\frac12(E^\pm_{n_F^\pm}+E^\pm_{n_F^\pm+1})$ are midpoints of two levels of $Y$ two places apart (one sector has $E_{n_F-1},E_{n_F+1}$, the other $E_{n_F},E_{n_F+2}$): $|\mu_\pm-\mu_F|\le C/L$, but $\mu_+\ne\mu_-$ in general.
+\end{theorem}
+\begin{proof}
+(i) $R$ maps $a_n\to a_{N-n}=a_n$ and fixes the diagonal pattern, so $RYR=Y$; $P$ is a function of $Y$ and $A=RA$. The blocks are computed from $Ye^\pm_i$ as stated.
+(ii) $Y$ has simple spectrum (nonzero links), and since $a_n>0$ the eigenvector of the $j$-th level from the top has exactly $j-1$ sign changes (Sturm; the top one is positive, Perron--Frobenius);
+being $R$-even or $R$-odd, it has an even number of changes away from the centre plus $0$ or $1$ at the centre, so its parity is $(-1)^{j+1}$, i.e.\ $(-1)^{N-k}$ for the $k$-th level from the bottom. The rest follows.
+\end{proof}
+
+\paragraph{Folded travel time.} Put $g_n=\cos2\pi\tau_n-c$, $c=\frac12(\cos2\pi\tau_{n_1}+\cos2\pi\tau_{n_1+1})$: it is even, $g_{N+1-n}=g_n$, and $g_{n_1}+g_{n_1+1}=0$. On each sector set $H_\pm=Y_\pm-\mu_\pm$,
+$T_\pm=g\,H_\pm+H_\pm\,g$ (with $g=\operatorname{diag}(g_1,\dots,g_{M'})$), $\Omega_T=2\sin\varphi\,(g_{n_1+1}+g_{n_1+2})a_{n_1+1}$, $\varphi=\theta_{n_1}$ and $\hat A_\pm=\Omega_T^{-1}\Id_{A_\pm}T_\pm\Id_{A_\pm}$:
+this is Definition~C.2 for the half chain, mirrored (A is a suffix), with the profile $\cos2\pi\tau=\cos\pi\tau'$ where $\tau'=2\tau$ is the travel time of the folded orbit.
+
+\begin{proposition}[The folded scale equals the $K=2$ scale]\label{prop:si-scale}\classP
+For the two cuts of $A$ one has $s_1s_2=-1$, $\tau_2=1-\tau_1$, $\delta_2=\delta_1$ and $\varphi_2=\varphi_1+O(L^{-1})$, and \eqref{eq:mkscaleI} reads
+\begin{equation}\label{eq:si-scale}
+ LF_1=LF_2\,(1+O(L^{-1}))=\frac{4\sin\varphi\,\sin\pi\tau_1}{\pi\delta_1}\cdot\frac{|\sin\frac\pi2(\tau_1-\tau_2)|}{\sin\frac\pi2(\tau_1+\tau_2)}=\frac{2\sin\varphi\,\sin2\pi\tau_1}{\pi\delta_1},
+\end{equation}
+where $\tau_1=\frac12(\tau_{n_1}+\tau_{n_1+1})$. If $N$ is odd and $Y$ has two Dirichlet ends, the one-cut scale \eqref{eq:ttphase} of the folded chain $Y_-$ (Definition~C.2 for $Y_-$, at its own midgap $\mu_-$; travel time $\tau'$, $\delta'$, $\varphi'$) is the same number up to a factor $1+O(L^{-1})$.
+\end{proposition}
+\begin{proof}
+The bracket in \eqref{eq:mkscaleI} has the exponent $s_1s_2=-1$, and $\frac\pi2(\tau_1-\tau_2)=\pi\tau_1-\frac\pi2$, $\frac\pi2(\tau_1+\tau_2)=\frac\pi2$, so the bracket is $\cos\pi\tau_1$ ($\tau_1<\frac12$) and
+$\sin\pi\tau_1\cos\pi\tau_1=\frac12\sin2\pi\tau_1$. For $N=2M+1$ the folded chain $Y_-$ has Dirichlet nodes at $0$ and $M+1$. Write $w_n(E)$, $\varpi_r(E)$, $\tau_n(E)$, $\theta_n(E)$ for the data of $Y$ at the energy $E$. Mirrored ($i'=M+1-i$, so that $A_-$ is a prefix) and at its own midgap $\mu_-$, the chain $Y_-$ has the weights $\varpi'_{i'}=\varpi_{M+2-i'}(\mu_-)$ for $2\le i'\le M+1$ and $\varpi'_1=w_M(\mu_-)$ in place of $\frac12(w_M+w_{M+1})(\mu_-)$, and $|w_{M+1}-w_M|\le C/L$. Since $\sum_{r\le N+1}\varpi_r=2\sum_{r\le M+1}\varpi_r$, $\tau'_{i'}=1-2\tau_{M+1-i'}(\mu_-)+O(L^{-2})$, hence $\tau'_c=1-2\tau_1(\mu_-)+O(L^{-2})$, $\delta'=2\delta_1(\mu_-)(1+O(L^{-2}))$, and $\varphi'=\theta_{n_1+1}(\mu_-)$ (the site of $Y$ next to the cut on the side of $A_-$). So $4\sin\varphi'\sin\pi\tau'_c/(\pi\delta')=2\sin\theta_{n_1+1}(\mu_-)\sin2\pi\tau_1(\mu_-)/(\pi\delta_1(\mu_-))\,(1+O(L^{-2}))$. Now $|\mu_--\mu_F|\le C/L$ (Theorem~\ref{thm:si-split}(ii)), $\partial_Ew_n=O(1)$ by (F$_g$), so $\tau_1$ and $\theta$ change by $O(L^{-1})$ and $\delta_1=\varpi/\mathcal T$ by the factor $1+O(L^{-1})$ under $\mu_F\to\mu_-$; and $\theta_{n_1+1}-\theta_{n_1}=O(L^{-1})$. Hence the scale of $Y_-$ is $2\sin\varphi\,\sin2\pi\tau_1/(\pi\delta_1)\,(1+O(L^{-1}))$, and $O(L^{-1})$ is the right order, not $O(L^{-2})$, because $\mu_-\ne\mu_F$ in general. (If $Y$ has layers, Definition~C.2 replaces the sums of $\varpi_r$ over a layer by integrals of $1/\sqrt D$, which differ from them by the relative $O(L^{-1})$ per cell of Lemma~C.19; this changes $\tau'$ and $\delta'$ only by $O(L^{-1})$ and by a factor $1+O(L^{-1})$.)
+\end{proof}
+So the recipe ``conformal chord of the folded orbit'' and the image-charge recipe of Definition~C.34 agree: the half orbit has travel time $\mathcal T/2$, the cut sits at $\tau'=2\tau_1$, and
+the image charge of the other cut is absorbed by the fold. For the homogeneous chain, $LF=\frac2\pi(N+1)\sin\varphi\,\sin\frac{\pi\ell}{N+1}$ with $\ell=|A|$ (the interval chord).
+
+\subsection{The lattice}
+\begin{proposition}[Homogeneous chain: exact sector commutants]\label{prop:si-hom}\classP
+Let $a_n\equiv a$, $b_n\equiv0$, $\mu_F$ any level in the band with $0<n_F^\pm<M'$, $g_n=\cos\frac{2\pi n}{N+1}-c$. Then for every $N$ (even or odd), both sectors and every cut $1\le n_1<\frac{N-1}2$ (so that $A$ has at least two sites; for $N=2M+1$, $n_1=M$ the interval is one site, $C^-=0$, and $\Omega_T=0$ since $g_M+g_{M+1}=0$),
+\[
+ [T_\pm,P_\pm]=0,\qquad[T_\pm,\Id_{A_\pm}]=0,\qquad\text{hence}\quad[\hat A_\pm,C^\pm]=0 .
+\]
+The matrix $\hat A_\pm$ is a Jacobi matrix with nonzero links, so its spectrum is simple and its eigenvectors are those of $C^\pm$.
+\end{proposition}
+\begin{proof}
+Let $e_k(n)=\sqrt{2/(N+1)}\sin\frac{\pi kn}{N+1}$, $Ye_k=E_ke_k$, $E_k=2a\cos\frac{\pi k}{N+1}$. The formula defines $e_k$ for every integer $k$, with $e_{-k}=-e_k$, $e_{2(N+1)-k}=-e_k$, $e_{N+1}=0$, and
+$2\cos\frac{2\pi n}{N+1}\,e_k(n)=e_{k+2}(n)+e_{k-2}(n)$. So multiplication by $\cos\frac{2\pi n}{N+1}$ is, in the basis $(e_k)_{1\le k\le N}$, the symmetric matrix $G$ with $G_{k,k\pm2}=\frac12$ (when both indices are in $[1,N]$) and
+$G_{11}=G_{NN}=-\frac12$ (from $e_{-1}=-e_1$, $e_{N+2}=-e_N$); nothing else. The parity of $e_k$ is $(-1)^{k+1}$, so the sector $s$ consists of the indices $k\equiv k_0$ (mod 2) and $G$ preserves it.
+Here $E_k$ decreases in $k$. In the sector, $P_s$ is the projection on $\{k\ge\kappa_s+2\}$ (the sector levels below $\mu_s$) and $\mu_s=\frac12(E_{\kappa_s}+E_{\kappa_s+2})$ is the midgap of consecutive sector levels. Now $T_s=(g-c)H+H(g-c)$ has the entries
+$(E_k+E_{k'}-2\mu_s)G_{kk'}-2c(E_k-\mu_s)\delta_{kk'}$ ($c$ absorbs the constant in $g$); the only element joining $\{k\le\kappa_s\}$ to $\{k\ge\kappa_s+2\}$ is $(\kappa_s,\kappa_s+2)$, and it
+carries $E_{\kappa_s}+E_{\kappa_s+2}-2\mu_s=0$. So $[T_s,P_s]=0$. Next, $T_{n,n+1}=a(g_n+g_{n+1})$, independent of $\mu_s$, and $T$ has bandwidth one, so $[T,\Id_A]=0$ iff $g_{n_1}+g_{n_1+1}=0$ and
+$g_{N-n_1}+g_{N-n_1+1}=0$, which holds by the choice of $c$ and the evenness of $g$; $T_s$ is the restriction of $T$ to the sector. Finally $C^s=\Id_AP_s\Id_A$ commutes with $T_s$. The links of $\hat A_s$ inside $A$ are
+$a(g_n+g_{n+1}-2c)$ up to the common factor, which vanishes only for $\cos\frac{\pi(2n+1)}{N+1}=\cos\frac{\pi(2n_1+1)}{N+1}$, i.e.\ $n=n_1$ or $n=N-n_1$, the cut links.
+\end{proof}
+
+\begin{proposition}[Odd $N$, odd sector: one-cut theory applies]\label{prop:si-odd}\classP
+Let $N=2M+1$ and $Y$ be a symmetric chain of the global class with two Dirichlet ends (no turning ends). Then the half chain $Y_-=\operatorname{tridiag}(a_1,\dots,a_{M-1};b_1,\dots,b_M)$ with the Fermi level $\mu_F$ and the cut at $n_1$ is, after the mirror relabelling
+$i\mapsto M+1-i$ (so that $A_-$ is a prefix), a family of the global class with two Dirichlet ends, $L'=M+1=\frac L2$ and $n_0=M-n_1$, $n_0/L'\in[2\kappa-\frac2L,\,1-2\kappa-\frac2L]\subset[\kappa,1-\kappa]$ for $L\ge2/\kappa$, so that (C) holds with the constant $\kappa$ of $Y$. Consequently Theorems~C.4, C.11, C.16, C.13, Corollary~C.17 and Proposition~C.15 hold for $C^-$, with the scale
+\eqref{eq:si-scale}, with power-law errors, and $\hat A_-$ may be taken to be the operator of Definition~C.2 for $Y_-$ (entrywise, up to $O(L^{-1})$ times the size of the neighbouring off-diagonal entries: the $\hat A_-$ above uses $\mu_F$ in $\tau$ and $\varphi=\theta_{n_1}$ in $\Omega_T$, Definition~C.2 for $Y_-$ uses $\mu_-$ and $\varphi'=\theta_{n_1+1}(\mu_-)$, and $\mu_--\mu_F$, $\theta_{n_1+1}-\theta_{n_1}$ are $O(L^{-1})$ and not smaller in general).
+\end{proposition}
+\begin{proof}
+(S$_1$), (V), (F$_g$) for $Y_-$ are those of $Y$ on the sites $1\le n\le M$ (the conventions $a_0:=a_1$, $a_M:=a_{M-1}$ change $\bar a_n$ by $O(1/L)$ at the last site only, and (F$_g$) holds with $\eta_0/2$); there are no
+layers, since $Y_-$ has a Dirichlet end at the centre node (no link $a_M$ appears) with coefficients smooth up to the end, and (C) is the cut condition. The scale is Proposition~\ref{prop:si-scale}.
+\end{proof}
+
+\begin{remark}[Numerical evidence, smooth symmetric chains]\label{rem:si-num}\classN{}
+$a_n=1+0.3\cos\frac{2\pi(n+1/2-(N+1)/2)}N$, $b_n=0.3\cos\frac{2\pi(n-(N+1)/2)}N$, $\mu=0.1$ (Fermi level in the band at every site; $\tau_1\approx0.2$), $N=250,500,1000,2000$ and $251,501,1001$, all four sector types:
+(a) the largest entry of $[T_s,P_s]$ decays like $N^{-2.96}$ (fitted slope $-2.96$ to $-2.98$ in all four families; the spectral norm decays like $N^{-2}$); (b) the calibration error $\max|\lambda_r-\nu(2\pi x_r)|$ and the distance of $\mathcal N(e_j)+\Tr C^s+\frac12$ to $\mathbb Z$ over the logits $|e_j|\le6$ at the predicted scale \eqref{eq:si-scale} are at most $1.5/N$ in all cases (with an oscillating prefactor; the fitted slopes vary from $-0.5$ to $-2$).
+The same holds on the lattice trap ($a=1$, $b=4(2n/(N+1)-1)^2-1$, $\mu=0$, two turning ends, $N=200,400,800$): lattice residual $\le1.5/N$. These rates are better than the proved exponents of Theorem~\ref{thm:si-lattice}.
+\end{remark}
+\begin{remark}[Sums, $K=2$]\label{rem:si-sums}\classN{}
+Same chain as in Remark~\ref{rem:si-num}: $\Tr C_A(1-C_A)-\sum_i\frac{\ell_i+1+\gamma_E}{2\pi^2}$ and $S_1-\ldots$ (with $\Tr h(C_A)=\int h\rho_2$) have absolute value at most $3/N$ for $N=400,\dots,1600$ (even and odd), alternating in sign with $N$; the
+$S_2$ error is at most $1.3/\sqrt N$, the oscillating Rényi term of Proposition~B.21 ($\propto LF^{-1/n}$, $n=2$). So the apparent power-law exponents of the $K=2$ constants for centred intervals are $1$ (variance, $S_1$) and $\frac12$ ($S_2$), against the proved power laws with small exponents (Theorem~\ref{thm:si-lattice}(iv) for the variance; \NF{separation_rates}, Corollary~\ref{cor:sr-master}, for the counting statistics and every R\'enyi entropy).
+\end{remark}
+
+\subsection{The lattice sectors: a regular reflecting end}
+The folded chains $Y_\pm$ have a defect at the centre (the link $\sqrt2a_M$, the diagonal $b_M\pm a_M$), but the defect is an artefact of the half-chain coordinates: on the full chain $\{1,\dots,N\}$ the data $a_n,b_n,\tau_n$ and the profile $g_n=\cos2\pi\tau_n-c$ are smooth through the centre, and every identity below is proved there. The sector enters only through the Fermi level $\mu_s$ (Theorem~\ref{thm:si-split}) and through the restriction to $\operatorname{Ran}\Pi_s$, $\Pi_s=\frac12(1+sR)$; the centre is an interior, uniformly elliptic point of the block (Definition~C.2: $g$ is at its extremum there, $|g|\asymp1$, far from its zeros at the cuts), where the parity condition is a boundary condition with no $x$-dependent phase.
+
+\begin{theorem}[Lattice sectors]\label{thm:si-lattice}\classP
+Let $Y$ be a symmetric chain of the global class (Section~\ref{sec:symint}; two Dirichlet ends, or two simple turning ends: a symmetric lattice trap), $N$ even or odd, and $s\in\{+,-\}$ either parity sector (the four sector types of the table above, with or without the centre defect). Let $b_*=\min(\frac16,\frac45\kappa_V)$ and let $c_*,c_{\rm w},a,b,b'$ be the exponents of Theorems~C.4, C.11, C.13, C.16 for the global class. Then, for the sector operator $\hat A_s=\Omega_T^{-1}\Id_{A_s}T_s\Id_{A_s}$ of the folded travel time and $LF$ of \eqref{eq:si-scale}:
+\begin{enumerate}
+\item[(i)] (phase) the conclusions of Theorem~C.4 hold for $\hat A_s$: there is a continuous increasing $\Theta_s$ on $[-2X_L,2X_L]$, $X_L=L^{c_*}$, whose integer-$\pi$ levels are the eigenvalues $x_r$ of $\hat A_s$, with $\Theta_s(x)-\Theta_s(x')=(x-x')\log LF-\arg\Gamma(\frac12+\mathrm ix)+\arg\Gamma(\frac12+\mathrm ix')+O(L^{-b})$, and the spacing statements of Proposition~B.4(ii);
+\item[(ii)] (calibration) every normalised eigenvector $u$, $\hat A_su=xu$, $|x|\le X_L$, has $|\langle u,C^su\rangle-\nu(2\pi x)|\le L^{-a}$, and $\|[\hat A_s,C^s]\|\le CL^{-\kappa_V}$;
+\item[(iii)] (lattice and offset) the logits of $C^s$ in $|e|\le c_{\rm w}\log L$ lie within $L^{-a}$ of the numbers $2\pi x_r$ in sorted order (the counting statement of Theorem~C.13), and $\operatorname{dist}(\Theta_s(0)/\pi-\Tr C^s-\frac12,\mathbb Z)\le CL^{-b'}$; equivalently $\mathcal N(e_j)+\Tr C^s+\frac12\in\mathbb Z+O(L^{-b'})$ with $\mathcal N(e)=\Theta_{\rm mod}(e/2\pi)/\pi$, $\Theta_{\rm mod}(x)=x\log LF-\arg\Gamma(\frac12+\mathrm ix)$;
+\item[(iv)] (variance) $\Tr C^s(1-C^s)=\dfrac{\log LF+1+\gamma_E}{2\pi^2}+O(L^{-b})$ for every $b<b_*$, and for every $0<c<b_*$ the logits with $|e_j|>c\log L$ contribute $O(L^{-c}\log L)$;
+\item[(v)] (trace inputs) the conclusion of Proposition~C.15 holds for $C^s$: the hypotheses \eqref{eq:TCop}, \eqref{eq:FMalpha} (and \eqref{eq:TC} in the stronger range of Proposition~C.15) on a window $[-X,X]$, $L^{c_*}/4\le X\le L^{c_*}/2$, with the phase $\Theta_s$ and the scale $LF$.
+\end{enumerate}
+In particular the entanglement spectrum of the centred interval is the union of the two digamma lattices of the sectors, with the common scale $LF$ and the offsets $\Tr C^\pm+\frac12$, and $\Tr C_A(1-C_A)=(\log LF+1+\gamma_E)/\pi^2+O(L^{-b})$, the $K=2$ constant of Theorem~C.35 with a power-law error. The even sector for odd $N$ needs no subtraction as in Proposition~\ref{prop:si-odd}.
+\end{theorem}
+\emph{Status.} Proved by transplanting the proofs of the paper to the sector block; turning ends enter only through Lemma~\ref{lem:si-div} (the layers) and the weighted bounds of Lemmas~C.5, C.9, since the block itself lies in the orbit bulk. Quoted from the paper without change are Proposition~B.4, Proposition~B.3, Lemmas~B.2, C.5, C.6, C.9, C.10, B.5, Proposition~B.7, Lemma~B.9 and Proposition~B.15, each with its hypotheses verified below for the sector; new are Lemma~\ref{lem:si-div} (the second harmonic), Proposition~\ref{prop:si-comm} (the sector commutator) and Lemmas~\ref{lem:si-latblock}, \ref{lem:si-latend}, \ref{lem:si-latcal}.
+
+\begin{lemma}[Fermi-surface division, second harmonic]\label{lem:si-div}\classP
+Let $Y$ be a symmetric chain of the global class, $H=Y-\mu_F$, $\omega=\pi/\mathcal T$, and let $\mathcal G$ be the \emph{second-harmonic profile}: $\mathcal G_n=\cos2\pi\tau_n$ on the orbit,
+continued beyond a turning end as in Definition~C.2 with $\omega_0$ replaced by $2\omega_0$, i.e.\ $\mathcal G(t)=\cosh(2\omega_0\int\dd t'/\sqrt{-D})$ from $t_\mp$ (the sign is $+$ at both ends,
+since $\cos2\pi\tau=1$ at $\tau\in\{0,1\}$), and constant on each far zone. Let $g=\mathcal G-c$ ($c$ the constant of the folded travel time) and $Q=\operatorname{ad}_H^2(g)-(2\omega)^2\mathcal G$. There are a real
+symmetric tridiagonal $B_1$ and a real symmetric pentadiagonal $R_2$ with
+\[
+ Q=\{H,B_1\}+R_2,\qquad\|B_1'\|\le CL^{-2},\qquad\sum_{n,m\notin\mathcal E_t}\sqrt{\rho_n\rho_m}\,|R_2(n,m)|\le C(L^{-2}+L^{-1}\mathcal V),
+\]
+$B_1'$ and $\mathcal E_t$ as in Lemma~C.7 (entries with an index in $\mathcal E_t$: $O(L^{-1})$ in $B_1$, $O(1)$ in $R_2$; all other entries of $R_2$ are $O(L^{-2})$). Without turning ends
+$\mathcal E_t=\emptyset$, $\rho\equiv1$, and moreover $R_2(n,m)=O\bigl(L^{-1}(L^{-2}+\sum_{|j-n|\le6}\varsigma_j)\bigr)$ for $9\le n,m\le N-8$, $\varsigma_j=|\Delta^2a_j|+|\Delta^2b_j|$.
+\end{lemma}
+\begin{proof}
+This is Lemma~C.7 with the profile $\cos2\pi\tau$ and $\omega\to2\omega$. On the orbit between the junctions the lemma uses the profile only through $u_n=\pi\tau_n$ with increments
+$\delta_n=\omega\varpi_{n+1}$ and $g=\cos u_n-c$; put $u_n=2\pi\tau_n$, $\delta_n=2\omega\varpi_{n+1}$. Step 1 (the bounds $|p_n|\le Ch$, $|\Delta^2g_n|\le Ch^2$, $|\Delta^3g_n|\le Ch\varepsilon_2$) and Steps 2, 3
+(the matrix $B_1$ and the off-diagonal entries of $R_2$) use only these bounds and the smoothness of $a,b,\varpi$. At a Dirichlet end the end entries $Q_{11},Q_{NN}$ contain $p_1,p_{N-1}$ alone and are $O(h^2)$
+because $\tau_1,\tau_2=O(h)$ and $\cos'=0$ at $0$ and at $2\pi$. In Step 5 the frequency enters only through the exact relation $2\bar a_nw_n\sin\theta_n=1$:
+$C_n=(2\omega)^2[(2\bar a_nw_n\sin\theta_n)^2-1]+O(h^3)=O(h^3)$, and $S_n=2\omega\Sigma_n+O(h^3)$ with the same $\Sigma_n=O(\varepsilon_2)$ (it does not involve the profile). Step 4 is unchanged.
+\emph{Layers.} The proof of Lemma~C.19 writes the profile near $t_-$ as $\Phi(\omega_0^2(t-t_-)H_-(t)^2)$ with $\Phi$ entire; the second-harmonic profile is
+$\Phi((2\omega_0)^2(t-t_-)H_-(t)^2)$, so it is $C^3$ with the same bounds, and the same identity of power series gives $D\mathcal G''+\frac12D'\mathcal G'+(2\omega_0)^2\mathcal G=0$ on the layer; likewise near $t_+$.
+The monotonicity of the profile is not used in Lemma~C.7. So Step 1 holds on the layers and across the junctions, and Step $5'$ gives $q_n=-h^2[D\mathcal G''+\frac12D'\mathcal G'+(2\omega_0)^2\mathcal G]+O(h^3)=O(h^3)$
+there. The far zones and the sum over $n,m\notin\mathcal E_t$ with the weights $\rho$ are as in Lemma~C.7, as is the kink of $\mathcal G$ at the edge of a far zone.
+\end{proof}
+
+\begin{proposition}[Sector commutator]\label{prop:si-comm}\classP
+In the setting of Lemma~\ref{lem:si-div} let $s\in\{+,-\}$, $H_s=Y-\mu_s$ and $T_s=gH_s+H_sg$ on $\ell^2\{1,\dots,N\}$. Then $T_s$ commutes with $R$ and restricts on $\operatorname{Ran}\Pi_s$ to the folded $T_\pm$; $[T_s,\Id_A]=0$, and
+\[
+ \|[T_s,P\Pi_s]\|\le C(L^{-2}+L^{-1}\mathcal V)\le CL^{-1-\kappa_V},\qquad\|[\hat A_s,C^s]\|\le C(L^{-1}+\mathcal V)\le CL^{-\kappa_V}.
+\]
+\end{proposition}
+\begin{proof}
+$g$, $Y$ and $\mu_s$ are $R$-invariant, so $T_s$ is. $T_s$ is tridiagonal with $(T_s)_{n,n+1}=(g_n+g_{n+1})a_n$, which vanishes at $n=n_1$ and $n=N-n_1$; so $[T_s,\Id_A]=0$. By Theorem~\ref{thm:si-split}, $P_s=P\Pi_s$ is the spectral projection of $H_s$ on $\operatorname{Ran}\Pi_s$ for the levels $<0$, and $\mu_s$ lies between two consecutive levels of the sector. Let $\varphi_k$ be the eigenvectors of $Y$, numbered by increasing energy (parity $(-1)^{N-k}$), $K_s$ the set of indices of parity $s$, and $\kappa$ the largest $k\in K_s$ with $E_k<\mu_s$. For a cross pair $l>\kappa\ge k$ in $K_s$ put $x_k=\mu_s-E_k>0$, $y_l=E_l-\mu_s>0$, $\sigma=x_k+y_l=E_l-E_k$. As in Proposition~C.8, $[T_s,P\Pi_s]=X-X^*$ with $X=\Pi_s(1-P)T_sP\Pi_s$ and $X_{lk}=(y_l-x_k)g_{lk}$, $g_{lk}=\langle\varphi_l,g\varphi_k\rangle$; $\|[T_s,P\Pi_s]\|=\|X\|$.
+
+\emph{Spacing.} Consecutive sector levels are two levels of $Y$ apart. By \eqref{eq:ttgap} (with its $\varepsilon_t=L^{-1/3}$ at turning ends) $E_l-E_k=\omega(l-k)(1+o(1))$ with $l-k\in2\mathbb N$ for levels within $L^{-4/5}$ of $\mu_F$, and $\sigma>L^{-4/5}\gg\omega$ otherwise. So $\sigma\ge\frac32(2\omega)$ for every cross pair except $(l,k)=(\kappa+2,\kappa)$, for which $x=y$ because $\mu_s$ is the midgap of the sector levels $E_\kappa,E_{\kappa+2}$: this is the sector's own Fermi pair, with $\sigma=2\omega(1+o(1))$ at the resonance of the second harmonic, and its weight $y-x$ vanishes. (With the single level $\mu_F$ the two pairs $(n_F+1,n_F-1)$, $(n_F+2,n_F)$ are both resonant and have weights $\mp$ a level spacing: Remark~\ref{rem:si-neg}.)
+
+\emph{Identity.} For $l\ne k$: $(\operatorname{ad}^2_{H_s}g)_{lk}=\sigma^2g_{lk}$, $(4\omega^2\mathcal G)_{lk}=4\omega^2g_{lk}$, and, since $\operatorname{ad}_{H_s}=\operatorname{ad}_H$ and $\{H,B_1\}=\{H_s,B_1\}+2(\mu_s-\mu_F)B_1$, Lemma~\ref{lem:si-div} gives $Q=\{H_s,B_1\}+R_s$, $R_s=R_2+2(\mu_s-\mu_F)B_1$, with $\sum_{n,m\notin\mathcal E_t}\sqrt{\rho_n\rho_m}\,|R_s(n,m)|\le C(L^{-2}+L^{-1}\mathcal V)$: for $n,m\notin\mathcal E_t$ the entries of $B_1$ are those of $B_1'$, so $|B_1(n,m)|\le\|B_1'\|\le CL^{-2}$; $B_1$ is tridiagonal, $\sum_n\rho_n\le CL$ (Lemma~C.5(ii)) and $|\mu_s-\mu_F|\le C/L$, so the part $2(\mu_s-\mu_F)B_1$ contributes $\le CL^{-1}\cdot L^{-2}\cdot L=CL^{-2}$, and $R_2$ is bounded by Lemma~\ref{lem:si-div}. (Without turning ends $\mathcal E_t=\emptyset$, $\rho\equiv1$, $B_1=B_1'$ and this is the unweighted bound $\sum|R_s|\le C(L^{-2}+L^{-1}\mathcal V)$. With turning ends the entries with an index in $\mathcal E_t$ are not small, $\|B_1\|_{\max}\asymp L^{-1}$, and are treated separately below.) Hence $(\sigma^2-4\omega^2)g_{lk}=(y-x)(B_1)_{lk}+(R_s)_{lk}$ on cross pairs ($\{H_s,B_1\}_{lk}=(E_l+E_k-2\mu_s)(B_1)_{lk}=(y-x)(B_1)_{lk}$). With $\psi$ of Lemma~C.6(ii), $\psi(\sigma/2\omega)=\sigma^2/(\sigma^2-4\omega^2)$ for $\sigma\ge3\omega$, so for all cross pairs (both sides vanish at the Fermi pair)
+\[
+ X_{lk}=M_b(x_k,y_l)(B_1)_{lk}+M_a(x_k,y_l)(R_s)_{lk},\quad M_b=\tfrac{(y-x)^2}{(x+y)^2}\psi\bigl(\tfrac{x+y}{2\omega}\bigr),\ M_a=\tfrac{y-x}{(x+y)^2}\psi\bigl(\tfrac{x+y}{2\omega}\bigr).
+\]
+The $B_1'$-part of the $B_1$-term has norm $\le2C_\psi\|B_1'\|\le CL^{-2}$ (Lemma~C.6). The $R_s$-term is $\sum_{i,j}(R_s)_{ij}Z^{ij}$, $Z^{ij}_{lk}=M_a\varphi_l(i)\varphi_k(j)$ over the cross pairs of $K_s$; for $i,j\notin\mathcal E_t$, $|M_a|\le C/\sigma$, and the weighted Hilbert inequality of the proof of Proposition~C.8 (the window bound \eqref{eq:ttwindow} of Lemma~C.5(ii) holds for the sector levels, which are levels of $H$, with the factor $2$ of the half chain) gives $\|Z^{ij}\|\le C\sqrt{\rho_i\rho_j}$ on the levels near $\mu_F$ and the Hilbert--Schmidt bound of Proposition~C.8 on the rest. Thus these entries give $\le C\sum_{n,m\notin\mathcal E_t}\sqrt{\rho_n\rho_m}|R_s(n,m)|\le C(L^{-2}+L^{-1}\mathcal V)$. The entries of $R_s$ and of $B_1-B_1'$ with an index in $\mathcal E_t$ (only at turning ends) are bounded
+as in the proof of Proposition~C.8: $\mathcal E_t$ is $R$-invariant, $\|P\Pi_se_n\|\le\|Pe_n\|+\|Pe_{N+1-n}\|$ (and the same for $1-P$) is exponentially small there by the margin, and $\|M_a\|_{\rm S}\le C/\gamma_s\le CL$,
+$\|M_b\|_{\rm S}\le2C_\psi$ with the sector half-gap $\gamma_s\ge c/L$. Finally $[\hat A_s,C^s]=\Omega_T^{-1}\Id_{A_s}[T_s,P_s]\Id_{A_s}$ and $|\Omega_T|\ge c/L$.
+\end{proof}
+Numerical evidence: for the unfolded operator with the single level $\mu_F$, $L\|[T,P]\|=2.95$ (smooth) and $3.59$ (kink), constant in $L$: the two resonant crossing pairs of the second harmonic.
+
+\begin{lemma}[The sector block]\label{lem:si-latblock}\classP
+Let $J=M'-n_1-1$ and index the sites of $A_s$ by $j=i-n_1-1$, $0\le j\le J$ (corner coordinate at the cut, increasing towards the centre). The matrix $\hat A_s$ is a Jacobi matrix on $\{0,\dots,J\}$ with positive links, equal to the restriction of $\Omega_T^{-1}T_s$ to $\Pi_s$, so its entries for $j\le J-2$ are $a^{\hat A}_j=(g_i+g_{i+1})a_i/\Omega_T$, $b^{\hat A}_j=2g_i(b_i-\mu_s)/\Omega_T$ ($i=n_1+1+j$), the same as for the unfolded block, and
+\begin{enumerate}
+\item[(a)] its last two rows differ from the unfolded ones only by $a\to\sqrt2a$ (the link $(M,M+1)$, $N$ odd, $s=+$) or by $b^{\hat A}_J\to b^{\hat A}_J+s\,(g_M+g_{M+1})a_M/\Omega_T$ ($N$ even, the unfolded link across the centre), or have no further link ($N$ odd, $s=-$); in unit-flux variables the ratios $b_j/a_j$ and $a_j/a_{j-1}$ of the last three rows lie in a fixed compact set;
+\item[(b)] (corner) \eqref{eq:ttcorner} holds for $j\le\kappa L/2$ with the Meixner--Pollaczek coefficients of angle $\varphi=\theta_{n_1}$;
+\item[(c)] (regular side) $c(j+1)\le a^{\hat A}_j\le C(j+1)$ for $j\le J$, the block is uniformly elliptic for $C(1+|x|)\le j\le J-2$, $|x|\le L^{c_*}$, and the coefficient bounds of Lemma~C.3 (the quantities $\Delta t_n$, $\Delta r_n$, $\Delta^2t_n$ and their sums) hold on this range;
+\item[(d)] (slope) for $C_1(1+M)\le n_*\le L^{1/2}$, $-\sum_{n_*<j\le J-2}\partial_x\theta_j^{\hat A}(0)=\log(\Lambda/n_*)+O(\varepsilon_S)$ with $\Lambda=\sin2\pi\tau_1/(\pi\delta_1)$, $\varepsilon_S=n_*^{-1}+n_*/L+L^{-1}\log L$, and $2\Lambda\sin\varphi=LF$ of \eqref{eq:si-scale}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) is the table of Section~\ref{sec:symint} (the factor $\sqrt2$ is $\langle e^+_M,Ye^+_{M+1}\rangle=\sqrt2a_M$); the entries of the last rows are $O(L)$ with $a^{\hat A}\asymp L$ there ($|g|\ge c$ near the centre), so the ratios are bounded.
+The data $\theta,w,\tau,\varphi$ are those of $\mu_F$; replacing $\mu_F$ by $\mu_s$ in $H_s$ changes $b^{\hat A}_j$ by $2g_i(\mu_F-\mu_s)/\Omega_T=O((j+1)/L)$, which is within the errors of (b) and of the slope sum (d).
+The block lies between the cut and the centre, inside the orbit bulk at distance $\ge\kappa L$ from any layer, so turning ends do not enter (a)--(d).
+(b)--(c) are the proof of Lemma~C.3 with $G(\tau)=\cos2\pi\tau$ in place of $\cos\pi\tau$: that proof needs $G$ smooth and $G'(\tau_1)\neq0$ at the cut, here $G'(\tau_1)=-2\pi\sin2\pi\tau_1\ne0$ since $\tau_1\in(c',\frac12-c')$ by $n_1/L\in[\kappa,\frac12-\kappa]$; on the whole block $g\ne0$ ($\cos2\pi\tau-\cos2\pi\tau_1<0$ for $\tau_1<\tau\le\frac12$, with $|g_i|\asymp(j+1)/L$), and the smooth quotient $(G(\tau)-G(\tau_1))/(\tau-\tau_1)$ is nonvanishing up to the centre, so the representation $a^{\hat A}_j=(j+1)\mathfrak a_j$, $b^{\hat A}_j=(2j+1)\mathfrak b_j$ and the difference bounds hold through the centre; the evenness of $g$ is not used. The normalisation by $\Omega_T$ cancels $G'(\tau_1)$ in (b).
+(d) By the formula of that proof, $-\partial_x\theta_j^{\hat A}(0)=\Omega_Tw_i(2g_i)^{-1}(1+O(j^{-2}+L^{-1}))$ in absolute value, and $|\Omega_T|\mathcal T=4\pi\sin(2\pi\tau_1)(1+O(L^{-1}))$ (since $g_{n_1+1}+g_{n_1+2}=-2\pi\sin2\pi\tau_1\,(s_0+s_1)$, $s_j=(j+\frac12)\delta_1$, and $2a\sin\varphi\,w=1$). With $w_i/\mathcal T=\hat\varpi(1+O(L^{-1}))$ the sum is a Riemann sum for $\int2\pi\sin2\pi\tau_1\,\dd\tau/(\cos2\pi\tau_1-\cos2\pi\tau)=\int\sin u_1\,\dd u/(\cos u_1-\cos u)$, $u=2\pi\tau$, from $u_1+2\pi s_{n_*}$ to $\pi$ (the centre), with error $O(n_*^{-1}+n_*/L+L^{-1}\log L)$. An antiderivative is $\log[\sin\frac{u-u_1}2/\sin\frac{u+u_1}2]$, which vanishes at $u=\pi$; so the integral is $\log(\sin2\pi\tau_1/(\pi s_{n_*}))+O(s_{n_*})=\log(\Lambda/n_*)+O(n_*^{-1}+s_{n_*})$. Finally $2\Lambda\sin\varphi=2\sin\varphi\sin2\pi\tau_1/(\pi\delta_1)=LF$ by \eqref{eq:si-scale}.
+\end{proof}
+
+\begin{lemma}[The centre end carries no phase]\label{lem:si-latend}\classP
+Let $f$ solve the recurrence of $\hat A_s$ on $0\le j\le J$ with $f_{J+1}=0$, $f_J=1$ (the block is a Jacobi matrix on $\{0,\dots,J\}$; the link beyond $J$ is fictitious, $a_J:=a_{J-1}$), let $J'=J-2$ and $D(x):Z_{J'}\mapsto\Psi_J$ the transfer map. Then $\|D\|+\|D^{-1}\|\le C$ and $\|\partial_xD\|\le C/L$: hypothesis (D) of Proposition~B.4 holds, so $\beta(x)-\beta(x')=O(|x-x'|/L)$ for the lifted angle of $Z^f_{J'}$.
+\end{lemma}
+\begin{proof}
+$D=T_JT_{J-1}S_{J'}$ is a product of two one-step transfer matrices of the block (rows $J-1$, $J$) and $S_{J'}$. In unit-flux variables a step is $\bigl(\begin{smallmatrix}(x-b_j)/\sqrt{a_ja_{j-1}}&-\sqrt{a_{j-1}/a_j}\\ \sqrt{a_j/a_{j-1}}&0\end{smallmatrix}\bigr)$; by Lemma~\ref{lem:si-latblock}(a) its entries are bounded together with the inverse (determinant $1$), and $\partial_x$ of it is $O(1/\sqrt{a_ja_{j-1}})=O(1/L)$ since $a^{\hat A}_j\asymp L$ at the end (including the modified rows: the modification is a bounded multiple of $a_j$). The same holds for $S_{J'}^{\pm1}$ ($\|\partial_xS^{\pm1}_{J'}\|\le C/J'$). The conclusion on $\beta$ is the last step of the proof of Proposition~B.4 (``Far end''): $Z^f_{J'}=D^{-1}\sqrt{a_J}(0,1)^{\mathsf T}$ and $\|\partial_xD^{-1}\|\le C/L$.
+\end{proof}
+So the parity condition at the centre, a Robin condition for the unfolded block, is for the phase an ordinary Dirichlet end of the sector block at which the regular side is still elliptic: the unknown Prüfer offset of the end is not needed at all, because the end-angle $\beta$ is constant to $O(M/L)$ in $x$ and enters Theorem~C.4 only through differences.
+
+\begin{lemma}[Calibration inputs and far block for the sector]\label{lem:si-latcal}\classP
+For the sector block $\hat A_s$, $C^s$, with $J'=J-2$:
+\begin{enumerate}
+\item[(E)] every eigenvector $u$ of $\hat A_s$ with $|x|\le L^{c_*}$ has $|\Psi^u_n|\asymp\mathfrak a:=|\Psi^u_{n_1'}|$, $n_1'=C_1(1+|x|)$, for $n_1'\le n<J$, where $\Psi^u_n$ are the unit-flux variables of the half chain;
+\item[(K)] $\|\chi_{M_0}(C^s-P_{\rm arc})\chi_M\|\le C[(M_0+1)(M+1)]^{1/2}(M+\log L)/L$ for $1\le M_0\le M\le\delta L$, $\chi_M$ the projection on the first $M+1$ corner sites;
+\item[(T)] $\|\chi_{N_0}C^s\Id_{m>N_1}u\|\le C\mathfrak a(N_0/N_1)^{1/2}$ for $2n_1'\le N_0\le\frac12N_1\le L^{1/2}$;
+\item[(W)] $\tilde B_s=(1-W)P_s W|_{\operatorname{Ran}W}$ satisfies $\|\tilde B_s\hat A_s\|\le C_1$ and $\|\tilde B_s\hat A_s\|^2_{\rm HS}\le C\log L$;
+\item[(F)] $\Tr[C^s(1-C^s)]^p\le C_p\log L$ for every $p>0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In the half-chain coordinates $e^s_i$ of Section~\ref{sec:symint}, $P_s(i,j)=P(i,j)+sP(i,N+1-j)$ for $i,j\le M$ (by $RP=PR$; for $N$ odd, $s=+$, a centre index $M+1$ carries the factor $\sqrt2$ instead, $P_+(i,M+1)=\sqrt2P(i,M+1)$, which changes only constants). By Lemma~C.9, $|F_q(H)(n,m)|\le C\sqrt{\rho_n\rho_m}(1+|n-m|)^{-q-1}$, with $\rho\le C$ in the orbit bulk, so the reflected term at $i,j$ is $O(\sqrt{\rho_i}(1+N+1-i-j)^{-1})$, which is $\le C/L$ whenever one of $i,j$ is $\le N_1+n_1+1$ and the other is $\le M'$, since then $N+1-i-j\ge N+1-M'-n_1-N_1\ge\kappa L/2$. Likewise $F_1(H_s)=F_1(H)+(\mu_F-\mu_s)F_0(H)$ on the sector.
+(E) By Lemma~\ref{lem:si-latblock}(c) and the elliptic transfer of Appendix~{G\,1}, $|\Psi^u_n|\asymp\mathfrak a$ for $n_1'\le n\le J'$, and the last two steps are bounded with bounded inverses (Lemma~\ref{lem:si-latend}).
+(K) The block of $C^s$ differs from that of $C$ by the reflected term, of size $\le C/L$ per entry, hence $\le C[(M_0+1)(M+1)]^{1/2}/L$ in norm; and $\|\chi_{M_0}(C-P_{\rm arc})\chi_M\|\le C[(M_0+1)(M+1)]^{1/2}(M+\log L)/L$ is Lemma~C.10 for the chain $Y$ at the cut $n_1$ (mirrored).
+(T) For $n\le N_0$ and $m>N_1$, $|C^s(n,m)|\le C/m+C/L$, and by (E) $|u_m|\le C\mathfrak a/\sqrt{m+1}$, so the direct part is $\le C\mathfrak a(N_0/N_1)^{1/2}$ as in Theorem~C.11 and the reflected part is $\le C\sqrt{N_0}L^{-1}\sum_m|u_m|\le C\mathfrak a\sqrt{N_0/L}$.
+(W) As in Proposition~C.12: $\tilde B_s\hat A_s=\Omega_T^{-1}(1-W)\bigl(2F_1(H_s)g-F_0(H_s)\operatorname{ad}_{H}(g)\bigr)W$ on the sector, with $|g_n|\le C(1+|n-n_1-\frac12|)/L$ and $\operatorname{ad}_H(g)$ of size $O(L^{-1})$ on two diagonals. The direct kernel is bounded by $C[(1+j')(1+j+j')^{-2}+(1+j+j')^{-1}]$ ($j=n_1-n'\ge0$, $j'=n-n_1\ge1$), whose norm and Hilbert--Schmidt norm are bounded as there, and the reflected kernel is $O(\sqrt{\rho_{n'}}L^{-1})$ per entry on at most $CL^2$ pairs (Hilbert--Schmidt norm$^2\le CL^{-1}\sum_{n'}\rho_{n'}\le C$ by Lemma~C.5(ii); at turning ends the far-zone sites are handled as in Proposition~C.12), since $n'\le n_1$ and $n\le M'$ force $N+1-n-n'\ge\kappa L$.
+(F) Proposition~B.15 for the Jacobi matrix $Y_s$ on the half chain, the set $A_s$ (one boundary link) and the sector rank $n_F^s$: $\gamma_F\le CL$ because consecutive sector levels at $\mu_F$ are $\ge c/L$ apart (Lemma~C.5(i)) and $\|Y_s\|\le C$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:si-lattice}]
+\emph{(i)} Proposition~B.4 applies to $\hat A_s$ on $0\le j\le J$ with $J'=J-2$, $\varphi=\theta_{n_1}$, $M=2X_L$, $n_*=\lceil L^{1/3}\rceil$, $\Lambda$ of Lemma~\ref{lem:si-latblock}(d) and the far end (D) (Lemma~\ref{lem:si-latend}, $\lambda_*=0$, $\varepsilon_F=M/L$): hypothesis (C) is Lemma~\ref{lem:si-latblock}(b), (R) is (c), (d), and every term of \eqref{eq:phaseerror} is a negative power of $L$ for $c_*<\frac16$ exactly as in the proof of Theorem~C.4, with every $b<\min(\frac13-2c_*,\kappa_V)$. The constant is $LF_1=2\Lambda\sin\varphi=LF$.
+\emph{(ii)} Apply Proposition~B.3 to $\hat A_s$, $C^s$ as in the proof of Theorem~C.11: (E), (K), (T) are Lemma~\ref{lem:si-latcal}, the corner form is Lemma~\ref{lem:si-latblock}(b), and $q=(C^s-\lambda)u$ obeys $\|q\|\le\|[\hat A_s,C^s]\|/\operatorname{dist}(x,\operatorname{spec}\hat A_s\setminus\{x\})\le CL^{-\kappa_V}\log L$ by Proposition~\ref{prop:si-comm} and (i). The remaining arithmetic is that of Theorem~C.11.
+\emph{(iii), (iv)} The proofs of Theorem~C.13, Lemma~C.14, Theorem~C.16 and Corollary~C.17 use the global class only through: the commutator bound $\epsilon=\|[\hat A,C]\|\le CL^{-\kappa_V}$ (Proposition~\ref{prop:si-comm}), the phase theorem with its spacing (i), the calibration (ii), the weight bound $\|\tilde B\hat A\|\le C_1$, $\|\tilde B\hat A\|^2_{\rm HS}\le C\log L$ (Lemma~\ref{lem:si-latcal}(W)), the trace bound $\Tr[C(1-C)]^p\le C_p\log L$ (Lemma~\ref{lem:si-latcal}(F)), the exact identity $\Tr C=\Tr\Pi C\Pi+\Tr C'$ and the abstract Lemma~B.5, Proposition~B.7, Lemmas~B.9, B.10. With $\hat A_s$, $C^s$, $\Theta_s$ in place of $\hat A$, $C$, $\Theta$ those proofs apply word for word. \emph{(v)} The proof of Proposition~C.15 uses the same inputs, and applies likewise. The consequence for $C_A=C^+\oplus C^-$ is Theorem~\ref{thm:si-split}(i).
+\end{proof}
+
+\begin{remark}[Numerical evidence, lattice sectors]\label{rem:si-latnum}\classN{}
+Chains (smooth chain $a_n=1+0.3\cos$, $b_n=0.3\cos$, $\mu=0.1$, $\tau_1\approx0.2$, and a chain with a kink at the centre, $a_n=1.3-0.6|\cdot|/N$, $N=250,500,1000$ and $251,501,1001$, all four sector types): the eigenvalues $x_r$ of $\hat A_s$ with $|x_r|\le3$ satisfy $\Theta_{\rm mod}(x_r)/\pi-r=$ const to $\le0.014$ on $|x|\le1.5$ (decaying like $N^{-0.6}$ to $N^{-0.9}$, with the scale \eqref{eq:si-scale}), the offset $\operatorname{dist}(\Theta_s(0)/\pi-\Tr C^s-\frac12,\mathbb Z)\le3.1/N$ and the calibration error $\le0.32/N$, in every sector type including those with a centre defect. These exponents are better than the proved ones, which are the crude exponents of the paper.
+\end{remark}
+\paragraph{Why the centre defect is harmless.} (a) The commutator needs no information at the defect sites: Lemma~\ref{lem:si-div} and Proposition~\ref{prop:si-comm} hold on the unfolded chain, which has no defect, and the sector midgap $\mu_s$ replaces the single $\mu_F$ (the crossing pairs that spoil the single-level operator belong to different sectors, Remark~\ref{rem:si-neg}). (b) The end phase of the defect is not an offset to be absorbed: by Lemma~\ref{lem:si-latend} its $x$-variation is $O(M/L)$, because the end vector does not depend on $x$ and the end is elliptic; this is hypothesis (D) of Proposition~B.4, not (D$'$). (c) The far-end entry of the block, of size $L$, is a bounded perturbation in unit-flux variables (Lemma~\ref{lem:si-latblock}(a)). For $N$ odd, $s=-$, Proposition~\ref{prop:si-odd} gives a second, direct proof without turning ends.
+
+\subsection{The continuum trap}
+Let $N$ fermions occupy $\varphi_n$, $n<N$, of $H=-\frac12\partial_x^2+\frac12x^2$ and $A=[-x_0,x_0]$, $x_0=\xi\sqrt{2N}$, $\cos\varphi=\xi$, $0<\xi_{\min}\le\xi\le\xi_0<1$; $\mathcal C_{nm}=\int_{-\infty}^{x_0}\varphi_n\varphi_m$ is the half-line matrix of
+Section~D, $y_n=\varphi_n(x_0)$. Put $C_{nm}=\int_{-x_0}^{x_0}\varphi_n\varphi_m$ ($n,m<N$), $P=\Id_{n<N}$. For a parity $s\in\{0,1\}$ let $\mathcal I_s=\{n<N:n\equiv s\}$, $N_s=|\mathcal I_s|$, $n_s^{\rm top}=\max\mathcal I_s$,
+$\mu_s=n_s^{\rm top}+\frac32$ (the midgap of the sector levels $E_n=n+\frac12$) and
+\[
+ T_s=\{x^2-x_0^2,\,H-\mu_s\}\quad\text{on }\ell^2(\mathcal I_s)\ (\text{Hermite basis}).
+\]
+
+\begin{proposition}[Exact sector commutant]\label{prop:si-trap}\classP
+(i) $C_{nm}=0$ for $n\not\equiv m$ and, for $n\equiv m$, $C_{nm}=2\mathcal C_{nm}-\delta_{nm}$; so $C=C_0\oplus C_1$ with $C_s=(2\mathcal C-1)|_{\mathcal I_s}$.
+(ii) $T_s$ is the Jacobi matrix on $\mathcal I_s$ (steps of 2) with
+\[
+ (T_s)_{nn}=2(n+\tfrac12-x_0^2)(n-\mu_s+\tfrac12),\qquad (T_s)_{n,n+2}=\tfrac12\sqrt{(n+1)(n+2)}\,(2n+3-2\mu_s),
+\]
+its links are nonzero ($2n+3-2\mu_s=2(n-n_s^{\rm top})\ne0$ for $n<n^{\rm top}_s$), so its spectrum is simple, and $T_sP=PT_s$ on $\ell^2(\mathcal I_s)$ (the link from $n^{\rm top}_s$ to $n^{\rm top}_s+2$ vanishes).
+(iii) $[T_s,C_s]=0$, and the eigenvectors of $C_s$ are those of $T_s$.
+\end{proposition}
+\begin{proof}
+(i) $\varphi_n(-x)=(-1)^n\varphi_n(x)$ gives the parity block structure, and $\int_{-x_0}^{x_0}=\int_{-\infty}^{x_0}-\int_{-\infty}^{-x_0}$ with $\int_{-\infty}^{-x_0}\varphi_n\varphi_m=(-1)^{n+m}\int_{x_0}^\infty\varphi_n\varphi_m=(-1)^{n+m}(\delta_{nm}-\mathcal C_{nm})$.
+(ii) $x^2\varphi_n=\frac12\sqrt{(n+1)(n+2)}\varphi_{n+2}+(n+\frac12)\varphi_n+\frac12\sqrt{n(n-1)}\varphi_{n-2}$ and $H\varphi_n=(n+\frac12)\varphi_n$; the entries of $\{x^2-x_0^2,H-\mu\}$ are
+$(x^2-x_0^2)_{nn'}[(E_n-\mu)+(E_{n'}-\mu)]$. At $n=n'$ this is the stated diagonal; at $n'=n+2$, $E_n+E_{n+2}-2\mu_s=2n+3-2\mu_s$, which vanishes exactly for $n+2=n^{\rm top}_s+2$.
+(iii) With $u=x^2-x_0^2$, $H[u\psi]=uH\psi-\psi-2x\psi'$, so $T\psi=-(u\psi')'+[u(x^2-2\mu_s)-1]\psi$, whose only derivative coefficient $u$ vanishes at both endpoints $\pm x_0$, so
+$\Id_AT\psi=T\Id_A\psi$ (the argument of Lemma~D.2(b): $(x^2-x_0^2)\delta(x\mp x_0)=0$, and the jump term of $(\Id_Af)'$ vanishes for $f=(x^2-x_0^2)\psi'$). Hence $TC=T P\Id_AP=PT\Id_AP=P\Id_AT P=P\Id_AP\,T=CT$ on $\ell^2(\mathcal I_s)$, using (ii).
+\end{proof}
+Proposition~\ref{prop:si-trap} is the continuum counterpart of Proposition~\ref{prop:si-hom}; the single level $\mu_F=N$ has no commutant on $A$ (the crossing pairs $(N-2,N)$, $(N-1,N+1)$ would need $\mu=N-\frac12$ and $\mu=N+\frac12$ respectively), which is how the no-go for bulk cuts is evaded: the two sectors need two Fermi levels.
+
+\paragraph{Corner form and the scale.} In the corner coordinate $j=(n^{\rm top}_s-n)/2$ one has $E_n-\mu_s=-2(j+\frac12)$ and, writing $\hat A_s=-T_s/\Omega_s$, the link between $j-1$ and $j$ and the diagonal are, exactly,
+\[
+ a_{j-1}=\frac{2j}{\Omega_s}\sqrt{(n+1)(n+2)}\ \ (n=n^{\rm top}_s-2j),\qquad b_j=\frac{4(j+\frac12)\,(n+\frac12-x_0^2)}{\Omega_s},
+\]
+with $\Omega_s=4x_0\sqrt{2\mu_s-x_0^2}=8N\xi\sqrt{1-\xi^2}\,(1+O(N^{-1}))$. Expanding in $j/N$:
+$a_j=\frac{j+1}{2\sin2\varphi}\,(1+O((j+1)/N))$, $b_j=-(j+\frac12)\cot2\varphi\,(1+O((j+1)/N))$: the corner form \eqref{eq:cornerform} with the Meixner--Pollaczek coefficients \eqref{eq:MP} of the angle $2\varphi\in(0,\pi)$; this needs $\xi\ge\xi_{\min}>0$,
+for at $\xi\to0$ the angle tends to $\pi$ and the arc kernel degenerates.
+\begin{lemma}[Sector kernel and scale]\label{lem:si-kernel}\classP
+(a) For $n\equiv m\ (2)$, $n\ne m$, $(C_s)_{nm}=(y_ny_m'-y_my_n')/(n-m)$; $(k-k')(C_s)_{kk'}$ ($n=s+2k$) has rank $2$.
+(b) With $\chi_K$ the projection on the corner sites $j\le K$, $N_0\le N_1\le N^{1/2}$ and $P_{\rm arc}$ the arc kernel of angle $2\varphi$, $\|\chi_{N_0}(C_s-P_{\rm arc})\chi_{N_1}\|\le C(N_0N_1)^{1/2}(N_1+\log N)/N$, $C=C(\xi_{\min},\xi_0)$.
+(c) The Sturm scale of the block is $LF_s=8N\xi(1-\xi^2)^{3/2}$ at leading order: the regular-side slope sum plus the turning-point mass equal $\log\bigl(W^2/n_*\bigr)$ with $W^2=2N(1-\xi^2)$, and $LF_s=2\Lambda e^{\lambda_*}\sin2\varphi$ with $\Lambda e^{\lambda_*}=W^2$.
+\end{lemma}
+\begin{proof}
+(a) is Proposition~\ref{prop:si-trap}(i) with Lemma~D.2(a): twice the half-line value for $n\equiv m$. (b) With $n-m=2(k-k')$, $2P_{\rm arc}^{(\varphi)}(n,m)=\frac{2\sin\varphi(m-n)}{\pi(n-m)}=\frac{\sin2\varphi(k'-k)}{\pi(k-k')}=P^{(2\varphi)}_{\rm arc}(k,k')$, and $2\mathcal C_{nn}-1-(1-\frac{2\varphi}\pi)=2(\mathcal C_{nn}-(1-\frac\varphi\pi))$. So the estimates (b), (c) of Lemma~D.4 give the entries, and (d) of that lemma the norm bound, with a factor $2$.
+(c) Put $m=n+\frac12$, $w^2=2m-x_0^2$, $W^2=2\mu_s-x_0^2$. For $m\gg1$, $4A_n^2-B_n^2=4(\mu_s-m)^2x_0^2(2m-x_0^2)(1+O(1/m))$ ($A_n,B_n$ the link and diagonal of $T_s$), so $\Omega_s/\sqrt{4A^2-B^2}$ summed over links ($\mathrm dm=2\,\mathrm dj$) is
+$\int\frac{W\,\mathrm dm}{(\mu_s-m)\sqrt{2m-x_0^2}}=\int\frac{2W\,\mathrm dw}{W^2-w^2}=\mathrm d\log\frac{W+w}{W-w}$, with $\Omega_s=4x_0W$. The turning point is $w=0$ ($m=x_0^2/2$, $n_t=\xi^2N$); the corner end $\mu_s-m=2n_*$ gives $W-w\approx2n_*/W$ and the total $\log(W^2/n_*)$. Then $LF_s=2\Lambda e^{\lambda_*}\sin2\varphi=2W^2\sin2\varphi=2\cdot2N(1-\xi^2)\cdot2\xi\sqrt{1-\xi^2}=8N\xi(1-\xi^2)^{3/2}$. This is the leading-order slope integral of Proposition~D.7(i) with the sector coefficients; the error bounds are Lemmas~\ref{lem:si-block} and \ref{lem:si-turn}.
+\end{proof}
+This is the scale of the $K=2$ formula for the trap with $-\xi_1=\xi_2=\xi$: the product over the other cut gives $\xi$, so $LF_i=8N(1-\xi^2)^{3/2}\xi$, in agreement; for $\xi\to0$, $LF\to4\sqrt{2N}\,x_0$, i.e.\ $2\ell k_F$ with $\ell=2x_0$, $k_F=\sqrt{2N}$.
+
+\paragraph{Standing conventions for the rest of this section.} $0<\xi_{\min}\le\xi\le\xi_0<1$ ($\xi>0$ without loss: $A$ is symmetric), $N\ge N_0(\xi_{\min},\xi_0)$, both parities of $N$ and both
+sectors $s$; $c,C$ depend only on $\xi_{\min},\xi_0$. Write $\mu=\mu_s$, $n_{\rm top}=n_s^{\rm top}$ (so $n_{\rm top}=N-1$ or $N-2$ and $\mu=N\pm\frac12$), $L=N_s$ ($N=2L+O(1)$), $x_0^2=2N\xi^2$, $W^2=2\mu-x_0^2$,
+$\Omega=4x_0W=8N\xi\sqrt{1-\xi^2}\,(1+O(N^{-1}))=4N\sin2\varphi\,(1+O(N^{-1}))$, $\tilde J=W^2/4$ (so $\tilde J=\frac12N(1-\xi^2)+O(1)$). The corner coordinate of the sector is $j=0,\dots,L-1$, $n_j=n_{\rm top}-2j$,
+$y=j+\frac12$, and $\hat A_s=-T_s/\Omega$. Put $\hat U=x^2-x_0^2$ (the tridiagonal matrix of $J^2-x_0^2$ on $\mathcal I_s$: $\hat U_{nn}=n+\frac12-x_0^2$, $\hat U_{n,n+2}=\frac12c_n$, $c_n=\sqrt{(n+1)(n+2)}$) and
+$G=\operatorname{diag}(n-\mu+\frac12)=\operatorname{diag}(n-n_{\rm top}-1)$, so that $T_s=\hat UG+G\hat U$ (the entries of Proposition~\ref{prop:si-trap}(ii) read $\hat U_{nn'}(G_n+G_{n'})$).
+Let $\delta_0\in(0,\frac14(1-\xi_0^2))$ with $\delta_0\le4\xi_{\min}^2$, $n_-=\lceil N(\xi^2+\delta_0)\rceil$, $J'=\lfloor(n_{\rm top}-n_-)/2\rfloor$ (the last corner site with $n\ge n_-$), $q'=\sqrt{\delta_0/(1-\xi^2)}$,
+so $J'=\tilde J(1-q'^2)+O(1)$. The restriction $\delta_0\le4\xi_{\min}^2$ is the only place where $\xi_{\min}$ enters beyond the angle $2\varphi\le\pi-\eta$: it puts the block in regime (I) of Lemma~D.6 ($\xi^2\ge\delta_0/4$), so that the turning point $n_t=\xi^2N\ge\xi_{\min}^2N$ is far from the chain end $n=s$.
+
+\begin{lemma}[Coefficients of the sector block: (H1)]\label{lem:si-block}\classP
+(a) \emph{Exact form.} $\hat A_s$ is the Jacobi matrix on $j=0,\dots,L-1$ with the cut link $a_{-1}=0$ and, for $0\le j\le L-2$,
+\[
+ a_j=\frac{2(j+1)\sqrt{n_j(n_j-1)}}{\Omega},\qquad b_j=\frac{4y\,(n_j+\frac12-x_0^2)}{\Omega}
+\]
+(the link between the sites $j$ and $j+1$ joins $n_j$ and $n_j-2$); put $a_{L-1}:=a_{L-2}$ as the fictitious link.
+(b) \emph{Corner form} \eqref{eq:cornerform} \emph{of angle $2\varphi$}: with the Meixner--Pollaczek coefficients $a^{\rm MP}_j=\frac{j+1}{2\sin2\varphi}$, $b^{\rm MP}_j=-(j+\frac12)\cot2\varphi$,
+$|a_j-a^{\rm MP}_j|+|b_j-b^{\rm MP}_j|\le K_0(j+1)^2/L$ for $0\le j\le J'$, $K_0=K_0(\xi_{\min},\xi_0)$; and $2\varphi\in[2\arccos\xi_0,\,2\arccos\xi_{\min}]\subset[\eta,\pi-\eta]$.
+(c) \emph{Discriminant.} For $1\le j\le J'$, $4a_ja_{j-1}-b_j^2=y^2(1-y/\tilde J)+r_j$ with $|r_j|\le C$; for $j\le J'$, $y^2(1-y/\tilde J)\ge c\,\delta_0y^2$.
+(d) \emph{Elliptic stretch.} For $C_1(1+M)\le j\le J'$ and $|x|\le M$ the conclusions of Lemma~D.5 hold: $c(j+1)\le a_j\le C(j+1)$, $\theta_j(x)\in[\eta,\pi-\eta]$, $r_j\in[r_-,r_+]$, and the bounds on $e_j$, $|r_j-r_{j-1}|$, $d_j$ stated there with $N$ replaced by $L$;
+the slope sum is
+\begin{multline*}
+ \sum_{n_*<j\le J'}\frac1{\sqrt{4a_ja_{j-1}-b_j^2}} \\
+   =\int_{n_*+1/2}^{J'+1/2}\frac{\dd y}{y\sqrt{1-y/\tilde J}} \\
+   +O(n_*^{-1}+L^{-1})=\log\frac{4\tilde J}{n_*} \\
+   -\log\frac{1+q'}{1-q'}+O(n_*^{-1}+n_*/L).
+\end{multline*}
+\end{lemma}
+\begin{proof}
+(a) $T_{n_j-2,n_j}=\frac12c_{n_j-2}(2(n_j-2)+3-2\mu)=\frac12c_{n_j-2}\cdot2(n_j-2-n_{\rm top})=-2(j+1)\sqrt{(n_j-1)n_j}$ and $T_{nn}=2\hat U_{nn}G_n=-4y\,\hat U_{nn}$ with $G_{n_j}=-2y$; divide by $-\Omega$ ($\hat A_s=-T_s/\Omega$).
+(b) With $\mu=N+\epsilon_s$, $\epsilon_s=\pm\frac12$, $\Omega=8N\xi\sqrt{1-\xi^2+\epsilon_s/N}=4N\sin2\varphi\,(1+O(N^{-1}))$. Since $n_j=N-2j+O(1)$, $\sqrt{n_j(n_j-1)}=N(1-2j/N)+O(1)$, so $a_j=\frac{j+1}{2\sin2\varphi}(1+O((j+1)/N))$, and since $n_j+\frac12-x_0^2=-N\cos2\varphi-2j+O(1)$ ($1-2\xi^2=-\cos2\varphi$),
+$b_j=-y\cot2\varphi-2yj/(N\sin2\varphi)+O(y/N)$. Both deviations are $\le C(j+1)^2/N$ with $C$ depending on $\sin2\varphi\ge2\xi_{\min}\sqrt{1-\xi_0^2}$; $L=N/2+O(1)$.
+(c) Put $m=n_j+\frac12=\mu-2y$. Then $a_ja_{j-1}\Omega^2=4j(j+1)\sqrt{(n_j-1)n_j(n_j+1)(n_j+2)}=4(y^2-\frac14)\sqrt{(m^2-\frac54)^2-1}$ and $b_j^2\Omega^2=16y^2(m-x_0^2)^2$. Hence
+\begin{multline*}
+ \Omega^2(4a_ja_{j-1}-b_j^2)=16\bigl[y^2x_0^2(W^2-4y)+\varrho_j\bigr],\qquad
+ \varrho_j=-\tfrac54y^2 \\
+   -\tfrac14m^2+\tfrac5{16} \\
+   +(y^2-\tfrac14)\bigl[\sqrt{(m^2-\tfrac54)^2-1}-(m^2-\tfrac54)\bigr],
+\end{multline*}
+using $m^2-(m-x_0^2)^2=x_0^2(2m-x_0^2)=x_0^2(W^2-4y)$. The last bracket is $-\frac12(m^2-\frac54)^{-1}(1+o(1))$, so $|\varrho_j|\le C(y^2+m^2)\le CN^2$ (recall $m\ge n_-\ge\xi^2N$ on the stretch, $y\le N$). Dividing by $\Omega^2=16x_0^2W^2$, $x_0^2W^2\ge cN^2$, gives (c); $1-y/\tilde J\ge1-J'/\tilde J-O(1/N)\ge q'^2/2$ on $j\le J'$.
+(d) $a_j=(j+1)A(j/L,L^{-1})$ and $b_j=(2j+1)B(j/L,L^{-1})$ with $A=2\sqrt{n(n-1)}/\Omega$, $B=2(n+\frac12-x_0^2)/\Omega$, $n=n_{\rm top}-2j$: $B$ is affine and $A$ a square root of a quadratic polynomial in $s=j/L$, bounded below by $c$ for $n\ge n_-\ge\xi^2N$, with derivatives bounded uniformly, and $D=0$. These are the hypotheses of Appendix~{G\,2\,c}, which give the stated variations, and the ellipticity $\sin^2\theta_j=4\xi^2(n/N-\xi^2)/(n/N)^2+O(1/j)\ge c$ follows from the leading symbol $\cos\theta=(2\xi^2-n/N)/(n/N)$ ($n/N\in[\xi^2+\delta_0,1]$, so $\cos\theta\in[\cos2\varphi,1-\delta_0']$). By (c) the summand is $y^{-1}(1-y/\tilde J)^{-1/2}(1+O(y^{-2}\delta_0^{-1}))$; the sum is the integral up to $O(n_*^{-1}+L^{-1})$ and $\int\dd s/(s\sqrt{1-s})=\log\frac{1-\sqrt{1-s}}{1+\sqrt{1-s}}$ evaluates it between $s_1=y_1/\tilde J$ and $1-q'^2$, exactly as at the end of the proof of Lemma~D.5 with $J_t\to\tilde J$.
+\end{proof}
+
+\begin{lemma}[The turning end of the sector block: (H2), regime (I)]\label{lem:si-turn}\classP
+Let $f$ solve $(\hat A_s-x)f=0$ with $f_L=0$ (through the fictitious link $a_{L-1}$) and $f_{L-1}=1$ (the chain end $n=s$), $\beta$ a continuous lift of the angle of $Z^f_{J'}$ and $\lambda_D(x)=\sum_{j>J'}f_j^2/(|\det S_{J'}||Z^f_{J'}|^2)$. For $|x|\le N^{1/4}$,
+\[
+ \partial_x\beta=-\lambda_D+O(N^{-1}),\qquad\lambda_D(x)=\int_{J'+1/2}^{\tilde J}\frac{\dd y}{y\sqrt{1-y/\tilde J}}+O(N^{-1/3})=\log\frac{1+q'}{1-q'}+O(N^{-1/3}).
+\]
+Hence (D$'$) of Proposition~B.4 holds with $\lambda_*=\lambda_D(0)$ and $\varepsilon_D=MN^{-1/3}$, and every eigenvector $u$ of $\hat A_s$ with $|x|\le M$ satisfies $\sum_{j>J'}u_j^2\le C|Z^u_{J'}|^2$, $u_{J'}^2\le C|Z^u_{J'}|^2/N$, $|Z^u_{J'}|\asymp|\Psi^u_j|$ for $n_1\le j\le J'$.
+\end{lemma}
+\begin{proof}
+The slope identity is \eqref{eq:betaslope}. We apply Lemma~C.22 to the scaled sector matrix $M_s=T_s/N^2$ (a step of the index $i=(n-s)/2+1$ is a step $2$ in $n$), with $h=2/N$ and $t=ih$ (up to an additive constant $O(1/N)$, which is absorbed into the $h$-dependence of the coefficients):
+after the gauge $u_i\mapsto(-1)^iu_i$ (before it the scaled link and diagonal are $-t(1-t)$ and $-2(1-t)(t-2\xi^2)$ to leading order) its links and diagonal are $\alpha(t,h)$, $\beta(t,h)$, which by the formulas of Proposition~\ref{prop:si-trap}(ii) are polynomials in $(t,h)$ (and in the bounded parity data $n_{\rm top}-N$, $\mu-N$) divided by one, plus the square root $\sqrt{(t+h')(t+2h')}$ (bounded away from $0$), hence $C^\infty$ on $[t_1,t_0]\times[0,h_0]$, with
+\[
+ \alpha(t,0)=t(1-t),\qquad\beta(t,0)=2(1-t)(2\xi^2-t)
+\]
+$t_0=\xi^2+2\delta_0<1$, $t_1=\xi^2-\delta_0/8\ge\xi_{\min}^2/2$, so that $\alpha\ge c$ on $[t_1,t_0]$. The energy of $\hat A_sf=xf$ is $E=-x\Omega/N^2=O(N^{-3/4})$. Then
+\[
+ D_E(t)=4\alpha^2-(E-\beta)^2=16\xi^2(1-t)^2(t-\xi^2)+O(E),
+\]
+(the discriminant of this section: $4\alpha^2-\beta^2=4(1-t)^2[t^2-(t-2\xi^2)^2]=16\xi^2(1-t)^2(t-\xi^2)$), with the simple zero $t_*=\xi^2+O(E)$, $\partial_tD_E(t_*)=16\xi^2(1-\xi^2)^2+O(E)\ge c$ (this is where $\xi\ge\xi_{\min}$ is used), negative on $[t_1,t_*)$ and positive on $(t_*,t_0]$, and $t_1+c\le t_*\le t_0-c$, $t_*+c\le m h\le t_0$ for $m=\lceil(n_--s)/2\rceil+1$. The margin: the diagonal of $T_s$ at $n<t_1N$ is $\mathrm{D}_n=2(x_0^2-n-\frac12)(\mu-n-\frac12)>0$ ($\sigma=+1$) and the links are $\mathrm{L}_n=\frac12c_n(2\mu-2n-3)\le(n+\frac32)(\mu-n-\frac32)$, so
+\[
+ \mathrm{D}_n-\mathrm{L}_n-\mathrm{L}_{n-2}\ge(\mu-n)(2x_0^2-4n-2)-x_0^2\ge(\mu-n)\bigl(\tfrac12\delta_0N-2\bigr)-2N\xi^2\ge cN^2\quad(n\le t_1N),
+\]
+because $2x_0^2-4n=4N(\xi^2-n/N)\ge\frac12\delta_0N$ and $\mu-n\ge N(1-\xi^2)$; after scaling by $N^{-2}$ this is the margin $\ge c$ at all sites $ih<t_1$ and at the first site $ih\ge t_1$ (there $\beta-E-\alpha_i-\alpha_{i-1}=4(1-t)(\xi^2-t)+O(h+E)\ge c$). Lemma~C.22 gives the mass per unit flux of the scaled matrix,
+$h^{-1}\int_{t_*}^{mh}D_E^{-1/2}\dd t+O(h^{-2/3})$. Passing from $M_s$ to $\hat A_s=-\frac{N^2}\Omega M_s$ divides this ratio by $N^2/\Omega$ (the flux $|\det S||Z|^2$ is proportional to the coefficients), so
+\[
+ \lambda_D=\frac\Omega{2N}\int_{t_*}^{mh}D_E^{-1/2}\dd t+O(N^{-1/3}),\qquad
+ \frac\Omega{2N}D_0^{-1/2}\dd t=\frac{4\xi\sqrt{1-\xi^2}\,\dd t}{4\xi(1-t)\sqrt{t-\xi^2}}=\frac{\dd y}{y\sqrt{1-y/\tilde J}}
+\]
+with $y=\frac N2(1-t)$ (indeed $\dd y=\frac N2\dd t$, $1-y/\tilde J=(t-\xi^2)/(1-\xi^2)$), and $E\to0$ costs $O(E)$; the end point $mh$ corresponds to $y=J'+\frac12$ up to $O(1)$ in $y$, a regular point. The consequences for $u$ follow as in the proof of Lemma~D.6 (the envelope bounds of the elliptic transfer between $n_1$ and $J'$ are those of Lemma~\ref{lem:si-block}(d)).
+\end{proof}
+
+\begin{lemma}[The far spectrum: (H3)]\label{lem:si-far}\classP
+Let $P=\Id_{n<N}$ on $\ell^2(\mathcal I_s)$, $\tilde B_s=(1-P)C_sP$, so $\tilde B_s^*\tilde B_s=C_s^P(1-C_s^P)$ with $C_s^P=PC_sP$ the $N_s\times N_s$ correlation matrix (Proposition~\ref{prop:si-trap}(i): $C_s$ is the matrix of $\Id_A$ on $\mathcal I_s$, a projection). Then $\Tr C_s^P(1-C_s^P)\le C\log N$, $\|\tilde B_s\hat A_s\|\le C_1$ and $\|\tilde B_s\hat A_s\|_{\rm HS}^2\le C\log N$. Hence for every eigenvector $u_r$ of $\hat A_s$ with $|x_r|\ge X$, $\lambda_r(1-\lambda_r)\le C_1^2X^{-2}$, and $\sum_{|x_r|\ge X}\lambda_r(1-\lambda_r)\le CX^{-2}\log N$.
+\end{lemma}
+\begin{proof}
+\emph{Trace.} $\tilde B_s=(1-P)\Id_AP|_{\mathcal I_s}$ and $(E_n-E_m)(C_s)_{nm}=(n-m)\,2\mathcal C_{nm}=y_ny_m'-y_my_n'$ has rank $2$ on $\mathcal I_s$ (Lemma~\ref{lem:si-kernel}(a)); with $H$ commuting with $P$, the proof of Lemma~D.2(c) applies verbatim (spectra of $H$ in $[\frac12,N-\frac12]$ and $[N+\frac12,M-\frac12]$, cross-ratio $\le N$, $\|\tilde B_{s,M}\|\le\frac12$, rank $r=2$) and gives $\Tr[C_s^P(1-C_s^P)]^p\le2\cdot2^{2p}(1+\log(16N)/(2p\pi^2))$.
+
+\emph{Algebra.} $\mathcal C$ below is the half-line matrix restricted to $\mathcal I_s$; $C_s=2\mathcal C-1$ commutes with $\hat U$ (both are functions of $x$) and $T_s=2\hat UG+[G,\hat U]$, so
+\begin{multline*}
+ \Omega\,\tilde B_s\hat A_s=-(1-P)\bigl[2\hat UC_sG+C_s[G,\hat U]\bigr]P \\
+   =\underbrace{-4(1-P)\hat U\mathcal CGP}_{R_1} \\
+   +\underbrace{2(1-P)\hat UGP}_{R_2}\ \underbrace{-(1-P)C_s[G,\hat U]P}_{R_3}.
+\end{multline*}
+$(1-P)\hat UP$ and $(1-P)[G,\hat U]P$ have the single entry $(n_{\rm top}+2,n_{\rm top})$, of size $\frac12c_{n_{\rm top}}\le N$ and $c_{n_{\rm top}}$, and $G_{n_{\rm top}}=-1$: $R_2$ and the part of $R_3$ with $(1-P)$ in front of $[G,\hat U]$ are rank one of norm $\le CN$. The rest of $R_3$ is $\tilde B_sP[G,\hat U]P$ with $\|P[G,\hat U]P\|\le2\max_nc_n\le2N+4$ ($[G,\hat U]$ is tridiagonal with entries $\mp c_n$ on $\mathcal I_s$) and $\|\tilde B_s\|\le\frac12$, $\|\tilde B_s\|_{\rm HS}^2=\Tr C_s^P(1-C_s^P)\le C\log N$. With $\Omega\ge cN$: $R_2,R_3$ contribute norm $\le C$ and squared Hilbert--Schmidt norm $\le C\log N$.
+
+\emph{Main term.} For $n<N\le n'$ in $\mathcal I_s$, $d=n'-n$, let $F=\hat U\mathcal C$. The single entry $d=2$ ($n=n_{\rm top}$) is $O(N)$ (a sum of three terms $\hat U_{n'm}\mathcal C_{mn}$ with $|\hat U|\le CN$) and, with $|G_{n_{\rm top}}|=1$, is a rank-one term of norm $\le C$. For $d\ge4$ all three indices $m\in\{n'-2,n',n'+2\}$ differ from $n$, and Lemma~D.2(a), $\mathcal C_{mn}=(y_my_n'-y_ny_m')/(2(m-n))$, with $\frac1{d+e}=\frac1d-\frac e{d(d+e)}$ ($e=m-n'$) give
+\[
+ 2F_{n'n}=-\frac{2x_0y_ny_{n'}}d-\frac1d\Bigl[\frac{c_{n'}(y_{n'+2}y_n'-y_ny'_{n'+2})}{d+2}-\frac{c_{n'-2}(y_{n'-2}y_n'-y_ny'_{n'-2})}{d-2}\Bigr],
+\]
+because the $\frac1d$-part is $\frac1d[y_n'\sum_m\hat U_{n'm}y_m-y_n\sum_m\hat U_{n'm}y_m']=\frac1d[0-2x_0y_ny_{n'}]$: $\sum_m(x^2)_{n'm}y_m=x_0^2y_{n'}$ (the three-term recurrence of $x^2\varphi_{n'}$ at $x_0$) and, differentiating it,
+$\sum_m(x^2)_{n'm}y_m'=2x_0y_{n'}+x_0^2y_{n'}'$. By Lemma~D.3, for $n<N$ (put $\rho_n,\varrho$ as in Section~D): $|y_n'|\le CN^{1/4}\rho_n^{1/2}$, $|y_n|\le CN^{-1/4}\rho_n^{1/2}$ and, for $n'\ge N-2$ (where $|\zeta_{n'}|\le\xi_0'<1$), $|y_{n'}|\le Cn'^{-1/4}$, $|y_{n'}'|\le Cn'^{1/4}$, so $c_{n'}|y_{n'\pm2}|\le Cn'^{3/4}$ and $c_{n'}|y'_{n'\pm2}|\le Cn'^{5/4}$. With $\eta_{n'}=n'/N\ge1-o(1)$, $d-2\ge d/2$ and $|G_n|=j+\frac12\le\min(d/2,N)$, the entries $k_{n'n}=F_{n'n}G_n/\Omega$ satisfy
+\[
+ |k_{n'n}|\le C\rho_n^{1/2}\,\eta_{n'}^{5/4}\,\frac{j+\frac12}{d^2}+CN^{-3/4}n'^{-1/4}\rho_n^{1/2}\frac{j+\frac12}d .
+\]
+Call $n$ \emph{bulk} if $d_n=|2n+1-x_0^2|/N\ge\delta_1$ ($\rho_n\le C$), and recall $\sum_n\rho_n\le CN$. (i) $n$ bulk, $n'<2N$ ($\eta\le2$): $|k|\le C/d\le C(1+j+j'')^{-1}$ ($n'=n_{\rm top}+2+2j''$): a Hilbert kernel, of norm $\le C\pi$ and squared Hilbert--Schmidt norm $\le C\sum_j(1+j)^2\sum_{j''}(1+j+j'')^{-4}\le C\log N$.
+(ii) $n$ bulk, $n'\ge2N$: $d\ge n'/2$, $j+\frac12\le N$, $|k|\le CN^{-1}\eta^{-3/4}$ and the squared Hilbert--Schmidt norm is $\le CN\cdot N^{-2}\sum_{n'\ge2N}\eta_{n'}^{-3/2}\le C$.
+(iii) $n$ not bulk: then $j\ge cN$ and $d\ge cN$ ($n\approx\xi^2N$ and $n'\ge N$); for $n'<2N$, $|k|\le C\rho_n^{1/2}/N$, and for $n'\ge2N$, $|k|\le C\rho_n^{1/2}\eta^{-3/4}/N$; squared Hilbert--Schmidt norm $\le CN^{-2}\sum_n\rho_n\cdot N\le C$.
+(iv) The second term of the bound: its squared Hilbert--Schmidt norm is $\le CN^{-3/2}\sum_n\rho_n(j+\frac12)^2\sum_{n'}n'^{-1/2}d^{-2}\le CN^{-2}\sum_n\rho_n(j+1)\le C$ (as $\sum_{n'}n'^{-1/2}d^{-2}\le CN^{-1/2}(1+j)^{-1}$).
+So $\|\tilde B_s\hat A_s\|\le C_1$ and $\|\tilde B_s\hat A_s\|_{\rm HS}^2\le C\log N$. The consequences for eigenvectors are as at the end of the proof of Lemma~D.8 ($\lambda_r(1-\lambda_r)=\|\tilde B_su_r\|^2=\|\tilde B_s\hat Au_r\|^2/x_r^2$, $\sum_r\|\tilde B_s\hat Au_r\|^2\le\|\tilde B_s\hat A_s\|_{\rm HS}^2$).
+\end{proof}
+
+\begin{theorem}[Centred interval in the harmonic trap]\label{thm:si-trap}\classP
+Let $0<\xi_{\min}\le\xi\le\xi_0<1$, $x_0=\xi\sqrt{2N}$, $A=[-x_0,x_0]$, $N\ge N_0(\xi_{\min},\xi_0)$ of either parity, $s\in\{0,1\}$ either sector, $L=N_s$ and $LF_s=8N\xi(1-\xi^2)^{3/2}$ (so $F_s=LF_s/L\in[c,C]$).
+There are $c_*>0$, $a>0$ such that for every $\sigma\in(0,1]$ the hypotheses \eqref{eq:TCop}, \eqref{eq:FMalpha} of Theorem~B.12 hold for $C_s$ on a window $[-X,X]$, $N^{c_*}/4\le X\le N^{c_*}/2$, with a phase of the form of Lemma~B.6 and the scale $LF_s$. Moreover $\hat A_s$ commutes with $C_s$ exactly, its eigenvectors are those of $C_s$,
+$\operatorname{dist}(\Theta_s(0)/\pi-\Tr C_s-\frac12,\mathbb Z)\le CN^{-b'}$ for every $b'<\frac16$, and the conclusions of Theorem~D.1 (level-by-level logistic calibration $|\lambda_r-\nu(2\pi x_r)|\le N^{-a}$, digamma lattice with offset $\Tr C_s+\frac12$, variance, Rényi entropies, counting statistics, Proposition~B.21 with $b_*=\frac16$) hold for $C_s$ with $L=N_s$, $F=F_s$. Adding the two sectors, they hold for $C_A=C_0\oplus C_1$ (the second display for $|\theta|\le\pi-\eta$, $\eta>0$ fixed; for the whole circle, where the second Fisher--Hartwig branch enters at $\theta\to\pi$, see Corollary~\ref{cor:si-parity}, which uses Theorem~B.24):
+\begin{multline*}
+ \Tr C_A(1-C_A)=\frac{2\log LF_s+2(1+\gamma_E)}{2\pi^2} \\
+   +O(N^{-b}),\qquad
+ \chi_A(\theta) \\
+   =\e^{\mathrm i\theta\Tr C_A}\bigl[(LF_s)^{-b_\theta^2}G(1+b_\theta)G(1-b_\theta)\bigr]^2(1+O(N^{-b''})) \\
+   \quad(|\theta|\le\pi-\eta),
+\end{multline*}
+$b_\theta=\theta/2\pi$, $S^{(n)}_A=2\bigl[\frac{1+n^{-1}}{12}\log LF_s+\mathcal E_n\bigr]+O(N^{-b_n})$ (for $n>1$, the sectorwise refinement of Proposition~B.21 resolves the oscillatory correction when $n>6$), where the variance has every $b<1/6$ and the entropy and counting exponents $b_n,b''>0$ depend on the weight; the scales of the two sectors, $8\mu_s\xi_s(1-\xi_s^2)^{3/2}$, differ from $LF_s$ by the factor $1+O(N^{-1})$.
+\end{theorem}
+\begin{proof}
+\emph{Verbatim from Section~D.} Lemma~D.3 (the same functions $y_n,y_n'$); Lemma~D.2(a) in the sector form of Lemma~\ref{lem:si-kernel}(a), and D.2(c) in the form of Lemma~\ref{lem:si-far} (trace); Lemma~D.4 in the form of Lemma~\ref{lem:si-kernel}(b); the commutant, Proposition~\ref{prop:si-trap}; Propositions~B.4, B.3, B.7 and Theorem~B.12, quoted as black boxes with their hypotheses (C), (R), (D$'$), (E$'$), (K), (T) verified below.
+\emph{Phase (Proposition~D.7(i)).} (C) and (R) are Lemma~\ref{lem:si-block}(b), (d) with $\varepsilon_C\le CN^{2c_*-1/3}$, $\varepsilon_R\le CN^{-1/3}$, $\varepsilon_S\le C(n_*^{-1}+n_*/N)$, $n_*=\lceil N^{1/3}\rceil$ (the angle is $2\varphi\in[\eta,\pi-\eta]$); (D$'$) is Lemma~\ref{lem:si-turn}. By Lemma~\ref{lem:si-block}(d) and Lemma~\ref{lem:si-turn} the scale is $LF_1=2\Lambda\e^{\lambda_*}\sin2\varphi$ with $\Lambda=n_*\exp[\text{slope sum}]=4\tilde J\frac{1-q'}{1+q'}(1+O(\varepsilon_S))$ and $\lambda_*=\log\frac{1+q'}{1-q'}+O(N^{-1/3})$, so $\Lambda\e^{\lambda_*}=4\tilde J=W^2$ and
+$LF_1=2W^2\sin2\varphi\,(1+O(\varepsilon_S+N^{-1/3}))=8N\xi(1-\xi^2)^{3/2}(1+O(\varepsilon_S+N^{-1/3}))$ (Lemma~\ref{lem:si-kernel}(c) is this computation at leading order). Hence $\Theta_s(x)-\Theta_s(x')=x\log LF_s-\arg\Gamma(\frac12+\mathrm ix)-[\cdots]_{x'}+O(N^{-b})$, $b=\frac13-2c_*$ for $0<c_*<1/6$.
+\emph{Calibration (Proposition~D.7(ii)).} $\hat A_s$ has simple spectrum and commutes with $C_s$ (Proposition~\ref{prop:si-trap}), so $q=(C_s-\lambda)u=0$; Proposition~B.3 applies with (E) and the mass bound from Lemma~\ref{lem:si-turn}, (K) from Lemma~\ref{lem:si-kernel}(b) ($N_0\asymp N^{c_*}$, $N_1\asymp N^{1/2-c_*}$ and $\kappa_K\le CN^{-1/4-c_*}$) and (T) from $|(C_s)_{nm}|=2|\mathcal C_{nm}|\le C(\rho_n\rho_m)^{1/2}/|n-m|$ (Lemma~D.4(a), $|n-m|=2|j-j'|$), $|u_m|\le C\mathfrak a/\sqrt{m+1}$ on $N_1<m<J'$ and, for $m\ge J'$, $|(C_s)_{nm}|\le C\rho_m^{1/2}/N$, $\sum\rho_m\le CN$ and mass $\le C\mathfrak a^2$, exactly as in the proof of Proposition~D.7(ii); this gives $|\lambda-\nu(2\pi x)|\le N^{-a}$ for every $a<\frac14-c_*$.
+\emph{Far spectrum and the reduction.} Lemma~\ref{lem:si-far} replaces Lemma~D.8. As in Theorem~D.1, $C_s=D\oplus C'$, $\|C'(1-C')\|\le CN^{-2c_*}$, and all fractional moments are $O_p(\log N)$. Thus \eqref{eq:TCop} holds for every $a<\min(1/4-c_*,2c_*)$; choose $c_*=1/12$. The padded occupation pairing and offset \eqref{eq:roundedblock}--\eqref{eq:pairedoffset} give every exponent below $1/6$, including the integer offset. The stronger \eqref{eq:TC} also holds for every $a<\min(1/4-2c_*,2c_*)$.
+The commutator term is absent (exact commutant), as in Theorem~D.1, so the exponents are those of that theorem. For $C_A$ use $C_A=C_0\oplus C_1$ (Proposition~\ref{prop:si-trap}(i)): traces of $h(C_A)$ are sums of the two sectors, with $LF_0,LF_1$ both $8N\xi(1-\xi^2)^{3/2}(1+O(N^{-1}))$ (the recipe at $\mu_s$ differs from the one at $N$ by that factor, Remark~\ref{rem:si-trapnum}); $O(N^{-1})$ in $\log LF$ is below the power-law errors.
+\end{proof}
+
+\paragraph{Range of validity.}
+The theorem holds for every fixed $0<\xi_{\min}\le\xi\le\xi_0<1$, both parities of $N$ and both sectors, with constants depending on $(\xi_{\min},\xi_0)$ only; negative $\xi$ is the same interval. It does not cover $\xi\to0$ or $\xi\to1$ with $N$: $\xi\ge\xi_{\min}$ is used (i) for the angle $2\varphi\le\pi-\eta$ of the corner form (Lemma~\ref{lem:si-block}(b), and $\Omega\ge cN$ in Lemma~\ref{lem:si-far}), (ii) for $\partial_tD_E(t_*)=16\xi^2(1-\xi^2)^2\ge c$ and the margin in Lemma~\ref{lem:si-turn}, and (iii) for regime (I) (the turning point $\xi^2N$ far from the chain end $n=s$); $\xi\le\xi_0$ is used as in Section~D. For $\xi\to0$ the interval length in Fermi wavelengths is $\ell k_F=2x_0\sqrt{2N}\asymp\xi N$ ($LF\to2\ell k_F$); it is of the order of one Fermi wavelength only for $\xi\sim1/N$, so at fixed $N$ the obstruction as $\xi\to0$ is the corner angle $2\varphi\to\pi$, where the constants of the sector block degenerate; this is not treated.
+\begin{remark}[Numerical evidence for Theorem~\ref{thm:si-trap}]\label{rem:si-trapnum}\classN{}
+For $N=200,\dots,800$ (both parities of $N$), $\xi=0.3$ and $0.6$, and both sectors: the calibration error $\max_{|x_r|\le1.5}|\lambda_r-\nu(2\pi x_r)|\le0.8/N$ (with $\hat A_s=-T_s/\Omega_s$), the distance of $\mathcal N(e_j)+\Tr C_s+\frac12$ to $\mathbb Z$ at $|e_j|\le6$ is $\le0.4/N$, and the fitted scale agrees with $LF_s=8\mu_s\xi_s(1-\xi_s^2)^{3/2}$, $\xi_s=x_0/\sqrt{2\mu_s}$ (the recipe with the sector Fermi level $\mu_s=N\mp\frac12$ in place of $N$), to $|N\,\delta\log LF|\le0.21$ in every sector, at every $N$ and $\xi$ checked.
+\end{remark}
+
+\subsection{Negative controls and what a centred interval is not}
+\begin{corollary}[Counting statistics and parity of a centred interval on the whole circle]\label{cor:si-parity}\classP
+In the setting of Theorem~\ref{thm:si-lattice}, with $LF$ of \eqref{eq:si-scale}, or of Theorem~\ref{thm:si-trap}, with $LF=LF_s$, the counting statistics of $A$ factorise over the sectors, $\chi_A(\theta)=\chi_+(\theta)\chi_-(\theta)$ for all $\theta$, each factor obeys Theorem~B.24(i), (ii) with $N_{\rm eff}=\Tr C^\pm$ and the scale $LF$, and in particular, for some $\beta>0$,
+\[
+ \langle(-1)^{N_A}\rangle=\bigl[2G(\tfrac12)G(\tfrac32)\bigr]^2(LF)^{-1/2}\bigl[\cos(\pi\Tr C^+)\cos(\pi\Tr C^-)+O(L^{-\beta})\bigr].
+\]
+\end{corollary}
+\begin{proof}
+$C_A=C^+\oplus C^-$ (Theorem~\ref{thm:si-split}), so $\det[1+(\e^{\mathrm i\theta}-1)C_A]$ is the product of the sector determinants. The proof of Theorem~B.24 uses $C$ only through Lemma~B.20, whose inputs are \eqref{eq:TC} with a phase of the form of Lemma~B.6, the offset $\operatorname{dist}(\Theta(0)/\pi-\Tr C-\frac12,\mathbb Z)\le CL^{-b'}$ and the far bound on $\Tr C'(1-C')$; for $C^\pm$ these are Theorem~\ref{thm:si-lattice}(iii), (v) with the far bound of Proposition~C.12 as run in its proof, resp.\ Theorem~\ref{thm:si-trap} and the reduction recalled above. The error is additive because each factor carries an additive error relative to its scale $(LF)^{-1/4}$, and the scales of the two sectors in the trap differ by $1+O(N^{-1})$.
+\end{proof}
+On the lattice the parity is explicit (recalled from Corollary~\ref{cor:ip-sym} of \NF{interval_parity}, whose hypotheses are (S$_2$) on the orbit bulk and, at a turning end, $n_1\ge L(t_-+\kappa)$ besides $n_1\le(\frac12-\kappa)L$), $\langle(-1)^{N_A}\rangle=2[G(\frac12)G(\frac32)]^2(LF)^{-1/2}[\cos\pi\langle N_A\rangle+(-1)^{n_F}\cos\pi\tau_1+O(L^{-\beta})]$ (so, by $\cos a\cos b=\frac12[\cos(a+b)+\cos(a-b)]$, $\cos\pi(\Tr C^+-\Tr C^-)=(-1)^{n_F}\cos\pi\tau_1+O(L^{-\beta})$): this is the centred case of the block parity of a bulk interval, Theorem~\ref{thm:ip-parity} of \NF{interval_parity} (Corollary~\ref{cor:ip-sym} there; any interval of a chain without symmetry), and for $K\ge3$ cuts the block parity is Conjecture~\ref{conj:mk-parity} of \NF{master_cuts}.
+In the harmonic trap of Theorem~\ref{thm:si-trap} ($A=[-x_0,x_0]$, $\cos\pi\tau_1=\xi$) the explicit form of $\Tr C^+-\Tr C^-$ is not proved: the lattice proofs use the far-field kernel, Theorem~C.56, whose continuum counterpart is not written.
+\begin{conjecture}[Parity of a centred interval in the harmonic trap]\label{conj:si-trap-parity}\classO
+In the setting of Theorem~\ref{thm:si-trap}, $\cos\pi(\Tr C_0-\Tr C_1)=(-1)^N\xi+O(N^{-\beta})$ and $\langle(-1)^{N_A}\rangle=2[G(\frac12)G(\frac32)]^2(LF_s)^{-1/2}[\cos\pi\langle N_A\rangle+(-1)^N\xi+O(N^{-\beta})]$, some $\beta>0$: the lattice formula with $n_F=N$ and $\cos\pi\tau_1=\xi$.
+\end{conjecture}
+\begin{remark}[Numerical evidence for Conjecture~\ref{conj:si-trap-parity}]\label{rem:si-trap-parity}\classN{}
+For $N=150,151,300,301$ and $\xi=0.3,0.6$ (Hermite functions, sector correlation matrices) $|\cos\pi(\Tr C_0-\Tr C_1)-(-1)^N\xi|\le4.7\cdot10^{-3}$, and the parity matches the formula to relative error $\le2.1\cdot10^{-3}$ of the amplitude $2[G(\frac12)G(\frac32)]^2(LF_s)^{-1/2}$, with $LF_s=8N\xi(1-\xi^2)^{3/2}$ (the same with the sector recipe at $\mu_s$).
+\end{remark}
+
+\begin{remark}[Single Fermi level and off-centre intervals]\label{rem:si-neg}\classN{}
+Smooth chain, $N=200,400,800$. (a) The unfolded travel-time operator of the centred interval with the single level $\mu_F$ and the same profile $\cos2\pi\tau-c$, restricted to $A$, does \emph{not} commute with $C_A$: $\max\|(C_A-\lambda)u\|=0.068,0.066,0.067$ over its eigenvectors with $|x|\le1.5$, not decaying. This is the no-go of the paper for bulk cuts; the sector levels $\mu_\pm$ are what the folding changes.
+(b) An off-centre interval ($n_2=N-n_1-N/10$) has no parity sectors: the mean parity defect $1-|\langle v,R_Av\rangle|$ of the eigenvectors of $C_A$ with $\lambda\in(10^{-3},1-10^{-3})$ is $\le10^{-15}$ for the centred interval and $0.79,0.81,0.83$ for the off-centre one, and the single-level travel-time residual is $0.13,0.17,0.21$ (growing). The two cuts have different scales $LF_1\ne LF_2$ in \eqref{eq:mkscaleI}, so no single digamma lattice can describe the spectrum; the trace functionals are still given by Theorem~C.35.
+\end{remark}
+
+\subsection{Open problems}
+\begin{enumerate}
+\item Sharp exponents for Theorem~\ref{thm:si-lattice}: the proved exponents are the crude ones of Theorems~C.4, C.11, C.16 (e.g.\ $b<\frac16$ for $\kappa_V\ge5/24$), while Remark~\ref{rem:si-latnum} shows $N^{-1}$ for the calibration and the offset. Hahn and Racah chains are further exactly solvable symmetric chains (the Racah chain is the even sector in the variable $q^2$).
+\item Theorem~\ref{thm:si-trap} for $\xi\to0$ with $N$ (the interval of $\ell k_F\asymp\xi N$ Fermi wavelengths; one wavelength only for $\xi\sim1/N$) and for $\xi\to1$: the corner angle $2\varphi\to\pi$ and the turning point reaches the chain end $n=s$; the regimes (II), (III) of Lemma~D.6 would have to be redone for the sector coefficients, where the roles are those of a Laguerre-type end.
+\item The refinement $LF_s=8\mu_s\xi_s(1-\xi_s^2)^{3/2}$ (error $\le0.25/N$ against $\le0.6/N$): a statement for $\tau$ evaluated at $\mu_s$.
+\item Unions of centred intervals, or $K=2m$ cuts symmetric about the centre: each sector is then an $m$-cut problem on the half orbit, to which Theorem~C.35 applies with images fixed by the fold.
+\item Balls in a $d$-dimensional trap are treated in \NF{trap_balls}: the radial sectors of angular momentum $\ell$ are Laguerre chains with $\alpha=\ell+\frac d2-1$, $A=\{r\le r_0\}$ gives the exact commutant $\{r^2-r_0^2,H-\mu_\ell\}$ (Proposition~\ref{prop:tb-comm}), and the channel law and the $R^{d-1}$ term of the variance and of every admissible trace functional are Theorem~\ref{thm:tb-ball} and Theorem~\ref{thm:tbe-R}; the case treated here is $d=1$, $\alpha=\mp\frac12$. What remains open there is the sharp rate and the lattice offset per channel (Conjecture~\ref{conj:tb-fixed}).
+\end{enumerate}

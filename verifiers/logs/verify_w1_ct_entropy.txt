@@ -1,0 +1,13 @@
+PASS quartic [1]: slopes of Tr C(1-C) and S against log N (N = 100..400) = 0.05242, 0.1679; 1/(2 pi^2) = 0.05066 and 1/6 accepted
+PASS quartic [1]: negative control: the slopes <h>/pi^2 (1/pi^2 and 1/3, twice the constant) are rejected
+   quartic [2] Tr[C(1-C)]^p - (B(p,p) log LF/(2 pi^2) + E_p): p=2 [-0.0032 -0.0005  0.0017], p=3 [-0.0019 -0.0003  0.0012]; slopes against log N 0.01198, 0.00396 (targets 0.00844, 0.00169; oscillating corrections, cf. V11 [F] for S^(2))
+PASS quartic [2]: |Tr[C(1-C)]^p - (B(p,p) log LF/(2 pi^2) + E_p)| <= 0.03 for p = 2, 3, N >= 100 (bounded: consistent with the leading term; it does not separate the slope from nearby values at these N)
+   quartic [3] (evidence for ct:conj): S - (log LF/6 + E_1) = [-0.0013 -0.0001  0.0004];  S^(2) - (log LF/8 + E_2) = [-0.021  -0.0036  0.0128]
+PASS quartic [3]: |S - (log LF/6 + E_1)| <= 0.02 for N >= 100 (numerical evidence for the entropy constant of Conjecture ct:conj)
+PASS asym [1]: slopes of Tr C(1-C) and S against log N (N = 100..400) = 0.05000, 0.1661; 1/(2 pi^2) = 0.05066 and 1/6 accepted
+PASS asym [1]: negative control: the slopes <h>/pi^2 (1/pi^2 and 1/3, twice the constant) are rejected
+   asym [2] Tr[C(1-C)]^p - (B(p,p) log LF/(2 pi^2) + E_p): p=2 [0.0028 0.0009 0.0016], p=3 [0.0016 0.0006 0.0012]; slopes against log N 0.00762, 0.00141 (targets 0.00844, 0.00169; oscillating corrections, cf. V11 [F] for S^(2))
+PASS asym [2]: |Tr[C(1-C)]^p - (B(p,p) log LF/(2 pi^2) + E_p)| <= 0.03 for p = 2, 3, N >= 100 (bounded: consistent with the leading term; it does not separate the slope from nearby values at these N)
+   asym [3] (evidence for ct:conj): S - (log LF/6 + E_1) = [0.0011 0.0003 0.0004];  S^(2) - (log LF/8 + E_2) = [0.0176 0.0059 0.0123]
+PASS asym [3]: |S - (log LF/6 + E_1)| <= 0.02 for N >= 100 (numerical evidence for the entropy constant of Conjecture ct:conj)
+RESULT=PASS  (285 s)

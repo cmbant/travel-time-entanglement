@@ -1,0 +1,20 @@
+   chain S done
+   chain K1 done
+   chain K2 done
+   chain N done
+   chain N1 done
+PASS chain S: ||B~ A^p||, p = 1, 2 bounded; ||[A-hat, C]|| <= 3e-4 and falling : S_1, S_2 at L=1600: 0.099, 0.052; ||[A,C]|| = 1.6e-05, 7.3e-06, 3.5e-06
+PASS chain S: logits of C within 1e-2 of 2 pi spec(A-hat) on |e| < 8 and falling; offset law and variance constant : logit dev = 3.3e-04, 1.9e-04, 7.7e-05; dist(t_0, Tr C+1/2) = 1.3e-04, 1.1e-05, 3.9e-05; V - pred = +3.0e-03, -1.6e-03, -8.5e-04
+PASS chain K1: ||B~ A^p||, p = 1, 2 bounded; ||[A-hat, C]|| <= 3e-4 and falling : S_1, S_2 at L=1600: 0.101, 0.052; ||[A,C]|| = 6.4e-05, 3.4e-05, 1.7e-05
+PASS chain K1: logits of C within 1e-2 of 2 pi spec(A-hat) on |e| < 8 and falling; offset law and variance constant : logit dev = 7.6e-04, 2.8e-04, 1.6e-04; dist(t_0, Tr C+1/2) = 6.8e-04, 1.1e-04, 6.6e-05; V - pred = -5.5e-04, -1.5e-03, -7.3e-04
+PASS chain K2: ||B~ A^p||, p = 1, 2 bounded; ||[A-hat, C]|| <= 3e-4 and falling : S_1, S_2 at L=1600: 0.104, 0.054; ||[A,C]|| = 1.7e-05, 3.1e-06, 4.5e-06
+PASS chain K2: logits of C within 1e-2 of 2 pi spec(A-hat) on |e| < 8 and falling; offset law and variance constant : logit dev = 1.9e-03, 7.2e-04, 4.2e-04; dist(t_0, Tr C+1/2) = 2.8e-04, 3.9e-04, 5.6e-05; V - pred = -1.2e-03, -1.1e-03, -6.2e-05
+PASS chain N: ||B~ A^p||, p = 1, 2 bounded; ||[A-hat, C]|| <= 3e-4 and falling : S_1, S_2 at L=1600: 0.099, 0.052; ||[A,C]|| = 1.1e-04, 8.9e-05, 3.2e-05
+PASS chain N: logits of C within 1e-2 of 2 pi spec(A-hat) on |e| < 8 and falling; offset law and variance constant : logit dev = 5.3e-04, 4.1e-04, 1.3e-04; dist(t_0, Tr C+1/2) = 1.7e-05, 1.4e-04, 9.9e-06; V - pred = +3.0e-03, -1.6e-03, -8.8e-04
+== weights of order 3 and 4 (reported; they need (S_2) and more) and the negative control N1 (violates (V))
+   K1: S_3 = 0.043, 0.050, 0.054; S_4 = 1.76, 6.50, 13.58
+   N: S_3 = 0.044, 0.056, 0.085; S_4 = 3.41, 9.26, 30.12
+   N1: S_3 = 0.795, 1.539, 3.345; S_4 = 68.43, 263.20, 1196.84
+PASS kink (K1): S_4 grows by a factor >= 5 over L = 400..1600, S_2 does not
+PASS noise L^-1 (violates (V)): S_3 grows by a factor >= 3 while S_2 stays bounded; the commutator is >= 50 times that of the smooth chain at L = 1600 : ||[A,C]|| = 2.2e-03, 2.5e-03, 1.2e-03
+ALL PASS

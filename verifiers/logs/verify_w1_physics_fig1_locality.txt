@@ -1,0 +1,33 @@
+== (a) number variance vs log L
+  no turning point: L = [100, 141, 200, 283, 400, 566, 800, 1131]
+     V_L        = [0.36461 0.37852 0.39626 0.41629 0.43252 0.45036 0.46941 0.48699]
+     prediction = [0.36387 0.38116 0.39878 0.41636 0.43383 0.4514  0.46892 0.48645]
+  harmonic trap: N = [500, 707, 1000, 1414, 2000, 2828]
+     V_L        = [0.39839 0.41571 0.4337  0.45354 0.47083 0.48808]
+     prediction = [0.39994 0.4175  0.43502 0.45254 0.47008 0.48764]
+  no turning point: least-squares slope of V_L in log L = 0.0520 (1/(2 pi^2) = 0.0507)
+PASS no turning point: slope of V_L against log L within 8% of 1/(2 pi^2) : 0.0520
+  harmonic trap: least-squares slope of V_L in log L = 0.0525 (1/(2 pi^2) = 0.0507)
+PASS harmonic trap: slope of V_L against log L within 8% of 1/(2 pi^2) : 0.0525
+PASS caption: smooth-chain variance residual < 2.6e-3 for L >= 200 (cor:ttvar) : max 2.5e-03
+PASS caption: harmonic-trap variance residual < 1.8e-3 at x0 = 0.4, N >= 500 (cor:ttvar) : max 1.8e-03
+PASS negative control (effective length halved, F -> F/2: prediction lowered by log(2)/(2 pi^2) = 0.035) is rejected for both chains: residual >= 0.025 for L >= 200
+== (b) satellite doublet (prop:cbtrap)
+PASS Part A (eps = 1e-3, N = 400): spec C = spec C0 + {1/2} within eps/g (g = dist(mu, spec Y0)) : deviation 1.3e-04 <= 1.3e-01; |lambda - 1/2|_min = <1e-12
+PASS Part A: the satellite chain has the logit e = 0 (to 1e-12), the free chain has none : min |e|: <1e-12 vs 1.218
+PASS Part A: tunnelling doublet of the satellites with splitting 2 eps^2 straddles mu = 0
+  Part B: well depth dw = -1.68 (chosen on the grid -1.9:0.01:0.9 to maximise the distance of the doublet from the other levels), doublet at E = -0.070053, level below at -0.073965, mu = -0.070053, control mu = -0.072009
+PASS Part B (N = 1200): mirror-symmetric chain, doublet split 7.8e-07 < 1e-5 with other levels >= 4.7/N away
+PASS Part B: one more eigenvalue in |e| < 3.5 than the control, it sits at e = 0 to 1e-3 and gains variance 1/4 to 5e-3 : min|e| = <1e-12, gain 0.2499
+== Part C: resonant doublet of two remote wells, swept through resonance (thm:res-doublet, prop:res-twolevel)
+  L=100: doublet at E=0.03907, splitting 3.28e-06, other levels >= 0.042 away; split link m=21; allowed intervals [0.025 0.165 0.275 0.715 0.825 0.965]; cut n0=42
+PASS Part C setting: three allowed regions (two narrow wells, a central orbit carrying the cut at distance >= 0.08 from its ends), doublet split < 1e-5 and other levels >= 0.02 away
+  delta=0 (mirror symmetric): Delta/tau = +1.20e-03 (split link off the midpoint), tau = 1.642e-06
+  sweep Delta/tau in [8.0, -8.0]: lambda_* from 0.0149 to 0.9852; max |lambda_* - two-level law| = 6.6e-04; max deviation of the remaining spectrum from the doublet-empty control = 5.9e-04
+PASS Part C: the extra eigenvalue follows lambda_* = (1 - Delta/sqrt(Delta^2 + 4 tau^2))/2 to 2e-3 over the sweep (thm:res-doublet(v), prop:res-twolevel(c); errors O(e^-cL) at L = 100)
+PASS Part C: the remaining spectrum of C_A equals that with the doublet empty to 2e-3 (the levels of the central orbit do not move)
+PASS Part C: lambda_* equals the weight ||1_A psi_-||^2 of the occupied doublet member on A to 2e-3 : 5.6e-04
+PASS Part C: in the mirror-symmetric chain lambda_* = 1/2 to 2e-3 (prop:res-twolevel(e)); the sweep takes it below 0.02 and above 0.98 : lambda_*(0) = 0.49987
+figure=paper/figures/w1_locality_hierarchy.pdf
+runtime 11.5 s
+RESULT=PASS (local logarithm and resonant-doublet extra level illustrated; satellite and barrier-well checks unplotted)

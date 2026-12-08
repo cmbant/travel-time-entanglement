@@ -1,0 +1,10 @@
+  E_inf (definition) = 0.1398500754137797049987;  Barnes form = 0.1398500754137797049987
+PASS [1] E_inf = 0.13985007541378, two forms agree to 2.47e-32
+  ell=   20: max_u |residual| ell'^4 = 4.643;   with ell in the denominator: max |residual| ell^2 = 2.949
+  ell=   80: max_u |residual| ell'^4 = 4.561;   with ell in the denominator: max |residual| ell^2 = 3.153
+  ell=  320: max_u |residual| ell'^4 = 4.554;   with ell in the denominator: max |residual| ell^2 = 3.210
+PASS [2] exact lattice: residual * ell'^4 bounded (4.64, 4.56, 4.55); with ell: residual*ell^2 -> const (2.95, 3.15, 3.21, not O(ell^-4))
+  N=300: max|S - ell/12 - E_inf| = 0.2071;  with the B2 term: 0.00143;  with offset {Tr C} instead: 0.3123
+  N=600: max|S - ell/12 - E_inf| = 0.1856;  with the B2 term: 0.00096;  with offset {Tr C} instead: 0.2836
+PASS [3] chains: the B2 term reduces the max residual by > 50 (144x, 194x), decreasing in N (0.00143 -> 0.00096); wrong offset fails (0.284)
+ALL CHECKS PASSED

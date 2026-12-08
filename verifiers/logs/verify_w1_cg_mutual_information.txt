@@ -1,0 +1,36 @@
+PASS [1] prefix-suffix              closed form 0.0263381830 = quadrature 0.0263381830 (diff 8.3e-17)
+PASS [1] bulk-bulk                  closed form 0.0211048777 = quadrature 0.0211048777 (diff 0.0e+00)
+PASS [1] X two segments, Y between  closed form 0.0494399077 = quadrature 0.0494399077 (diff 2.3e-16)
+PASS [1] X bulk, Y two segments     closed form 0.0446884215 = quadrature 0.0446884215 (diff 1.4e-16)
+PASS [1] interleaved 2+2            closed form 0.0620742016 = quadrature 0.0620742016 (diff 2.4e-16)
+PASS [2] prefix-suffix: Q = (1/2 pi^2) log[sin(pi(a+b)/2)/sin(pi(b-a)/2)] (lemma mkint): 0.024378475849 vs 0.024378475849
+PASS [2] two segments: 2 pi^2 Q = log[eta(a,b;c,d)/eta(a,b;-c,-d)]: 0.717734975255 vs 0.717734975255; R = 2.049785 > 1
+PASS [3] prefix-suffix              Lambda = 0.51989489, -(1/2)(sum l^{XuY} - sum l^X - sum l^Y) = 0.51989489
+PASS [3] bulk-bulk                  Lambda = 0.41659359, -(1/2)(sum l^{XuY} - sum l^X - sum l^Y) = 0.41659359
+PASS [3] X two segments, Y between  Lambda = 0.97590466, -(1/2)(sum l^{XuY} - sum l^X - sum l^Y) = 0.97590466
+PASS [3] X bulk, Y two segments     Lambda = 0.88211408, -(1/2)(sum l^{XuY} - sum l^X - sum l^Y) = 0.88211408
+PASS [3] interleaved 2+2            Lambda = 1.22529563, -(1/2)(sum l^{XuY} - sum l^X - sum l^Y) = 1.22529563
+   [4] N * max_pairs | ||Z||_2^2 - Q | = 0.224 (N=400), 0.226 (N=800), 0.227 (N=1600)
+PASS [4] lattice ||Z||_2^2 = Q + O(1/N): N * max error <= 0.4 at N = 400, 800, 1600
+PASS [5] negative control, image terms dropped: max error 1.24e-02 > 20 x the true max error 1.4e-04
+PASS [5] negative control, wrong prefactor (1/pi^2 instead of 1/2 pi^2): max error 6.22e-02 > 20 x the true max error
+   [6] I_n(X:Y) - ((1+1/n)/6) Lambda  (class N; n=1 decays like L^-1, n=2,3 slowly: Remark mkcgstatus(f)); columns N = 400, 800, 1600
+       n=1 prefix-suffix              +5.72e-07 +1.57e-07 +4.12e-08   (I_n = 0.1732 at N=1600)
+       n=1 bulk-bulk                  -1.09e-05 -2.72e-06 -6.82e-07   (I_n = 0.1389 at N=1600)
+       n=1 X two segments, Y between  -3.54e-05 -8.41e-06 -2.05e-06   (I_n = 0.3252 at N=1600)
+       n=1 X bulk, Y two segments     -2.97e-05 -7.40e-06 -1.85e-06   (I_n = 0.2941 at N=1600)
+       n=1 interleaved 2+2            -9.34e-05 -2.32e-05 -5.78e-06   (I_n = 0.4085 at N=1600)
+       n=2 prefix-suffix              -1.46e-02 -1.05e-02 -7.50e-03   (I_n = 0.1224 at N=1600)
+       n=2 bulk-bulk                  -4.59e-03 -3.31e-03 -2.37e-03   (I_n = 0.1018 at N=1600)
+       n=2 X two segments, Y between  -1.50e-02 -1.10e-02 -8.03e-03   (I_n = 0.2359 at N=1600)
+       n=2 X bulk, Y two segments     -1.01e-02 -7.39e-03 -5.35e-03   (I_n = 0.2152 at N=1600)
+       n=2 interleaved 2+2            -1.40e-02 -1.05e-02 -7.68e-03   (I_n = 0.2987 at N=1600)
+       n=3 prefix-suffix              -3.40e-02 -2.79e-02 -2.27e-02   (I_n = 0.0927 at N=1600)
+       n=3 bulk-bulk                  -1.06e-02 -8.59e-03 -6.91e-03   (I_n = 0.0857 at N=1600)
+       n=3 X two segments, Y between  -2.73e-02 -2.30e-02 -1.91e-02   (I_n = 0.1977 at N=1600)
+       n=3 X bulk, Y two segments     -2.15e-02 -1.78e-02 -1.46e-02   (I_n = 0.1815 at N=1600)
+       n=3 interleaved 2+2            -2.82e-02 -2.40e-02 -2.01e-02   (I_n = 0.2523 at N=1600)
+PASS [6] von Neumann: max_pairs |I_1 - (1/3) Lambda| = 9.3e-05, 2.3e-05, 5.8e-06 at N = 400, 800, 1600 (<= 2e-4, ratio N=400/N=1600 >= 4)
+   [6] n = 2, 3: no pass/fail (the residual is the slowly decaying oscillation of remark mkcgstatus(f)); relative errors at N = 1600: n=2 0.06, n=3 0.25
+runtime 1 s
+RESULT=PASS

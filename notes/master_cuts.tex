@@ -1,0 +1,133 @@
+
+\subsection{Several cuts on a ring}\label{sec:mkring}
+
+\paragraph{Setting.}
+The paper proves the $K$-cut theorem for one orbit with two ends (Theorem~C.35, recalled from the paper, Section~{C\,7}). Here the orbit is a ring.
+Assume (R1)--(R3) of Section~\ref{sec:fkr} (periodic Jacobi chain with cyclic (S$_1$), (S$_2$), no turning point,
+a closed filling, $N-n_F$ odd, $\mu_F$ mid-gap, $N\asymp L$); these put $(Y,\mu_F)$ in the ring class (Definition~\ref{def:ringclass}). Fix an even $K\ge2$
+and $\kappa\in(0,\frac14]$. Cut links $(n_i,n_i+1)$, $n_1<\dots<n_K$, have cyclic separations $\ge\kappa L$ ($n_{i+1}-n_i\ge\kappa L$, $n_1+N-n_K\ge\kappa L$),
+and $A=\bigcup_{j=1}^{K/2}(n_{2j-1},n_{2j}]$; $s_i=(-1)^i$ ($s_i=+1$ where $A$ lies to the left of the cut). $C_A$, $\chi_A$, $S^{(n)}_A$, $\varphi_i=\theta_{n_i}$,
+$\varpi_i=\varpi_{n_i+1}$ and $\tau_i=\frac12(\tau_{n_i}+\tau_{n_i+1})$ are as in Definition~C.33, with $S$ the travel time around the ring and
+$\tau\in\mathbb R/\mathbb Z$. The orbit circle is $\Gamma=\mathbb R/\mathbb Z$ with chord $D(u,u')=\frac S\pi|\sin\pi(u-u')|$; cut $i$ carries the charge $s_i$ at
+$\tau_i$, and there are no images. The scales are \eqref{eq:mkscale} with $\mathcal T\delta_i$ replaced by $\varpi_i$ and the product over the other
+cuts only:
+\begin{equation}\label{eq:mkscaleII}
+ LF_i=\frac{2S}{\pi\varpi_i}\sin\varphi_i\prod_{j\ne i}|\sin\pi(\tau_i-\tau_j)|^{-s_is_j},\qquad\ell_i=\log(LF_i),\qquad\ell_\Sigma=\sum_i\ell_i .
+\end{equation}
+
+\begin{remark}[Ring instances]\label{rem:fkr-instances}
+(a) For $K=2$, $s_1s_2=-1$, and \eqref{eq:mkscaleII} is \eqref{eq:ringF}, including the cross factor $\sin\pi\Delta\tau_c$.
+(b) For $K=4$, \eqref{eq:mkscaleII} is the four-corner scale of Remark~\ref{rem:ringK},
+$\frac1\pi\sin\theta_i\frac S{\varpi_i}\prod_{j\ne i}|2\sin\pi(\tau_i-\tau_j)|^{(-1)^{i+j+1}}$ (the powers of $2$ and $\pi$ agree because $K/2$ factors have exponent $+1$
+and $K/2-1$ have exponent $-1$).
+\end{remark}
+
+\begin{theorem}[Several cuts on a ring]\label{thm:fkr-master}\classP
+In this setting Theorem~C.35(i)--(iv) hold with the scales \eqref{eq:mkscaleII}: (i) with the error $O(L^{-1}\log L)$, (ii)--(iv) with
+errors $O(L^{-b})$, $b>0$ depending on $K$, $\kappa$, the constants of (R1)--(R3), on $\eta$ in (ii), on $n$ in (iii) and on the admissibility constants of $h$ in (iv),
+uniformly over configurations and chains with these constants; and the Gaussian form of Corollary~C.42 holds with the same error. The exponents are
+those of Corollary~\ref{cor:sr-master} of \NF{separation_rates}, which carries the bookkeeping.
+\end{theorem}
+The proof occupies the rest of this subsection: the variance from the ring chord kernel (Theorem~\ref{thm:cv} of \NF{chord_variance}, Theorem~\ref{thm:fkr-var} below), and the higher functionals
+from the separation of cuts on a ring (Theorem~\ref{thm:cgr} of \NF{gluing}, with the rates of Proposition~\ref{prop:sr-ring} of \NF{separation_rates}) by the assembly of Proposition~\ref{prop:fkr-assembly}.
+
+\subsubsection{The far field and the variance}
+On a ring $\mathrm{Cov}(N_X,N_Y)=-\|\Id_XP\Id_Y\|_2^2$ for disjoint $X,Y$ (as in the proof of Lemma~C.37), so for the arcs $A_1,\dots,A_{K/2}$ of $A$
+\begin{equation}\label{eq:fkr-decomp}
+ \Tr C_A(1-C_A)=\sum_j\Tr C_{A_j}(1-C_{A_j})-2\sum_{j<j'}\|\Id_{A_j}P\Id_{A_{j'}}\|_2^2 .
+\end{equation}
+
+\begin{lemma}[Ring integral and scales]\label{lem:fkr-int}\classP
+(a) For $a<b<a'<b'<a+1$, $\int_a^b\!\int_{a'}^{b'}\frac{\dd\tau'\dd\tau}{2\sin^2\pi(\tau'-\tau)}=\frac1{2\pi^2}\log\frac{\sin\pi(a'-a)\sin\pi(b'-b)}{\sin\pi(a'-b)\sin\pi(b'-a)}$.
+(b) With $\ell^{(2)}$ the two-cut scales \eqref{eq:ringF} of the arcs of $A$, $\ell_\Sigma=\sum_{\rm arcs}(\ell^{(2)}_{a}+\ell^{(2)}_{b})-2\sum_{\text{arcs }X<Y}
+\log\frac{\sin\pi(a'-a)\sin\pi(b'-b)}{\sin\pi(a'-b)\sin\pi(b'-a)}$, where $X=[a,b]$, $Y=[a',b']$ in $\tau$.
+\end{lemma}
+\begin{proof}
+(a) $\int_{a'}^{b'}\frac{\dd\tau}{\sin^2\pi(\tau-\tau')}=\frac1\pi[\cot\pi(a'-\tau')-\cot\pi(b'-\tau')]$ and $\int_a^b\cot\pi(c-\tau')\dd\tau'=\frac1\pi\log\frac{\sin\pi(c-a)}{\sin\pi(c-b)}$ for $c\in\{a',b'\}$;
+multiply by $\frac12$. (b) As in the proof of Lemma~C.39: in \eqref{eq:mkscaleII} the charges of the same arc give $\ell^{(2)}$, and for two arcs
+$s_as_{a'}=s_bs_{b'}=+1$, $s_as_{b'}=s_bs_{a'}=-1$; each unordered pair of cuts appears twice and the factors $\frac S\pi$ cancel.
+\end{proof}
+
+\begin{proposition}[Far-field covariance on a ring]\label{prop:fkr-cov}\classP
+Assume (R1)--(R3). Let $X=(n_1,n_2]$, $Y=(n_3,n_4]$ be two arcs in cyclic order $n_1<n_2<n_3<n_4<n_1+N$ with $n_3-n_2\ge\kappa L$ and $n_1+N-n_4\ge\kappa L$, and $a,b,a',b'$
+the values $\tau_{n_1+1/2},\dots,\tau_{n_4+1/2}$, $\tau_{n+1/2}=\frac12(\tau_n+\tau_{n+1})$ (lifted: $a<b<a'<b'<a+1$). Then
+\[
+ \|\Id_XP\Id_Y\|_2^2=\frac1{2\pi^2}\log\frac{\sin\pi(a'-a)\,\sin\pi(b'-b)}{\sin\pi(a'-b)\,\sin\pi(b'-a)}+O_\kappa(L^{-1}),
+\]
+the constant depending on $\kappa$, the constants of (R1), (R2) and $C_\gamma$ of Lemma~\ref{lem:fkr-gamma} only.
+\end{proposition}
+\begin{proof}
+\emph{Range.} For $x\in X$, $y\in Y$ (lifted, $x<y<x+N$): $y-x\in[\kappa L,N-\kappa L]$, so $\sin\pi(\tau_y-\tau_x)\ge c_\kappa$.
+\emph{Kernel.} By Theorem~\ref{thm:fkr-kernel}, $P(x,y)=\mathcal K(x,y)+E$, $|E|\le C/(\kappa L^2)$, $\mathcal K=-\sqrt{c_xc_y}\sin(\Xi_x-\Xi_y)/\sin\pi(\tau_x-\tau_y)$, $|\mathcal K|,|P|\le C_\kappa/L$; so
+$\sum|P^2-\mathcal K^2|=O_\kappa(L^{-1})$.
+\emph{Squaring.} $\mathcal K^2=\frac{c_xc_y}{2\sin^2\pi(\tau_y-\tau_x)}\bigl(1-\cos2(\Xi_x-\Xi_y)\bigr)$.
+\emph{Oscillatory part.} It is $\sum_{\sigma=\pm1}\sum_{x,y}u(x,y)\e^{2\mathrm i\sigma(\Xi_x-\Xi_y)}$ with $u=-\frac14c_xc_y/\sin^2\pi(\tau_y-\tau_x)$, $|u|\le C_\kappa L^{-2}$, and first differences
+$\le C_\kappa L^{-3}$ in each variable. Lemma~C.50 (recalled from the paper) applies to $\sum_xu_x\e^{2\mathrm i\sigma\Xi_x}$ with the lifted phase
+$\Xi_{x+N}=\Xi_x+\Phi$: its proof uses only $\Xi_{x+1}-\Xi_x\in[\eta',\pi-\eta']$ with increments $O(L^{-1})$. The inner sum is $O_\kappa(L^{-2})$, the outer sum over $\le N$ values $O_\kappa(L^{-1})$.
+\emph{Smooth part.} Lemma~C.51 (recalled from the paper) holds on the ring with the same proof (the cell $[\tau_{x-1/2},\tau_{x+1/2}]$ has length $c_x+O(L^{-2})$ by (R1)); the cells of $X$ fill $[a,b]$
+and those of $Y$ fill $[a',b']$, so the smooth part is the integral of Lemma~\ref{lem:fkr-int}(a) up to $O_\kappa(L^{-1})$.
+\end{proof}
+
+\begin{theorem}[Variance for every even $K$ on a ring]\label{thm:fkr-var}\classP
+In the setting, $\displaystyle\Tr C_A(1-C_A)=\sum_{i=1}^K\frac{\ell_i+1+\gamma_E}{2\pi^2}+O\Bigl(\frac{\log L}L\Bigr)$\ (recalled from \NF{chord_variance}, Theorem~\ref{thm:cv}, its home, ring clause).
+\end{theorem}
+
+\begin{theorem}[Variance with a rate, two Dirichlet ends]\label{thm:mkvar}\classP\ (recalled from \NF{chord_variance}, Theorem~\ref{thm:cv}, its home)
+For a $K$-cut configuration (Definition~C.33) with two Dirichlet ends, no layers and (S$_2$), Theorem~C.35(i) holds with the
+error $O(L^{-1}\log L)$.
+\end{theorem}
+
+\subsubsection{All constants on a ring}
+\begin{proposition}[Assembly over the arcs]\label{prop:fkr-assembly}\classP
+In the setting, for every admissible $h$,
+$\Tr h(C_A)=\sum_j\Tr h(C_{A_j})+\langle h\rangle\bigl(\Tr C_A(1-C_A)-\sum_j\Tr C_{A_j}(1-C_{A_j})\bigr)+O(L^{-b})$, with $\langle h\rangle$ of \eqref{eq:mkweight} and $b$ as in Theorem~\ref{thm:fkr-master}.
+\end{proposition}
+\begin{proof}
+Build $A$ from its arcs one at a time: $X$ the union of the arcs already added, $Y$ the next arc, separated on both sides by gaps $\ge\kappa L$. Each
+$(X,Y)$ is a separated pair of Theorem~\ref{thm:cgr} of \NF{gluing} (closed filling), which gives \eqref{eq:mkcg} for it, with the power-law rate of Theorem~\ref{thm:sr-adm} of \NF{separation_lens}, Corollaries~C.73, C.75 and Proposition~\ref{prop:sr-ring} of \NF{separation_rates}; with
+\eqref{eq:fkr-decomp} for the pair, the induction closes as in the proof of Proposition~C.40. No complement step is needed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fkr-master}]
+(i) is Theorem~\ref{thm:fkr-var}. For (ii)--(iv), each arc is a two-cut ring of Theorem~\ref{thm:ring}, and Theorem~\ref{thm:ring}(iv) with
+Theorem~B.12 ($\varkappa=2$ corners) gives $\Tr h(C_{A_j})=T_h(\ell^{(2)}_a)+T_h(\ell^{(2)}_b)+O(L^{-b_h})$ and $\Tr C_{A_j}(1-C_{A_j})=\sum_{c\in\{a,b\}}(\ell^{(2)}_c+1+\gamma_E)/(2\pi^2)+O(L^{-b})$,
+with $T_h$ of \eqref{eq:mkweight}. Inserting these in Proposition~\ref{prop:fkr-assembly} gives \eqref{eq:mkgauss} with $K$ cuts, exactly as in the proof of
+Theorem~C.41; with (i), $\Tr h(C_A)=\sum_iT_h(\ell_i)+O(L^{-b})$, and the evaluations of $T_h$ in the proof of Theorem~C.35
+give (ii)--(iv). The Gaussian form follows as in Corollary~C.42. All three error sources have power-law size (the variance $O(L^{-1}\log L)$, the single arcs, the $K/2-1$ separation remainders of Proposition~\ref{prop:fkr-assembly}); the exponents are in the proof of Corollary~\ref{cor:sr-master}.
+\end{proof}
+For $K=4$ this proves the four-corner statement of Remark~\ref{rem:ringK} (Remark~\ref{rem:fkr-instances}(b)). On a ring with an
+open filling the separation of cuts and the mutual information hold (Proposition~\ref{prop:cgr-open} of \NF{gluing}), but the single-arc
+constants are not proved there, so Theorem~\ref{thm:fkr-master} is not claimed \classO.
+
+\subsubsection{Rates of the separation of cuts, and several orbits}
+\begin{remark}[The cross term]\label{rem:mkcgstatus}
+(a) \classP\ \emph{Exact operator inequalities.} For disjoint $X,Y$ and $Z=\Id_XP\Id_Y$, $0\le ZZ^*\le C_X(1-C_X)$ and $0\le Z^*Z\le C_Y(1-C_Y)$: indeed
+$C_X-C_X^2=\Id_XP\Id_{X^c}P\Id_X\ge\Id_XP\Id_YP\Id_X=ZZ^*$. So $Z$ acts only through the transition part of the spectra, and $\|Z\|_2^2\le\min\{\Tr C_X(1-C_X),\Tr C_Y(1-C_Y)\}$.
+(b) \classN\ \emph{R\'enyi weights: the rate is $L^{-1/n}$ on an open chain, $L^{-2/n}$ on a ring.} For $h=H_n$, $n\ge2$, let $R_n$ be the residual of \eqref{eq:mkcg}. The oscillating terms of the single-cut R\'enyi entropies (Proposition~B.21, relative size $(LF)^{-1/n}$ per cut) are evaluated at the scale $LF_i$ dressed by the chord factors in $X\cup Y$ and at the undressed scale in $X$ and in $Y$, so they do not cancel, and $R_n$ is expected of exact order $L^{-1/n}$ on an open chain; on a ring the single-corner oscillation is absent (Remark~\ref{rem:ringsum}), the oscillation of an arc is the product over its two corners, and the expected rate is $L^{-2/n}$. This is consistent with the proved rates of Theorem~C.64(ii) and Proposition~\ref{prop:sr-ring}, which are power laws with small exponents and no claim of sharpness. Numerically ($N=200,400,800,1600$):
+\emph{homogeneous open chain} ($a=\frac12$, $b=0$, $n_F=N/2$, $X$ the first $N/4$ sites, $Y$ the sites from $0.65N$ to $N$): $N^{1/2}R_2=0.251,\,0.267,\,0.278,\,0.287$ and $N^{1/3}R_3=0.228,\,0.242,\,0.254,\,0.263$ (local slopes of $\log|R_n|$ against $\log N$: $-0.41,-0.44,-0.46$ for $n=2$ and $-0.24,-0.27,-0.28$ for $n=3$), while $NR_1=-0.69$ at all four $N$.
+\emph{Parity.} Moving both cuts by one site reverses the sign of $R_n$ ($R_n(1,1)/R_n(0,0)=-1.06$ for $n=2$, $-1.23$ for $n=3$, $N=1600$), whereas moving only one cut leaves $|R_n(0,1)|+|R_n(1,0)|\le0.12\,|R_n(0,0)|$; so $R_n\propto(-1)^{n_1}+(-1)^{N-n_2}$ at $k_F=\frac\pi2$, one oscillating term per cut. The constant is not reached ($N^{1/n}R_n$ still rises by $3\%$ per doubling), so the exponent is numerical evidence only.
+\emph{Homogeneous ring} (closed shell; $X=[0.05N,0.2N)$, $Y=[0.45N,0.7N)$): $NR_2=0.222,\,0.223,\,0.223,\,0.224$ and $N^{2/3}R_3=0.199,\,0.195,\,0.193,\,0.191$, $N^2R_1=0.590$ at all four $N$: the rate is $L^{-2/n}$.
+\end{remark}
+
+\begin{remark}[Several orbits: beyond the paper]\label{rem:oc-scope}
+(a) \emph{Rings with barriers.} If $Y$ is periodic and the Fermi level leaves the band somewhere, the proof of Theorem~C.25 (recalled from the paper) is unchanged (Lemma~C.20 is local, and one barrier link opens the ring): the orbit chains are open chains with
+turning ends, and no doublet or closed-filling condition enters, so Corollary~C.28 holds.
+(b) \emph{Resonance} \classO. If a level of another orbit lies within $\e^{-cL}$ of $\mu$, the doublet hybridises across the barrier. The expected statement is the decomposition plus, for each hybridised doublet split by $A$, one eigenvalue near $\frac12$: $+\log2$ in every R\'enyi entropy and $+\frac14$ in the variance. The negative control of the paragraph after Theorem~C.25 shows exactly this ($0.6932$); not proved.
+(c) \classN\ \emph{Lower barriers}: with barrier heights $h=50,60,80$ in place of $160$ ($\mathrm{asym}=0.37$, $\mu$ the mid-gap nearest $0.6$) the entropy residual of the decomposition decays exponentially in $L$, more slowly for lower barriers
+($h=50$: $3.1\cdot10^{-3},2.4\cdot10^{-3},5.1\cdot10^{-5},1.4\cdot10^{-7}$ at $L=100,200,400,800$; $h=60$: $1.5\cdot10^{-5}$, $2.7\cdot10^{-8}$, then roundoff; $h=80$: $1.8\cdot10^{-10}$ at $L=100$).
+\end{remark}
+\subsubsection{The block parity of several cuts}
+Theorem~C.35(ii) stops at $|\theta|\le\pi-\eta$. At $\theta=\pi$ the sign of each charge is immaterial: by Lemma~C.37, $(-1)^{N_A}=(-1)^{\sum_i\sigma_iN_{A_i}+c_An_F}$ for \emph{every} $\sigma\in\{\pm1\}^K$, and each choice of $\sigma$ is a Fisher--Hartwig representation of the same symbol, with charges $\frac12\sigma_i$ at $\tau_i$ and $-\frac12\sigma_i$ at the images.
+\begin{conjecture}[Block parity]\label{conj:mk-parity}\classO
+For a $K$-cut configuration (Definition~C.33, recalled from the paper), with $A_i=\{1,\dots,n_i\}$, $c_A$ of Lemma~C.37, and $LF_i^\sigma$ the scale \eqref{eq:mkscaleI} with the signs $s$ replaced by $\sigma$,
+\[
+ \langle(-1)^{N_A}\rangle=\bigl[G(\tfrac12)G(\tfrac32)\bigr]^K\sum_{\sigma\in\{\pm1\}^K}\e^{\mathrm i\pi(\sum_i\sigma_i\langle N_{A_i}\rangle+c_An_F)}\prod_{i=1}^K(LF_i^\sigma)^{-1/4}\;+\;O\Bigl(L^{-b}\prod_{i=1}^K(LF_i)^{-1/4}\Bigr).
+\]
+The terms $\sigma=\pm s$ are the continuation of Theorem~C.35(ii) to $\theta=\pi$; each other pair $\pm\sigma$ has relative amplitude $\prod_{i<j,\,\sigma_i\sigma_j\ne s_is_j}\bigl[\sin\frac{\pi|\tau_i-\tau_j|}2/\sin\frac{\pi(\tau_i+\tau_j)}2\bigr]^{\sigma_i\sigma_j}$ (Lemma~C.39), which is of order one: the cuts are at distances $\ge\kappa L$, so no term is subleading. For a single interval ($K=2$, $s=(-1,+1)$, $c_A=0$), with $r=\sin\frac{\pi(\tau_2-\tau_1)}2/\sin\frac{\pi(\tau_1+\tau_2)}2$ and $LF_i$ of \eqref{eq:mkscaleI},
+\[
+ \langle(-1)^{N_A}\rangle=2\bigl[G(\tfrac12)G(\tfrac32)\bigr]^2(LF_1LF_2)^{-1/4}\bigl[\cos\pi\langle N_A\rangle+r\cos\pi(\langle N_{A_1}\rangle+\langle N_{A_2}\rangle)+O(L^{-b})\bigr].
+\]
+\end{conjecture}
+\noindent\emph{Status.} $K=1$ is Theorem~B.24(ii) of the paper (recalled). $K=2$ is proved: for a bulk interval the display is Theorem~\ref{thm:ip-parity} of \NF{interval_parity}, for every filling and every pair of cuts of Definition~C.33 (Dirichlet or simple turning ends), by the exact complement identity, a two-fugacity Widom limit on the doubled orbit circle and a punctured $2\times2$ Schur complement; its symmetric case, the centred interval of a reflection-symmetric chain ($\tau_2=1-\tau_1$, $r=\cos\pi\tau_1$, $\langle N_{A_1}\rangle+\langle N_{A_2}\rangle=n_F$, $LF_1=LF_2$ of \eqref{eq:si-scale}), is Corollary~\ref{cor:ip-sym} there. Open is $K\ge3$ ($K=3$ and $K=4$ with numerical evidence below): an interior interval lifts to two arcs of the orbit circle, and the argument of \NF{interval_parity} uses one arc per piece (Remark~\ref{rem:ip-K3} there); a Fisher--Hartwig asymptotic with $2K$ jumps uniform up to $\theta=\pi$ is not given by the prefix decomposition either: Lemma~C.38 needs $|\theta|<\pi$. \classN\ Evidence: on an asymmetric chain with two Dirichlet ends ($K=2$, two positions; $K=3$ with $N\in A$; $K=4$; eight consecutive fillings), the error relative to $[G(\frac12)G(\frac32)]^K\prod_i(LF_i)^{-1/4}$ falls from $1.1$--$2.6\cdot10^{-2}$ at $N=400$ to $2.1$--$6.5\cdot10^{-3}$ at $N=1600$, whereas the terms $\sigma=\pm s$ alone miss by at least $0.57$ of it at some filling.
+
+\paragraph{Open.} Cuts within $o(L)$ of each other, or several cuts with one within $o(L)$ of a turning point (one cut at mesoscopic distance from a turning point is \NF{mesoscopic_cuts}); sharp rates for the separation of cuts; the oscillating R\'enyi corrections for $K\ge2$; open fillings of a ring.

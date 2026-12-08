@@ -1,0 +1,207 @@
+
+\subsection{Spherical shells}\label{sec:tbs}
+\paragraph{Setting.} $d\ge2$, $H$, $E_F=n_{\max}+\frac{d+1}2$, $\alpha_\ell$, $K_\ell$, $\mu_\ell$, $\deg_d$, $F_k$ as in Proposition~\ref{prop:tb-comm}; $0<\xi_1<\xi_2<1$, $r_i=\xi_i\sqrt{2E_F}$, $A=\{r_1\le|x|\le r_2\}$. Put
+\begin{multline*}
+ w:=\xi_2^2 \\
+   -\xi_1^2,\quad q:=\xi_1^2/\xi_2^2,\quad R_i:=r_i\sqrt{2E_F-r_i^2} \\
+   =\kappa_iE_F,\quad \kappa_i \\
+   =2\xi_i\sqrt{1-\xi_i^2},\quad R_{12}:=\min(R_1,R_2)=\kappa_{12}E_F,
+\end{multline*}
+and $\xi_i=\sin\frac{\beta_i}2$ ($0<\beta_1<\beta_2<\pi$), so that $\cos\beta_i=1-2\xi_i^2$, $\kappa_i=\sin\beta_i$, $2w=\cos\beta_1-\cos\beta_2$. Note $R_1\le R_2\iff\xi_1^2+\xi_2^2\le1$ (since $\kappa_1^2-\kappa_2^2=4(\xi_1^2-\xi_2^2)(1-\xi_1^2-\xi_2^2)$); put $i_*=1$ if $\xi_1^2+\xi_2^2\le1$ and $i_*=2$ otherwise, so $R_{i_*}=R_{12}$.
+In the channel $\ell$ write $\Pi_\ell=\sum_{k<K_\ell}|F_k\rangle\langle F_k|$ on $L^2((0,\infty),\dd r)$, $X=(0,r_1)$, $Y=(r_2,\infty)$, and for $S\subset(0,\infty)$ the $K_\ell\times K_\ell$ matrix $C_S=\Pi_\ell\Id_S\Pi_\ell$ (whose spectrum is, up to zeros, that of $\Id_S\Pi_\ell\Id_S$). Then $C^{(i)}_\ell:=C_{(0,r_i)}$ are the channel operators of the balls $\mathsf B(r_i)$ (Proposition~\ref{prop:tb-comm}(ii)), $C^{\rm sh}_\ell:=C_{[r_1,r_2]}=C^{(2)}_\ell-C^{(1)}_\ell$, and $C_X=C_\ell^{(1)}$, $C_Y=\Pi_\ell-C_\ell^{(2)}$ on $\operatorname{ran}\Pi_\ell$. The channel covariance is
+\[
+ \mathrm{Cov}_\ell:=\Tr\bigl[C_\ell^{(1)}(1-C_\ell^{(2)})\bigr]=\|Z_\ell\|_{\rm HS}^2,\qquad Z_\ell:=\Id_X\Pi_\ell\Id_Y .
+\]
+A sphere $r_i$ lies in the classically allowed interval of the channel iff $\alpha_\ell<R_i$, up to $O(1)$ in $\alpha_\ell$ (because $(r_+^2-r_i^2)(r_i^2-r_-^2)=R_i^2-\alpha_\ell^2$ at $E=E_F$, and $R_i^2-\alpha_\ell^2\pm r_i^2$ at the channel's own Fermi level $\mu_\ell=E_F\pm\frac12$), so both spheres are cut by the orbits of the channels $\alpha_\ell<R_{12}$ (the \emph{two-cut} channels; below only $\alpha_\ell\le bR_{12}$, $b<1$, is used) and at least one is in a barrier for $\alpha_\ell>R_{12}$ (below only $\alpha_\ell>R_{12}+\Delta_0$ and the tail bound of Proposition~\ref{prop:tb-tail} are used).
+
+\begin{proposition}[Radial reduction and the exact variance identity]\label{prop:tbs-red}\classP
+For every $d\ge2$, $n_{\max}$ and $0<r_1<r_2$: (i) $C_A\cong\bigoplus_\ell(C_\ell^{\rm sh})^{\oplus\deg_d(\ell)}$, so $\Tr h(C_A)=\sum_\ell\deg_d(\ell)\Tr h(C^{\rm sh}_\ell)$ for $h(0)=0$; (ii) in every channel
+\[
+ \Tr C^{\rm sh}_\ell(1-C^{\rm sh}_\ell)=\Tr C^{(1)}_\ell(1-C^{(1)}_\ell)+\Tr C^{(2)}_\ell(1-C^{(2)}_\ell)-2\,\mathrm{Cov}_\ell,
+\]
+\[
+  \mathrm{Cov}_\ell=\int_0^{r_1}\!\!\int_{r_2}^\infty K_\ell(r,r')^2\dd r\dd r'\ge0,\ K_\ell=\sum_{k<K_\ell}F_k\otimes F_k;
+\]
+(iii) $\mathrm{Var}(A)=\mathrm{Var}(\mathsf B(r_1))+\mathrm{Var}(\mathsf B(r_2))-I_{\rm var}$, $I_{\rm var}:=2\sum_{\ell=0}^{n_{\max}}\deg_d(\ell)\,\mathrm{Cov}_\ell$.
+\end{proposition}
+\begin{proof}
+(i) is Proposition~\ref{prop:tb-comm}(ii) for the radial indicator $\Id_{(0,r_2]}-\Id_{(0,r_1)}$. (ii) On $\operatorname{ran}\Pi_\ell$ put $c_X=C_X=C^{(1)}_\ell$, $c_Y=C_Y=1-C^{(2)}_\ell$; since $\Id_X+\Id_{[r_1,r_2]}+\Id_Y=1$, $C^{\rm sh}_\ell=1-c_X-c_Y$ and
+$\Tr C^{\rm sh}(1-C^{\rm sh})=\Tr(c_X+c_Y)-\Tr(c_X+c_Y)^2=\Tr c_X(1-c_X)+\Tr c_Y(1-c_Y)-2\Tr c_Xc_Y$ (cyclicity), with $\Tr c_Y(1-c_Y)=\Tr C^{(2)}(1-C^{(2)})$ and $\Tr c_Xc_Y=\Tr\Pi\Id_X\Pi\Id_Y=\|\Id_X\Pi\Id_Y\|_{\rm HS}^2$. (iii) Sum with the multiplicities $\deg_d(\ell)$ (the same identity is the two-cut case of Lemma~\ref{lem:tm-decomp}, with $s_1=-1$, $s_2=+1$). The identity is checked channel by channel and globally to $10^{-12}$.
+\end{proof}
+
+\begin{lemma}[The cross block: Christoffel--Darboux form and bounds uniform in the channel]\label{lem:tbs-sep}\classP
+Let $c_0=\sqrt{K_\ell(K_\ell+\alpha_\ell)}=\frac12\sqrt{\mu_\ell^2-\alpha_\ell^2}\le\frac12\mu_\ell$. In every channel $0\le\ell\le n_{\max}$:
+\begin{enumerate}
+\item[(i)] $K_\ell(r,r')=c_0\,[F_{K_\ell}(r)F_{K_\ell-1}(r')-F_{K_\ell-1}(r)F_{K_\ell}(r')]/(r'^2-r^2)$ for $r'\ne r$.
+\item[(ii)] For $r<r_1$, $r'>r_2$: $(r'^2-r^2)^{-1}=\sum_{m\ge0}r^{2m}r'^{-2m-2}$ and $Z_\ell=\sum_{m\ge0}\mathcal T_m$ with $\operatorname{rank}\mathcal T_m\le2$, $\|\mathcal T_m\|_1\le q^m/\xi_2^2$. Hence $\|Z_\ell\|_1\le1/w$ and $s_{2r+1}(Z_\ell)\le q^r/w$ for all $r\ge0$. More generally, for $f\in L^2(X)$, $g\in L^2(Y)$ the operator $M[f,g]$ with kernel $f(r)g(r')/(r'^2-r^2)$ satisfies $\|M[f,g]\|_1\le\|f\|_2\|g\|_2/(r_2^2-r_1^2)$.
+\item[(iii)] $\mathrm{Cov}_\ell\le(\mu_\ell^2-\alpha_\ell^2)/(16w^2E_F^2)\le(1+\frac1{2E_F})^2/(16w^2)$.
+\item[(iv)] $\mathrm{Cov}_\ell\le\min\bigl(\Tr C^{(1)}_\ell(1-C^{(1)}_\ell),\ \Tr C^{(2)}_\ell(1-C^{(2)}_\ell)\bigr)$.
+\item[(v)] $\sum_{\alpha_\ell>R_{12}}\deg_d(\ell)\,\mathrm{Cov}_\ell\le C\,E_F^{d-3/2}(\log E_F)^{3/2}=o(E_F^{d-1})$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) By Proposition~\ref{prop:tb-comm}(i), $r^2F_k=\sum_mU_{km}F_m$ with $U$ the Jacobi matrix with links $U_{k,k+1}=-\sqrt{(k+1)(k+\alpha+1)}$, and the $F_k$, $k\ge0$, are complete (Remark~\ref{rem:tb-dual}). In $\sum_{k<K}(r^2-r'^2)F_k(r)F_k(r')=\sum_{k<K}\sum_m U_{km}[F_m(r)F_k(r')-F_k(r)F_m(r')]$ the terms with $m<K$ cancel in pairs, and the only remaining link is $k=K-1\to m=K$, $U_{K-1,K}=-c_0$: $(r^2-r'^2)K_\ell(r,r')=-c_0[F_K(r)F_{K-1}(r')-F_{K-1}(r)F_K(r')]$.
+(ii) $r^2/r'^2\le r_1^2/r_2^2=q<1$, so the series converges uniformly, and by (i) the $m$th term $\mathcal T_m$ has kernel $c_0[(r^{2m}F_K)(r)(r'^{-2m-2}F_{K-1})(r')-(r^{2m}F_{K-1})(r)(r'^{-2m-2}F_K)(r')]$, of rank $\le2$, trace norm $\le2c_0\,r_1^{2m}r_2^{-2m-2}\le\mu_\ell q^m/r_2^2\le q^m/\xi_2^2$ (the $F_k$ have unit norm; $\mu_\ell\le E_F+\frac12\le\frac32E_F$, $r_2^2=2\xi_2^2E_F$). So $\|Z\|_1\le\xi_2^{-2}/(1-q)=1/w$, and with $\mathcal F_r=\sum_{m<r}\mathcal T_m$ of rank $\le2r$, $s_{2r+1}(Z)\le\|Z-\mathcal F_r\|\le q^r/w$. For $M[f,g]$ expand in the same way: $\|M[f,g]\|_1\le\sum_m\|r^{2m}f\|\|r'^{-2m-2}g\|\le\|f\|\|g\|\sum_mr_1^{2m}r_2^{-2m-2}$.
+(iii) By (i), on $X\times Y$ the kernel of $Z_\ell$ is $c_0[f_1\otimes g_2-f_2\otimes g_1]/(r'^2-r^2)$ with $f_1=\Id_XF_K$, $f_2=\Id_XF_{K-1}$, $g_1=\Id_YF_K$, $g_2=\Id_YF_{K-1}$, and $r'^2-r^2\ge r_2^2-r_1^2=2wE_F$. Hence $\|Z_\ell\|_{\rm HS}\le c_0(2wE_F)^{-1}(x_1y_2+x_2y_1)$ with $x_j=\|f_j\|$, $y_j=\|g_j\|$. As $X,Y$ are disjoint and $\|F_k\|=1$, $x_1^2+y_1^2\le1$ and $x_2^2+y_2^2\le1$, so $x_1y_2+x_2y_1\le\sqrt{(x_1^2+x_2^2)(y_1^2+y_2^2)}\le\frac12(x_1^2+x_2^2+y_1^2+y_2^2)\le1$, whence $\mathrm{Cov}_\ell\le c_0^2/(2wE_F)^2$ and $c_0^2=\frac14(\mu^2-\alpha^2)$, $\mu_\ell\le E_F+\frac12$.
+(iv) $\Id_Y\le\Id_{X^c}$ gives $\|\Id_X\Pi\Id_Y\|_{\rm HS}^2\le\|\Id_X\Pi\Id_{X^c}\|_{\rm HS}^2=\Tr C_X(1-C_X)$, and $\Id_X\le\Id_{Y^c}$ gives $\le\Tr C_Y(1-C_Y)=\Tr C^{(2)}(1-C^{(2)})$.
+(v) By (iv), $\mathrm{Cov}_\ell\le\Tr C^{(i_*)}_\ell(1-C^{(i_*)}_\ell)$, and $\alpha_\ell>R_{12}=R_{i_*}$ means $\alpha_\ell>R$ for the ball of radius $r_{i_*}$: Proposition~\ref{prop:tb-tail} with $\xi=\xi_{i_*}$.
+\end{proof}
+
+\begin{lemma}[Barrier channels]\label{lem:tbs-bar}\classP
+For every $M>0$ there are $C_M$, $E_M$ such that for $E_F\ge E_M$ and $\alpha_\ell>R_{12}+\Delta_0$, $\Delta_0=C_M\sqrt{E_F\log E_F}$, the occupation of the barrier side is $\beta_\ell:=\Tr C^{(1)}_\ell\le E_F^{-M}$ if $i_*=1$ and $\beta_\ell:=\Tr(\Pi_\ell-C^{(2)}_\ell)\le E_F^{-M}$ if $i_*=2$.
+\end{lemma}
+\begin{proof}
+If $i_*=1$ then $\xi_1^2<\frac12$, so $r_1^2\le(1-c)E_F<\mu_\ell<u_+$ and, $Q_\ell$ being positive (proof of Proposition~\ref{prop:tb-tail}), $r_1^2<u_-$; Lemma~\ref{lem:tb-agmon} gives $\Tr C^{(1)}\le B_\ell$. If $i_*=2$ then $\xi_2^2>\frac12$ (since $\xi_1^2+\xi_2^2>1$), $r_2^2\ge(1+c)E_F>u_-$, so $r_2^2>u_+$ and $\Tr(\Pi-C^{(2)})\le B_\ell$. The proof of Proposition~\ref{prop:tb-tail} (with $\xi=\xi_{i_*}$ and $\Delta=\alpha_\ell-R_{12}\ge\Delta_1$) gives $S_\ell\ge c\Delta^2/E_F$ and $B_\ell\le12E_F^3\e^{-S_\ell}$, which is $\le E_F^{-M}$ for $\Delta\ge C_M\sqrt{E_F\log E_F}$.
+\end{proof}
+
+\subsubsection{The covariance of a bulk channel}
+Fix $b\in(0,1)$ and let $\mathcal C_b$ be the set of pairs $(E_F,\ell)$ with $\alpha_\ell\le bR_{12}$ (the \emph{bulk two-cut} channels). Write $\mu=\mu_\ell$, $\alpha=\alpha_\ell$, $K=K_\ell$, $s=\sqrt{\mu^2-\alpha^2}$, $u_\pm=\mu\pm s$, $p(r)=\sqrt{2\mu-r^2-\alpha^2/r^2}$ and
+\begin{multline*}
+ \tau(r)=\frac2\pi\int_{r_-}^r\frac{\dd r'}{p},\quad r^2=\mu \\
+   -s\cos\pi\tau,\quad c(r)=\tau'(r)=\frac2{\pi p(r)},\quad \omega(r) \\
+   =\int_{r_-}^rp\,\dd r'-\frac\pi4,\quad \tau_i=\tau(r_i),
+\end{multline*}
+($\tau$ is the travel-time fraction of the radial orbit of half period $\frac\pi2$; $\int_{r_-}^{r_+}p\,\dd r=\frac\pi2(\mu-\alpha)=\pi K$ exactly, by the Bohr--Sommerfeld statement in the proof of Lemma~\ref{lem:tb-PR}(iii)). Let $B_\delta=\{r:u_-+\delta\mu\le r^2\le u_+-\delta\mu\}$ and $\tau_\mp(\delta)$ the travel-time fractions of its ends.
+
+\emph{Step 0: margins.} On $\mathcal C_b$, $\mathsf P_i:=2\mu r_i^2-r_i^4-\alpha^2=R_i^2-\alpha^2+2(\mu-E_F)r_i^2\ge(1-b^2)R_{12}^2-E_F\ge cE_F^2$ and $s\le\mu$, so $\sin\pi\tau_i=\sqrt{\mathsf P_i}/s\ge c$: there is $\eta=\eta(b,\xi_1,\xi_2)>0$ with $\tau_i\in[\eta,1-\eta]$. Moreover $2wE_F=r_2^2-r_1^2=s(\cos\pi\tau_1-\cos\pi\tau_2)\le s\pi(\tau_2-\tau_1)$, so $\tau_2-\tau_1\ge w/\pi$, and $r_i\in B_\delta$ for $\delta\le\delta_0(b,\xi_1,\xi_2)$. On $B_\delta$, $p^2\ge\delta^2\mu/2$, so $\dd\omega/\dd\tau=\frac\pi2p^2\ge c_\delta E_F$ and $|\dd^2\omega/\dd\tau^2|\le CE_F$; $\tau_-(\delta)=O(\sqrt\delta)$, $1-\tau_+(\delta)=O(\sqrt\delta)$ (as $1-\cos\pi\tau_-=1+\cos\pi\tau_+=\delta\mu/s\le C\delta$ because $s\ge c\mu$).
+
+\begin{lemma}[Plancherel--Rotach window]\label{lem:tbs-win}\classP\ (given \cite[13.21.23]{DLMF}, through Lemma~\ref{lem:tb-PR})
+Let $\delta\in(0,\delta_0]$, $k_0\in\mathbb N$. There are $C_\delta,E_\delta$ (depending also on $b,\xi_i$) such that for $(E_F,\ell)\in\mathcal C_b$, $E_F\ge E_\delta$, $|k|\le k_0$ and $n=K-1-k$, with $\psi_n(r):=\sqrt{2c(r)}\cos\bigl(\omega(r)-\pi(k+\frac12)\tau(r)\bigr)$:
+\begin{multline*}
+ \sup_{B_\delta}|F_n-\psi_n|\le C_\delta(1+k_0)^2E_F^{-5/4},\qquad \|F_n \\
+   -\psi_n\|_{L^2(B_\delta)}\le C_\delta(1+k_0)^2E_F^{-1}, \\
+   \qquad \|\Id_{B_\delta^c}F_n\|_{L^2(0,\infty)}^2\le C\sqrt\delta \\
+   +C_\delta(1+k_0)^2E_F^{-1}.
+\end{multline*}
+\end{lemma}
+\begin{proof}
+$E_n=\mu-2k'$, $k'=k+\frac12$, and $u_\pm(E_n)=u_\pm(\mu)(1+O(k_0/E_F))$ (since $\partial_Eu_\pm=\pm u_\pm/s$ and $s\ge c\mu$), so for $E_F$ large $B_\delta\subset\{u_-(E_n)+\frac\delta2E_n\le r^2\le u_+(E_n)-\frac\delta2E_n\}$ and $\alpha\le(1-\frac{1-b}2)E_n$; Lemma~\ref{lem:tb-PR} (uniform in $\alpha$, additive margin) gives $F_n=(-1)^n\frac2{\sqrt\pi}p_{E_n}^{-1/2}[\cos(S_+(E_n;r)-\frac\pi4)+\vartheta_n]$, $|\vartheta_n|\le C_\delta/E_F$. In $E$, $\partial_ES_+=t_+$ with $2t_+=\arccos\frac{r^2-E}{\sqrt{E^2-\alpha^2}}$ (Proposition~\ref{prop:tb-bulk}, Step 0), so $t_+(\mu;r)=\frac\pi2(1-\tau)$ and $|\partial_Et_+|\le C_\delta/E_F$ on $B_\delta$; with $S_+(\mu;r)=\pi K-\omega-\frac\pi4$,
+$S_+(E_n;r)-\frac\pi4=\pi K-\omega-\frac\pi2-2k'\frac\pi2(1-\tau)+O_\delta(k_0^2E_F^{-1})=\pi n-(\omega-\pi k'\tau)+O_\delta(k_0^2E_F^{-1})$, so $\cos(\cdot)=(-1)^n\cos(\omega-\pi k'\tau)+O_\delta(k_0^2/E_F)$, and $p_{E_n}^{-1/2}=p^{-1/2}(1+O(k_0/E_F))$, $\frac2{\sqrt{\pi p}}=\sqrt{2c}$. This is the first bound; the second follows with $|B_\delta|\le CE_F^{1/2}$. For the mass, $\int_{B_\delta}\psi_n^2=\int_{B_\delta}c\,[1+\cos(2\omega-2\pi k'\tau)]\dd r=(\tau_+-\tau_-)+O_\delta(E_F^{-1})$ by one integration by parts in $\tau$ (Step 0), and $\tau_+-\tau_-=1-O(\sqrt\delta)$; as $\|F_n\|=1$, $\|\Id_{B_\delta^c}F_n\|^2=1-\|\Id_{B_\delta}F_n\|^2\le1-(\|\Id_{B_\delta}\psi_n\|-\|F_n-\psi_n\|_{B_\delta})^2$. No Airy-type information at the turning points is used: the mass off $B_\delta$ is controlled by $\|F_n\|=1$.
+\end{proof}
+
+\begin{lemma}[The cross block is a chord operator]\label{lem:tbs-Z}\classP\ (given \cite[13.21.23]{DLMF})
+For $(E_F,\ell)\in\mathcal C_b$, $\delta\le\delta_0$, $E_F\ge E_\delta$ let $X_\delta=X\cap B_\delta$, $Y_\delta=Y\cap B_\delta$, $\psi_K,\psi_{K-1}$ of Lemma~\ref{lem:tbs-win} and $Z_\psi$ the operator with kernel $\Id_{X_\delta}(r)\Id_{Y_\delta}(r')K_\psi(r,r')$, $K_\psi=c_0[\psi_K\otimes\psi_{K-1}-\psi_{K-1}\otimes\psi_K]/(r'^2-r^2)$. Then
+\begin{multline*}
+ K_\psi(r,r') \\
+   =\tfrac12\sqrt{c(r)c(r')}\Bigl[\frac{\sin(\omega+\omega')}{\sin\frac\pi2(\tau+\tau')}-\frac{\sin(\omega-\omega')}{\sin\frac\pi2(\tau'-\tau)}\Bigr], \\
+   \qquad \|Z_\ell \\
+   -Z_\psi\|_1\le\varepsilon(\delta,E_F):=C\bigl(\delta^{1/4}+C_\delta E_F^{-1/2}\bigr),
+\end{multline*}
+with $C=C(b,\xi_i)$; $\|Z_\ell\|_1\le1/w$. In particular $Z_\psi=\bar JZ_c\bar J^*$ with $\bar J$ of Lemma~\ref{lem:tbs-D} and $Z_c=\Id_{\tilde X}\Pi_\Gamma\Id_{\tilde Y}$.
+\end{lemma}
+\begin{proof}
+\emph{The identity.} $\psi_K=\sqrt{2c}\cos(\omega+\frac\pi2\tau)$, $\psi_{K-1}=\sqrt{2c}\cos(\omega-\frac\pi2\tau)$, and $\cos(A+u)\cos(B-v)-\cos(A-u)\cos(B+v)=-\sin(A+B)\sin(u-v)-\sin(A-B)\sin(u+v)$ with $A=\omega$, $B=\omega'$, $u=\frac\pi2\tau$, $v=\frac\pi2\tau'$ gives $\psi_K\otimes\psi_{K-1}-\psi_{K-1}\otimes\psi_K=2\sqrt{cc'}[\sin(\omega+\omega')\sin\frac\pi2(\tau'-\tau)-\sin(\omega-\omega')\sin\frac\pi2(\tau+\tau')]$, while $r'^2-r^2=2s\sin\frac\pi2(\tau+\tau')\sin\frac\pi2(\tau'-\tau)$ and $c_0=s/2$ (this is the identity of Lemma~\ref{lem:tm-cd}(c)). The right side is the kernel of $\bar J\Id_{\tilde X}\Pi_\Gamma\Id_{\tilde Y}\bar J^*$ by $\Pi_\Gamma(u,u')=\frac{\mathrm i}{4\sin(\pi(u-u')/2)}$, exactly as in the proof of Lemma~\ref{lem:tm-cd}(c).
+\emph{The estimate.} By Lemma~\ref{lem:tbs-sep}(i), $Z_\ell=c_0\{M[\Id_XF_K,\Id_YF_{K-1}]-M[\Id_XF_{K-1},\Id_YF_K]\}$ and $Z_\psi$ is the same with $\Id_{X_\delta}\psi_n$, $\Id_{Y_\delta}\psi_n$. By Lemma~\ref{lem:tbs-sep}(ii), $\|M[f,g]-M[\tilde f,\tilde g]\|_1\le(\|f-\tilde f\|\|g\|+\|\tilde f\|\|g-\tilde g\|)/(2wE_F)$, with $\|\Id_XF_n-\Id_{X_\delta}\psi_n\|\le\|\Id_{B_\delta^c}F_n\|+\|F_n-\psi_n\|_{L^2(B_\delta)}\le C\delta^{1/4}+C_\delta E_F^{-1/2}$ (Lemma~\ref{lem:tbs-win}), $\|\tilde f\|\le\|\psi_n\|_{L^2(B_\delta)}\le2$, and $c_0/(2wE_F)\le\frac3{8w}$. (The Hermite proof of Lemma~\ref{lem:tm-z} needs a Cauchy lemma with $\flat$-norms; here the separation of the two cuts in $u=r^2$ gives the geometric expansion directly.)
+\end{proof}
+
+\begin{proposition}[The covariance of a bulk channel]\label{prop:tbs-chan}\classP\ (given \cite[13.21.23]{DLMF})
+Fix $0<\xi_1<\xi_2<1$ and $b\in(0,1)$. Uniformly over the channels $\alpha_\ell\le bR_{12}$ as $E_F\to\infty$,
+\[
+ \mathrm{Cov}_\ell=\frac1{2\pi^2}\log\frac{\sin\frac\pi2(\tau_1+\tau_2)}{\sin\frac\pi2(\tau_2-\tau_1)}+o(1)=\frac1{2\pi^2}\log\mathcal R\Bigl(\frac{\alpha_\ell}{E_F};\xi_1,\xi_2\Bigr)+o(1),
+\]
+\[
+ \mathcal R(a;\xi_1,\xi_2)=\frac{1-a^2-(2\xi_1^2-1)(2\xi_2^2-1)+\sqrt{(\kappa_1^2-a^2)(\kappa_2^2-a^2)}}{2(\xi_2^2-\xi_1^2)\sqrt{1-a^2}}\qquad(0\le a<\kappa_{12}).
+\]
+\end{proposition}
+\begin{proof}
+\emph{Reduction to the chord operator.} Fix $\delta\le\delta_0$. By Lemma~\ref{lem:tbs-Z}, $|\mathrm{Cov}_\ell^{1/2}-\|Z_\psi\|_{\rm HS}|\le\|Z_\ell-Z_\psi\|_1\le\varepsilon$ and $\|Z_\ell\|_{\rm HS}\le C$, so $|\mathrm{Cov}_\ell-\|Z_\psi\|_{\rm HS}^2|\le C\varepsilon$. With $\dd\tau=c\,\dd r$ and $K_\psi=\sqrt{cc'}\,\mathcal K$, $\mathcal K=\frac12[\sin(\omega+\omega')/s_+-\sin(\omega-\omega')/s_-]$, $s_\pm=\sin\frac\pi2(\tau'\pm\tau)$ (lowercase for the second variable), $\|Z_\psi\|_{\rm HS}^2=\iint_{\tau(X_\delta)\times\tau(Y_\delta)}\mathcal K^2\dd\tau\dd\tau'$, $\tau(X_\delta)=[\tau_-,\tau_1]$, $\tau(Y_\delta)=[\tau_2,\tau_+]$.
+\emph{The fast phase.} On this rectangle $s_-\ge\sin\frac\pi2(\tau_2-\tau_1)\ge c$ and $s_+\ge c$ (as $\tau+\tau'\in[\tau_2,\tau_1+1]\subset[c,2-c]$ by Step 0). Expand $\mathcal K^2$: $\sin^2(\omega\pm\omega')=\frac12-\frac12\cos(2\omega\pm2\omega')$ and $2\sin(\omega+\omega')\sin(\omega-\omega')=\cos2\omega'-\cos2\omega$. Every term containing $\cos2\omega(\tau)$, $\sin2\omega(\tau)$ (or the same in $\tau'$) is, after one integration by parts in that variable, $O_\delta(E_F^{-1})$ (Step 0: $\omega'\ge c_\delta E_F$, $|\omega''|\le CE_F$, and the factors $s_\pm^{-2}$, $(s_+s_-)^{-1}$ are bounded in $C^1$ by $C$), whence
+\[
+ \|Z_\psi\|_{\rm HS}^2=\frac18\int_{\tau_-}^{\tau_1}\!\!\int_{\tau_2}^{\tau_+}\Bigl[\frac1{\sin^2\frac\pi2(\tau'-\tau)}+\frac1{\sin^2\frac\pi2(\tau'+\tau)}\Bigr]\dd\tau'\dd\tau+O_\delta(E_F^{-1}).
+\]
+\emph{The chord integral.} With $G(v)=\log\sin\frac{\pi v}2$, $G''=-\frac{\pi^2}{4}\sin^{-2}\frac{\pi v}2$ (cf.\ Corollary~\ref{cor:tm-cross}): the first term is $-\frac4{\pi^2}[-G(\tau_+-\tau_1)+G(\tau_+-\tau_-)+G(\tau_2-\tau_1)-G(\tau_2-\tau_-)]$ and the second $-\frac4{\pi^2}[G(\tau_1+\tau_+)-G(\tau_-+\tau_+)-G(\tau_1+\tau_2)+G(\tau_-+\tau_2)]$. Using $G(1)=0$, $G(1-v)=\log\cos\frac{\pi v}2$, $G(1+v)=\log\cos\frac{\pi v}2$ and $\tau_-=O(\sqrt\delta)$, $\tau_+=1-O(\sqrt\delta)$ (all arguments of $G$ stay in $[c,2-c]$ or are differences $\ge c$, so $G$ is Lipschitz there), the sum of the two brackets is $\log\sin\frac\pi2(\tau_2-\tau_1)-\log\sin\frac\pi2(\tau_1+\tau_2)+O(\sqrt\delta)$ (the terms $\pm\log\cos\frac\pi2\tau_1$ and $\pm\log\sin\frac\pi2\tau_2$ cancel). So $\|Z_\psi\|_{\rm HS}^2=\frac1{2\pi^2}\log\frac{\sin\frac\pi2(\tau_1+\tau_2)}{\sin\frac\pi2(\tau_2-\tau_1)}+O(\sqrt\delta)+O_\delta(E_F^{-1})$.
+\emph{Conclusion.} Altogether $\sup_{\mathcal C_b}|\mathrm{Cov}_\ell-\frac1{2\pi^2}\log\mathcal R_\ell|\le C\delta^{1/4}+C_\delta E_F^{-1/2}$; let $E_F\to\infty$ then $\delta\downarrow0$. Finally, multiplying numerator and denominator by $\sin\frac\pi2(\tau_1+\tau_2)$ and using $2\sin^2\frac\pi2(\tau_1+\tau_2)=1-\cos\pi(\tau_1+\tau_2)$, $2\sin\frac\pi2(\tau_1+\tau_2)\sin\frac\pi2(\tau_2-\tau_1)=\cos\pi\tau_1-\cos\pi\tau_2$, with $\cos\pi\tau_i=(\mu-r_i^2)/s$, $\sin\pi\tau_i=\sqrt{\mathsf P_i}/s$:
+\[
+ \frac{\sin\frac\pi2(\tau_1+\tau_2)}{\sin\frac\pi2(\tau_2-\tau_1)}=\frac{s^2-(r_1^2-\mu)(r_2^2-\mu)+\sqrt{\mathsf P_1\mathsf P_2}}{s\,(r_2^2-r_1^2)} ,
+\]
+and substituting $\mu=E_F+O(1)$, $r_i^2=2\xi_i^2E_F$, $\alpha=aE_F$ (so $s^2=E_F^2(1-a^2)$, $\mathsf P_i=E_F^2(\kappa_i^2-a^2)$, $r_i^2-E_F=-E_F\cos\beta_i$) gives $\mathcal R(a)$ with a relative error $O(E_F^{-1})$, uniform because $\mathsf P_i\ge cE_F^2$.
+\end{proof}
+
+\subsubsection{The number variance and the cross-sphere term}
+\begin{theorem}[The variance of a spherical shell]\label{thm:tbs-var}
+Let $d\ge2$, $0<\xi_1<\xi_2<1$. As $E_F\to\infty$, $\mathrm{Var}(A)=\mathrm{Var}(\mathsf B(r_1))+\mathrm{Var}(\mathsf B(r_2))-I_{\rm var}$ (exactly, Proposition~\ref{prop:tbs-red}), each ball is given up to $o(E_F^{d-1})$ by Theorem~\ref{thm:tb-ball}(iii) (the closed forms of the paragraph on the channel sum for $d=2,3$), and with $c_d'=\frac2{(d-2)!}$ and $\mathcal R$ of Proposition~\ref{prop:tbs-chan}:
+\begin{enumerate}
+\item[(i)] \classP\ (given \cite[13.21.23]{DLMF}) 
+\begin{equation}
+ I_{\rm var}=\frac{c_d'}{\pi^2}E_F^{d-1}\,\mathfrak J_d(\xi_1,\xi_2)+o(E_F^{d-1}),\qquad \mathfrak J_d:=\int_0^{\kappa_{12}}a^{d-2}\log\mathcal R(a;\xi_1,\xi_2)\dd a>0.
+\end{equation}
+\item[(ii)] \classP\ $\mathcal R(\kappa_{12})=1$ and, for $0<a<\kappa_{12}$, $\ \partial_a\log\mathcal R=-\dfrac{a\,(1-a^2+\cos\beta_1\cos\beta_2)}{(1-a^2)\sqrt{(\kappa_1^2-a^2)(\kappa_2^2-a^2)}}$, hence for every $d\ge2$
+\[
+ \mathfrak J_d=\frac1{d-1}\int_0^{\kappa_{12}}\frac{a^d\,(1-a^2+\cos\beta_1\cos\beta_2)}{(1-a^2)\sqrt{(\kappa_1^2-a^2)(\kappa_2^2-a^2)}}\dd a .
+\]
+\item[(iii)] \classP\ ($d=3$, and every odd $d=2m+1$) With $\mathcal L:=\log\frac{\kappa_1+\kappa_2}{|\kappa_1-\kappa_2|}$ ($(1-\xi_1^2-\xi_2^2)^2\mathcal L:=0$ on $\kappa_1=\kappa_2$),
+\[
+ \mathfrak J_3=\tfrac12\log\frac{\sin\frac{\beta_1+\beta_2}2}{\sin\frac{\beta_2-\beta_1}2}-\tfrac14\kappa_1\kappa_2-\tfrac12(1-\xi_1^2-\xi_2^2)^2\mathcal L,
+\]
+\[
+  \mathfrak J_{2m+1}=\frac1{2m}\Bigl[\log\frac{\sin\frac{\beta_1+\beta_2}2}{\sin\frac{\beta_2-\beta_1}2}-\frac12\sum_{j=0}^{m-1}\int_0^{\kappa_{12}^2}\frac{s^j(1+\cos\beta_1\cos\beta_2-s)}{\sqrt{(\kappa_1^2-s)(\kappa_2^2-s)}}\dd s\Bigr],
+\]
+the integrals being elementary ($\xi_i=\sin\frac{\beta_i}2$, so $\sin\frac{\beta_1+\beta_2}2=\xi_1\sqrt{1-\xi_2^2}+\xi_2\sqrt{1-\xi_1^2}$ and $\sin\frac{\beta_2-\beta_1}2=\xi_2\sqrt{1-\xi_1^2}-\xi_1\sqrt{1-\xi_2^2}$).
+\item[(iv)] \classP\ ($d=2$, $c_2'=2$) On $\xi_1^2+\xi_2^2=1$ ($\kappa_1=\kappa_2=\kappa$): $\mathfrak J_2=\operatorname{artanh}\kappa-\kappa$. For $\kappa_1\ne\kappa_2$, with $\kappa_<=\kappa_{12}$, $\kappa_>=\max(\kappa_1,\kappa_2)$, $k=\kappa_</\kappa_>$ and the complete elliptic integrals $\mathbf K,\mathbf E,\mathbf\Pi$ of modulus $k$,
+\[
+ \mathfrak J_2=\frac{\kappa_>^2-\cos\beta_1\cos\beta_2}{\kappa_>}\,\mathbf K(k)-\kappa_>\,\mathbf E(k)+\frac{\cos\beta_1\cos\beta_2}{\kappa_>}\,\mathbf\Pi(\kappa_<^2,k).
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Fix $b<1$. By Lemma~\ref{lem:tbs-sep}(v) the channels $\alpha_\ell>R_{12}$ contribute $o(E_F^{d-1})$ to $I_{\rm var}$; by Lemma~\ref{lem:tbs-sep}(iii) and $\deg_d(\ell)\le CE_F^{d-2}$ the $\le(1-b)R_{12}+1$ channels with $bR_{12}<\alpha_\ell\le R_{12}$ contribute $\le C(1-b)E_F^{d-1}$. On $\alpha_\ell\le bR_{12}$, Proposition~\ref{prop:tbs-chan} gives $\mathrm{Cov}_\ell=\frac1{2\pi^2}\log\mathcal R(\alpha_\ell/E_F)+o(1)$ uniformly, and $\deg_d$ is a polynomial in $\alpha_\ell$ of degree $d-2$ with leading coefficient $c_d'$, so $|\deg_d(\ell)-c_d'\alpha_\ell^{d-2}|\le C(1+\alpha_\ell)^{d-3}$. As $a\mapsto a^{d-2}\log\mathcal R(a)$ is $C^1$ on $[0,b\kappa_{12}]$, the Riemann sum over $\alpha_\ell\in\{\alpha_\ell\}\cap[0,bR_{12}]$ gives $2\sum_{\alpha_\ell\le bR_{12}}\deg_d(\ell)\mathrm{Cov}_\ell=\frac{c_d'}{\pi^2}E_F^{d-1}\int_0^{b\kappa_{12}}a^{d-2}\log\mathcal R\dd a+o(E_F^{d-1})$. Let $E_F\to\infty$, then $b\uparrow1$. Positivity: $\mathcal R=\sin A/\sin B>1$ with $A=\frac\pi2(\tau_1+\tau_2)$, $B=\frac\pi2(\tau_2-\tau_1)$, $\tau_i=\tau_i(a)$, since $\sin A-\sin B=2\cos\frac{\pi\tau_2}2\sin\frac{\pi\tau_1}2>0$.
+(ii) With $a=\alpha/E_F$, $\mu=E_F$: $\cos\pi\tau_i(a)=\cos\beta_i/\sqrt{1-a^2}$, $\sin\pi\tau_i=\sqrt{\kappa_i^2-a^2}/\sqrt{1-a^2}$, so $\mathcal R=\sin A/\sin B$ is $\mathcal R(a)$ of Proposition~\ref{prop:tbs-chan}, and $\pi\tau_i'(a)=-\cos\beta_i\,a/\bigl((1-a^2)\sqrt{\kappa_i^2-a^2}\bigr)$. Now $\partial_a\log\frac{\sin A}{\sin B}=A'\cot A-B'\cot B=\frac\pi2\frac{\tau_1'\sin(A+B)-\tau_2'\sin(A-B)}{\sin A\sin B}=\pi\frac{\tau_1'\sin\pi\tau_2-\tau_2'\sin\pi\tau_1}{\cos\pi\tau_1-\cos\pi\tau_2}$ ($A+B=\pi\tau_2$, $A-B=\pi\tau_1$, $2\sin A\sin B=\cos\pi\tau_1-\cos\pi\tau_2=(\cos\beta_1-\cos\beta_2)/\sqrt{1-a^2}$), which equals $-\frac a{1-a^2}\frac{\cos\beta_1(\kappa_2^2-a^2)-\cos\beta_2(\kappa_1^2-a^2)}{(\cos\beta_1-\cos\beta_2)\sqrt{(\kappa_1^2-a^2)(\kappa_2^2-a^2)}}$; with $\kappa_i^2=1-\cos^2\beta_i$ the numerator is $(\cos\beta_1-\cos\beta_2)(1-a^2+\cos\beta_1\cos\beta_2)$. At $a=\kappa_{12}$: if $\kappa_1\le\kappa_2$ then $\xi_1^2<\frac12$, $\cos\beta_1>0$, $\sin\pi\tau_1=0$, $\tau_1=0$ and $\mathcal R=\sin\frac{\pi\tau_2}2/\sin\frac{\pi\tau_2}2=1$; if $\kappa_2<\kappa_1$ then $\tau_2=1$ and $\mathcal R=1$ likewise. Integrating $\mathfrak J_d=\int_0^{\kappa_{12}}\dd(\frac{a^{d-1}}{d-1})\log\mathcal R$ by parts gives the second formula (the boundary terms vanish: $\log\mathcal R(\kappa_{12})=0$, $a^{d-1}=0$ at $0$, $d\ge2$).
+(iii) For $d=2m+1$, $\frac{a^{2m+1}}{1-a^2}=\frac a{1-a^2}-\sum_{j<m}a^{2j+1}$; the first part multiplies $(1-a^2+\cos\beta_1\cos\beta_2)/\sqrt{\cdot}$ to $-\partial_a\log\mathcal R$, with integral $\log\mathcal R(0)-\log\mathcal R(\kappa_{12})=\log\frac{\sin\frac{\beta_1+\beta_2}2}{\sin\frac{\beta_2-\beta_1}2}$ ($\mathcal R(0)=\sin\frac{\beta_1+\beta_2}2/\sin\frac{\beta_2-\beta_1}2$, from $\tau_i(0)=\beta_i/\pi$), the rest is the sum over $j$ after $s=a^2$. For $m=1$, $\int_0^{\kappa_{12}^2}\frac{\dd s}{\sqrt{(\kappa_1^2-s)(\kappa_2^2-s)}}=\mathcal L$, $\int_0^{\kappa_{12}^2}\frac{s\,\dd s}{\sqrt{\cdot}}=\frac{\kappa_1^2+\kappa_2^2}2\mathcal L-\kappa_1\kappa_2$ and $1+\cos\beta_1\cos\beta_2-\frac{\kappa_1^2+\kappa_2^2}2=\frac12(\cos\beta_1+\cos\beta_2)^2=2(1-\xi_1^2-\xi_2^2)^2$ give the boxed form (on $\kappa_1=\kappa_2$ one has $\cos\beta_2=-\cos\beta_1$, the integrand is $1$ and $\mathcal L$ drops out).
+(iv) $\frac{a^2(1-a^2+\cos\beta_1\cos\beta_2)}{1-a^2}=a^2-\cos\beta_1\cos\beta_2+\frac{\cos\beta_1\cos\beta_2}{1-a^2}$, so by (ii) $\mathfrak J_2=\int_0^{\kappa_{<}}\frac{a^2-c+c/(1-a^2)}{\sqrt{(\kappa_1^2-a^2)(\kappa_2^2-a^2)}}\dd a$, $c=\cos\beta_1\cos\beta_2$; with $a=\kappa_<\sin\psi$, $\sqrt{\kappa_<^2-a^2}=\kappa_<\cos\psi$, $\sqrt{\kappa_>^2-a^2}=\kappa_>\sqrt{1-k^2\sin^2\psi}$ and $a^2=\kappa_>^2[1-(1-k^2\sin^2\psi)]$ this is the stated combination of $\mathbf K,\mathbf E,\mathbf\Pi$. On $\kappa_1=\kappa_2=\kappa$, $\cos\beta_2=-\cos\beta_1$ and $\mathcal R(a)=\sqrt{(1-a^2)/(1-\kappa^2)}$, so $\mathfrak J_2=\frac12\int_0^\kappa\log\frac{1-a^2}{1-\kappa^2}\dd a=\operatorname{artanh}\kappa-\kappa$.
+\end{proof}
+\begin{remark}[Thin shell]\label{rem:tbs-thin}\classN
+For $\xi_1$ fixed and $\xi_2-\xi_1=:\Delta\xi\downarrow0$, $\mathfrak J_d=\frac{\kappa_1^{d-1}}{d-1}\log\frac1{\Delta\xi}+O(1)$, i.e.\ $I_{\rm var}\approx\frac{c_dR_1^{d-1}}{\pi^2}\log\frac1{\xi_2-\xi_1}$ ($c_d=c_d'/(d-1)$): for $\kappa_1-a\ge C\Delta\xi$ one has $\mathcal R(a)=\frac{(\kappa_1^2-a^2)\sqrt{1-\xi_1^2}}{\kappa_1\sqrt{1-a^2}\,\Delta\xi}(1+O(\Delta\xi))$ (the travel-time difference $\pi(\tau_2-\tau_1)=\kappa_1\Delta\beta/\sqrt{\kappa_1^2-a^2}$, $\Delta\beta=2\Delta\xi/\sqrt{1-\xi_1^2}$), and the remaining $a$-interval has length $O(\Delta\xi)$. This is a statement about the explicit integral. The regime $\xi_2-\xi_1\to0$ with $E_F$ is not covered by Theorem~\ref{thm:tbs-var} (the cuts leave the separated regime of Lemma~\ref{lem:tbs-sep}).
+\end{remark}
+
+\subsubsection{Trace functionals and entropies}
+For the separated pair $(X,Y)$ the qualitative gluing theorem, Theorem~\ref{thm:cg-abstract}(ii) in the variant of Remark~\ref{rem:cg-var}(b), needs (G1), (G2), (G3) with $\varepsilon\to0$ and the exact low-rank structure (G3$'$) of the far block (no rate, and no moment bound (G4), is available or needed). We verify them for the radial channels, along sequences of channels in $\mathcal C_b$. For a sequence $(E_j,\ell_j)\in\mathcal C_b$, $E_j\to\infty$, choose $\delta_j\downarrow0$ so slowly that $E_j\ge E_{\delta_j}$ and $C_{\delta_j}^2/E_j\to0$ (Lemma~\ref{lem:tbs-win}); this is possible since for each fixed $\delta$, $C_\delta^2/E_j\to0$.
+
+\begin{lemma}[(G1)--(G3$'$) for the radial channels]\label{lem:tbs-D}\classP\ (given \cite[13.21.23]{DLMF})
+Let $\Gamma=\mathbb R/2\mathbb Z$, $\mathcal H=L^2(\Gamma)$, $e_k(u)=2^{-1/2}\e^{\mathrm i\pi(k+\frac12)u}$, $\Pi_\Gamma=\sum_{k\ge0}|e_k\rangle\langle e_k|$, and for $(E_j,\ell_j)\in\mathcal C_b$ with $\delta=\delta_j$ put $(\bar Jf)(r)=\sqrt{c(r)}[\e^{\mathrm i\omega(r)}f(-\tau(r))+\e^{-\mathrm i\omega(r)}f(\tau(r))]$ for $r\in B_\delta$ and $0$ otherwise, $\tilde S=\{\pm\tau(r):r\in S\cap B_\delta\}\subset\Gamma$. Then, with $Z=Z_\ell$:
+\begin{enumerate}
+\item[(G1)] $\|\bar J\|\le2$, $\Id_S\bar J=\bar J\Id_{\tilde S}$ for every $S\subset(0,\infty)$, and $(\tilde X,\tilde Y)$ is a continuum pair of at most $4$ arcs at distance $\ge c(b,\xi_1,\xi_2)$ on $\Gamma$;
+\item[(G2)] $\|(\Pi_\ell\bar J-\bar J\Pi_\Gamma)f\|\to0$ and $\langle\bar Jf,\bar Jg\rangle\to\langle f,g\rangle$ for all $f,g\in\mathcal H$ as $j\to\infty$;
+\item[(G3)] $\|Z-\bar JZ_c\bar J^*\|_1\le\varepsilon_j:=C(\delta_j^{1/4}+C_{\delta_j}E_j^{-1/2})\to0$, $Z_c=\Id_{\tilde X}\Pi_\Gamma\Id_{\tilde Y}$, and $\|Z\|_1\le1/w$;
+\item[(G3$'$)] for every $r\ge1$, $Z=\mathcal F_r+\mathcal R_r$ with $\operatorname{rank}\mathcal F_r\le2r$ and $\|\mathcal R_r\|_1\le q^r/w$, $q=\xi_1^2/\xi_2^2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(G1) $\int|\bar Jf|^2\dd r\le2\int c[|f(-\tau)|^2+|f(\tau)|^2]\dd r\le2\|f\|^2$ since $\dd\tau=c\,\dd r$ and the images $\pm\tau(B_\delta)$ are disjoint; $\bar Jf(r)$ depends on $f(\pm\tau(r))$ only, which gives the locality. $\tilde X=\pm[\tau_-,\tau_1]$, $\tilde Y=\pm[\tau_2,\tau_+]$ in $\Gamma=\mathbb R/2\mathbb Z$ (the image of $-\tau$ is $2-\tau$); the distance is $\ge\min(\tau_2-\tau_1,\ \tau_2+\tau_-,\ 2-\tau_1-\tau_+)\ge c$ by Step 0.
+(G2) $(\bar Je_k)(r)=\sqrt{2c}\cos(\omega-\pi(k+\frac12)\tau)=\psi_{K-1-k}$ (Lemma~\ref{lem:tbs-win}, any $k\in\mathbb Z$) so $\|\bar Je_k-\Id_{B_\delta}F_{K-1-k}\|\to0$, and $\|\Id_{B_\delta^c}F_{K-1-k}\|^2\le C\sqrt{\delta_j}+o(1)\to0$: $\bar Je_k-F_{K-1-k}\to0$ in $L^2$ for each fixed $k$. Now $\Pi_\ell F_{K-1-k}=F_{K-1-k}$ for $k\ge0$ and $=0$ for $k<0$, and $\Pi_\Gamma e_k=e_k$ resp.\ $0$; so $(\Pi_\ell\bar J-\bar J\Pi_\Gamma)e_k\to0$, $\langle\bar Je_k,\bar Je_m\rangle\to\delta_{km}$ ($F_n$ orthonormal). Extend to $\mathcal H$ by density of $\operatorname{span}\{e_k\}$ and $\|\bar J\|\le2$, $\|\Pi_\ell\|,\|\Pi_\Gamma\|\le1$. (The sign of the Hermite case disappears: $(-1)^n\cos\Phi_n=\cos(\omega-\pi k'\tau)$, Lemma~\ref{lem:tbs-win}.)
+(G3) is Lemma~\ref{lem:tbs-Z} and Lemma~\ref{lem:tbs-sep}(ii); (G3$'$) is Lemma~\ref{lem:tbs-sep}(ii) ($\mathcal F_r=\sum_{m<r}\mathcal T_m$, $\|\mathcal R_r\|_1\le\sum_{m\ge r}q^m/\xi_2^2=q^r/w$).
+\end{proof}
+
+\begin{proposition}[Separation of the two cuts, uniformly over the bulk channels]\label{prop:tbs-gluing}\classP\ (given \cite[13.21.23]{DLMF})
+Fix $b\in(0,1)$ and an admissible $h$ (Definition~B.11), $\tilde h(t)=h(1-t)$. Uniformly over $(E_F,\ell)\in\mathcal C_b$ as $E_F\to\infty$,
+\[
+ \Tr h(C^{\rm sh}_\ell)=\Tr\tilde h(C^{(1)}_\ell)+\Tr h(C^{(2)}_\ell)-2\langle h\rangle\,\mathrm{Cov}_\ell+o(1),\qquad\langle h\rangle=\int_0^1\frac{h(t)}{t(1-t)}\dd t.
+\]
+\end{proposition}
+\begin{proof}
+$\tilde h$ is admissible with the same constants and $\langle\tilde h\rangle=\langle h\rangle$. Theorem~\ref{thm:cg-abstract}(ii) (variant of Remark~\ref{rem:cg-var}(b)) for the pair $(X,Y)$ and the function $\tilde h$ reads $\Tr\tilde h(C_{X\cup Y})=\Tr\tilde h(C_X)+\Tr\tilde h(C_Y)-2\langle h\rangle\|Z\|_2^2+o(1)$. Here $C_{X\cup Y}$ is $\Id_{X\cup Y}\Pi\Id_{X\cup Y}$, with the nonzero spectrum of $\Pi_\ell-C^{\rm sh}_\ell$ (the complement of the shell), so $\Tr\tilde h(C_{X\cup Y})=\Tr\tilde h(\Pi_\ell-C^{\rm sh}_\ell)=\Tr h(C^{\rm sh}_\ell)$ ($\tilde h(0)=0$), $\Tr\tilde h(C_X)=\Tr\tilde h(C^{(1)}_\ell)$ and $\Tr\tilde h(C_Y)=\Tr\tilde h(\Pi_\ell-C^{(2)}_\ell)=\Tr h(C^{(2)}_\ell)$. It remains to see that Theorem~\ref{thm:cg-abstract}(ii) (Remark~\ref{rem:cg-var}(b)) gives the $o(1)$ uniformly over $\mathcal C_b$. Its proof argues by contradiction along a sequence of members ($L\to\infty$; after a subsequence the arcs of $\tilde X,\tilde Y$ converge, the polynomial step uses $\|C_X\|\le1$, (G1), (G2) and the bounded kernel of $\Pi_\Gamma$ on $\tilde X\times\tilde Y$; the Lipschitz bound and the edge decomposition use (G3) and (G3$'$); Lemmas~C.45, C.46 are applied to the continuum pair and need only the number of arcs and their distance), and the same Hilbert space $\mathcal H=L^2(\Gamma)$ serves for every member. A sequence $(E_j,\ell_j)\in\mathcal C_b$ is such a sequence, and Lemma~\ref{lem:tbs-D} gives its hypotheses, with $\varepsilon_j\to0$. If the $o(1)$ were not uniform on $\mathcal C_b$ there would be $\varepsilon>0$ and such a sequence with an error $\ge\varepsilon$, contradicting the theorem along it.
+\end{proof}
+
+\begin{theorem}[Trace functionals and entropies of a spherical shell]\label{thm:tbs-ent}\classP\ (given \cite[13.21.23]{DLMF}; (iv) also uses Theorem~\ref{thm:tbe-R}, hence Lemma~\ref{lem:tb-PR-W} and \cite[13.20.16, 13.20.18, 12.10.18, 12.10.20]{DLMF}; (v) for symmetric $h$ does not)
+Let $d\ge2$, $0<\xi_1<\xi_2<1$, $h$ admissible with exponent $\sigma\in(0,1]$ and constant $C_h$ (Definition~B.11), $\tilde h(t)=h(1-t)$, and $D_\ell(h):=\Tr h(C^{\rm sh}_\ell)-\Tr\tilde h(C^{(1)}_\ell)-\Tr h(C^{(2)}_\ell)$.
+\begin{enumerate}
+\item[(i)] For every channel and every $E_F$: $|D_\ell(h)|\le C(w,q,\sigma)\,C_h$.
+\item[(ii)] For every $M$ there is $\Delta_0=C_M\sqrt{E_F\log E_F}$ such that $|D_\ell(h)|\le C_h'E_F^{1-\sigma M/2}$ for $\alpha_\ell>R_{12}+\Delta_0$.
+\item[(iii)] For $0<b<1$, uniformly on $\alpha_\ell\le bR_{12}$: $D_\ell(h)=-2\langle h\rangle\mathrm{Cov}_\ell+o(1)$.
+\item[(iv)] $\Tr h(C_A)=\Tr\tilde h(C_{\mathsf B(r_1)})+\Tr h(C_{\mathsf B(r_2)})-\langle h\rangle I_{\rm var}+o(E_F^{d-1})$, $I_{\rm var}=\frac{c_d'}{\pi^2}E_F^{d-1}\mathfrak J_d+o(E_F^{d-1})$. If $h$ is in the class of Theorem~\ref{thm:tbe-R} (the entropy, the R\'enyi entropy of every index $n>0$, $h=\lambda(1-\lambda)$), then $\Tr\tilde h(C_{\mathsf B(r_1)})=\Tr h(C_{\mathsf B(r_1)})+O(E_F^{d-1-\beta})$, so
+\[
+ \Tr h(C_A)=\Tr h(C_{\mathsf B(r_1)})+\Tr h(C_{\mathsf B(r_2)})-\frac{\langle h\rangle\,c_d'}{\pi^2}E_F^{d-1}\,\mathfrak J_d(\xi_1,\xi_2)+o(E_F^{d-1}),
+\]
+each ball being given by Theorem~\ref{thm:tbe-R} up to $O(R_i^{d-1-\beta})$.
+\item[(v)] In particular, with $\langle H_1\rangle=\frac{\pi^2}3$ and $\langle H_n\rangle=\frac{\pi^2}6(1+\frac1n)$, the mutual information of the inner ball with the complement of the outer one is $I_n(\mathsf B(r_1):\mathbb R^d\!\setminus\!\mathsf B(r_2))=S^{(n)}_{\mathsf B(r_1)}+S^{(n)}_{\mathsf B(r_2)}-S^{(n)}_A=\frac{1+n^{-1}}6\,c_d'\,\mathfrak J_d(\xi_1,\xi_2)\,E_F^{d-1}+o(E_F^{d-1})$ ($n=1$: $\frac13c_d'\mathfrak J_dE_F^{d-1}$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Write $f=\tilde h$; by the identities in the proof of Proposition~\ref{prop:tbs-gluing}, $D_\ell(h)=\Tr f(C_{X\cup Y})-\Tr f(C_X)-\Tr f(C_Y)$ with $C_{X\cup Y}=C_X\oplus C_Y+V$, $V=\begin{psmallmatrix}0&Z\\Z^*&0\end{psmallmatrix}$, $\|V\|_1=2\|Z\|_1$.
+(i) Split $f=f_1+f_2$ as in the proof of Theorem~\ref{thm:cg-abstract}(ii) with $\rho=\frac1{16}$: $f_1$ is $C^1$, vanishes near $0,1$, $\sup|f_1'|\le CC_h$, so by Lemma~B.10 and Lemma~\ref{lem:tbs-sep}(ii) $|D(f_1)|\le CC_h\|V\|_1\le CC_h/w$. For the dyadic pieces $f^{(k)}=f_2\varphi(2^kt(1-t))$, $k\ge3$, supported in $\{2^{-k-1}\le t(1-t)\le2^{-k+1}\}$: $\sup|f^{(k)\prime}|\le CC_h(1+k)2^{k(1-\sigma)}$, $\int|f^{(k)\prime}|\le CC_h(1+k)2^{-k\sigma}$. With $r_k=\lceil k\log2/\log\frac1q\rceil$, Lemma~\ref{lem:tbs-sep}(ii) gives $Z=\mathcal F+\mathcal R$ with $\operatorname{rank}\mathcal F\le2r_k$ and $\|\mathcal R\|_1\le q^{r_k}/w\le2^{-k}/w$ (this is the decomposition of the proof of Theorem~\ref{thm:cg-abstract}(ii) in the variant of Remark~\ref{rem:cg-var}(b): no extreme-edge term arises). As there, $|D(f^{(k)})|\le\operatorname{rank}V_{\mathcal F}\int|f^{(k)\prime}|+\sup|f^{(k)\prime}|\|V_{\mathcal R}\|_1\le CC_h(1+k)^22^{-k\sigma}/w$, which is summable; the eigenvalues of the $K_\ell\times K_\ell$ matrices lie in $(0,1)$ or are $0,1$ (where $f=0$), so $\Tr f=\sum_{k\ge3}\Tr f^{(k)}+\Tr f_1$ and the sum over $k$ converges.
+(ii) Since $h$ is $\frac\sigma2$-H\"older on $[0,1]$ (by Definition~B.11(a), $|h'(t)|\le Ct^{\sigma/2-1}$ near $0$ and the same at $1$), $|h(x)-h(y)|\le C|x-y|^{\sigma/2}$ and $|h(x)|\le C\min(x,1-x)^{\sigma/2}$. For Hermitian $A,B$ of size $K\le E_F$ with spectra in $[0,1]$, Lidskii's inequality $\sum|\lambda_j(A)-\lambda_j(B)|\le\|A-B\|_1$ and H\"older's inequality give $|\Tr h(A)-\Tr h(B)|\le CK^{1-\sigma/2}\|A-B\|_1^{\sigma/2}$, and $|\Tr h(A)|\le CK^{1-\sigma/2}(\Tr A)^{\sigma/2}$ for $A\ge0$. Let $\alpha_\ell>R_{12}+\Delta_0(M)$ and $\beta_\ell\le E_F^{-M}$ (Lemma~\ref{lem:tbs-bar}). If $i_*=1$: $C^{\rm sh}=C^{(2)}-C^{(1)}$, $\|C^{(1)}\|_1=\beta_\ell$, so $|\Tr h(C^{\rm sh})-\Tr h(C^{(2)})|$ and $|\Tr\tilde h(C^{(1)})|$ are $\le CE_F^{1-\sigma/2}\beta_\ell^{\sigma/2}$. If $i_*=2$: $C^{\rm sh}=(\Pi-C^{(1)})-(\Pi-C^{(2)})$ with $\|\Pi-C^{(2)}\|_1=\beta_\ell$; $\Tr h(\Pi-C^{(1)})=\Tr\tilde h(C^{(1)})$ and $\Tr h(C^{(2)})=\Tr\tilde h(\Pi-C^{(2)})$ is $\le CE_F^{1-\sigma/2}\beta_\ell^{\sigma/2}$; so in both cases $|D_\ell|\le CE_F^{1-\sigma M/2}$.
+(iii) is Proposition~\ref{prop:tbs-gluing}.
+(iv) $\Tr h(C_A)=\sum_\ell\deg_d(\ell)[\Tr\tilde h(C^{(1)}_\ell)+\Tr h(C^{(2)}_\ell)+D_\ell(h)]$ (Proposition~\ref{prop:tbs-red}(i)), so it suffices to show $\sum_\ell\deg_d(\ell)D_\ell(h)=-\langle h\rangle I_{\rm var}+o(E_F^{d-1})$. Fix $b<1$ and choose $M$ with $\sigma M/2\ge d+1$. The channels $\alpha_\ell>R_{12}+\Delta_0$ contribute $\le C E_F^{d-1}E_F^{-d}$ to $\sum\deg|D_\ell|$ (ii); the $\le(1-b)R_{12}+\Delta_0+1$ channels with $bR_{12}<\alpha_\ell\le R_{12}+\Delta_0$ contribute $\le CE_F^{d-2}[(1-b)E_F+\Delta_0]\le C[(1-b)E_F^{d-1}+E_F^{d-3/2}\sqrt{\log E_F}]$ by (i); the bulk channels contribute $-2\langle h\rangle\sum_{\alpha_\ell\le bR_{12}}\deg_d(\ell)\mathrm{Cov}_\ell+o(E_F^{d-1})$ by (iii) (the number of channels times $\deg_d$ is $\le CE_F^{d-1}$). By Lemma~\ref{lem:tbs-sep}(iii), (v), $2\sum_{\alpha_\ell\le bR_{12}}\deg\mathrm{Cov}=I_{\rm var}+O((1-b)E_F^{d-1})+o(E_F^{d-1})$. Let $E_F\to\infty$, then $b\uparrow1$. For the formula with $h$ on both balls: $\tilde h$ is admissible and $A_{\tilde h}=A_h$, $E_{\tilde h}=E_h$ (substitute $s\to-s$ in the constants of Theorem~\ref{thm:tbe-R}: $\tilde h(\nu(2\pi s))=h(\nu(-2\pi s))$ and $\operatorname{Re}\psi(\frac12+\mathrm is)$ is even), so Theorem~\ref{thm:tbe-R} gives the same asymptotics for $\Tr h$ and $\Tr\tilde h$ of a ball up to $O(R_1^{d-1-\beta})$. (v) $\langle h\rangle I_{\rm var}$ with the values of $\langle H_n\rangle$ (Theorem~\ref{thm:tbe-ent}).
+\end{proof}
+\begin{remark}[What is not proved]\label{rem:tbs-open}\classO
+(a) A power rate $O(E_F^{d-1-\beta})$ for $I_{\rm var}$ and $I_h$: the unit-norm mass control of Lemma~\ref{lem:tbs-win} gives $o(E_F^{d-1})$ only; numerically the per-channel error is $O(E_F^{-1})$ and the summed error $O(E_F^{d-2})$, and a rate would follow from the exact integration by parts of Lemmas~\ref{lem:tm-ibp}, \ref{lem:tm-half} transplanted to the Laguerre equation (the radial analogue of Proposition~\ref{prop:tm-cov-rate}). (b) The regimes $\xi_2-\xi_1\to0$ with $E_F$ (mesoscopic and microscopic shells) and $\xi_2\to1$, $\xi_1\to0$ (the cuts approach the Airy edge, resp.\ the origin; $\kappa_i\to0$). (c) Functions with $h(1)\ne0$ (the counting statistics $g_\theta$ of the shell: $g_\theta(1)=\mathrm i\theta$, so $g_\theta$ is not admissible; Theorem~\ref{thm:cg-abstract}(i) for $C^1$ functions covers the bulk channels, and the shell's cumulants would need the channel-by-channel Barnes constants of Corollary~\ref{cor:tbe-cumulants} together with the shift $\mathrm i\theta\Tr C^{\rm sh}_\ell$). (d) Non-spherical shells.
+\end{remark}

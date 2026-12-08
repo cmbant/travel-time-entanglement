@@ -1,0 +1,36 @@
+[1] xi = 0: exact parity structure
+  PASS  N=400: Tr C = N/2, C_nn = 1/2, C_nm = 0 for n+m even (max dev from quadrature 7.1e-13)
+  PASS  N=401: Tr C = N/2, C_nn = 1/2, C_nm = 0 for n+m even (max dev from quadrature 9.8e-14)
+[2] constants at LF = 8N(1-xi^2)^{3/2}: columns N, xi sqrt(N), Var-pred, S1-pred, control(LF/2)
+    N=  400 xi*sqrt(N)=0:  -5.48e-04  -3.12e-04  +0.035
+    N=  401 xi*sqrt(N)=0:  +5.46e-04  +3.12e-04  +0.036
+    N= 1000 xi*sqrt(N)=0:  -2.42e-04  -1.25e-04  +0.035
+    N= 2000 xi*sqrt(N)=0:  -1.30e-04  -6.25e-05  +0.035
+    N= 2001 xi*sqrt(N)=0:  +1.30e-04  +6.25e-05  +0.035
+    N=  400 xi*sqrt(N)=1:  +7.88e-05  +4.50e-05  +0.035
+    N=  800 xi*sqrt(N)=1:  -2.96e-04  -1.57e-04  +0.035
+    N=  400 xi*sqrt(N)=3:  -5.33e-04  -3.05e-04  +0.035
+    N=  800 xi*sqrt(N)=3:  -2.61e-04  -1.38e-04  +0.035
+  PASS  Var and S_1 within 2/N of the prediction on every row
+  PASS  LF/2 control off by > 0.03 on every row
+[3] far end: lambda_D(x) - log((1+q')/(1-q')), delta_0 = 0.2, x in {0, 5}
+    N=  500 xi*sqrt(N)=   0: 7.2e-03
+    N=  500 xi*sqrt(N)= 0.3: 1.9e-03
+    N=  500 xi*sqrt(N)=   1: 8.1e-03
+    N=  500 xi*sqrt(N)=   3: 1.0e-02
+    N=  500 xi*sqrt(N)=  10: 2.1e-02
+    N= 2000 xi*sqrt(N)=   0: 1.8e-03
+    N= 2000 xi*sqrt(N)= 0.3: 3.0e-04
+    N= 2000 xi*sqrt(N)=   1: 1.5e-03
+    N= 2000 xi*sqrt(N)=   3: 4.1e-04
+    N= 2000 xi*sqrt(N)=  10: 2.3e-03
+    N= 8000 xi*sqrt(N)=   0: 4.5e-04
+    N= 8000 xi*sqrt(N)= 0.3: 8.3e-05
+    N= 8000 xi*sqrt(N)=   1: 4.7e-04
+    N= 8000 xi*sqrt(N)=   3: 4.9e-04
+    N= 8000 xi*sqrt(N)=  10: 1.0e-04
+    N= 8000 xi*sqrt(N)=  30: 1.1e-03
+  PASS  |lambda_D - formula| < 2.5e-2 at N=500 in every regime
+  PASS  |lambda_D - formula| < 2e-3 at N=8000, uniformly in xi sqrt(N) <= 30
+
+ALL PASS

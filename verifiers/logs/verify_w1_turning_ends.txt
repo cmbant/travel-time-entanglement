@@ -1,0 +1,57 @@
+PASS [1] lem fkt-img: Poisson identity for b = .5..0.05, u = .3,.7,1.2: max residual 4.4e-15 < 1e-12
+   trap       N=[200, 400, 800, 1600]: N*gamma [0.614 0.613 0.613 0.612] (no Maslov [ -313.5  -627.7 -1256.  -2512.7]);  N^2 max|P-K| [2.05 2.09 2.23 2.06] (beta=pi/2: [ 187.4  376.1  744.4 1516. ])
+   nonquad    N=[200, 400, 800, 1600]: N*gamma [0.717 0.717 0.717 0.717] (no Maslov [ -313.4  -627.6 -1255.9 -2512.6]);  N^2 max|P-K| [2.5  2.96 2.98 2.97] (beta=pi/2: [ 176.6  366.9  734.3 1468.9])
+   halftrap   N=[200, 400, 800, 1600]: N*gamma [0.343 0.343 0.342 0.342] (no Maslov [ 157.4  314.5  628.7 1257. ]);  N^2 max|P-K| [2.66 2.93 3.14 2.36] (beta=pi/2: [2.7 2.9 3.1 2.4])
+   krawtchouk N=[200, 400, 800, 1600]: N*gamma [-7.581 -7.47  -7.404 -7.368] (no Maslov [-7.6 -7.5 -7.4 -7.4]);  N^2 max|P-K| [8.78 8.85 8.85 8.72] (beta=pi/2: [ 160.4  316.6  633.1 1258.8])
+PASS [2] trap: N*gamma constant to 1% (0.614, 0.612), |N*gamma| < 1; without Maslov |N*gamma| grows x8.0 over x4 in N
+PASS [2] nonquad: N*gamma constant to 1% (0.717, 0.717), |N*gamma| < 1; without Maslov |N*gamma| grows x8.0 over x4 in N
+PASS [2] halftrap: N*gamma constant to 1% (0.343, 0.342), |N*gamma| < 1; without Maslov |N*gamma| grows x8.0 over x4 in N
+PASS [3] trap: N^2 max|P - K_orb| = 2.05, 2.09, 2.23, 2.06 flat (max/min < 1.5, last < 10)
+PASS [3] nonquad: N^2 max|P - K_orb| = 2.50, 2.96, 2.98, 2.97 flat (max/min < 1.5, last < 10)
+PASS [3] halftrap: N^2 max|P - K_orb| = 2.66, 2.93, 3.14, 2.36 flat (max/min < 1.5, last < 10)
+PASS [3] krawtchouk: N^2 max|P - K_orb| = 8.78, 8.85, 8.85, 8.72 flat (max/min < 1.5, last < 10)
+PASS [4] trap: beta = pi/2 control, N^2 max|P-K| = 187, 376, 744, 1516 grows like N (ratio 8.1 > 3.5) and is > 20x the true error
+PASS [4] nonquad: beta = pi/2 control, N^2 max|P-K| = 177, 367, 734, 1469 grows like N (ratio 8.3 > 3.5) and is > 20x the true error
+PASS [4] krawtchouk: beta = pi/2 control, N^2 max|P-K| = 160, 317, 633, 1259 grows like N (ratio 7.8 > 3.5) and is > 20x the true error
+PASS [2] krawtchouk: N*gamma = -7.58, -7.47, -7.40, -7.37 (bounded; beta_L + beta_R = 0 either way, so [2] does not discriminate here, [3]-[4] do)
+PASS [3] rem fkt-kraw: (-1)^(n+n') K_mod = chord kernel with alpha' = pi/2 - Theta + omega/2 + pi n, 1000 random cases: max difference relative to the unsummed terms 3.6e-13 < 1e-12
+   trap       N=  300: N*max|Cov-form| 0.072  rms res g1 5.9e-04 S1 9.4e-04  control g1 5.0e-02 S1 3.3e-01  ||Z||_1 0.262
+   trap       N=  600: N*max|Cov-form| 0.028  rms res g1 2.9e-04 S1 2.2e-04  control g1 5.0e-02 S1 3.3e-01  ||Z||_1 0.260
+   trap       N= 1200: N*max|Cov-form| 0.038  rms res g1 3.1e-04 S1 1.7e-04  control g1 4.9e-02 S1 3.3e-01  ||Z||_1 0.260
+   trap       N= 2400: N*max|Cov-form| 0.014  rms res g1 2.1e-04 S1 2.8e-05  control g1 5.0e-02 S1 3.3e-01  ||Z||_1 0.260
+   nonquad    N=  300: N*max|Cov-form| 0.085
+   nonquad    N=  600: N*max|Cov-form| 0.026
+   nonquad    N= 1200: N*max|Cov-form| 0.161
+   nonquad    N= 2400: N*max|Cov-form| 0.121
+   halftrap   N=  300: N*max|Cov-form| 0.173  rms res g1 1.2e-03 S1 3.0e-03  control g1 4.5e-02 S1 2.9e-01  ||Z||_1 0.242
+   halftrap   N=  600: N*max|Cov-form| 0.097  rms res g1 9.2e-04 S1 8.2e-04  control g1 4.4e-02 S1 2.9e-01  ||Z||_1 0.240
+   halftrap   N= 1200: N*max|Cov-form| 0.144  rms res g1 5.7e-04 S1 6.8e-04  control g1 4.4e-02 S1 2.9e-01  ||Z||_1 0.240
+   halftrap   N= 2400: N*max|Cov-form| 0.104  rms res g1 3.8e-04 S1 2.2e-04  control g1 4.4e-02 S1 2.9e-01  ||Z||_1 0.240
+   krawtchouk N=  300: N*max|Cov-form| 0.049
+   krawtchouk N=  600: N*max|Cov-form| 0.119
+   krawtchouk N= 1200: N*max|Cov-form| 0.086
+   krawtchouk N= 2400: N*max|Cov-form| 0.079
+PASS [5] trap: N|Cov - formula| = 0.072, 0.028, 0.038, 0.014 bounded (< 0.5; the formula is the far-field covariance of prop fkt-cov)
+PASS [5] nonquad: N|Cov - formula| = 0.085, 0.026, 0.161, 0.121 bounded (< 0.5; the formula is the far-field covariance of prop fkt-cov)
+PASS [5] halftrap: N|Cov - formula| = 0.173, 0.097, 0.144, 0.104 bounded (< 0.5; the formula is the far-field covariance of prop fkt-cov)
+PASS [5] krawtchouk: N|Cov - formula| = 0.049, 0.119, 0.086, 0.079 bounded (< 0.5; the formula is the far-field covariance of prop fkt-cov)
+PASS [6] trap, g_1: gluing residual 5.9e-04, 2.9e-04, 3.1e-04, 2.1e-04 decays (ratio 0.35 < 0.6), last < 1e-3
+PASS [7] trap, g_1: control without -2<h>||Z||^2: 5.0e-02 > 20x the residual 2.1e-04
+PASS [6] trap, S_1: gluing residual 9.4e-04, 2.2e-04, 1.7e-04, 2.8e-05 decays (ratio 0.03 < 0.6), last < 1e-3
+PASS [7] trap, S_1: control without -2<h>||Z||^2: 3.3e-01 > 20x the residual 2.8e-05
+PASS [6] trap: ||Z||_1 = 0.262, 0.260, 0.260, 0.260 bounded (< 1)
+PASS [6] halftrap, g_1: gluing residual 1.2e-03, 9.2e-04, 5.7e-04, 3.8e-04 decays (ratio 0.31 < 0.6), last < 1e-3
+PASS [7] halftrap, g_1: control without -2<h>||Z||^2: 4.4e-02 > 20x the residual 3.8e-04
+PASS [6] halftrap, S_1: gluing residual 3.0e-03, 8.2e-04, 6.8e-04, 2.2e-04 decays (ratio 0.07 < 0.6), last < 1e-3
+PASS [7] halftrap, S_1: control without -2<h>||Z||^2: 2.9e-01 > 20x the residual 2.2e-04
+PASS [6] halftrap: ||Z||_1 = 0.242, 0.240, 0.240, 0.240 bounded (< 1)
+   [8] eigenvectors k=-3..3 on the 0.1-bulk: N*max shape error | N*(amplitude - 1)
+PASS [8] trap: N*max shape error 9.1, 8.6, 8.7, 8.4 and max_k N|amp - 1| 2.82, 2.63, 2.58, 2.59 bounded in N (< 25, < 3): (M) holds numerically with room
+PASS [8] halftrap: N*max shape error 22.5, 23.1, 23.5, 23.1 and max_k N|amp - 1| 2.78, 2.88, 2.86, 2.83 bounded in N (< 25, < 3): (M) holds numerically with room
+PASS [8] krawtchouk: N*max shape error 19.8, 19.5, 19.4, 19.7 and max_k N|amp - 1| 0.96, 0.87, 0.92, 0.94 bounded in N (< 25, < 3): (M) holds numerically with room
+PASS [9] trap: all bulk pairs, max N|m-n||P - K_orb| = 0.85, 0.85, 0.90, 0.89 bounded (< 1.5); near-diagonal kernel: numerical evidence only
+PASS [9] halftrap: all bulk pairs, max N|m-n||P - K_orb| = 1.24, 1.37, 1.41, 1.54 bounded (< 3); near-diagonal kernel: numerical evidence only
+PASS [9] krawtchouk: all bulk pairs, max N|m-n||P - K_orb| = 5.53, 5.94, 5.92, 6.00 bounded (< 8); near-diagonal kernel: numerical evidence only
+PASS [10] Krawtchouk with link-centred hopping in theta: N^2 max|P-K| = 138, 274, 555, 1139 grows like N (ratio 8.2 > 3.5): the site-centred convention is needed
+runtime 15 s
+RESULT=PASS

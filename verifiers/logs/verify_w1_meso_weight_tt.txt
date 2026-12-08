@@ -1,0 +1,65 @@
+[1] normal ordering B Ahat^k = Omega_T^{-k} sum_i (1-W) F_i D_{k,i} W at mesoscopic distance (lem:normalorder), and the sizes of D_{k,i} W
+  k=2 i=0: L^k max|D_ki W|/(1+j)^i = 9.17 (N=1000), 11.26 (N=1000), 8.83 (N=2000), 9.90 (N=2000), 9.06 (N=1500), 10.28 (N=1500)
+  k=2 i=1: L^k max|D_ki W|/(1+j)^i = 34.79 (N=1000), 42.79 (N=1000), 33.99 (N=2000), 38.14 (N=2000), 30.88 (N=1500), 33.70 (N=1500)
+  k=2 i=2: L^k max|D_ki W|/(1+j)^i = 16.80 (N=1000), 20.67 (N=1000), 16.58 (N=2000), 18.60 (N=2000), 13.59 (N=1500), 14.20 (N=1500)
+  k=3 i=0: L^k max|D_ki W|/(1+j)^i = 48.31 (N=1000), 90.53 (N=1000), 40.96 (N=2000), 61.17 (N=2000), 28.94 (N=1500), 44.33 (N=1500)
+  k=3 i=1: L^k max|D_ki W|/(1+j)^i = 456.89 (N=1000), 623.39 (N=1000), 445.25 (N=2000), 529.25 (N=2000), 406.08 (N=1500), 473.05 (N=1500)
+  k=3 i=2: L^k max|D_ki W|/(1+j)^i = 325.95 (N=1000), 444.48 (N=1000), 314.92 (N=2000), 374.28 (N=2000), 257.01 (N=1500), 287.19 (N=1500)
+  k=3 i=3: L^k max|D_ki W|/(1+j)^i = 68.84 (N=1000), 93.95 (N=1000), 67.50 (N=2000), 80.24 (N=2000), 50.09 (N=1500), 53.52 (N=1500)
+PASS normal-ordered kernel identity for k=2,3 holds to rounding on the chains (error/natural scale <= 3.3e-13)
+PASS negative control: D_21 with coefficients (-4,-4) in place of (-6,-2) changes the kernel by >= 1.97 (relative)
+PASS step 2: |(D_ki W)(p,n)| <= C (1+j)^i L^-k for n >= L(t_* - delta_0/2), constant <= 623, ratio N=2000/N=1000 <= 0.90
+  far zone: max_{q < L(t_* - delta_0/2)} ||P e_q|| = 1.1e-08 (harm N=1000), 1.1e-08 (harm N=1000), 3.3e-15 (harm N=2000), 3.3e-15 (harm N=2000), 6.8e-11 (nonq N=1500), 6.8e-11 (nonq N=1500)
+PASS far-zone input of step 2: ||P e_q|| beyond depth delta_0/2 is exponentially small (<= 1e-08; doubling L raises it to a power >= 1.5)
+[2] B Ahat^k, k = 1, 2, 3: pointwise and HS majorants of the proof (exact), measured norms (class N)
+  harm N=1000 Lambda=  101 s=0.511:  k=1: ||.||=0.0967 HS2=0.0259 C_pt=0.57 M s^2k d/(1+log L)=7.17e-03  k=2: ||.||=0.0562 HS2=0.0073 C_pt=1.12 M s^2k d/(1+log L)=9.76e-05  k=3: ||.||=0.0462 HS2=0.0059 C_pt=4.97 M s^2k d/(1+log L)=1.33e-06
+  harm N=1000 Lambda=  400 s=0.783:  k=1: ||.||=0.1059 HS2=0.0287 C_pt=0.94 M s^2k d/(1+log L)=7.64e-03  k=2: ||.||=0.0503 HS2=0.0097 C_pt=3.85 M s^2k d/(1+log L)=8.46e-05  k=3: ||.||=0.0438 HS2=0.0071 C_pt=24.10 M s^2k d/(1+log L)=9.37e-07
+  harm N=2000 Lambda=  103 s=0.411:  k=1: ||.||=0.0993 HS2=0.0257 C_pt=0.45 M s^2k d/(1+log L)=7.26e-03  k=2: ||.||=0.0546 HS2=0.0073 C_pt=0.69 M s^2k d/(1+log L)=1.03e-04  k=3: ||.||=0.0480 HS2=0.0059 C_pt=2.41 M s^2k d/(1+log L)=1.45e-06
+  harm N=2000 Lambda=  401 s=0.636:  k=1: ||.||=0.1030 HS2=0.0292 C_pt=0.73 M s^2k d/(1+log L)=8.25e-03  k=2: ||.||=0.0533 HS2=0.0096 C_pt=2.19 M s^2k d/(1+log L)=1.04e-04  k=3: ||.||=0.0421 HS2=0.0071 C_pt=10.59 M s^2k d/(1+log L)=1.31e-06
+  harm N=4000 Lambda=  102 s=0.327:  k=1: ||.||=0.1048 HS2=0.0248 C_pt=0.36 M s^2k d/(1+log L)=7.27e-03  k=2: ||.||=0.0524 HS2=0.0074 C_pt=0.42 M s^2k d/(1+log L)=1.06e-04  k=3: ||.||=0.0494 HS2=0.0058 C_pt=1.15 M s^2k d/(1+log L)=1.54e-06
+  harm N=4000 Lambda=  403 s=0.512:  k=1: ||.||=0.0923 HS2=0.0299 C_pt=0.57 M s^2k d/(1+log L)=8.56e-03  k=2: ||.||=0.0548 HS2=0.0094 C_pt=1.30 M s^2k d/(1+log L)=1.16e-04  k=3: ||.||=0.0419 HS2=0.0072 C_pt=4.92 M s^2k d/(1+log L)=1.58e-06
+  nonq N=1500 Lambda=  101 s=0.407:  k=1: ||.||=0.1046 HS2=0.0250 C_pt=0.49 M s^2k d/(1+log L)=7.10e-03  k=2: ||.||=0.0527 HS2=0.0074 C_pt=0.74 M s^2k d/(1+log L)=9.78e-05  k=3: ||.||=0.0495 HS2=0.0059 C_pt=2.63 M s^2k d/(1+log L)=1.35e-06
+  nonq N=1500 Lambda=  404 s=0.627:  k=1: ||.||=0.1036 HS2=0.0292 C_pt=0.78 M s^2k d/(1+log L)=7.95e-03  k=2: ||.||=0.0532 HS2=0.0096 C_pt=2.37 M s^2k d/(1+log L)=9.65e-05  k=3: ||.||=0.0422 HS2=0.0072 C_pt=11.62 M s^2k d/(1+log L)=1.17e-06
+  nonq N=3000 Lambda=  102 s=0.327:  k=1: ||.||=0.1052 HS2=0.0247 C_pt=0.39 M s^2k d/(1+log L)=7.20e-03  k=2: ||.||=0.0522 HS2=0.0074 C_pt=0.46 M s^2k d/(1+log L)=1.02e-04  k=3: ||.||=0.0496 HS2=0.0058 C_pt=1.30 M s^2k d/(1+log L)=1.45e-06
+  nonq N=3000 Lambda=  404 s=0.509:  k=1: ||.||=0.0948 HS2=0.0298 C_pt=0.63 M s^2k d/(1+log L)=8.32e-03  k=2: ||.||=0.0547 HS2=0.0094 C_pt=1.43 M s^2k d/(1+log L)=1.09e-04  k=3: ||.||=0.0415 HS2=0.0072 C_pt=5.53 M s^2k d/(1+log L)=1.44e-06
+PASS k=1: pointwise majorant holds on all pairs with C_pt <= 0.94 (not growing as s falls at fixed Lambda), M s^(2k) d/(1+log L) in [7.10e-03,8.56e-03] (the proved loss is s^-2k d^-1)
+PASS k=1 (class N): ||B Ahat^k|| in [0.0923,0.1059], HS^2 <= 0.0299, flat as s falls from 0.78 to 0.33
+PASS k=2: pointwise majorant holds on all pairs with C_pt <= 3.85 (not growing as s falls at fixed Lambda), M s^(2k) d/(1+log L) in [8.46e-05,1.16e-04] (the proved loss is s^-2k d^-1)
+PASS k=2 (class N): ||B Ahat^k|| in [0.0503,0.0562], HS^2 <= 0.0097, flat as s falls from 0.78 to 0.33
+PASS k=3: pointwise majorant holds on all pairs with C_pt <= 24.10 (not growing as s falls at fixed Lambda), M s^(2k) d/(1+log L) in [9.37e-07,1.58e-06] (the proved loss is s^-2k d^-1)
+PASS k=3 (class N): ||B Ahat^k|| in [0.0415,0.0496], HS^2 <= 0.0072, flat as s falls from 0.78 to 0.33
+PASS negative control: the proved majorant M_3 grows by 2758 as s falls while the measured HS^2 changes by 0.82
+[3] range of rem:meso-weight: gamma_max(k, kappa) = 2 kappa/(k+1+3 kappa), sup over kappa < k/4
+  k=1: sup gamma = 2/11 = 0.1818
+  k=2: sup gamma = 2/9 = 0.2222
+  k=3: sup gamma = 6/25 = 0.2400
+PASS gamma < 2 kappa/(k+1+3 kappa) iff kappa > (k+1) gamma/(2-3 gamma), both sides tested; sup = 2k/(7k+4): 2/11, 2/9, 6/25
+[4] lem:tthilbert: Schur test in the travel-time metric
+PASS random weights (6 draws, w in [e^-3, e^3]): ||K|| <= pi (max ratio 0.638) and HS^2 <= 1 + log(Y/w_(n0+1)), Y = sum_(m > n0) w_m
+  harm N=1000 s=0.511: ||sqrt(ww)/sigma|| = 2.029   ||sqrt(ww)/(1+r)|| = 2.057
+  harm N=2000 s=0.411: ||sqrt(ww)/sigma|| = 2.098   ||sqrt(ww)/(1+r)|| = 2.609
+  harm N=4000 s=0.327: ||sqrt(ww)/sigma|| = 2.162   ||sqrt(ww)/(1+r)|| = 3.331
+PASS chain weights: travel-time kernel norm <= 2.162 <= pi
+PASS negative control: the r-metric kernel norm grows by 1.62 while 1/s grows by 1.56
+[5] travel-time kernel bounds over all pairs n <= n0 < n' (thm:meso-tt, numerical regression); negative regression: r-metric with the partner anywhere
+  harm N=1000 Lambda=  101 s=0.511: sup|BA| sigma/sqrt(ww)=0.410  sup|P| sigma/sqrt(ww)=0.859  sup|F1| sigma^2/sqrt(ww)=0.500  same side (A x A): 0.455  | r-metric, partner anywhere: sup|P| r = 2.386
+  harm N=1000 Lambda=  400 s=0.783: sup|BA| sigma/sqrt(ww)=0.374  sup|P| sigma/sqrt(ww)=0.859  sup|F1| sigma^2/sqrt(ww)=0.649  same side (A x A): 0.506  | r-metric, partner anywhere: sup|P| r = 1.881
+  harm N=2000 Lambda=  103 s=0.411: sup|BA| sigma/sqrt(ww)=0.428  sup|P| sigma/sqrt(ww)=0.886  sup|F1| sigma^2/sqrt(ww)=0.490  same side (A x A): 0.448  | r-metric, partner anywhere: sup|P| r = 3.002
+  harm N=2000 Lambda=  401 s=0.636: sup|BA| sigma/sqrt(ww)=0.404  sup|P| sigma/sqrt(ww)=0.886  sup|F1| sigma^2/sqrt(ww)=0.553  same side (A x A): 0.498  | r-metric, partner anywhere: sup|P| r = 2.381
+  harm N=4000 Lambda=  102 s=0.327: sup|BA| sigma/sqrt(ww)=0.442  sup|P| sigma/sqrt(ww)=0.901  sup|F1| sigma^2/sqrt(ww)=0.507  same side (A x A): 0.443  | r-metric, partner anywhere: sup|P| r = 3.785
+  harm N=4000 Lambda=  403 s=0.512: sup|BA| sigma/sqrt(ww)=0.419  sup|P| sigma/sqrt(ww)=0.901  sup|F1| sigma^2/sqrt(ww)=0.507  same side (A x A): 0.488  | r-metric, partner anywhere: sup|P| r = 3.103
+  nonq N=1500 Lambda=  101 s=0.407: sup|BA| sigma/sqrt(ww)=0.422  sup|P| sigma/sqrt(ww)=0.865  sup|F1| sigma^2/sqrt(ww)=0.484  same side (A x A): 0.448  | r-metric, partner anywhere: sup|P| r = 2.931
+  nonq N=1500 Lambda=  404 s=0.627: sup|BA| sigma/sqrt(ww)=0.393  sup|P| sigma/sqrt(ww)=0.865  sup|F1| sigma^2/sqrt(ww)=0.552  same side (A x A): 0.500  | r-metric, partner anywhere: sup|P| r = 2.218
+  nonq N=3000 Lambda=  102 s=0.327: sup|BA| sigma/sqrt(ww)=0.435  sup|P| sigma/sqrt(ww)=0.885  sup|F1| sigma^2/sqrt(ww)=0.500  same side (A x A): 0.444  | r-metric, partner anywhere: sup|P| r = 3.692
+  nonq N=3000 Lambda=  404 s=0.509: sup|BA| sigma/sqrt(ww)=0.415  sup|P| sigma/sqrt(ww)=0.885  sup|F1| sigma^2/sqrt(ww)=0.500  same side (A x A): 0.494  | r-metric, partner anywhere: sup|P| r = 3.001
+PASS same-side pairs n < m <= n0: sup|P| sigma/sqrt(ww) <= 0.506, varies by 1.14 (the input of rem:meso-tttail)
+PASS travel-time constants: BA <= 0.442, P <= 0.901, F1 <= 0.649; BA varies by 1.18 over s in [0.33,0.78]
+PASS negative regression at Lambda~100: with the partner anywhere sup|P| r grows by 1.59 as 1/s grows by 1.56; the travel-time constant of P changes by 1.048
+PASS negative regression at Lambda~400: with the partner anywhere sup|P| r grows by 1.60 as 1/s grows by 1.54; the travel-time constant of P changes by 1.029
+[6] rem:meso-herglotz: exact telescoping of |G(n,n';iy)|^2 through the right Weyl functions
+  y=5.00e-05 (y L s = 0.04): 2 J_r w_r on the near stretch in [0.041, 7.534]
+  y=9.74e-03 (y L s = 8.00): 2 J_r w_r on the near stretch in [0.967, 0.985]
+  y=5.00e-02 (y L s = 41.05): 2 J_r w_r on the near stretch in [0.940, 0.953]
+PASS telescoping identity to 2.7e-13 (relative) and the inequality hold for y = 0.1/L, 8/(L s), 0.05
+PASS (class N) at y = 8/(L s): 2 J_r w_r in [0.97,0.98] (the local velocity), at y = 0.1/L (below y_1 = C_3/L of lem:meso-wkb) not comparable (spread 184.8), as expected: the shell y < y_1 is handled spectrally (step A3), and A1 is claimed only for y >= y_1
+all checks passed

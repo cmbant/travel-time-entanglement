@@ -1,0 +1,352 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,longtable,array,graphicx,xurl}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\makeatother
+\newcommand{\fpath}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\cls}[1]{}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thepart}{\arabic{part}}
+\renewcommand{\thetheorem}{\arabic{part}.\arabic{theorem}}
+\makeatletter\@addtoreset{theorem}{part}\makeatother
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{result}{Result}
+\numberwithin{equation}{part}
+\renewcommand{\theequation}{\arabic{part}.\arabic{equation}}
+\renewcommand{\thesubsection}{\arabic{part}\Alph{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\renewcommand{\theHpart}{\arabic{part}}
+\renewcommand{\theHsubsection}{\arabic{part}.\arabic{subsection}}
+\renewcommand{\theHsubsubsection}{\arabic{part}.\arabic{subsection}.\arabic{subsubsection}}
+\renewcommand{\theHtheorem}{\arabic{part}.\arabic{theorem}}
+\renewcommand{\theHequation}{\arabic{part}.\arabic{equation}}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{1}
+\newcommand{\CompanionPart}[2]{\clearpage\refstepcounter{part}\setcounter{subsection}{0}\phantomsection
+ \addcontentsline{toc}{section}{Part \thepart.\ #1}%
+ \begin{center}{\Large\bfseries Part \thepart\\[4pt] #1}\end{center}\label{#2}\vspace{4pt}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\Id}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\e}{\mathrm e}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\classP}{}
+\newcommand{\classH}{\leavevmode\par\noindent{\upshape\emph{Proved under the explicit hypothesis stated.}}\par\nobreak\noindent
+ {\leavevmode\par\noindent{\upshape\textsc{[proved under explicit hypothesis]}}\par\nobreak\noindent}}
+\newcommand{\classN}{{\upshape\emph{(numerical evidence)}}}
+\newcommand{\classO}{{\upshape\emph{(open / conjectural)}}}
+\newcommand{\NF}[1]{\ifcsname NF@#1\endcsname\csname NF@#1\endcsname\else the companion notes\fi}
+\newcommand{\PF}[1]{[P]}
+\newcommand{\NFdef}[2]{\expandafter\newcommand\csname NF@#1\endcsname{Section~\ref{#2}}}
+\NFdef{arc_identity}{sec:arcnote}\NFdef{chord_kernel}{sec:chordK}\NFdef{corner_comparison}{sec:sharpcorner}
+\NFdef{calibration}{sec:calibration}\NFdef{sharp_phase}{sec:sharpphase}\NFdef{far_weight_higher}{sec:farhigher}
+\NFdef{symres}{sec:symres-proof}\NFdef{mesoscopic_cuts}{sec:meso}\NFdef{edge_crossover}{sec:ec}\NFdef{ring_two_cuts}{sec:ring}
+\NFdef{corner_sum_constants}{sec:kcorner}\NFdef{chord_variance}{sec:cv}\NFdef{kernel_moments}{sec:mo}
+\NFdef{master_cuts}{sec:mkring}\NFdef{interval_parity}{sec:ipar}\NFdef{gluing}{sec:cg-abstract}\NFdef{separation_rates}{sec:sr-ring}\NFdef{separation_lens}{sec:sr-lens}
+\NFdef{symmetric_intervals}{sec:symint}\NFdef{trap_multicut}{sec:trapmc}\NFdef{contour}{sec:contour}
+\NFdef{racah_chain}{sec:racahnote}
+\NFdef{turning_ends}{sec:fkt}\NFdef{turning_layer}{sec:fkt2}\NFdef{kernel_turning}{sec:kt}
+\NFdef{sharp_phase_turning}{sec:sharpturn}\NFdef{calibration_turning}{sec:calturn}
+\NFdef{trap_balls}{sec:balls}\NFdef{trap_balls_entropy}{sec:tbe}\NFdef{trap_balls_shells}{sec:tbs}\NFdef{continuum_traps}{sec:ct}\NFdef{continuum_cut}{sec:cc}\NFdef{counting_ldp}{sec:cl}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\makeatletter
+\expandafter\gdef\csname r@eq:Agmon\endcsname{{G.16}{102}{}{}{}}
+\expandafter\gdef\csname r@eq:Aimean\endcsname{{E.8}{88}{}{}{}}
+\expandafter\gdef\csname r@eq:BG\endcsname{{{BG}}{31}{}{}{}}
+\expandafter\gdef\csname r@eq:BGpsi\endcsname{{B.37}{31}{}{}{}}
+\expandafter\gdef\csname r@eq:Bn\endcsname{{B.31}{30}{}{}{}}
+\expandafter\gdef\csname r@eq:Btheta\endcsname{{B.29}{30}{}{}{}}
+\expandafter\gdef\csname r@eq:Darboux\endcsname{{B.6}{22}{}{}{}}
+\expandafter\gdef\csname r@eq:FMalpha\endcsname{{{FM$_\sigma $}}{28}{}{}{}}
+\expandafter\gdef\csname r@eq:FMjacobi\endcsname{{B.28}{30}{}{}{}}
+\expandafter\gdef\csname r@eq:GWKB\endcsname{{C.7}{45}{}{}{}}
+\expandafter\gdef\csname r@eq:MP\endcsname{{B.1}{22}{}{}{}}
+\expandafter\gdef\csname r@eq:MPgen\endcsname{{G.5}{96}{}{}{}}
+\expandafter\gdef\csname r@eq:TC\endcsname{{{TC}}{28}{}{}{}}
+\expandafter\gdef\csname r@eq:TCop\endcsname{{{TC$_{\rm  op}$}}{28}{}{}{}}
+\expandafter\gdef\csname r@eq:adiabatic\endcsname{{G.8}{98}{}{}{}}
+\expandafter\gdef\csname r@eq:airyfactor\endcsname{{G.14}{101}{}{}{}}
+\expandafter\gdef\csname r@eq:airytail\endcsname{{G.15}{101}{}{}{}}
+\expandafter\gdef\csname r@eq:angletaylor\endcsname{{G.4}{96}{}{}{}}
+\expandafter\gdef\csname r@eq:arc\endcsname{{B.3}{22}{}{}{}}
+\expandafter\gdef\csname r@eq:arcspectral\endcsname{{B.4}{22}{}{}{}}
+\expandafter\gdef\csname r@eq:betaslope\endcsname{{G.9}{98}{}{}{}}
+\expandafter\gdef\csname r@eq:bispD\endcsname{{E.3}{86}{}{}{}}
+\expandafter\gdef\csname r@eq:bispF\endcsname{{E.4}{86}{}{}{}}
+\expandafter\gdef\csname r@eq:blockdiag\endcsname{{C.8}{47}{}{}{}}
+\expandafter\gdef\csname r@eq:calibratedblock\endcsname{{B.19}{28}{}{}{}}
+\expandafter\gdef\csname r@eq:cg-Pi\endcsname{{C.39}{66}{}{}{}}
+\expandafter\gdef\csname r@eq:cg-cont\endcsname{{C.43}{66}{}{}{}}
+\expandafter\gdef\csname r@eq:cg-smooth\endcsname{{C.46}{67}{}{}{}}
+\expandafter\gdef\csname r@eq:cg-toep\endcsname{{C.45}{67}{}{}{}}
+\expandafter\gdef\csname r@eq:cg-weight\endcsname{{C.41}{66}{}{}{}}
+\expandafter\gdef\csname r@eq:cg-weightbound\endcsname{{C.42}{66}{}{}{}}
+\expandafter\gdef\csname r@eq:cgh-lip\endcsname{{C.50}{74}{}{}{}}
+\expandafter\gdef\csname r@eq:chordprim\endcsname{{C.3}{40}{}{}{}}
+\expandafter\gdef\csname r@eq:cn\endcsname{{B.53}{35}{}{}{}}
+\expandafter\gdef\csname r@eq:cnBarnes\endcsname{{B.54}{35}{}{}{}}
+\expandafter\gdef\csname r@eq:coeffdiff\endcsname{{G.12}{99}{}{}{}}
+\expandafter\gdef\csname r@eq:contF\endcsname{{V.2}{16}{}{}{}}
+\expandafter\gdef\csname r@eq:corebound\endcsname{{B.10}{23}{}{}{}}
+\expandafter\gdef\csname r@eq:cornerform\endcsname{{B.7}{23}{}{}{}}
+\expandafter\gdef\csname r@eq:edgescales\endcsname{{E.6}{88}{}{}{}}
+\expandafter\gdef\csname r@eq:entropy\endcsname{{B.40}{32}{}{}{}}
+\expandafter\gdef\csname r@eq:entropyBarnes\endcsname{{B.41}{32}{}{}{}}
+\expandafter\gdef\csname r@eq:entropyconstant\endcsname{{B.39}{32}{}{}{}}
+\expandafter\gdef\csname r@eq:exactmodelproduct\endcsname{{B.51}{34}{}{}{}}
+\expandafter\gdef\csname r@eq:exactoccupationerror\endcsname{{B.43}{32}{}{}{}}
+\expandafter\gdef\csname r@eq:farbound\endcsname{{C.9}{47}{}{}{}}
+\expandafter\gdef\csname r@eq:farfield\endcsname{{B.57}{35}{}{}{}}
+\expandafter\gdef\csname r@eq:ff-cells\endcsname{{C.37}{65}{}{}{}}
+\expandafter\gdef\csname r@eq:ff-mass\endcsname{{C.47}{67}{}{}{}}
+\expandafter\gdef\csname r@eq:fkt-split\endcsname{{C.49}{70}{}{}{}}
+\expandafter\gdef\csname r@eq:fkt2-E1\endcsname{{C.38}{65}{}{}{}}
+\expandafter\gdef\csname r@eq:fourterms\endcsname{{B.11}{23}{}{}{}}
+\expandafter\gdef\csname r@eq:integralFCS\endcsname{{B.30}{30}{}{}{}}
+\expandafter\gdef\csname r@eq:kintegral\endcsname{{B.33}{31}{}{}{}}
+\expandafter\gdef\csname r@eq:mainF\endcsname{{IV.1}{10}{}{}{}}
+\expandafter\gdef\csname r@eq:mainT\endcsname{{III.1}{7}{}{}{}}
+\expandafter\gdef\csname r@eq:maincomm\endcsname{{III.4}{9}{}{}{}}
+\expandafter\gdef\csname r@eq:mass\endcsname{{B.12}{23}{}{}{}}
+\expandafter\gdef\csname r@eq:mkcg\endcsname{{C.34}{63}{}{}{}}
+\expandafter\gdef\csname r@eq:mkgauss\endcsname{{C.36}{63}{}{}{}}
+\expandafter\gdef\csname r@eq:mkscale\endcsname{{C.28}{60}{}{}{}}
+\expandafter\gdef\csname r@eq:mkscaleI\endcsname{{C.29}{61}{}{}{}}
+\expandafter\gdef\csname r@eq:mkvarpair\endcsname{{C.31}{62}{}{}{}}
+\expandafter\gdef\csname r@eq:mkweight\endcsname{{C.33}{63}{}{}{}}
+\expandafter\gdef\csname r@eq:observables\endcsname{{B.22}{29}{}{}{}}
+\expandafter\gdef\csname r@eq:onedrift\endcsname{{G.6}{97}{}{}{}}
+\expandafter\gdef\csname r@eq:pairedoffset\endcsname{{B.21}{28}{}{}{}}
+\expandafter\gdef\csname r@eq:phaseB\endcsname{{G.1}{95}{}{}{}}
+\expandafter\gdef\csname r@eq:phasecore\endcsname{{B.14}{25}{}{}{}}
+\expandafter\gdef\csname r@eq:phasecorrection\endcsname{{B.44}{33}{}{}{}}
+\expandafter\gdef\csname r@eq:phaseerror\endcsname{{B.13}{24}{}{}{}}
+\expandafter\gdef\csname r@eq:polycompare\endcsname{{B.9}{23}{}{}{}}
+\expandafter\gdef\csname r@eq:polymono\endcsname{{B.8}{23}{}{}{}}
+\expandafter\gdef\csname r@eq:replica\endcsname{{B.24}{29}{}{}{}}
+\expandafter\gdef\csname r@eq:roundedblock\endcsname{{B.20}{28}{}{}{}}
+\expandafter\gdef\csname r@eq:sechFT\endcsname{{B.61}{36}{}{}{}}
+\expandafter\gdef\csname r@eq:sitelocal\endcsname{{F.4}{91}{}{}{}}
+\expandafter\gdef\csname r@eq:sr-resolvent\endcsname{{C.51}{77}{}{}{}}
+\expandafter\gdef\csname r@eq:symres1\endcsname{{B.56}{35}{}{}{}}
+\expandafter\gdef\csname r@eq:symresn\endcsname{{B.55}{35}{}{}{}}
+\expandafter\gdef\csname r@eq:tracecore\endcsname{{B.18}{28}{}{}{}}
+\expandafter\gdef\csname r@eq:transfer\endcsname{{B.5}{22}{}{}{}}
+\expandafter\gdef\csname r@eq:trapode\endcsname{{C.10}{50}{}{}{}}
+\expandafter\gdef\csname r@eq:ttadiab\endcsname{{C.6}{41}{}{}{}}
+\expandafter\gdef\csname r@eq:ttcorner\endcsname{{C.1}{39}{}{}{}}
+\expandafter\gdef\csname r@eq:ttgap\endcsname{{C.4}{41}{}{}{}}
+\expandafter\gdef\csname r@eq:ttphase\endcsname{{C.2}{40}{}{}{}}
+\expandafter\gdef\csname r@eq:ttwindow\endcsname{{C.5}{41}{}{}{}}
+\expandafter\gdef\csname r@eq:varianceexact\endcsname{{B.23}{29}{}{}{}}
+\expandafter\gdef\csname r@eq:wronskian\endcsname{{F.5}{92}{}{}{}}
+\makeatother
+\begin{document}
+\title{Travel-time entanglement Hamiltonian and entanglement spectrum of one-dimensional inhomogeneous Fermi gases:\\companion results, sharp rates and extensions}
+\author{\href{https://orcid.org/0000-0001-5927-6667}{Antony Lewis}\\[2pt]{\small\normalfont Department of Physics \& Astronomy, University of Sussex, Brighton BN1 9QH, UK}}
+\date{}
+\maketitle
+\begin{abstract}
+\noindent This companion accompanies the paper \emph{Travel-time entanglement Hamiltonian and entanglement spectrum of one-dimensional inhomogeneous Fermi gases} [P], which determines, for one-dimensional lattice gases in smooth potentials and for the
+continuum gas in a harmonic trap, the leading logarithms of the number variance and of the R\'enyi entropies, the travel-time
+entanglement Hamiltonian, the lattice of entanglement levels and all constant terms. Here we collect the results that [P] states
+without proof or only mentions as extensions, with complete proofs: sharp $L^{-1}$-scale estimates for one cut with two chain ends (chord kernel, calibration, Sturm phase and far weights, with the stated window-dependent factors and logarithmic losses);
+a cut at mesoscopic distance from a simple turning point; several cuts on one classical orbit, on rings, symmetric intervals and
+in the harmonic trap, with power-law rates for the separation of cuts and for every R\'enyi index; the counting statistics off the unit circle (cumulants and large deviations) and the optimal Schmidt truncation of one cut; the entanglement contour of one
+cut; the exactly solvable folded Racah chain; and the chains whose orbit ends at a simple turning point of the Fermi level (the Maslov phase of the
+eigenvectors, the orbit kernel at all separations, the sharp Sturm phase, and the reduction of the calibration at such an end), where the
+real-energy Airy form of the simple-turn theorem of Geronimo, Bruno and Van Assche is the one external input, where stated; and continuum gases: balls and spherical shells in $d$ dimensions and general smooth one-dimensional wells (the lattice and all one-cut constants, with power-law rates), with the uniform asymptotics of Whittaker functions and Yafaev's semiclassical eigenfunctions as external inputs, where stated. All statements are proved unless a statement is explicitly marked as
+conditional, as numerical evidence or as open.
+\end{abstract}
+\tableofcontents
+
+\section*{Introduction}\label{comp:intro}
+\addcontentsline{toc}{section}{Introduction, conventions and reading guide}
+\paragraph{Relation to the main paper.} The main paper~\cite{P} (``[P]'' below) is self-contained: it states and proves the
+locality hierarchy for inhomogeneous free fermions, the travel-time entanglement Hamiltonian for a cut on one classical Fermi
+orbit, the digamma lattice of entanglement levels and the constants of the number variance, the counting statistics and the
+entropies, with power-law error bounds. This companion is read after [P]; it does not repeat its proofs, and its parts quote [P] as ``the paper''. It collects the
+extensions whose proofs are complete but too long or too specialised for [P]: sharper rates in the one-cut theorems, the several-cut and
+ring versions with the separation of cuts, the case of a cut close to a turning point, the contour, the exactly solvable Racah chain, the chains with a turning end, and continuum gases (balls and shells in $d$ dimensions, general one-dimensional wells).
+Each part below has its own introduction; its sections contain the corresponding extension, each section being the home of its
+results.
+
+\paragraph{Notation and numbering.} Labels of [P] are quoted by the number they carry in [P]: the appendices and sections of [P]
+are lettered A--G (items A.3, B.12, \dots), its main-text sections are numbered I--VI (II.4), and its eight main-text statements are
+Results~1--8. The numbering of this companion is different on purpose: its parts are Part~1 to Part~7, their sections 1A, 1B, \dots, and
+theorems, lemmas, remarks and displayed equations are numbered \emph{part}.\emph{n} (Theorem~3.7, equation~(3.12)). So a reference
+that begins with a Roman numeral or a letter followed by a point is a reference to [P], and one that begins with an Arabic numeral is
+a reference inside this companion. The notation ($\Tr$, $\cK$, $LF$, $\hat A$, $\tilde B$, the orbit data, the classes of chains
+$(S_1)$, $(S_2)$, (O), (L), the global class, the travel-time operator and its commutant) is that of [P] and is used here without
+re-introduction; where a part needs more, it recalls the definition.
+
+\paragraph{Claim classes.} Every statement is proved unless it is marked otherwise. A statement marked \emph{proved under the
+explicit hypothesis stated} is a theorem about all objects that satisfy the displayed hypothesis; it makes no claim that the
+hypothesis holds in a given model. \emph{Numerical evidence} is a floating-point or finite exact computation that is reported but not
+used in any proof, and \emph{open} or \emph{conjectural} statements are labelled as such. A published theorem that a proof
+cites is an input of the proof (with its reference), not an assumption. In Part~6, a statement marked \emph{given (G)} is proved with the real-energy Airy form~(G)
+of the simple-turn theorem of Geronimo, Bruno and Van Assche~\cite{GBVA} (``GBVA''), in the form of Geronimo~\cite{Geronimo2009}, as its one external input (the form is stated in
+Section~\ref{sec:fkt2} and checked against its source in Section~\ref{sec:fkt}); a statement that is \emph{proved under a named hypothesis} is a theorem about all chains that satisfy the displayed hypothesis. Results of [P] and of other parts that a part uses are
+\emph{recalled} by label and number, with their statements recalled without proof where this helps the reading; no proof is repeated.
+
+\paragraph{Reading guide.} (``The paper'' in the parts below always means [P].) Part~1 (one cut, two chain ends) contains the proofs of the sharp rates that [P] quotes: the chord kernel,
+the calibration at the rate $L^{-1}$, the sharp Sturm phase, the higher far weights and the exponents they give. Part~2 treats a
+cut at a distance $d$ from a simple turning point, down to the Airy scale $d\sim L^{-2/3}$. Part~3 distinguishes additive trace constants from level-by-level quantisation: separation of cuts with power-law rates (every R\'enyi index and the mutual information), one two-corner lattice on a ring interval, two sector lattices for symmetric intervals, and several cuts in the harmonic trap.
+Part~4 proves the travel-time form of the entanglement contour. Part~5 is the folded Racah chain, an exactly solvable instance
+of the general class of [P]. Part~6 treats chains whose orbit ends at a simple turning point of the Fermi level: the eigenvectors with the Maslov phase, the orbit kernel at all separations, the sharp Sturm phase of the
+block at a turning end, the calibration at a turning end, the higher far weights there, and the exponents of the constants they give, which are those of two Dirichlet ends. Part~7 treats continuum gases beyond
+the one-dimensional harmonic trap: balls and spherical shells in the isotropic harmonic trap in any dimension $d\ge2$, and a general smooth one-dimensional well. Part~1 is used by Parts~2, 3 and~6; Parts~4, 5 and~7 can be read independently once [P] is known (Part~7 uses Part~3 for the symmetric intervals and Part~2 for the edge strip).
+
+\CompanionPart{One cut with two chain ends: sharp rates}{part:onecut}
+This part proves sharper quantitative estimates for a cut of a chain on one classical orbit whose two ends are Dirichlet ends, i.e.\ ends of the chain
+with no turning point of the Fermi level (the chain $(S_2)$ of [P], second differences of the coefficients of order $L^{-2}$, Fermi level at
+mid-gap). Section~\ref{sec:arcnote} proves the arc identity that all corner statements use. The Fermi projection of such a chain is, to $O(1/(L|m-n|))$, the
+travel-time chord kernel (Section~\ref{sec:chordK}; Section~\ref{sec:fkr} is the same statement on a ring). From it, the calibration of the eigenvectors of the travel-time block at the rate
+$L^{-1}$ up to the stated factors (Section~\ref{sec:calibration}) follows by a Pr\"ufer comparison to the Dirichlet end, using the corner comparison with quadratic loss
+(Section~\ref{sec:sharpcorner}) and the sharp Sturm phase (Sections~\ref{sec:sharpphase}, \ref{sec:sharpS2}); the higher far weights give the exponents of the constants
+(Section~\ref{sec:farhigher}), and Section~\ref{sec:symres-proof} is the proof of the symmetry-resolved entropies of one cut.
+Section~\ref{sec:cl} continues the counting statistics of [P] off the unit circle (exponential moments, cumulants that tend to zeta values, a large-deviation principle at the scale $\log(LF)$) and derives from the R\'enyi entropies the optimal Schmidt truncation of the block (Section~\ref{sec:cl-schmidt}); these hold for every case of [P], for $K$ cuts and for the general wells of Part~\ref{part:continuum}.
+\input{../notes/arc_identity}
+\input{../notes/chord_kernel}
+\input{../notes/corner_comparison}
+\input{../notes/calibration}
+\input{../notes/sharp_phase}
+\input{../notes/far_weight_higher}
+\input{../notes/symres}
+\input{../notes/counting_ldp}
+
+\CompanionPart{A cut at mesoscopic distance from a turning point}{part:meso}
+The paper [P] treats cuts at macroscopic distance from a simple turning point by the travel-time theory, and cuts at a fixed distance in edge units by the Airy law.
+This part connects the two regimes. Section~\ref{sec:meso} proves the Sturm phase, calibration and weights for $L^{-2/3+\epsilon}\le d\le d_0$, for every fixed $\epsilon>0$.
+The variance, counting statistics and entropies then obey the orbit law at scale $\Lambda=LF\asymp Ld^{3/2}$, with power-law errors.
+Section~\ref{sec:ec} extends the Airy comparison to growing edge variable and proves that the two regimes overlap. It gives a uniform crossover formula and identifies the large-negative-$u$ Airy constants with the orbit constants at $8|u|^{3/2}$.
+At fixed $u$, the spectral error improves from $O(L^{-1/3}+\mathcal V)$ to $O(L^{-2/3}(\log L)^{2/3}+\mathcal V)$, using a discrete analogue of Olver's error bound for the recessive solution; $\mathcal V$ is the coefficient-variation term of [P].
+\input{../notes/mesoscopic_cuts}
+\input{../notes/edge_crossover}
+
+\CompanionPart{Several cuts: rings, symmetric intervals and the harmonic trap}{part:several}
+For a union of intervals on one classical orbit, [P] proves additive cut contributions to the variance, centered log counting statistics and R\'enyi entropies, with the lengths determined on the unfolded orbit circle. Charge-sector normalization instead uses the combined length. This part supplies what the main paper only quotes: the ring with two cuts and the sum rule for phases made of several corners
+(Sections~\ref{sec:ring}, \ref{sec:kcorner}); the number variance and the moments of the cross block of a $K$-cut configuration directly from the
+chord kernel, for chains with pointwise $(S_2)$ (Sections~\ref{sec:cv}, \ref{sec:mo}; the kernel itself needs only the summed form of (H2), which allows kinks); the master theorem on a ring (Section~\ref{sec:mkring}), the block parity of a bulk interval (Section~\ref{sec:ipar}) and the qualitative and quantitative separation of cuts, with power-law
+rates for every admissible weight (Section~\ref{sec:sr-lens}: [P] proves them for weights analytic off two slits, which include every R\'enyi index, and this section extends them by a lens of complex resolvents) and on rings (Sections~\ref{sec:cg-abstract}, \ref{sec:cgr}, \ref{sec:sr-ring}); symmetric intervals, treated by parity sectors on the folded chain
+(Section~\ref{sec:symint}); and several cuts in the continuum harmonic trap, at the image-charge scales (Section~\ref{sec:trapmc}).
+\input{../notes/ring_two_cuts}
+\input{../notes/corner_sum_constants}
+\input{../notes/chord_variance}
+\input{../notes/kernel_moments}
+\input{../notes/master_cuts}
+\input{../notes/interval_parity}
+\input{../notes/gluing}
+\input{../notes/separation_lens}
+\input{../notes/separation_rates}
+\input{../notes/symmetric_intervals}
+\input{../notes/trap_multicut}
+
+\CompanionPart{The entanglement contour}{part:contour}
+The entanglement contour of one cut of a chain of the global class is the diagonal $s_n(i)=(H_n(C))_{ii}$ of the function $H_n$ of the
+correlation matrix. This part proves its travel-time form in trace norm, the value at the corner, the macroscopic chord law and the
+forbidden zone, and the cumulative contour from the cut to the far end.
+\input{../notes/contour}
+
+\CompanionPart{The folded Racah chain}{part:racah}
+The folded squared-spin Racah chain is an exactly solvable instance of the general class of [P]: its single-particle Hamiltonian and
+the Heun operator form a Leonard pair, so the travel-time commutant is explicit. The general results of [P] (the class (G) and the
+harmonic trap) carry every theorem; this part records the instance, with its exact coefficients, the corner calibration, the Sturm
+phase, the transition moments and the resulting constants.
+\input{../notes/racah_chain}
+
+\CompanionPart{Turning ends}{part:turning}
+In Part~1 the sharp results are proved for orbits with two Dirichlet ends, and Part~2 treats a cut near a turning point. This part treats a chain whose orbit on the Fermi level ends at a simple turning point
+(the Fermi level meets a band edge with non-vanishing slope), at one end or at both, as for the harmonic trap. Section~\ref{sec:fkt} identifies the phase origin of the far-field kernel of [P] at such an end: it is the
+\emph{Maslov phase} $\pm\frac\pi4$ in place of the Dirichlet $\frac\pi2$, and the eigenvectors near the Fermi level carry it; Section~\ref{sec:fkt2} (a continuation of that section) proves the Pr\"ufer offset, the elementary bounds on
+the turning layer and the layer mass. Section~\ref{sec:kt} proves the orbit kernel with the Maslov phase at all separations, with the error $C/(L(m-n))$ of the Dirichlet case (Section~\ref{sec:chordK}). Section~\ref{sec:sharpturn}
+proves the sharp Sturm phase of the travel-time block at a turning end, with error $O(L^{-1}\mathrm{polylog})$ on the window $|x|\le L^{c_*}$, $c_*<\frac12$ (Section~\ref{sec:sharpphase} is the Dirichlet case). Section~\ref{sec:calturn} proves the calibration of the
+block eigenvectors at a turning end on the block side at the rate $L^{-1}$ up to logarithms on the window $|x|\le L^{c_1}$, $c_1<\frac13$, by reduction to its Dirichlet counterpart (Section~\ref{sec:calibration}): the one new input is a cancellation in the turning-layer part of the correlation sum, ($\Lambda$), proved from the uniform Airy form of the Fermi kernel across the turning layer (Section~\ref{sec:kt}); with the turning end only on the far side of the cut it is proved directly. With the far weights of order $k\le3$ at turning ends (Section~\ref{sec:farhigher}) this gives the exponents $b_k=\frac{4k}{4k+7}$ of the constants at turning ends, as for two Dirichlet ends. The results marked \emph{given (G)} use the real-energy Airy form (G) of the simple-turn theorem
+of Geronimo, Bruno and Van Assche~\cite[Theorem~3.8]{GBVA} (in the form of Geronimo~\cite{Geronimo2009}) as their one external input; the elementary layer bounds, the layer mass and the sharp phase increments do not use it.
+\input{../notes/turning_ends}
+\input{../notes/kernel_turning}
+\input{../notes/sharp_phase_turning}
+\input{../notes/calibration_turning}
+
+\CompanionPart{Continuum gases: balls in $d$ dimensions and general wells}{part:continuum}
+[P] proves the travel-time entanglement Hamiltonian for the continuum harmonic trap in one dimension, where it is exact. This part treats two continuum extensions.
+\emph{Balls and shells.} For $N$ fermions in the isotropic harmonic trap $H=-\frac12\Delta+\frac12r^2$ on $\mathbb R^d$, $d\ge2$, and the ball $A=\{r\le r_0\}$, every angular channel is a
+Laguerre chain in $u=r^2$ whose correlation matrix has the exact commutant $\{r^2-r_0^2,H_\ell-\mu_\ell\}$, the analogue of the Heun operator of the one-dimensional trap (Section~\ref{sec:balls}). Each bulk channel
+is a one-cut problem of [P], with its own scale $LF_\ell$, and the ball is the sum over the channels with their degeneracies: the leading law $\frac{c_d}{2\pi^2}R^{d-1}\log R$ of the variance and the
+entropy coefficient $\frac{\pi^2}3$ (the Gioev--Klich--Widom relation; Sections~\ref{sec:tb-lead}, \ref{sec:tbe}), the channel constants and their sum, and the $R^{d-1}$ term of every
+trace functional, the entropies included, with a power rate (Section~\ref{sec:tbe-R}); $R=r_0\sqrt{2E_F-r_0^2}$ is the largest angular momentum of an orbit at the Fermi energy that reaches the sphere. The leading law and the $R^{d-1}$ term of the variance are the formulas that Smith, Le Doussal, Majumdar and Schehr~\cite{SLMS} derived (not rigorously), and the $R^{d-1}$ term of the R\'enyi entropies proves, for the harmonic trap and every index $n>0$, their conjectured relation between the entropies and the variance (Remarks~\ref{rem:tb-slms} and \ref{rem:tbe-slms}).
+The channels near $\ell\approx R$ form an edge strip, treated with the mesoscopic cuts of Part~2 (Sections~\ref{sec:tb-edge}, \ref{sec:tbe-strip}--\ref{sec:tbe-strip-cal}). Spherical shells follow from the same channels with two cuts (Section~\ref{sec:tbs}).
+The external input is the uniform asymptotics of the Laguerre (Whittaker) functions of the DLMF~\cite[13.21.23, 13.20.18]{DLMF}, where stated.
+\emph{General wells.} For $H=-\frac{\hbar^2}2\partial_x^2+V$ with a smooth single well $V$, the Fermi-surface division and the commutator bound of the travel-time operator hold exactly as on the lattice; the leading
+logarithm for symmetric power-vanishing trace weights and the constant of the variance follow, given the semiclassical eigenfunction asymptotics of Yafaev~\cite{Yafaev2011} (Section~\ref{sec:ct}). With the same input, Section~\ref{sec:cc} gives the level lattice on every window $|x|\le N^{c_*}$, $0<c_*<\frac14$, and its offset, with power-law errors. It also gives the entropy constants with power-law errors. The power-law error for the centred log counting statistics is uniform on $|\theta|\le\pi-\eta$ for any fixed $0<\eta<\pi$. There the block operator is a Sturm--Liouville operator with a regular singular point at the cut, its regular solution is band-limited and is an eigenfunction of the half-line sine kernel with eigenvalue $\nu(2\pi x)$, which calibrates the levels in $L^2$ near the cut, and the variance, proved independently, closes the far block.
+\input{../notes/trap_balls}
+\input{../notes/continuum_traps}
+\input{../notes/continuum_cut}
+
+\begin{thebibliography}{99}
+\bibitem[P]{P} A. Lewis, \emph{Travel-time entanglement Hamiltonian and entanglement spectrum of one-dimensional inhomogeneous Fermi gases}, the main paper to which this companion belongs.
+\bibitem[BBEPV]{BBEPV} P.-A. Bernard, R. Bonsignori, V. Eisler, G. Parez and L. Vinet,
+\emph{Entanglement Hamiltonian and orthogonal polynomials},
+Nucl. Phys. B \textbf{1020} (2025), 117185,
+\href{https://arxiv.org/abs/2412.12021}{arXiv:2412.12021}.
+\bibitem[BKMM]{BKMM} J. Baik, T. Kriecherbauer, K. T.-R. McLaughlin and P. D. Miller,
+\emph{Discrete Orthogonal Polynomials: Asymptotics and Applications},
+Annals of Mathematics Studies \textbf{164}, Princeton University Press, 2007,
+\href{https://arxiv.org/abs/math/0310278}{arXiv:math/0310278}.
+\bibitem[BDM]{BDM} R. Bhatia, C. Davis and A. McIntosh, \emph{Perturbation of spectral subspaces and solution of
+linear operator equations}, Linear Algebra Appl. \textbf{52/53} (1983), 45--67.
+\bibitem[Ch19]{Charlier} C. Charlier, \emph{Asymptotics of Hankel determinants with a one-cut regular potential and Fisher--Hartwig singularities}, Int. Math. Res. Not. (2019), 7515--7576.
+\bibitem[CNV]{CNV} N. Cramp\'e, R. I. Nepomechie and L. Vinet,
+\emph{Free-Fermion entanglement and orthogonal polynomials},
+J. Stat. Mech. (2019), 093101,
+\href{https://arxiv.org/abs/1907.00044}{arXiv:1907.00044}.
+\bibitem[DLMF]{DLMF} NIST Digital Library of Mathematical Functions, \url{https://dlmf.nist.gov}.
+\bibitem[Du89]{Dunster1989} T. M. Dunster, \emph{Uniform asymptotic expansions for Whittaker's confluent hypergeometric functions},
+SIAM J. Math. Anal. \textbf{20} (1989), 744--760 (cited through its statement in \cite[\S13.21(iii)]{DLMF}).
+\bibitem[GBVA]{GBVA} J. S. Geronimo, O. Bruno and W. Van Assche,
+\emph{WKB and turning point theory for second-order difference equations},
+in \emph{Spectral Methods for Operators of Mathematical Physics},
+J. Janas, P. Kurasov and S. Naboko (eds.), Birkh\"auser, Basel,
+Oper. Theory Adv. Appl. \textbf{154} (2004), 101--138, Theorem 3.8,
+\href{https://doi.org/10.1007/978-3-0348-7947-7_7}{doi:10.1007/978-3-0348-7947-7\_7}.
+\bibitem[Ger09]{Geronimo2009} J. S. Geronimo,
+\emph{WKB and turning point theory for second order difference equations:
+external fields and strong asymptotics for orthogonal polynomials},
+preprint (2009), Theorems 2.5--2.6 and the preceding remark,
+\href{https://arxiv.org/abs/0905.1684}{arXiv:0905.1684}.
+\bibitem[GVZ]{GVZ} F. A. Gr\"unbaum, L. Vinet and A. Zhedanov,
+\emph{Algebraic Heun operator and band-time limiting},
+Commun. Math. Phys. \textbf{364} (2018), 1041--1068,
+\href{https://arxiv.org/abs/1711.07862}{arXiv:1711.07862}.
+\bibitem[HV]{HollenbeckVerbitsky} B. Hollenbeck and I. E. Verbitsky, \emph{Best constants for the Riesz projection},
+J. Funct. Anal. \textbf{175} (2000), 370--392.
+\bibitem[P1]{P1} \emph{Hidden spin of spherical-triangle couplings}, companion
+manuscript in preparation, section ``Reflection folding, Racah algebra and exact Slepian modes''.
+\bibitem[St]{SteinInterp} E. M. Stein, \emph{Interpolation of linear operators}, Trans. Amer. Math. Soc. \textbf{83} (1956), 482--492.
+\bibitem[Sz]{Szego} G. Szeg\H{o}, \emph{Orthogonal Polynomials}, 4th ed., American Mathematical Society, 1975, Theorem~8.22.8
+(Plancherel--Rotach asymptotics of the Hermite polynomials).
+\bibitem[Te]{Teschl} G. Teschl, \emph{Jacobi Operators and Completely Integrable Nonlinear Lattices}, Mathematical Surveys and
+Monographs \textbf{72}, American Mathematical Society, 2000.
+\bibitem[SLMS]{SLMS} N. R. Smith, P. Le Doussal, S. N. Majumdar and G. Schehr, \emph{Counting statistics for noninteracting fermions in a $d$-dimensional potential},
+Phys. Rev. E \textbf{103} (2021), L030105, \href{https://arxiv.org/abs/2008.01045}{arXiv:2008.01045}.
+\bibitem[Ya11]{Yafaev2011} D. R. Yafaev, \emph{The semiclassical limit of eigenfunctions of the Schr\"odinger equation and the
+Bohr--Sommerfeld quantization condition, revisited}, St. Petersburg Math. J. \textbf{22} (2011), 1051--1067,
+\href{https://arxiv.org/abs/1009.1378}{arXiv:1009.1378} (numbering as in arXiv v1).
+\bibitem[vM]{vMoerbeke} P. van Moerbeke, \emph{The spectrum of Jacobi matrices}, Invent. Math. \textbf{37} (1976), 45--81.
+\end{thebibliography}
+\end{document}

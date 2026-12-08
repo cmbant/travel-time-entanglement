@@ -1,0 +1,27 @@
+regular bulk class (b = 0.9, eta = 0.15): 157 channels, d = 2, 3, xi^2 in {0.2, 0.3, 0.5, 0.7, 0.85}, nmax = 100, ..., 800, K from 36 to 401
+[A] lem:tbe-reg(a), (b), prop:tbe-sp-H2: discriminant, slope sum, scale
+PASS lem:tbe-reg(b): e_j = |theta_j - theta_{j-1}| + |r_j - r_{j-1}| <= 8.04 [(1+|x|) j^-2 + 1/K] (8 <= j <= J', x = 0, 1.5), sum_j e_j <= 1.16
+PASS exact diagonal b_j = 4 y_j (e_j - u0)/Omega (lem:tbe-block form), relative error 0.0e+00
+PASS max_j |4a_j a_{j-1} - b_j^2 - y^2(1 - y/Jt)| = 0.900 <= 3 over all channels (j <= J'); control Jt -> 1.1 Jt: 18.5 K (not bounded)
+PASS slope sum = log(4Jt/n_*) - log((1+q)/(1-q)) + O(1/n_* + n_*/K) with n_* = ceil(K^(1/3)): max (error)*min(n_*, K/n_*) = 1.52
+PASS LF = 4 (mu - e_t) sin 2phi = 2 P^(3/2)/(u0 sqrt(mu^2 - alpha^2)) (prop:tb-LF), relative error 1.5e-15
+[B] lem:tbe-turn: lambda_D(x) = log((1+q)/(1-q)) + O(K^(-1/3))
+PASS lambda_D(x), x in {0, +-1}: max |lambda_D - log((1+q)/(1-q))| Jt^(1/3) = 1.31; max error 0.492 for Jt < 40, 0.062 for Jt >= 100 (x = 0 only, Jt >= 100: 0.032)
+PASS control (Dirichlet end, lambda_* = 0): error lambda_D(0) >= 0.43
+[C]/[D]/[G] lattice, calibration, per-channel entropy over the class
+   Jt max|lambda - nu|: 0.179; Jt max spacing err: 1.58; Jt max offset err: 3.94; max |[A,C]| = 1.7e-11
+PASS exact commutant [Ahat, C~] = 0 (prop:tb-comm(iv)), max 1.7e-11
+PASS (CAL)(ii) calibration: Jt max_{|x_r| <= 1.5} |lambda_r - nu(2 pi x_r)| = 0.179 <= 0.4
+PASS control Omega -> 1.1 Omega (Jt >= 60): mean calibration error 0.0203 against 0.00075
+PASS (CAL)(i) phase lattice (|x_r| <= 2.5): Jt max|(G(x_{r+1}) - G(x_r))/pi - 1| = 1.58, Jt max dist(G(x_r)/pi + Tr C + 1/2, Z) = 3.94
+PASS controls (Jt >= 60): mean offset error 0.013; LF -> 1.25 LF: 0.171; turning mass dropped, LF -> LF (1-q)/(1+q): 0.480
+PASS (CH) entropy: max |S_l - (log LF_l/6 + E_1)| = 0.0141 over the class (mean 0.0024); control LF -> 1.25 LF: mean 0.0369
+[E] lem:tbe-eig: envelope (E'), mass beyond J' and off the bulk levels (M') of the eigenvectors, |x| <= 1.5
+PASS (E'): max over eigenvectors of max|Psi_n|/min|Psi_n| on [n_1, J'] = 7.27; (tail) sum_{j>J'} u_j^2/|Psi_{n_1}|^2 <= 2.21; (M') sum over non-bulk levels / |Psi_{n_1}|^2 <= 6.78
+PASS control: the corner solution at a non-eigenvalue has tail mass / |Psi_{n_1}|^2 >= 4.8e+14 (K >= 100) against 2.21 for eigenvectors
+[F] lem:tbe-kernel, lem:tbe-diag: corner kernel and its diagonal
+PASS (K): off-diagonal |C~_{jj'} - P_arc| K/N_1 <= 0.79; diagonal: K |C_nn - (1 - 2 t_+(E_n)/pi)| <= 1.51, |C_nn - (1 - 2 phi/pi)| <= 1.01 N_1/K (N_1 = sqrt K); ||block - P_arc||/(N_1^2/K) <= 0.30
+PASS controls: angle 2phi -> 1.1 (2phi): median ratio of the off-diagonal error to the true one 2.4, of the block norm error 3.0; diagonal branch 2 t_+/pi: error up to 0.77
+PASS pair-sum identity: sqrt(K) |g(1-g) - tau(1-tau)| <= 0.10 at the cuts u0 and E_n; window sum: sqrt(K) |sum_{0<|m-n|<=sqrt K} C_nm^2 - theta(pi - theta)/pi^2| <= 0.14 (theta = pi tau = 2 t_+)
+PASS branch (monotone in the cut): K |g - (1 - tau)| <= 1.51 at u0; control g = tau misses by up to 0.77
+RESULT=PASS

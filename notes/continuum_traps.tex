@@ -1,0 +1,525 @@
+\subsection{The continuum gas in a smooth trap}\label{sec:ct}
+\paragraph{Setting.} Let $V\in C^\infty(\mathbb R,\mathbb R)$ with $V(x)\ge c|x|^\kappa-C$ for some $c,\kappa>0$ and $V$ and all its derivatives polynomially bounded, and let
+$H=-\frac{\hbar^2}2\partial_x^2+V$ on $L^2(\mathbb R)$. Its spectrum is discrete and simple, $E_0<E_1<\cdots$, with real eigenfunctions $\varphi_n$ in the Schwartz class.
+For $N\ge1$ let $P$ be the projection on $\varphi_0,\dots,\varphi_{N-1}$, $E_F=\frac12(E_{N-1}+E_N)$, $h=H-E_F$, $A=(-\infty,x_0)$, $y_n=\varphi_n(x_0)$,
+$y_n'=\varphi_n'(x_0)$, and $C=(\langle\varphi_n,\Id_A\varphi_m\rangle)_{n,m<N}$, the $N\times N$ correlation matrix of the problem (it has the nonzero spectrum of the
+correlation operator of $A$, Proposition~B.13). Harmonic trap: $V=\frac12x^2$, $\hbar=1$.
+
+\paragraph{Classical data.} Suppose $V-E_F$ has exactly two zeros $a<b$, both simple. Put $p(x)=\sqrt{2(E_F-V(x))}$ on $(a,b)$, $t(x)=\int_a^x\dd x'/p$, $T=t(b)$ (the travel time across the orbit,
+half the period), $\omega=\pi/T$, $\tau=t/T$, $\tau_c=\tau(x_0)$ for a cut $x_0\in(a,b)$, and
+\begin{equation}
+ G(x)=\cos(\omega t(x)),\qquad LF:=\frac{4\,p(x_0)^2\,T\,\sin\pi\tau_c}{\pi\hbar}=\frac{8\,(E_F-V(x_0))\,T\,\sin\pi\tau_c}{\pi\hbar}.                    \label{eq:ctLF}
+\end{equation}
+For the harmonic trap $T=\pi$, $E_F=N$, $x_0=\xi\sqrt{2N}$, $\tau_c=1-\varphi/\pi$ with $\cos\varphi=\xi$, and \eqref{eq:ctLF} is Eq.~\eqref{eq:contF}, $LF=8N(1-\xi^2)^{3/2}$. In general
+\eqref{eq:ctLF} is the continuum limit $q_F\to0$ of the scale $LF=L\frac4\pi\sin q_F\sin(\pi\tau_c)v_F\mathcal T_{\rm orb}$ of the global class (Theorem~C.4), with $v_F=p$ and $\mathcal T_{\rm orb}=T$.
+$G$ is the single harmonic of the classical orbit: $G(x(t))=\cos\omega t$. It is $C^\infty$ across the turning points: near $a$, $p^2=2(E_F-V)=(x-a)q(x)$ with $q$ smooth and positive, so
+$u(x):=\operatorname{sign}(x-a)\bigl(\int_a^x|2(E_F-V)|^{-1/2}\bigr)^2=(x-a)m(x)$ is $C^\infty$ on $(-\infty,b)$ with $m>0$, and $G(x)=\Phi(\omega^2u(x))$ with the entire function $\Phi(z)=\sum_{k=0}^\infty(-z)^k/(2k)!$ (the same on $(a,\infty)$ with $\tilde u(x)=\operatorname{sign}(b-x)\bigl(\int_x^b|2(E_F-V)|^{-1/2}\bigr)^2$ and $G(x)=-\Phi(\omega^2\tilde u(x))$, which agree on $(a,b)$ since $\omega T=\pi$); beyond the turning points $G$ continues as
+$\pm\cosh$ of the imaginary travel time, as in Definition~C.2. On both sides of $a$ (for $x>a$ where $p^2>0$, $u=t^2>0$, and for $x<a$ where $p^2<0$, $u=-\tau^2<0$), $p^2(u')^2=4u$ and $p^2u''-V'u'=2$; since $4z\Phi''(z)+2\Phi'(z)+\Phi(z)=0$ for all $z\in\mathbb C$, the chain rule gives, on $[a,b]$ and indeed identically on all of $\mathbb R$,
+\begin{equation}
+ G'V'-G''p^2-\omega^2G=0.                    \label{eq:ctODE}
+\end{equation}
+
+\begin{conjecture}[Continuum traps]\label{ct:conj}\classO\ for the exponents; with the exponents of Theorem~\ref{thm:cc-reduction}, \classP\ given \cite{Yafaev2011} (Theorem~\ref{thm:cc-reduction} of \NF{continuum_cut}).
+For $V$ as above, $E_F$ in a compact set of regular values with two simple turning points, and $x_0\in[a+\delta,b-\delta]$, the phase-lattice and trace conclusions of Theorem~D.1 (not its exact commutation assertion) hold for $C$ with
+$L=N$, $F=LF/N$ of \eqref{eq:ctLF} and $N_{\rm eff}=\Tr C$: the hypotheses \eqref{eq:TCop}, \eqref{eq:FMalpha} of Theorem~B.12 for a window $|x|\le N^{c_*}$, hence
+$\Tr C(1-C)=[\log(LF)+1+\gamma_E]/(2\pi^2)+O(N^{-b})$, the lattice $\Theta(x_r)\in\pi\mathbb Z$, $\Theta(x)=\theta_0+x\log(LF)-\arg\Gamma(\frac12+\mathrm ix)$,
+$\operatorname{dist}(\theta_0/\pi-\Tr C-\frac12,\mathbb Z)\to0$, the Barnes form of the counting statistics on compact subintervals of $(-\pi,\pi)$ and the R\'enyi and von Neumann entropy constants. The errors are weight dependent, as in Theorem~\ref{thm:cc-reduction}.
+\end{conjecture}
+\noindent\classN\ \emph{Numerical evidence} ($V=\frac12x^2+\frac14x^4$ and $V=\frac12x^2+\frac35x^3+\frac14x^4$, $\hbar=1$, $N=50,100,200$, $x_0$ at $0.3\,b$ resp.\ $0.5\,a$, $E_F$ the midgap).
+The variance error $\Tr C(1-C)-[\log(LF)+1+\gamma_E]/(2\pi^2)$ is $\le5\times10^{-3}$ in modulus and oscillates in sign; the logit lattice with offset, $\bigl[x_r\log(LF)-\arg\Gamma(\frac12+\mathrm ix_r)\bigr]/\pi+\Tr C+\frac12\in\mathbb Z$,
+holds for the eight central levels to $\le5\times10^{-3}$ at $N=200$ with no fitted parameter; the block $K=PT_gP/\Omega$ of Proposition~\ref{prop:ctcomm} below has $\|[K,C]\|=O(N^{-1})$, its
+eigenvalues $x$ calibrate the occupations, $|\langle u,Cu\rangle-\nu(2\pi x)|\le2\times10^{-3}$ for $|x|\le3$, and $\max_sx_s^2\lambda_s(1-\lambda_s)\approx0.011$, bounded as in Lemma~D.8.
+This is numerical evidence only.
+\emph{Proved part.} The variance of the conjecture holds, with a rate: $\Tr C(1-C)=\frac{\log(LF)+1+\gamma_E}{2\pi^2}+O(\hbar^{1/3}\log\frac1\hbar)$ for every smooth $V\to\infty$, with no regularity at infinity, i.e.\ $O(N^{-b})$ for every $b<\frac13$ (with $\hbar\asymp N^{-1}$), and hence the leading term $\frac{\log(1/\hbar)}{2\pi^2}+O(1)$: Proposition~\ref{prop:ctlead} (\classP\ given \cite{Yafaev2011}, whose regularity hypothesis (Y) is removed by the cut-off comparison of Proposition~\ref{prop:ctcut}). The same comparison transfers to a general $V$ every conclusion of the conjecture that concerns the spectrum of $C$ (Corollary~\ref{cor:ctcutC}). The leading term $\frac{\langle h\rangle}{2\pi^2}\log N$ of every trace functional $h=H(\lambda(1-\lambda))$ with $|H(x)|\le Cx^\alpha$, $\alpha>0$ (every R\'enyi index, the counting law of the entanglement energies), holds for every such $V$ as well (Proposition~\ref{prop:ctent}, \classP\ given \cite{Yafaev2011}). Everything else in the conjecture (the lattice, the logits, the offset, the counting statistics, the constants of the entropies) holds with power-law rates on every window $|x|\le N^{c_*}$, $c_*<\frac14$: Theorem~\ref{thm:cc-reduction} of \NF{continuum_cut} (\classP\ given \cite{Yafaev2011}, through the variance), with trace errors $O(N^{-b_h})$ for every $b_h<\min\{\sigma\min(\frac16,b_1),2\delta\}$ for a weight analytic in the logit strip of half-width $\delta$ and $0<b_1<\min(\frac13-\frac43c_*,\frac14)$. What remains open is the exponents of case (G): the rate $\frac16$ there is set by the smoothing height $\hbar^{1/3}$ of the kernel row (Lemma~\ref{lem:cc-W}), and the window $c_*<\frac14$ by the corner comparison (Lemma~\ref{lem:cc-corner}).
+
+\subsection{What is proved for every $V$}
+\begin{proposition}[Christoffel--Darboux structure and the transition moments]\label{prop:ctloewner}\classP
+(a) For $n\ne m$, $(E_n-E_m)\,C_{nm}=\frac{\hbar^2}2\,(y_ny_m'-y_my_n')$, so the matrix $(E_l-E_n)C_{ln}$, $l\ge N>n$, has rank $\le2$.
+(b) With $\gamma_F=(E_N-E_0)/(E_N-E_{N-1})$, for every $p>0$
+\[
+ \Tr[C(1-C)]^p\le2^{1+2p}\Bigl(1+\frac{\log(16\gamma_F)}{2p\pi^2}\Bigr).
+\]
+\end{proposition}
+\begin{proof}
+(a) $\varphi_n''=2\hbar^{-2}(V-E_n)\varphi_n$, so $\varphi_n\varphi_m''-\varphi_m\varphi_n''=2\hbar^{-2}(E_n-E_m)\varphi_n\varphi_m$; integrate over $(-\infty,x_0)$, the boundary terms at $-\infty$ vanish.
+(b) Let $\mathsf W=\Id_A$, $B=(1-P)\mathsf WP$. Then $B^*B=P\mathsf W(1-P)\mathsf WP$ has the nonzero spectrum of $C(1-C)$, so $\|B\|\le\frac12$ and the left side is $\sum_js_j(B)^{2p}$.
+For $M>N$ let $B_M$ be the $(M-N)\times N$ matrix $\langle\varphi_l,\mathsf W\varphi_n\rangle$, $N\le l<M$, $n<N$, which is $\Id_{N\le l<M}B$ in the eigenbases. Then $\|B_M\|\le\frac12$, and with
+$X_{\rm in}=\operatorname{diag}(E_n)_{n<N}$, $X_{\rm out}=\operatorname{diag}(E_l)_{N\le l<M}$ the matrix $X_{\rm out}B_M-B_MX_{\rm in}$ has rank $\le2$ by (a). The spectra lie in $[E_0,E_{N-1}]$ and $[E_N,E_{M-1}]$, of cross-ratio
+$\frac{(E_N-E_0)(E_{M-1}-E_{N-1})}{(E_N-E_{N-1})(E_{M-1}-E_0)}\le\gamma_F$. Lemma~B.14 with $r=2$ gives the bound for $\sum_js_j(B_M)^{2p}$ uniformly in $M$. As $M\to\infty$,
+$B_M^*B_M\uparrow B^*B$ with $B$ Hilbert--Schmidt ($\sum|C_{ln}|^2\le\Tr C(1-C)<\infty$ since $C$ has finite rank), so $s_j(B_M)\uparrow s_j(B)$ and the bound passes to the limit.
+\end{proof}
+This is Lemma~D.2(a), (c) with the Hermite relation $E_n-E_m=n-m$ replaced by the actual spectrum; nothing else of case (H) is used. For $E_F$ in a compact set of regular values, Lemma~\ref{lem:ctwkb} below gives $E_N-E_{N-1}=\hbar\omega(1+O(\hbar))$ and $E_N-E_0\le C$, so $\gamma_F\asymp\hbar^{-1}\asymp N$; more generally, whenever $\gamma_F\le N^{\kappa_0}$, \eqref{eq:FMalpha} holds with $L=N$, $M=M(\sigma,\kappa_0)$, for every $\sigma\in(0,1]$, $p=\sigma/2$.
+\begin{corollary}[Reduction]\label{cor:ctreduce}\classP
+For the continuum gas in a trap with $E_F$ in a compact set of regular values (or whenever $\gamma_F\le N^{\kappa_0}$), the hypothesis \eqref{eq:FMalpha} of Theorem~B.12 holds automatically; what remains is the phase-lattice setting of Lemma~B.6 (with $L=N$, $F=LF/N$) and \eqref{eq:TCop}.
+\end{corollary}
+
+\begin{proposition}[Exact commutation with the cut; exact Fermi-surface division]\label{prop:ctfsdiv}\classP
+Let $g\in C^4(\mathbb R)$ be polynomially bounded with its derivatives, $g(x_0)=0$, $T_g=gh+hg$ and $\operatorname{ad}_H^2(g)=[H,[H,g]]$ (on Schwartz functions).
+(a) $T_g\psi=-\hbar^2(g\psi')'-\frac{\hbar^2}2g''\psi+2g(V-E_F)\psi$, and $T_g(\Id_A\psi)=\Id_AT_g\psi$ in $\mathcal D'(\mathbb R)$ for every Schwartz $\psi$. Thus $T_A=\Id_AT_g|_{L^2(A)}$ is the Sturm--Liouville operator
+$-\hbar^2(g\psi')'-\frac{\hbar^2}2g''\psi-g\,p^2\psi$ on $A$, singular at $x_0$.
+(b) For every $G\in C^4$ (polynomially bounded with its derivatives), $g=G-G(x_0)$ and every $\omega$,
+\[
+ \operatorname{ad}_H^2(g)-\hbar^2\omega^2G=\{h,-\hbar^2G''\}-\tfrac14\hbar^4G''''+\hbar^2\rho,\qquad\rho:=G'V'-G''p^2-\omega^2G,\ p^2:=2(E_F-V).
+\]
+(c) Hence, for the eigenfunctions and $l\ne k$,
+\begin{equation}
+ \bigl((E_l-E_k)^2-\hbar^2\omega^2\bigr)g_{lk}=(E_l+E_k-2E_F)\,(-\hbar^2G'')_{lk}-\tfrac14\hbar^4(G'''')_{lk}+\hbar^2\rho_{lk}.                    \label{eq:ctfsdiv}
+\end{equation}
+If $G$ is the profile of the classical orbit at $E_F$ and $\omega=\pi/T$, then $\rho=0$ on the orbit \eqref{eq:ctODE}.
+\end{proposition}
+\begin{proof}
+(a) $h(g\psi)=-\frac{\hbar^2}2(g\psi''+2g'\psi'+g''\psi)+(V-E_F)g\psi$ gives the form of $T_g$. For $\chi=\Id_A\psi$, $\chi'=\Id_A\psi'-\psi(x_0)\delta_{x_0}$ and $g\delta_{x_0}=0$, so $g\chi'=\Id_Ag\psi'$ and $(g\chi')'=\Id_A(g\psi')'-g(x_0)\psi'(x_0)\delta_{x_0}=\Id_A(g\psi')'$.
+(b) Expand both sides on a test function $\psi$: $\operatorname{ad}_H^2(g)=\hbar^4g''\partial^2+\hbar^4g'''\partial+\frac14\hbar^4g''''+\hbar^2g'V'$ (from $[H,g]=-\hbar^2(g'\partial+\frac12g'')$), and
+$\{h,b\}=-\hbar^2(b\partial^2+b'\partial+\frac12b'')-bp^2$; with $b=-\hbar^2G''$ the second- and first-order terms match, and the zeroth-order terms differ by $-\frac14\hbar^4G''''+\hbar^2(G'V'-G''p^2-\omega^2G)$. (This identity is verified symbolically for arbitrary $V$, $G$, $\psi$ in [1].)
+(c) Take the matrix element between $\varphi_l,\varphi_k$ of (b): $\langle\varphi_l,\operatorname{ad}_H^2(g)\varphi_k\rangle=(E_l-E_k)^2g_{lk}$, $\langle\varphi_l,\{h,b\}\varphi_k\rangle=(E_l+E_k-2E_F)b_{lk}$ and $G_{lk}=g_{lk}$ for $l\ne k$.
+\end{proof}
+\begin{remark}[Phase-space reading of Proposition~\ref{prop:ctfsdiv}]\label{rem:ctphasespace}
+\classP\ for the identities, \classO\ for the converse in (3). Write $H_{\rm cl}=\frac12p^2+V(x)$ and $\{\cdot,\cdot\}$ for the Poisson bracket, and let $T$ be the travel time of the orbit at $E_F$ between its turning points, $\omega=\pi/T$.
+(1) \emph{Classical.} For a function $G(x)$, $\{H_{\rm cl},\{H_{\rm cl},G\}\}=G''p^2-G'V'$. On the Fermi shell $p^2=p_F(x)^2:=2(E_F-V(x))$ the travel time advances uniformly, $\dot\tau=1/T$, so $G=\cos\pi\tau$ is the first harmonic of the motion, $\frac{\dd^2}{\dd t^2}G=-\omega^2G$: this is \eqref{eq:ctODE}, $\rho=0$ on the orbit. Off the shell, $\{H_{\rm cl},\{H_{\rm cl},G\}\}+\omega^2G=G''(p^2-p_F^2)-\rho=2G''(H_{\rm cl}-E_F)-\rho$.
+(2) \emph{Quantum.} Since $[A,B]\leftrightarrow\mathrm i\hbar\{A,B\}$, $\operatorname{ad}_H^2(g)\leftrightarrow-\hbar^2\{H_{\rm cl},\{H_{\rm cl},G\}\}$, and Proposition~\ref{prop:ctfsdiv}(b) is the exact operator form of (1): the shell term $2G''(H_{\rm cl}-E_F)$ becomes $\{h,-\hbar^2G''\}$ (divisible by $h$, which is what the Fermi-surface division uses: its matrix elements carry $E_l+E_k-2E_F$, small for pairs straddling $E_F$ but not zero), $\rho$ is the classical residual (zero on all of $\mathbb R$ for the profile of \eqref{eq:ctODE}; only the residual $\rho_\chi$ of the cut-off profile in Proposition~\ref{prop:ctcomm} is nonzero, on $\operatorname{supp}\chi'$ in the forbidden region), and the only genuinely quantum term is $-\frac14\hbar^4G''''$.
+(3) \emph{The harmonic trap.} $G=\cos\pi\tau$ is affine in $x$ iff $p_F(x)^2\propto1-(\alpha+\beta x)^2$ on the orbit (from $G'=-\pi\sin(\pi\tau)/(Tp_F)$), i.e.\ iff $V$ is quadratic there; for $V=\frac12x^2$, $T=\pi$, $\omega=1$ and $G'V'-\omega^2G\equiv0$ on all of $\mathbb R$, so every term on the right of (b) vanishes, $g_{lk}=0$ unless $|E_l-E_k|=\hbar$, and $T_g$ commutes exactly with the cut correlation matrix (the continuum form of Lemma~D.2(b)). The converse (exact commutation for every $N$ and cut only if $V$ is harmonic) is plausible but not proved (\classO). Note that it is $G$, not $\tau$, that is affine.
+\end{remark}
+So the whole of the Fermi-surface division of Lemma~C.7 (five steps, with a tridiagonal $B_1$ and a pentadiagonal remainder $R$) is, in the continuum, one line: $B_1=-\hbar^2G''$ and $R=-\frac14\hbar^4G''''$ are \emph{multiplication operators}. For the
+harmonic trap $G$ is affine in $x$ ($G=\cos t$, $x=-\sqrt{2N}\cos t$), $G''=G''''=0$ and $\rho=0$: the commutation of $T_g$ with $P$ is exact (Lemma~D.2(b)).
+
+\begin{lemma}[Continuum WKB level spacing]\label{lem:ctwkb}\classP
+Let $V\in C^\infty(\mathbb R,\mathbb R)$ with $V(x)\to+\infty$ as $|x|\to\infty$, and let $\mathcal K$ be a compact interval of regular energies of $V$ (each $E\in\mathcal K$ has two simple turning points $a(E)<b(E)$). There exist $\varepsilon_1>0$, $\hbar_0>0$ and $C>0$ such that for all $\hbar\in(0,\hbar_0]$, the eigenvalues of $H=-\frac{\hbar^2}2\partial_x^2+V(x)$ in $\mathcal K_{\varepsilon_1}=\{E:\operatorname{dist}(E,\mathcal K)\le\varepsilon_1\}$ satisfy
+\begin{equation}
+ \bigl|I(E_l)-I(E_k)-\pi\hbar(l-k)\bigr|\le C\hbar|E_l-E_k|,\qquad E_{k+1}-E_k=\frac{\pi\hbar}{T(E_k)}\bigl(1+O(\hbar)\bigr),                    \label{eq:ctwkb-gap}
+\end{equation}
+where $I(E)=\int_{a(E)}^{b(E)}\sqrt{2(E-V(x))}\,\dd x$ and $I'(E)=T(E)\in[T_{\min},T_{\max}]$. In particular, $c_0\hbar|l-k|\le|E_l-E_k|\le C_0\hbar|l-k|$ on $\mathcal K_{\varepsilon_1}$, every subinterval of $\mathcal K_{\varepsilon_1}$ of length $C_0\hbar$ contains an eigenvalue, and for $E_F\in\mathcal K$ and $\omega=\pi/T(E_F)$, consecutive gaps near $E_F$ satisfy $E_{k+1}-E_k=\hbar\omega(1+O(\hbar))$ for $|k-N|\le2$.
+\end{lemma}
+\begin{proof}
+Fix $\varepsilon_1>0$ small enough that for all $E\in\mathcal K_{\varepsilon_1}$, $E-V(x)$ has two simple zeros $a(E)<b(E)$ with $-V'(x)\ge2c_1>0$ on $[a(E)-2\delta_0,a(E)+2\delta_0]$, $V'(x)\ge2c_1>0$ on $[b(E)-2\delta_0,b(E)+2\delta_0]$ and $b(E)-a(E)\ge4\delta_0$, and fix $x_0=\frac12(a(E_-)+b(E_-))$, $E_-=\min\mathcal K_{\varepsilon_1}$: as $a'(E)=1/V'(a(E))<0<b'(E)$, $[a(E_-),b(E_-)]\subset[a(E),b(E)]$ and $x_0\in[a(E)+2\delta_0,b(E)-2\delta_0]$ for every $E\in\mathcal K_{\varepsilon_1}$ (an interval).
+
+\emph{Step 1 (Pr\"ufer angle and Wronskian derivative).} For $E\in\mathcal K_{\varepsilon_1}$ let $u(x;E)$ and $v(x;E)$ be the nontrivial real solutions of $-\frac{\hbar^2}2y''+(V-E)y=0$ in $L^2(-\infty,x_0)$ and $L^2(x_0,\infty)$ (unique up to normalization, and smooth in $E$ in $H^2$ via the positive Dirichlet resolvent on $(-\infty,a(E)-\delta_0/2)$ and $(b(E)+\delta_0/2,\infty)$, where $V-E\ge c_2>0$). With $p_0=p(x_0;E)=\sqrt{2(E-V(x_0))}\ge c>0$, set
+\begin{multline*}
+ Z^u(E)=p_0^{1/2}u(x_0;E)+\mathrm i\hbar p_0^{-1/2}u'(x_0;E) \\
+   =|Z^u(E)|\e^{-\mathrm i\alpha^u(E)},\qquad
+ Z^v(E)=p_0^{1/2}v(x_0;E) \\
+   +\mathrm i\hbar p_0^{-1/2}v'(x_0;E)=|Z^v(E)|\e^{-\mathrm i\alpha^v(E)},
+\end{multline*}
+with continuous lifts $\alpha^u,\alpha^v$ and fluxes $\mathcal N_u(E)=|Z^u(E)|^2>0$, $\mathcal N_v(E)=|Z^v(E)|^2>0$. Differentiating the ODE in $E$ gives $\frac{\dd}{\dd x}(u'\partial_Eu-u\partial_Eu')=\frac2{\hbar^2}u^2$; integrating over $(-\infty,x_0]$ and using $\tan\alpha^u=-\hbar u'(x_0)/(p_0u(x_0))$ and $\partial_Ep_0=1/p_0$ yields the exact Wronskian identities
+\begin{multline*}
+ \partial_E\alpha^u(E) \\
+   =\frac2{\hbar\mathcal N_u(E)}\int_{-\infty}^{x_0}u(x;E)^2\,\dd x \\
+   -\frac{\sin2\alpha^u(E)}{2p_0^2},\qquad \\
+   -\partial_E\alpha^v(E) \\
+   =\frac2{\hbar\mathcal N_v(E)}\int_{x_0}^\infty v(x;E)^2\,\dd x \\
+   +\frac{\sin2\alpha^v(E)}{2p_0^2}.
+\end{multline*}
+In particular $\Theta(E):=\alpha^u(E)-\alpha^v(E)$ has $\Theta(E)\in\pi\mathbb Z$ iff $E$ is an eigenvalue of $H$.
+
+\emph{Step 2 (Pohozaev/virial multiplier across the turning point).} On $[a(E)-\frac32\delta_0,x_0]$, write $E-V(x)=(x-a(E))W(x;E)$, where $W(x;E)=-\int_0^1V'(a(E)+\theta(x-a(E)))\,\dd\theta\ge c_1>0$ is smooth with $\|W\|_{C^3}\le C$. Define
+\[
+ q(x;E):=W(x;E)^{-1/2}\int_0^1W\bigl(a(E)+t^2(x-a(E));E\bigr)^{-1/2}\,\dd t.
+\]
+Then $q(\cdot;E)\in C^3([a(E)-\frac32\delta_0,x_0])$ with $\|q\|_{C^3}\le C$ uniformly in $E$, $q(x;E)=\frac1{p(x;E)}\int_{a(E)}^x\frac{\dd y}{p(y;E)}$ for $a(E)<x\le x_0$, and differentiating $(x-a)^{1/2}W(x)^{1/2}q(x)$ in $x$ (integrating by parts in $t$) shows that $2q'(x)(E-V(x))-q(x)V'(x)=1$ identically on $[a(E)-\frac32\delta_0,x_0]$. Consequently, the virial flux
+\[
+ \widetilde{\mathcal J}(x):=\Bigl(q(x)(E-V(x))+\frac{\hbar^2}4q''(x)\Bigr)u(x)^2+\frac{\hbar^2}2q(x)u'(x)^2-\frac{\hbar^2}2q'(x)u(x)u'(x)
+\]
+satisfies, by $-\frac{\hbar^2}2u''=(E-V)u$, the exact identity
+\begin{multline*}
+ \widetilde{\mathcal J}'(x) \\
+   =\Bigl(2q'(x)(E-V(x))-q(x)V'(x)+\frac{\hbar^2}4q'''(x)\Bigr)u(x)^2 \\
+   =\Bigl(1+\frac{\hbar^2}4q'''(x)\Bigr)u(x)^2 \\
+   \qquad\forall x\in\bigl[a(E)-\tfrac32\delta_0,x_0\bigr].
+\end{multline*}
+
+\emph{Step 3 (Forbidden tail and evaluation at $x_0$).} Let $\eta\in C^\infty(\mathbb R,[0,1])$ equal $1$ on $(-\infty,a(E)-\delta_0]$ and $0$ on $[a(E)-\delta_0/2,\infty)$, where $V-E\ge c_2>0$ on $\operatorname{supp}\eta$. Integrating $\int\eta^2u(-\frac{\hbar^2}2u''+(V-E)u)=0$ by parts gives
+\[
+ \int_{-\infty}^{a(E)-\delta_0}\Bigl(\frac{\hbar^2}2u'^2+c_2u^2\Bigr)\,\dd x\le\frac{\hbar^2}2\int_{a(E)-\delta_0}^{a(E)-\delta_0/2}(\eta')^2u^2\,\dd x\le C\hbar^2\int_{a(E)-\delta_0}^{x_0}u^2\,\dd x.
+\]
+Choosing $x_*\in[a(E)-\frac32\delta_0,a(E)-\delta_0]$ by the mean value theorem so that $\frac{\hbar^2}2u'(x_*)^2+u(x_*)^2\le C\hbar^2\int_{a(E)-\delta_0}^{x_0}u^2$ gives $|\widetilde{\mathcal J}(x_*)|+\int_{-\infty}^{x_*}u^2\le C\hbar^2\int_{x_*}^{x_0}u^2$, and integrating $\widetilde{\mathcal J}'=(1+O(\hbar^2))u^2$ over $[x_*,x_0]$ yields
+\[
+ \int_{-\infty}^{x_0}u(x;E)^2\,\dd x=\bigl(1+O(\hbar^2)\bigr)\widetilde{\mathcal J}(x_0)=\frac12\mathcal N_u(E)\int_{a(E)}^{x_0}\frac{\dd y}{p(y;E)}+O\bigl(\hbar\mathcal N_u(E)\bigr),
+\]
+since at $x_0$, $q(x_0)\frac12p_0^2u(x_0)^2+\frac{\hbar^2}2q(x_0)u'(x_0)^2=\frac12q(x_0)p_0\mathcal N_u(E)$ and $|u(x_0)|+|\hbar u'(x_0)|\le C\mathcal N_u(E)^{1/2}$. The symmetric estimate for $v$ on $[x_0,\infty)$ gives $\int_{x_0}^\infty v^2=\frac12\mathcal N_v(E)\int_{x_0}^{b(E)}\frac{\dd y}{p(y;E)}+O(\hbar\mathcal N_v(E))$. Inserting both into Step~1 gives $\Theta'(E)=\frac{T(E)}\hbar(1+O(\hbar))>0$; integrating $\hbar\Theta'(E)=I'(E)+O(\hbar)$ between eigenvalues $E_k,E_l\in\mathcal K_{\varepsilon_1}$ (where $\Theta(E_l)-\Theta(E_k)=\pi(l-k)$) gives \eqref{eq:ctwkb-gap}.
+\end{proof}
+
+\begin{proposition}[The continuum commutator]\label{prop:ctcomm}\classP
+Let $V$, $N$, $E_F$ be as above, with two simple turning points $a<b$ of $V-E_F$, $E_F$ in a compact set of regular values, $x_0\in[a+\delta,b-\delta]$. Let $\chi\in C_c^\infty$ equal $1$ on $[a-\delta',b+\delta']$ ($\delta'>0$), $G_\chi=\chi G$, $g=G_\chi-G(x_0)$ and
+$T=T_g$. Then $\|[T,P]\|\le C\bigl(\hbar^2\|G_\chi''\|_\infty+\hbar^3\|G_\chi''''\|_\infty\bigr)+O(\hbar^m)\le C\hbar^2$ for every $m$, with $C$ depending only on the bounds on $G_\chi$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:ctwkb}, for $\hbar\le\hbar_0$ the eigenvalues near $E_F$ satisfy $E_{k+1}-E_k=\hbar\omega(1+O(\hbar))$ for $|k-N|\le2$, so
+\[
+ E_{N+1}-E_{N-1}\ge1.8\hbar\omega,\qquad E_N-E_{N-2}\ge1.8\hbar\omega,\qquad E_N-E_{N-1}\ge\tfrac12\hbar\omega.
+\]
+Moreover, by \eqref{eq:ctODE} on all of $\mathbb R$, $\rho_\chi:=G_\chi'V'-G_\chi''p^2-\omega^2G_\chi=\chi'(GV'-2G'p^2)-\chi''Gp^2$ is supported in $\operatorname{supp}\chi'\subset(-\infty,a-\delta']\cup[b+\delta',\infty)$, where $V-E_F\ge3\delta_1>0$. Applying the Agmon estimate of Lemma~\ref{lem:ctagmon} below on $x\le a-\delta'/2$ and $x\ge b+\delta'/2$ gives $\|\rho_\chi\varphi_k\|_{L^2}\le C\e^{-c/\hbar}$ for every $k<N$, and since $N=\operatorname{rank}P\le C/\hbar$ (Sturm count, Step~5 of Proposition~\ref{prop:ctlead}), $\|\rho_\chi P\|\le\|\rho_\chi P\|_{\rm HS}\le C\hbar^{-1/2}\e^{-c/\hbar}\le C_m\hbar^m$ for every $m\ge1$.
+Write $x_k=E_F-E_k>0$ $(k<N)$, $y_l=E_l-E_F>0$ $(l\ge N)$, $s=x+y=E_l-E_k$. Then $[T,P]=X-X^*$, $X=(1-P)TP$, $X_{lk}=(y_l-x_k)g_{lk}$, and $X_{N,N-1}=0$ because $E_F$ is the midgap ($y_N=x_{N-1}$).
+By \eqref{eq:ctfsdiv} with $b=-\hbar^2G_\chi''$ and $r=-\frac14\hbar^4G_\chi''''+\hbar^2\rho_\chi$, for every cross pair $(l,k)\ne(N,N-1)$ (where $s\ge1.8\hbar\omega$),
+$X_{lk}=M_b(x_k,y_l)\,b_{lk}+M_a(x_k,y_l)\,r_{lk}$ with $M_b=\frac{(y-x)^2}{(x+y)^2}\psi\bigl(\frac{x+y}{\hbar\omega}\bigr)$, $M_a=\frac{y-x}{(x+y)^2}\psi\bigl(\frac{x+y}{\hbar\omega}\bigr)$, $\psi$ of Lemma~C.6(ii) (for $s\ge\frac32\hbar\omega$, $\psi(s/\hbar\omega)=s^2/(s^2-\hbar^2\omega^2)$).
+At the Fermi pair both sides vanish ($y=x$), so the identity holds for all cross pairs. Hence $X=M_b\circ(b_{lk})+M_a\circ(r_{lk})$, where $(b_{lk})$, $(r_{lk})$ are the cross blocks of the bounded multiplication operators $b$, $r$, of norms $\le\|b\|_\infty$, $\|r\|$.
+By Lemma~C.6, $\|M_b\|_{\rm S}\le2C_\psi$. For $M_a$ write $\frac{y-x}{(x+y)^2}=\frac1{x+y}-\frac{2x}{(x+y)^2}$; with $\frac1{x+y}=\int_0^\infty\e^{-tx}\e^{-ty}\dd t$ and $\frac x{(x+y)^2}=\int_0^\infty t\,x\e^{-tx}\,\e^{-ty}\dd t$, $\sup_x x\e^{-tx}\le1/(\e t)$ and
+$x,y\ge x_{N-1}=y_N\ge\hbar\omega/4$, the integral bound of Lemma~C.6 gives $\|\frac1{x+y}\|_{\rm S}\le\frac2{\hbar\omega}$ and $\|\frac x{(x+y)^2}\|_{\rm S}\le\int_0^\infty\frac1\e\,\e^{-t\hbar\omega/4}\dd t=\frac4{\e\hbar\omega}$, so $\|\frac{y-x}{(x+y)^2}\|_{\rm S}\le\frac5{\hbar\omega}$ and $\|M_a\|_{\rm S}\le5C_\psi/(\hbar\omega)$ (submultiplicativity).
+Therefore $\|X\|\le2C_\psi\hbar^2\|G_\chi''\|_\infty+5C_\psi(\hbar\omega)^{-1}\bigl(\frac14\hbar^4\|G_\chi''''\|_\infty+\hbar^2\|\rho_\chi P\|\bigr)$, where $\|(1-P)\rho_\chi P\|\le\|\rho_\chi P\|\le C_m\hbar^m$.
+\end{proof}
+The normalised block $K=PT_gP\allowbreak |_{\operatorname{Ran}P}/\Omega$, with the corner normalisation $\Omega=2\sin(\pi\tau_c)\allowbreak |T_{N-1,N-2}|$ (that of Lemma~C.3), has $\|[K,C]\|\le2\|X\|/\Omega$, which is $O(\hbar)=O(N^{-1})$ if $\Omega\asymp\hbar$;
+the latter is the first-harmonic statement $g_{N-1,N-2}\to\frac12$ (a WKB matrix element), not proved here. Indeed $[K,C]=\Omega^{-1}(P\Id_AP^\perp TP-PTP^\perp\Id_AP)$ because $[T,\Id_A]=0$ (Proposition~\ref{prop:ctfsdiv}(a)).
+This is the continuum $\|[\hat A,C]\|=O(L^{-1})$ of Proposition~C.8. \classN\ In the scaling $H=-\frac{\hbar^2}2\partial^2+\frac12x^2+\frac14x^4$, $E_F\approx2$, $x_0=0.3\,b$, $\|X\|/\hbar^2=0.0094,0.0094,0.0093$ and $\Omega/(2\hbar\omega\sin\varphi)=0.976,0.988,0.994$ for $\hbar=0.08,0.04,0.02$ ($N=19,37,75$), $\varphi=\pi(1-\tau_c)$: the bound $O(\hbar^2)$ is attained and $\Omega=2\hbar\omega\sin\varphi\,(1+O(\hbar))$.
+
+\subsection{The variance of the continuum gas}\label{sec:ctvar}
+The variance needs no block spectrum. By the proof of Proposition~\ref{prop:ctloewner}(b), $\Tr C(1-C)=\sum_{l\ge N>n}C_{ln}^2$, and by Proposition~\ref{prop:ctloewner}(a)
+$C_{ln}=\frac{\hbar^2}2(y_ly_n'-y_ny_l')/(E_l-E_n)$ involves only the values $y_n,y_n'$ of the eigenfunctions at the bulk point $x_0$ and the spectrum. Liouville--Green (WKB) at $x_0$ turns this into explicit sums, in which the global
+quantisation enters only through $E_n$ and the normalisation $\int\varphi_n^2=1$.
+
+\paragraph{The leading term and the constant.} The logarithm needs only Liouville--Green on a window of regular energies around $E_F$ of small fixed width $\varepsilon$, and the displacement bound of Proposition~\ref{prop:ctloewner} off it. This is the mechanism of Proposition~\ref{prop:tb-bulk} (\NF{trap_balls}), where the window asymptotics are the Laguerre ones of Lemma~\ref{lem:tb-PR}, uniform in the channel; here they are Yafaev's, for one well.
+The constant needs the off-window part exactly, and that part is \emph{local}: by Proposition~\ref{prop:ctloewner}(a) it is the integral of the kernel $(E-E')^{-2}$ against the pair measure of the Cauchy data $(y_n,y_n')$ at $x_0$. The smoothings of these measures at a height $\delta\gg\hbar$ are those of the free particle at $x_0$ up to $O(\hbar^2\delta^{-3})$: the Weyl functions of the Cauchy data are given by Liouville--Green for \emph{complex} energy, with the far potential entering only through exponentially small terms (Lemma~\ref{lem:ctriccati}), and the sharp thresholds cost $O(\delta\log\frac1\delta)$ (Lemma~\ref{lem:ctoffrate}). The off-window sum is therefore the closed form $\theta/(2\pi^2)$ of \eqref{eq:ctoff}, which depends on $V$ only through $p_F=p_{E_F}$ and the two thresholds $t_\pm$, up to $O(\hbar^{1/3}\log\frac1\hbar)$. The window between the same thresholds, evaluated by the exact lattice sum and the exact smooth remainder, supplies $T_F\sin\pi\tau_F$, the lattice constant $1+\gamma_E$ and $-\theta/(2\pi^2)$: the thresholds cancel \emph{exactly}, no limit $\varepsilon\to0$ is taken, and the window carries no $O(\varepsilon)$ error.
+Call $E$ \emph{regular} if $V-E$ has exactly two zeros $a(E)<b(E)$, both simple (then $V<E$ on $(a,b)$ and $V>E$ off $[a,b]$, as $V$ is confining). The regular energies form an open set, on which $a,b$ are smooth.
+For the input of the window Liouville--Green asymptotics we use, with $v=2V$, $\lambda=2E$ (so that $-\hbar^2\psi''+v\psi=\lambda\psi$ is $H\psi=E\psi$), the regularity hypothesis of \cite{Yafaev2011} at infinity:
+\begin{enumerate}
+\item[(Y)] (Assumption~2.1 of \cite{Yafaev2011}) for some $\rho_0>1$ and every $E$ in a neighbourhood of the compact set $\mathcal K$ below, $\bigl(|V-E|^{-3}V'^2+|V-E|^{-2}|V''|\bigr)\bigl(\int_0^x|V-E|^{1/2}\bigr)^{\rho_0}$ is bounded for large $|x|$.
+\end{enumerate}
+(Y) holds with $\rho_0=2$ for every polynomial $V$ of even degree $2m$ with positive leading coefficient (each factor in the first bracket is $O(|x|^{-2m-2})$, the integral is $O(|x|^{m+1})$), in particular for the two wells of the numerical checks, and, as noted in \cite[\S2.1]{Yafaev2011}, for potentials behaving like $|x|^\beta$ or $\e^{\beta|x|}$ at infinity. It can fail for a smooth confining $V$ (e.g.\ $V=U(1+\frac12\sin x^3)$ with $U$ a polynomial: $V''\sim x^8$, so the first bracket does not tend to $0$). \emph{(Y) is not assumed for the wells below:} it is imposed on a modification $\tilde V$ of $V$ in the classically forbidden region, where it holds by construction, and the comparison of Proposition~\ref{prop:ctcut} transfers the conclusions to $V$ at the cost $O(\e^{-c/\hbar})$.
+
+\begin{lemma}[Local Weyl laws for the Cauchy data at $x_0$]\label{lem:ctweyl}\classP
+Let $V$ be as in the Setting, $x_0\in\mathbb R$, $V_0=V(x_0)$, $V_{\min}=\min V$. For $s,t>0$ and $0<\hbar\le1$ put
+\begin{multline*}
+ L_{11}(t)=\hbar\sum_n\e^{-tE_n}y_n^2,\quad L_{22}(t) \\
+   =\hbar^3\sum_n\e^{-tE_n}y_n'^2, \\
+   \quad L_{12}(t)=\hbar^2\sum_n\e^{-tE_n}y_ny_n',\qquad
+ \mu_\hbar=\frac{\hbar^4}4\sum_{l,n}(y_ly_n'-y_ny_l')^2\,\delta_{(E_l,E_n)},
+\end{multline*}
+and let $\bar\nu_{11}(\dd E)=\frac{\Id_{E>V_0}\dd E}{\pi p_E}$, $\bar\nu_{22}(\dd E)=\frac{p_E\Id_{E>V_0}\dd E}\pi$, $p_E=\sqrt{2(E-V_0)}$, $\bar\mu=\frac14(\bar\nu_{11}\otimes\bar\nu_{22}+\bar\nu_{22}\otimes\bar\nu_{11})$.
+(a) $L_{11}(t)\le Ct^{-1/2}$, $L_{22}(t)\le Ct^{-3/2}$ for $t\le1$, uniformly in $\hbar$; and for every $t>0$, as $\hbar\to0$,
+$L_{11}(t)\to\frac{\e^{-tV_0}}{\sqrt{2\pi t}}$, $L_{22}(t)\to\frac{\e^{-tV_0}}{\sqrt{2\pi}\,t^{3/2}}$, $L_{12}(t)\to0$. These are the Laplace transforms of $\bar\nu_{11}$, $\bar\nu_{22}$, $0$.
+(b) $\mu_\hbar\to\bar\mu$ vaguely on $[V_{\min},\infty)^2$.
+(c) For $E_*\in\mathbb R$ there is $C$ with $\iint_{E>\Lambda,\ E'\le E_*}(E-E')^{-2}\mu_\hbar(\dd E\,\dd E')\le C\Lambda^{-1/2}$ for all $\hbar\le1$ and $\Lambda\ge2|E_*|+2$.
+\end{lemma}
+\begin{proof}
+(a) $V$ is smooth and bounded below, so (Feynman--Kac) $\sum_n\e^{-tE_n}\varphi_n(x)\varphi_n(x')=g_t(x-x')F_t(x,x')$ with $g_t(u)=(2\pi\hbar^2t)^{-1/2}\e^{-u^2/2\hbar^2t}$ and
+$F_t(x,x')=\mathbb E\exp\bigl(-\int_0^tV(\gamma_s)\dd s\bigr)$, $\gamma_s=x'+\frac st(x-x')+\hbar b_s$, $b$ a standard Brownian bridge on $[0,t]$ (the kernel is smooth and the series may be differentiated termwise). All derivatives of $V$ have polynomial growth and $b$ has all moments, so $F_t$ may be differentiated under $\mathbb E$, and $|F_t|\le\e^{-tV_{\min}}$,
+$|\partial_{x'}F_t|+|\partial_x\partial_{x'}F_t|\le Ct$ for $t\le1$, $\hbar\le1$ (each derivative brings a factor $\int_0^tV'(\gamma_s)\cdot\dd s$ or $\int_0^tV''(\gamma_s)\cdot\dd s$). At $x=x'=x_0$, with $g_t'(0)=0$, $g_t(0)=(2\pi\hbar^2t)^{-1/2}$, $-g_t''(0)=g_t(0)/(\hbar^2t)$:
+\[
+ L_{11}=(2\pi t)^{-1/2}F_t,\qquad L_{22}=(2\pi t)^{-1/2}\bigl[t^{-1}F_t+\hbar^2\partial_x\partial_{x'}F_t\bigr],\qquad L_{12}=\hbar(2\pi t)^{-1/2}\,\partial_{x'}F_t,
+\]
+the derivatives of $F_t$ taken at $(x_0,x_0)$. This gives the bounds, and as $\hbar\to0$, $F_t(x_0,x_0)=\mathbb E\exp(-\int_0^tV(x_0+\hbar b_s)\dd s)\to\e^{-tV_0}$ by dominated convergence. The Laplace transforms: $\int\e^{-tE}\frac{\dd E}{\pi p_E}=\frac1\pi\int_0^\infty\e^{-tV_0-tp^2/2}\dd p=\frac{\e^{-tV_0}}{\sqrt{2\pi t}}$ and $\int\e^{-tE}\frac{p_E\dd E}{\pi}=\frac1\pi\int_0^\infty p^2\e^{-tV_0-tp^2/2}\dd p=\frac{\e^{-tV_0}}{\sqrt{2\pi}t^{3/2}}$ ($\dd E=p\,\dd p$).
+(b) Expanding $(y_ly_n'-y_ny_l')^2$, $\iint\e^{-sE-tE'}\dd\mu_\hbar=\frac14\bigl[L_{11}(s)L_{22}(t)+L_{22}(s)L_{11}(t)-2L_{12}(s)L_{12}(t)\bigr]$, which by (a) converges for all $s,t>0$ to $\iint\e^{-sE-tE'}\dd\bar\mu$. The measures $\e^{-E-E'}\mu_\hbar$ on $[V_{\min},\infty)^2$ have bounded mass, and the functions $\e^{-\sigma E-\sigma'E'}$ ($\sigma,\sigma'>0$) span an algebra that separates points and vanishes nowhere, and is contained in $C_0$; by Stone--Weierstrass it is dense in $C_0$, so $\e^{-E-E'}\mu_\hbar\to\e^{-E-E'}\bar\mu$ weakly-$*$ and $\mu_\hbar\to\bar\mu$ vaguely.
+(c) On the shell $J_k=[2^k\Lambda,2^{k+1}\Lambda)$ and $E'\le E_*$, $(E-E')^{-2}\le4(2^k\Lambda)^{-2}$, and $\mu_\hbar(J_k\times(-\infty,E_*])\le\e^{1+E_*}\iint\e^{-sE-E'}\dd\mu_\hbar$ with $s=(2^{k+1}\Lambda)^{-1}$, which by (a) and $|L_{12}|\le\sqrt{L_{11}L_{22}}$ is $\le Cs^{-3/2}$. Summing the shells gives $C\sum_k(2^k\Lambda)^{-1/2}\le C'\Lambda^{-1/2}$.
+\end{proof}
+
+\paragraph{Removing (Y): cutting the potential in the forbidden region.}
+In this paragraph $V\in C^\infty(\mathbb R,\mathbb R)$ is only assumed to satisfy $V(x)\to+\infty$ as $|x|\to\infty$ (so $V$ is bounded below, $H$ has discrete simple spectrum and real eigenfunctions in $D(H)$; the growth and derivative bounds of the Setting are not needed). Let $E_*\in\mathbb R$, $\delta_0>0$ (we take $\delta_0=1$) and $R_0$ with $V\ge E_*+3\delta_0$ on $\{|x|\ge R_0\}$. Fix $\chi_3\in C^\infty(\mathbb R,[0,1])$ with $\chi_3=0$ on $|x|\le R_0+1$, $\chi_3=1$ on $|x|\ge R_0+2$, and put
+\begin{equation}
+ \tilde V=(1-\chi_3)V+\chi_3\,(x^2+E_*+3\delta_0),\qquad\tilde H=-\tfrac{\hbar^2}2\partial_x^2+\tilde V.\label{eq:ctcut}
+\end{equation}
+ $\tilde V=V$ on $|x|\le R_0+1$, and $\tilde V\ge E_*+3\delta_0$ on $|x|\ge R_0$ (a convex combination of two functions that are $\ge E_*+3\delta_0$ there).
+ $\tilde V=x^2+E_*+3\delta_0$ for $|x|\ge R_0+2$: $\tilde V$ is as in the Setting and satisfies (Y) with $\rho_0=2$ for every $E$ (the polynomial case above).
+ For $E\le E_*$, $\{\tilde V<E\}=\{V<E\}\subset(-R_0,R_0)$: the regular energies $\le E_*$ of $V$ and $\tilde V$ coincide, with the same $a(E),b(E)$, and $T$, $I$, $S$, $\tau$, $p_E$ and $LF$ of the two potentials are the same functions of $E$.
+$\tilde V$ depends on $V,E_*,\delta_0,\chi_3$, not on $\hbar$.
+
+\begin{lemma}[Agmon decay]\label{lem:ctagmon}\classP
+Let $V$, $E_*$, $\delta_0$, $R_0$ be as above, $M=\max(E_*-\inf V,\delta_0)$ and $0<\hbar\le1$. Every normalised eigenfunction $\varphi$ of $H$ with eigenvalue $E\le E_*$ satisfies
+\[
+ \|\varphi\|_{L^2(|x|\ge R_0+\frac12)}\le\theta_\hbar:=\bigl(M/\delta_0\bigr)^{1/2}\e^{-\sqrt{\delta_0}/\hbar},\qquad\|\varphi'\|_{L^2(R_0+\frac12\le|x|\le R_0+1)}\le C_1\hbar^{-1}\e^{-\sqrt{\delta_0}/\hbar},
+\]
+with $C_1=\sqrt{2M}+\kappa_1(M/\delta_0)^{1/2}$, $\kappa_1=\max_{R_0\le|x|\le R_0+1}\sqrt{2(V-E_*-\delta_0)}$.
+\end{lemma}
+\noindent\emph{One-sided form.} The proof uses only $V-E_*\ge\delta_0$ on the region where the weight $f$ grows; for an asymmetric well the same proof with the weight $f$ growing only on $x\le a'$ (resp.\ $x\ge b'$), where $V-E_*\ge\delta_0$ for $x\le a'$ and for $x\ge b'$, gives the bounds on each forbidden half-line separately; this is the form used in Proposition~\ref{prop:ctcomm}.
+\begin{proof}
+Let $f$ be real, bounded and Lipschitz. Integrating $\int\e^{2f}\varphi(H-E)\varphi=0$ by parts and using $(\e^{2f}\varphi)'\varphi'=|(\e^f\varphi)'|^2-f'^2\e^{2f}\varphi^2$,
+\[
+ \tfrac{\hbar^2}2\int|(\e^f\varphi)'|^2+\int\bigl(V-E-\tfrac{\hbar^2}2f'^2\bigr)\e^{2f}\varphi^2=0 .
+\]
+Let $\kappa=\sqrt{2(V-E_*-\delta_0)}$ on $|x|\ge R_0$ (there $V-E_*-\delta_0\ge2\delta_0$, so $\kappa\ge2\sqrt{\delta_0}$), $\rho(x)=\int_{R_0}^{|x|}\kappa$ for $|x|\ge R_0$ and $\rho=0$ for $|x|\le R_0$, and $f=\min(\rho/\hbar,m)$. Then $\frac{\hbar^2}2f'^2\le V-E_*-\delta_0\le V-E-\delta_0$ on $|x|>R_0$, so the bracket is $\ge\delta_0$ there, while on $|x|\le R_0$ ($f=0$) it is $V-E\ge-M$. Hence $\frac{\hbar^2}2\int|(\e^f\varphi)'|^2+\delta_0\int_{|x|>R_0}\e^{2f}\varphi^2\le M$, and letting $m\to\infty$ (monotone convergence) the same holds for $f=\rho/\hbar$. As $\rho\ge\sqrt{\delta_0}$ on $|x|\ge R_0+\frac12$, the first bound follows. On the annulus $R_0+\frac12\le|x|\le R_0+1$, $\varphi'=\e^{-f}\bigl((\e^f\varphi)'-f'\e^f\varphi\bigr)$ with $\e^{-f}\le\e^{-\sqrt{\delta_0}/\hbar}$, $\|(\e^f\varphi)'\|\le\sqrt{2M}/\hbar$, $f'\le\kappa_1/\hbar$ and $\|\e^f\varphi\|\le(M/\delta_0)^{1/2}$.
+\end{proof}
+
+\begin{proposition}[Cut-off comparison]\label{prop:ctcut}\classP
+Let $V,E_*,\delta_0,R_0,\tilde V$ be as in \eqref{eq:ctcut}, $J=[\alpha,\beta]$ a compact interval and $s>0$ with $J_+:=[\alpha-s,\beta+s]\subset(-\infty,E_*]$ consisting of regular energies of $V$ (or more generally satisfying
+\begin{enumerate}
+\item[(S)] there are $0<c_0\le C_0$ and $\hbar_0$ such that for $\hbar\le\hbar_0$ distinct eigenvalues of $\tilde H$ in $J_+$ are at least $c_0\hbar$ apart and every subinterval of $J_+$ of length $C_0\hbar$ contains one,
+\end{enumerate}
+which holds unconditionally by Lemma~\ref{lem:ctwkb} whenever $J_+$ consists of regular energies of $V$).
+Put $\varepsilon_\hbar=\e^{-\sqrt{\delta_0}/(2\hbar)}$. There are $C,\hbar_1>0$, depending only on $V,E_*,\delta_0,\chi_3,s,c_0,C_0$, such that for $\hbar\le\hbar_1$:
+\begin{enumerate}
+\item[(a)] \emph{(levels)} every eigenvalue of $H$ in $J$ has exactly one eigenvalue of $\tilde H$ within $\varepsilon_\hbar$ (its \emph{partner}), and every eigenvalue of $\tilde H$ in $J$ has exactly one partner among those of $H$; partnership is order preserving, distinct eigenvalues of $H$ in $J$ are $\ge c_0\hbar/2$ apart, and every subinterval of $J$ of length $2C_0\hbar$ contains one.
+\item[(b)] \emph{(Cauchy data)} if $E_n,\tilde E_n\in J$ are partners, with real normalised eigenfunctions $\varphi_n,\tilde\varphi_n$ and the sign chosen so that $\langle\varphi_n,\tilde\varphi_n\rangle>0$, then $\sup_{|x|\le R_0}\bigl(|\varphi_n-\tilde\varphi_n|+\hbar|\varphi_n'-\tilde\varphi_n'|\bigr)\le C\varepsilon_\hbar$.
+\item[(c)] \emph{(projection)} let $N=N(\hbar)$ with $E_F=\frac12(E_{N-1}+E_N)\in[\alpha+\frac s2,\beta-\frac s2]$, $P=\Id(H\le E_F)$, $\tilde P=\Id(\tilde H\le E_F)$. Then $E_{N-1},E_N\in J$, $\operatorname{dist}(E_F,\sigma(H))\ge\frac{c_0\hbar}4$, $\operatorname{dist}(E_F,\sigma(\tilde H))\ge\frac{c_0\hbar}8$, $\tilde P$ has rank $N$, $\tilde E_{N-1},\tilde E_N$ are the partners of $E_{N-1},E_N$ (so the midgap $\tilde E_F$ of $\tilde H$ has $|\tilde E_F-E_F|\le\varepsilon_\hbar$), and $\|P-\tilde P\|_{\rm HS}\le C\varepsilon_\hbar$.
+\end{enumerate}
+\end{proposition}
+By Lemma~\ref{lem:ctwkb} (and independently by Yafaev's Theorem~4.1, Corollary~4.2 and Remark~4.3, Step~1(a) of the proof of Proposition~\ref{prop:ctlead}), (S) holds for $\tilde V$, with $c_0,C_0$ depending on $T_{\min},T_{\max}$ of $J_+$, whenever $J_+$ consists of regular energies of $V$ (,). Nothing of \cite{Yafaev2011} is needed for this paragraph.
+\begin{proof}
+Let $\chi\in C_c^\infty(-R_0-1,R_0+1)$, $0\le\chi\le1$, $\chi=1$ on $|x|\le R_0+\frac12$. Constants $C$ are as in the statement, $\hbar$ is small, and every quantity $\hbar^{-k}\e^{-\sqrt{\delta_0}/\hbar}$ is $\le C\varepsilon_\hbar$. For an eigenfunction $\varphi$ of $H$ with eigenvalue $\lambda\le E_*$ put $\psi=\chi\varphi$. Since $\tilde H=H$ on $\operatorname{supp}\chi$, $(\tilde H-\lambda)\psi=-\frac{\hbar^2}2(\chi''\varphi+2\chi'\varphi')$ is supported in the annulus $R_0+\frac12\le|x|\le R_0+1$, so by Lemma~\ref{lem:ctagmon}
+\[
+ \|(\tilde H-\lambda)\psi\|\le\eta_\hbar:=C\hbar\,\e^{-\sqrt{\delta_0}/\hbar},\qquad\|\varphi-\psi\|\le\theta_\hbar,\qquad|\langle\psi,\psi'\rangle-\langle\varphi,\varphi'\rangle|\le\theta_\hbar^2 .
+\]
+The same holds with the roles of $H$, $\tilde H$ exchanged (Lemma~\ref{lem:ctagmon} applies to $\tilde V$ by, with $\kappa_1$ unchanged and $M$ replaced by $\max(E_*-\inf\tilde V,\delta_0)$).
+(a) By the spectral theorem $\tilde H$ has an eigenvalue $\tilde\mu$ with $|\tilde\mu-\lambda|\le\eta_\hbar/\|\psi\|\le2\eta_\hbar$. By (S) every other eigenvalue of $\tilde H$ is at distance $\ge c_0\hbar-2\eta_\hbar\ge\frac{c_0\hbar}2$ from $\lambda$ (those outside $J_+$ are at distance $\ge s-2\eta_\hbar$), so $\tilde\mu$ is the only one within $\varepsilon_\hbar$, and with $\tilde\Pi$ the eigenprojection of $\tilde\mu$, $\|(1-\tilde\Pi)\psi\|\le\eta_\hbar/(c_0\hbar/2)=:\epsilon_2\le C\varepsilon_\hbar$. Conversely, an eigenfunction $\tilde\varphi$ of $\tilde H$ with eigenvalue $\tilde\mu\in J$ gives an eigenvalue of $H$ within $2\eta_\hbar$ of $\tilde\mu$. Two eigenvalues $\lambda\ne\lambda'$ of $H$ within $\varepsilon_\hbar$ of the same $\tilde\mu$ are impossible: $\psi,\psi'$ would be within $\epsilon_2$ of the line $\tilde\Pi$, with $|\langle\psi,\tilde\varphi\rangle|,|\langle\psi',\tilde\varphi\rangle|\ge1-\theta_\hbar-\epsilon_2$, so $|\langle\psi,\psi'\rangle|\ge\frac12$, while $\langle\varphi,\varphi'\rangle=0$ gives $|\langle\psi,\psi'\rangle|\le\theta_\hbar^2$. Together: each eigenvalue in $J$ of either operator has exactly one partner. Partners of distinct eigenvalues are distinct and $\ge c_0\hbar$ apart, so eigenvalues of $H$ in $J$ are $\ge c_0\hbar-2\varepsilon_\hbar\ge\frac{c_0\hbar}2$ apart, and the order is preserved. A subinterval of $J$ of length $2C_0\hbar$ contains by (S) an eigenvalue of $\tilde H$ in its middle half, whose partner lies in the interval.
+(b) With $\psi=\chi\varphi_n$, $\psi=c\tilde\varphi_n+r$, $r=(1-\tilde\Pi)\psi$, $c=\langle\tilde\varphi_n,\psi\rangle\in[1-\theta_\hbar-\epsilon_2,1]$ (positive by the sign convention for small $\hbar$), so $\delta:=\varphi_n-\tilde\varphi_n$ has $\|\delta\|_{L^2}\le2\theta_\hbar+2\epsilon_2=:e_\hbar\le C\hbar^{-1}\eta_\hbar$. On $|x|\le R_0+1$ both satisfy $\hbar^2\varphi''=2(V-E)\varphi$ with $E=E_n,\tilde E_n$, $|E_n-\tilde E_n|\le2\eta_\hbar$, hence $\delta''=2\hbar^{-2}(V-E_n)\delta+2\hbar^{-2}(\tilde E_n-E_n)\tilde\varphi_n$ and $\|\delta''\|_{L^2(|x|\le R_0+1)}\le C\hbar^{-2}(e_\hbar+\eta_\hbar)\le C\hbar^{-3}\eta_\hbar$. On an interval $I$ of length $1$ inside $|x|\le R_0+1$ the interpolation inequalities $\|\delta'\|_{L^2(I)}\le C(\|\delta\|^{1/2}\|\delta''\|^{1/2}+\|\delta\|)$, $\|\delta\|_\infty\le C(\|\delta\|_{L^2}^{1/2}\|\delta'\|_{L^2}^{1/2}+\|\delta\|_{L^2})$ and $\|\delta'\|_\infty\le C(\|\delta'\|_{L^2}^{1/2}\|\delta''\|_{L^2}^{1/2}+\|\delta'\|_{L^2})$ give $\|\delta\|_\infty+\hbar\|\delta'\|_\infty\le C\hbar^{-5}\eta_\hbar\le C\varepsilon_\hbar$.
+(c) By (a), $[E_F-2C_0\hbar,E_F)$ and $(E_F,E_F+2C_0\hbar]\subset J$ contain eigenvalues of $H$, so $E_{N-1},E_N\in J$; $E_N-E_{N-1}\ge\frac{c_0\hbar}2$ gives the distance from $\sigma(H)$ ($E_F$ is the midpoint). If $\tilde\mu\in\sigma(\tilde H)$ had $|\tilde\mu-E_F|<\frac{c_0\hbar}8$, then $\tilde\mu\in(E_{N-1},E_N)\subset J$ and its partner $\lambda\in\sigma(H)$ would have $|\lambda-E_F|<\frac{c_0\hbar}8+\varepsilon_\hbar<\frac{c_0\hbar}4$, which is impossible; hence the second distance. Write $g=\frac{c_0\hbar}4$, $\tilde g=\frac{c_0\hbar}8$. For $n<N$, $\varphi_n$ has $E_n<E_F\le E_*$, and $r=(1-\tilde P)\psi_n$ ($\psi_n=\chi\varphi_n$) lies in the spectral subspace of $\tilde H$ for $[E_F+\tilde g,\infty)$, so $\tilde g\|r\|\le\|(\tilde H-E_n)r\|=\|(1-\tilde P)(\tilde H-E_n)\psi_n\|\le\eta_\hbar$; hence $\|(1-\tilde P)\varphi_n\|\le\eta_\hbar/\tilde g+\theta_\hbar$. In the same way, for the eigenfunctions $\tilde\varphi_k$ of $\tilde H$ with $\tilde E_k<E_F$, $\|(1-P)\tilde\varphi_k\|\le\eta_\hbar/g+\theta_\hbar$. The number of eigenvalues below $E_F$ is $\le C/\hbar$ for both operators (Sturm count, Step~5 of the proof of Proposition~\ref{prop:ctlead}, which uses only the potential), so
+\[
+ \|P-\tilde P\|_{\rm HS}^2=\|(1-\tilde P)P\|_{\rm HS}^2+\|(1-P)\tilde P\|_{\rm HS}^2\le\frac C\hbar\Bigl(\frac{\eta_\hbar}{\hbar}+\theta_\hbar\Bigr)^2\le C\varepsilon_\hbar^2
+\]
+(the identity is $\Tr(P-\tilde P)^2=\Tr P+\Tr\tilde P-2\Tr P\tilde P$). So $\|P-\tilde P\|<1$ and the ranks agree, $\operatorname{rank}\tilde P=N$. The eigenvalues of $\tilde H$ below $E_F$ are then $\tilde E_0<\dots<\tilde E_{N-1}$; the partner of $E_{N-1}$ is below $E_F$ (its distance to $E_F$ is $\ge\frac{c_0\hbar}4-\varepsilon_\hbar$), and by order preservation and bijectivity of partnership it is the largest one, $\tilde E_{N-1}$; likewise for $E_N$.
+\end{proof}
+
+\begin{corollary}[Trace functionals of the correlation matrix]\label{cor:ctcutC}\classP
+In the situation of Proposition~\ref{prop:ctcut}(c) let $x_0\in\mathbb R$, $A=\Id_{(-\infty,x_0)}$, $C=PAP$, $\tilde C=\tilde PA\tilde P$ (the correlation matrices of $V$ and $\tilde V$, with the same $N$). Then $\|C-\tilde C\|_1\le C\varepsilon_\hbar$ and
+(i) $|\Tr C(1-C)-\Tr\tilde C(1-\tilde C)|\le3\|C-\tilde C\|_1$ and $|\Tr C^k-\Tr\tilde C^k|\le k\|C-\tilde C\|_1$;
+(ii) the eigenvalues $\lambda_1\ge\lambda_2\ge\dots$ of $C$ and $\tilde\lambda_i$ of $\tilde C$ satisfy $|\lambda_i-\tilde\lambda_i|\le\|C-\tilde C\|$ and $\sum_i|\lambda_i-\tilde\lambda_i|\le\|C-\tilde C\|_1$; for $h$ $\alpha$-H\"older on $[0,1]$ with constant $K_h$ and $h(0)=0$, $|\Tr h(C)-\Tr h(\tilde C)|\le K_hN^{1-\alpha}\|C-\tilde C\|_1^\alpha$ (this covers the von Neumann and R\'enyi entropy functions);
+(iii) $|\det(1+(\e^{\mathrm i\theta}-1)C)-\det(1+(\e^{\mathrm i\theta}-1)\tilde C)|\le2\|C-\tilde C\|_1$ for every real $\theta$ (the counting statistics).
+All these differences are $O(\e^{-\sqrt{\delta_0}/(2\hbar)}\hbar^{-k})$: smaller than every power of $\hbar$ and $N^{-1}$ (as $N\asymp\hbar^{-1}$).
+\end{corollary}
+\begin{proof}
+$C-\tilde C=(P-\tilde P)AP+\tilde PA(P-\tilde P)$, and $\|AP\|_{\rm HS}^2=\Tr PAP\le N$, so $\|C-\tilde C\|_1\le2\sqrt N\|P-\tilde P\|_{\rm HS}$. (i) $\Tr C-\Tr\tilde C\le\|C-\tilde C\|_1$ and $\|C^2-\tilde C^2\|_1\le\|C-\tilde C\|_1(\|C\|+\|\tilde C\|)\le2\|C-\tilde C\|_1$; similarly for $k$. (ii) Weyl's inequality and the Lidskii--Wielandt inequality for the positive trace-class operators $C,\tilde C$; there are at most $N$ non-zero eigenvalues of each, so by H\"older's inequality $\sum_i|\lambda_i-\tilde\lambda_i|^\alpha\le N^{1-\alpha}(\sum_i|\lambda_i-\tilde\lambda_i|)^\alpha$. (iii) The determinant is $\prod_i(1+(\e^{\mathrm i\theta}-1)\lambda_i)$ with factors in the unit disc ($\lambda_i\in[0,1]$), and $|\prod a_i-\prod b_i|\le\sum|a_i-b_i|$ for numbers in the unit disc.
+\end{proof}
+\begin{corollary}[Reduction of Conjecture~\ref{ct:conj}]\label{cor:ctreduceY}\classP
+Let $V$ be as in this paragraph, $\mathcal K$ a compact set of regular energies, $x_0\in\bigcap_{E\in\mathcal K}(a(E),b(E))$, $E_F\in\mathcal K$, and $\tilde V$ the cut potential of \eqref{eq:ctcut} with $E_*=\max\mathcal K+3s$ ($s$ as in Step~R below). Then $V$ and $\tilde V$ have the same classical data, the same $N$ and $LF$ up to $O(\varepsilon_\hbar)$ in the midgap, and the correlation matrices $C$, $\tilde C$ of Corollary~\ref{cor:ctcutC} differ in trace norm by $O(\e^{-c/\hbar})$. Hence every conclusion of Conjecture~\ref{ct:conj} that is a statement on the spectrum of $C$ with eigenvalues used to polynomial accuracy in $N$ (the variance, the counting statistics, the entropies, the logit lattice for the eigenvalues with $\lambda(1-\lambda)\ge N^{-A}$) holds for $V$ if and only if it holds for $\tilde V$, a well that equals $x^2+\mathrm{const}$ outside a compact set. (The hypotheses \eqref{eq:TCop}, \eqref{eq:FMalpha} of Theorem~B.12 are not transported; they concern the structure of $\operatorname{Ran}P$.) \emph{Proof.} Step~R of the proof of Proposition~\ref{prop:ctlead} and Corollary~\ref{cor:ctcutC}, with the level spacing (S) on each interval $J_i^+$ of Step~R from Lemma~\ref{lem:ctwkb} (applied with $\mathcal K=J_i^+$) in place of Yafaev's theorem (Step~R uses (S) only there).
+\end{corollary}
+The minimal hypothesis on $V$ is therefore: $V$ smooth with $V\to+\infty$ at $\pm\infty$ (and $E_F$ a regular energy with $x_0$ inside the orbit). Lemma~\ref{lem:ctagmon} and Proposition~\ref{prop:ctcut} need no more than that and (S); the growth conditions of the Setting hold for $\tilde V$ by and are used only there (Lemma~\ref{lem:ctweyl}).
+
+\paragraph{The off-window sum with a rate.}
+In this paragraph $V\in C^\infty(\mathbb R,\mathbb R)$ is as in the Setting and $V=x^2+c$ for $|x|\ge R_1\ge1$ (the cut potentials \eqref{eq:ctcut} are of this form, $R_1=R_0+2$); $x_0\in\mathbb R$, $V_0=V(x_0)$, $0<\hbar\le1$, and $C,c$ denote constants depending only on $V,x_0$ (and on the data named in each statement). With $y_n,y_n'$ as in the Setting put
+\[
+ \nu_{11}=\hbar\sum_ny_n^2\delta_{E_n},\qquad\nu_{22}=\hbar^3\sum_ny_n'^2\delta_{E_n},\qquad\nu_{12}=\hbar^2\sum_ny_ny_n'\delta_{E_n},
+\]
+so that $\mu_\hbar=\frac14(\nu_{11}\otimes\nu_{22}+\nu_{22}\otimes\nu_{11}-2\nu_{12}\otimes\nu_{12})$ (Lemma~\ref{lem:ctweyl}), $\nu_{11},\nu_{22}\ge0$ and $|\nu_{12}|\le\frac12(\nu_{11}+\nu_{22})$. By Lemma~\ref{lem:ctweyl}(a) (whose bounds are uniform for $x_0$ in a compact set, as its proof shows) $\nu_{11}([E,2E))\le CE^{1/2}$, $\nu_{22}([E,2E))\le CE^{3/2}$ for $E\ge1$, and $\nu_a((-\infty,E])\le C(E)$. For $\delta>0$ let $P_\delta(t)=\frac\delta{\pi(t^2+\delta^2)}$ and $\nu^\delta=\nu*P_\delta$, so that $\nu^\delta(E)=\frac1\pi\operatorname{Im}\int\frac{\dd\nu(t)}{t-E-\mathrm i\delta}$ for $\nu\ge0$. For $z=E+\mathrm i\delta$ let $s=s(z)=\sqrt{2(V_0-z)}$ with $\operatorname{Re}s>0$ (so $\operatorname{Im}s<0$ for $E>V_0$, and $|s|^2\ge2\delta$), and
+\[
+ \bar\nu_{11}^\delta=\tfrac1\pi\operatorname{Im}\tfrac1s,\qquad\bar\nu_{22}^\delta=-\tfrac1\pi\operatorname{Im}s,\qquad\bar\nu_{12}^\delta=0 .
+\]
+These are $\bar\nu_a*P_\delta$ for $\bar\nu_{11},\bar\nu_{22}$ of Lemma~\ref{lem:ctweyl} and $\bar\nu_{12}:=0$: with $\dd E=p\,\dd p$, $\int\frac{\dd\bar\nu_{11}(t)}{t-z}=\frac2\pi\int_0^\infty\frac{\dd p}{p^2+s^2}=\frac1s$, and $\frac{\dd}{\dd z}\int\frac{\dd\bar\nu_{22}(t)}{t-z}=\frac4\pi\int_0^\infty\frac{p^2\,\dd p}{(p^2+s^2)^2}=\frac1s=\frac{\dd}{\dd z}(-s)$, the additive constant being real. For $0<w<p<P$ put
+\begin{equation}
+ \theta(p,w,P)=\log\frac{p+w}{p-w}+\log\frac{P+p}{P-p}-\log\frac{P+w}{P-w}.\label{eq:cttheta}
+\end{equation}
+\emph{The model value.} Let $E_F>V_0$ and $V_0<t_-<E_F<t_+$, $p_F=p_{E_F}$, $w=p_{t_-}$, $P=p_{t_+}$ (the momenta at $x_0$), $Q_1=(t_+,\infty)\times(-\infty,E_F)$, $Q_2=[E_F,t_+]\times(-\infty,t_-)$ and $R=Q_1\cup Q_2$. Then
+\begin{equation}
+ \iint_R(E-E')^{-2}\,\dd\bar\mu=\frac{\theta(p_F,w,P)}{2\pi^2},\qquad\bar\mu=\tfrac14(\bar\nu_{11}\otimes\bar\nu_{22}+\bar\nu_{22}\otimes\bar\nu_{11}).\label{eq:ctoff}
+\end{equation}
+Indeed, in the variables $P'=p_E$, $w'=p_{E'}$ ($\dd E=P'\dd P'$, $E-E'=\frac12(P'^2-w'^2)$, $\dd\bar\mu=\frac1{4\pi^2}(\frac{w'}{P'}+\frac{P'}{w'})\dd E\,\dd E'$) one has $(E-E')^{-2}\dd\bar\mu=\frac1{\pi^2}\frac{P'^2+w'^2}{(P'^2-w'^2)^2}\dd P'\dd w'$ and $\int\frac{P'^2+w'^2}{(P'^2-w'^2)^2}\dd w'=\frac{w'}{P'^2-w'^2}$; $Q_1$ is $\{P'>P,\ w'<p_F\}$ and $Q_2$ is $\{p_F\le P'\le P,\ w'<w\}$, so
+$\pi^2\iint_R=\int_P^\infty\frac{p_F\,\dd P'}{P'^2-p_F^2}+\int_{p_F}^P\frac{w\,\dd P'}{P'^2-w^2}=\frac12\log\frac{P+p_F}{P-p_F}+\frac12\log\frac{(P-w)(p_F+w)}{(P+w)(p_F-w)}=\frac12\theta$.
+For the thresholds $E_F\pm\varepsilon$ ($P^2-p_F^2=p_F^2-w^2=2\varepsilon$) this is $\frac1{2\pi^2}\log\frac{[(P+p_F)(p_F+w)(P-w)]^2}{16\varepsilon^3}=\frac1{2\pi^2}\bigl[\log\frac{4p_F^2}\varepsilon+O(\varepsilon^2)\bigr]$.
+
+\begin{lemma}[Weyl functions of the Cauchy data; the smoothed local Weyl law with a rate]\label{lem:ctriccati}\classP
+There are $C,c,c_0>0$, depending only on $V,x_0$, such that for $z=E+\mathrm i\delta$ with $0<\delta\le1$, $|E|\le\Lambda$, $\Lambda\ge1$ and
+\begin{equation}
+ \hbar\bigl(\delta^{-5/2}+\Lambda^{1/2}\delta^{-3/2}\bigr)\le c_0,\label{eq:ctriccaticond}
+\end{equation}
+one has, with $s=s(z)$ and $\bar\tau=\hbar^2\delta^{-3}+\exp(-c\,\delta\,\hbar^{-1}\Lambda^{-1/2})$ (all functions at $E$),
+\[
+ |\nu_{11}^\delta-\bar\nu_{11}^\delta|\le\frac{C\bar\tau}{|s|},\qquad|\nu_{22}^\delta-\bar\nu_{22}^\delta|\le C\bigl(|s|\bar\tau+\hbar^2|s|^{-5}\bigr),\qquad\Bigl|\nu_{12}^\delta+\frac1\pi\operatorname{Im}\frac{\hbar V'(x_0)}{2s^3}\Bigr|\le C\bar\tau ;
+\]
+in particular $|\nu_{12}^\delta|\le C(\bar\tau+\hbar|s|^{-3})$.
+\end{lemma}
+\begin{proof}
+\emph{(a) Weyl functions.} $V\to\infty$, so $H$ is in the limit-point case at $\pm\infty$: for $z\in\mathbb C_+$ the equation $\hbar^2u''=2(V-z)u$ has solutions $u_-,u_+$ that are $L^2$ near $-\infty$, $+\infty$ (unique up to a factor) with $W=u_-u_+'-u_-'u_+\ne0$, and the resolvent kernel is $G(x,y;z)=\sum_n\frac{\varphi_n(x)\varphi_n(y)}{E_n-z}=-\frac2{\hbar^2W}u_-(x_<)u_+(x_>)$. Put, at $x_0$,
+\[
+ m_{11}=-\frac{2u_-u_+}{\hbar W}=\hbar G(x_0,x_0;z),\qquad m_{12}=-\frac{u_-'u_++u_-u_+'}W,\qquad m_{22}=-\frac{2\hbar u_-'u_+'}W,
+\]
+which are $\frac2{w_--w_+}$, $\frac{w_-+w_+}{w_--w_+}$, $\frac{2w_-w_+}{w_--w_+}$ for $w_\mp=\hbar u_\mp'/u_\mp(x_0)$ when $u_\mp(x_0)\ne0$. \emph{Claim:} $\pi\nu_a^\delta(E)=\operatorname{Im}m_a(E+\mathrm i\delta)$, $a=11,12,22$.
+For $a=11$: $\int\frac{\dd\nu_{11}(t)}{t-z}$ converges and equals $\hbar G(x_0,x_0;z)$. For $a=12,22$ let $Q_a(z)=\int\bigl(\frac1{t-z}-\frac t{1+t^2}\bigr)\dd\nu_a(t)$, absolutely convergent by the growth bounds above, analytic on $\mathbb C_+$, with $\operatorname{Im}Q_a(E+\mathrm i\delta)=\pi\nu_a^\delta(E)$. For $z,z_0\in\mathbb C_+$, $G(x,y;z)-G(x,y;z_0)=(z-z_0)\sum_n\frac{\varphi_n(x)\varphi_n(y)}{(E_n-z)(E_n-z_0)}$, and the termwise first derivatives and mixed second derivatives converge uniformly near $(x_0,x_0)$ (Cauchy--Schwarz and Lemma~\ref{lem:ctweyl}(a)), so the difference is $C^2$ and $\hbar^3\partial_x\partial_y\bigl(G(z)-G(z_0)\bigr)(x_0,x_0)=Q_{22}(z)-Q_{22}(z_0)$, $\hbar^2\partial_x\bigl(G(z)-G(z_0)\bigr)(x_0,x_0)=Q_{12}(z)-Q_{12}(z_0)$. Evaluating the left sides in the explicit kernel with $x<y\to x_0$ gives $m_a(z)-m_a(z_0)$ (for $\partial_x$ the one-sided limits $-\frac2{\hbar^2}\frac{u_-'u_+}W$, $-\frac2{\hbar^2}\frac{u_-u_+'}W$ differ by a constant independent of $z$, which cancels in the difference, and their mean gives $m_{12}$). Hence $Q_a-m_a$ is a constant. It is real: for real $z<E_0$ the solutions $u_\mp$ are real, so $m_a(z)$ is real, and so is $Q_a(z)$ (the measures are carried by $[E_0,\infty)$). Taking imaginary parts proves the claim.
+
+\emph{(b) Liouville--Green for complex energy.} Let $z=E+\mathrm i\delta$ satisfy \eqref{eq:ctriccaticond}, $q=2(V-z)$ (so $\operatorname{Im}q=-2\delta$, $|q|\ge2\delta$) and $s=q^{1/2}$ with $\sigma:=\operatorname{Re}s>0$; $s$ is smooth, $s(x_0)=s(z)$, $s'=V'/s$, and $\operatorname{Im}q=2\sigma\operatorname{Im}s$ gives $\sigma|\operatorname{Im}s|=\delta$, hence
+\begin{equation}
+ \sigma\ge\delta/|s|,\qquad|s|/\sigma\le|q|/\delta.\label{eq:ctsigma}
+\end{equation}
+Put $\xi(x)=\int_{x_0}^xs$ ($\operatorname{Re}\xi$ is increasing), $\psi_O=-s^{-3/2}(s^{-1/2})''=-\frac54V'^2q^{-3}+\frac12V''q^{-2}$, $\varrho=|\psi_Os|\le\frac54|V'|^2|q|^{-5/2}+\frac12|V''||q|^{-3/2}$ and $\mathcal V=\int_{\mathbb R}\varrho\,\dd x$. With $\Phi=s^{1/2}u$ the equation $\hbar^2u''=qu$ becomes $\Phi_{\xi\xi}=(\hbar^{-2}+\psi_O)\Phi$ (Liouville transformation; differentiate). On $|x|\ge R_1$, $V=x^2+c$: with $t=x^2+c-E$ one has $|q|\ge2\max(|t|,\delta)$, $\dd x=\dd t/(2|x|)$, $x^2\le|t|+\Lambda+|c|$, so $\int_{|x|\ge R_1}\varrho\le C\int(\Lambda^{1/2}+|t|^{1/2})\max(|t|,\delta)^{-5/2}\dd t+C\int\max(|t|,\delta)^{-3/2}\dd t\le C(\Lambda^{1/2}\delta^{-3/2}+\delta^{-1})$, while $\varrho\le C\delta^{-5/2}$ on $|x|\le R_1$. So $\hbar\mathcal V\le C\hbar(\delta^{-5/2}+\Lambda^{1/2}\delta^{-3/2})\le\frac14$ for $c_0$ small.
+\emph{The solution recessive at $-\infty$.} The Volterra equation $\epsilon(x)=\int_{-\infty}^x\frac\hbar2\bigl(1-\e^{-2(\xi(x)-\xi(t))/\hbar}\bigr)\psi_O(t)s(t)(1+\epsilon(t))\dd t$ has a solution with $|\epsilon|\le\e^{\hbar\mathcal V}-1\le0.29$ (the kernel has modulus $\le\hbar$ because $\operatorname{Re}(\xi(x)-\xi(t))\ge0$ for $t<x$; Picard iteration and Gronwall), and $\Phi_-=\e^{\xi/\hbar}(1+\epsilon)$ solves $\Phi_{\xi\xi}=(\hbar^{-2}+\psi_O)\Phi$ (variation of constants). So $u_-=s^{-1/2}\Phi_-$ solves $\hbar^2u''=qu$, is $\ne0$ ($|1+\epsilon|\ge0.7$) and is $L^2$ at $-\infty$ ($\sigma\ge\sqrt{|q|/2}\ge|x|/\sqrt2$ there), hence is the $u_-$ of (a), and
+\begin{multline*}
+ \hbar u_-'/u_-=-\kappa \\
+   +s(1+\tau_-),\qquad\kappa=\frac{\hbar s'}{2s} \\
+   =\frac{\hbar V'}{2s^2},\qquad\tau_-=\frac{\hbar\epsilon_\xi}{1+\epsilon}, \\
+   \qquad\epsilon_\xi(x) \\
+   =\int_{-\infty}^x\e^{-2(\xi(x)-\xi(t))/\hbar}\psi_O(t)s(t)\bigl(1+\epsilon(t)\bigr)\dd t,
+\end{multline*}
+all at $x_0$ ($\epsilon_\xi=\epsilon'/s$ is the derivative of the Volterra equation). Since $|1+\epsilon|\le1.3$, $|\tau_-(x_0)|\le2\int_{-\infty}^{x_0}\e^{-\frac2\hbar\int_t^{x_0}\sigma}g(t)\,\dd t$ with $g=\hbar\varrho$. On $[x_0-1,x_0]$, $\frac{\dd}{\dd t}\e^{-\frac2\hbar\int_t^{x_0}\sigma}=\frac{2\sigma}\hbar\e^{-\ldots}$ gives $\int_{x_0-1}^{x_0}\e^{-\frac2\hbar\int_t^{x_0}\sigma}g\,\dd t\le\sup\frac{\hbar g}{2\sigma}$, and by \eqref{eq:ctsigma} $\frac{\hbar g}\sigma=\frac{\hbar^2|\psi_O||s|}\sigma\le\frac{\hbar^2|\psi_O||q|}\delta\le C\hbar^2\delta^{-3}$ ($V',V''$ are bounded near $x_0$, $|q|\ge2\delta$). On $t<x_0-1$ the weight is $\le\e^{-\frac2\hbar\int_{x_0-1}^{x_0}\sigma}$ and $\int g=\hbar\mathcal V\le\frac14$, while $\int_{x_0-1}^{x_0}\sigma\ge\int\delta/|s|\ge c\,\delta\Lambda^{-1/2}$ ($|q|\le C\Lambda$ there). Hence $|\tau_-|\le C\bar\tau$. The potential $V(2x_0-\cdot)$ satisfies the same hypotheses; its solution recessive at $-\infty$ is $u_+(2x_0-\cdot)$, which gives $\hbar u_+'/u_+=-\kappa-s(1+\tau_+)$ (the reflection changes the signs of $s'$ and of $\hbar u'/u$) with $|\tau_+|\le C\bar\tau$.
+
+\emph{(c) The formulas.} By \eqref{eq:ctriccaticond}, $\bar\tau\le c_0^2+\e^{-c/c_0}$ and $|\kappa/s|=\hbar|V'||s|^{-3}/2\le C\hbar\delta^{-3/2}\le Cc_0$, so $\tau:=\max|\tau_\pm|\le C\bar\tau\le\frac14$ and $|\kappa|\le|s|$ for $c_0$ small. With $w_-=s(1+\tau_-)-\kappa$, $w_+=-s(1+\tau_+)-\kappa$, $R_\mp=1+\tau_\mp$ one has $w_--w_+=s(R_-+R_+)$ and
+\begin{multline*}
+ m_{11}=\frac{2}{s(R_-+R_+)},\qquad m_{12} \\
+   =\frac{(\tau_--\tau_+)-2\kappa/s}{R_-+R_+},\qquad m_{22} \\
+   =-\frac{2sR_-R_+}{R_-+R_+} \\
+   +\frac{2\kappa(R_+-R_-)}{R_-+R_+}+\frac{2\kappa^2}{s(R_-+R_+)} .
+\end{multline*}
+Therefore $|m_{11}-s^{-1}|\le2\tau/|s|$, $|m_{12}+\kappa/s|=\frac{|(\tau_--\tau_+)+\kappa(\tau_-+\tau_+)/s|}{|R_-+R_+|}\le3\tau$, and, as $\frac{2R_-R_+}{R_-+R_+}=1+O(\tau)$, $|m_{22}+s|\le6|s|\tau+\hbar^2V'^2|s|^{-5}$ (the last term of $m_{22}$ is $\le\frac43|\kappa|^2/|s|$). Since $\kappa/s=\hbar V'/(2s^3)$ and $\bar m_{11}=1/s$, $\bar m_{22}=-s$, the claim of (a) gives the lemma.
+\end{proof}
+
+\begin{lemma}[The off-window sum with a rate]\label{lem:ctoffrate}\classP
+Let $V$, $x_0$ be as in this paragraph, $\mathcal K$ a compact set of energies and $\varepsilon>0$ with $E-V_0\ge4\varepsilon$ for $E\in\mathcal K$. Let $N=N(\hbar)$ with $E_F=\frac12(E_{N-1}+E_N)\in\mathcal K$, and let $t_-<E_F<t_+$ be non-eigenvalues of $H$ with $E_F-t_-$, $t_+-E_F\in[\frac\varepsilon2,2\varepsilon]$. With $p_F=p_{E_F}$, $w=p_{t_-}$, $P=p_{t_+}$ and
+\[
+ \mathrm{Off}=\sum_{l\ge N>n,\ (E_l>t_+\ \text{or}\ E_n<t_-)}C_{ln}^2 ,
+\]
+one has $\bigl|\mathrm{Off}-\frac{\theta(p_F,w,P)}{2\pi^2}\bigr|\le C\hbar^{1/3}\log\frac1\hbar$ for $\hbar\le\hbar_0$, with $C,\hbar_0$ depending only on $V,x_0,\mathcal K,\varepsilon$.
+\end{lemma}
+\begin{proof}
+By Proposition~\ref{prop:ctloewner}(a), $C_{ln}^2=(E_l-E_n)^{-2}\frac{\hbar^4}4(y_ly_n'-y_ny_l')^2$, so $\mathrm{Off}=\iint f\,\dd\mu_\hbar$ with $f=\Id_R(E-E')^{-2}$, $R=Q_1\cup Q_2$ as in \eqref{eq:ctoff} (no level lies on the boundary lines), and $E-E'\ge\varepsilon/2$ on $R$. Put $\delta=\hbar^{1/3}$, $\Lambda=\hbar^{-2/3}$; $\hbar$ is small and $C$ depends on $V,x_0,\mathcal K,\varepsilon$.
+\emph{(i) Cut-offs.} Fix $\chi_+\in C^\infty(\mathbb R,[0,1])$ with $\chi_+=1$ on $(-\infty,\Lambda/2]$, $\chi_+=0$ on $[\Lambda,\infty)$, and $\chi_-\in C^\infty(\mathbb R,[0,1])$ with $\chi_-=1$ on $[V_{\min}-1,\infty)$, $\chi_-=0$ on $(-\infty,V_{\min}-2]$; put $f_\chi=f\,\chi_+(E)\chi_-(E')$. All the measures are carried by $E'\ge V_{\min}$ (for $\bar\mu$, by $E'\ge V_0$), so $\chi_-$ changes nothing. By Lemma~\ref{lem:ctweyl}(c) with $E_*=\max\mathcal K$, $0\le\iint(f-f_\chi)\dd\mu_\hbar\le\iint_{E>\Lambda/2,\,E'\le E_*}(E-E')^{-2}\dd\mu_\hbar\le C\Lambda^{-1/2}$, and the same holds for $\bar\mu$ (the shells $[2^{k-1}\Lambda,2^k\Lambda)$ carry $\bar\nu_{22}$-mass $\le C(2^k\Lambda)^{3/2}$, against $\bar\nu_{11}((-\infty,E_*])\le C$ and $(E-E')^{-2}\le C(2^k\Lambda)^{-2}$).
+\emph{(ii) Smoothing; the local law.} For $(\alpha,\beta)\in\{(11,22),(22,11),(12,12)\}$ (weights $\frac14,\frac14,-\frac12$) Tonelli (with $|\nu_{12}|\le\frac12(\nu_{11}+\nu_{22})$) gives
+$\iint f_\chi\,\dd\nu_\alpha\dd\nu_\beta=\iint f_\chi\,\nu_\alpha^\delta\nu_\beta^\delta\,\dd E\,\dd E'+\mathrm{Rem}_{\alpha\beta}$, $\mathrm{Rem}_{\alpha\beta}=\iint\bigl(f_\chi-(P_\delta\otimes P_\delta)*f_\chi\bigr)\dd\nu_\alpha\dd\nu_\beta$, and the same for the barred measures ($\mathrm{\overline{Rem}}_{\alpha\beta}$). Lemma~\ref{lem:ctriccati} applies for $E,E'\in[V_{\min}-2,\Lambda]$: \eqref{eq:ctriccaticond} reads $\hbar^{1/6}+\hbar^{1/6}\le c_0$ and $\bar\tau=\hbar+\e^{-c\hbar^{-1/3}}\le2\hbar$. Write $\Delta_a=\nu_a^\delta-\bar\nu_a^\delta$. For $E\in[E_F,\Lambda]$ ($E-V_0\ge4\varepsilon$) $c\le|s|\le C(1+|E|)^{1/2}$, hence $|\Delta_{11}|\le C\hbar$, $|\Delta_{22}|\le C\hbar(1+|E|)^{1/2}$, $|\Delta_{12}|\le C\hbar$, $\bar\nu_{11}^\delta\le C$, $\bar\nu_{22}^\delta\le C(1+|E|)^{1/2}$. For $E'\in[V_{\min}-2,E_F]$, $|s|^2\ge2\max(|E'-V_0|,\delta)$, so $\int|s|^{-1}\dd E'\le C$, $\int|s|^{-3}\dd E'\le C\delta^{-1/2}$, $\int|s|^{-5}\dd E'\le C\delta^{-3/2}$, and $\int|\Delta_{11}|\dd E'\le C\hbar$, $\int|\Delta_{22}|\dd E'\le C(\hbar+\hbar^2\delta^{-3/2})\le C\hbar$, $\int|\Delta_{12}|\dd E'\le C\hbar\delta^{-1/2}$, $\int\bar\nu_a^\delta\dd E'\le C$. As $f_\chi\le C(1+|E|)^{-2}$ ($E-E'\ge\max(\varepsilon/2,E-E_F)$), expanding $\nu_\alpha^\delta\nu_\beta^\delta-\bar\nu_\alpha^\delta\bar\nu_\beta^\delta$ (e.g.\ $\Delta_{11}\bar\nu_{22}^\delta+\bar\nu_{11}^\delta\Delta_{22}+\Delta_{11}\Delta_{22}$, and $\Delta_{12}\Delta_{12}$ for $(12,12)$, as $\bar\nu_{12}^\delta=0$) gives
+\[
+ \Bigl|\iint f_\chi\bigl(\nu_\alpha^\delta\nu_\beta^\delta-\bar\nu_\alpha^\delta\bar\nu_\beta^\delta\bigr)\Bigr|\le C\hbar .
+\]
+\emph{(iii) The edges: $|\mathrm{Rem}_{\alpha\beta}|,|\mathrm{\overline{Rem}}_{\alpha\beta}|\le C\delta\log\frac1\delta$.} By $|\nu_{12}|\le\frac12(\nu_{11}+\nu_{22})$ it suffices to bound $\iint|f_\chi-(P_\delta\otimes P_\delta)*f_\chi|\dd\nu_a\dd\nu_b$ for $a,b\in\{11,22\}$ and the barred measures. \emph{Measures of short intervals:} $P_\delta\ge(2\pi\delta)^{-1}$ on $[e-\delta,e+\delta]$ gives $\nu_a([e-\delta,e+\delta])\le2\pi\delta\,\nu_a^\delta(e)$, and for $e$ within $\varepsilon/4$ of $\{E_F,t_-,t_+\}$ (where $|s|\ge c$) $\nu_a^\delta(e)\le\bar\nu_a^\delta+|\Delta_a|\le C$ by (ii); hence
+(M) $\nu_a(I)\le C(|I|+\delta)$ for intervals $I$ within $\varepsilon/4$ of $\{E_F,t_\pm\}$; moreover $\nu_a((-\infty,E_F+2\varepsilon])\le C$ and $\int(1+|E|)^{-2}\dd\nu_a\le C$ (Lemma~\ref{lem:ctweyl}(a)); the same for $\bar\nu_a$ (bounded densities there).
+\emph{One edge:} let $e_0\in\{E_F,t_\pm\}$, $J$ a half-line with endpoint $e_0$, $h\in C^1$ with $|h|+|h'|\le M(1+|E|)^{-2}$ and $g=h\Id_J$. Then
+\[
+ |g-P_\delta*g|(E)\le CM\delta\Bigl[\frac{\Id_{|E-e_0|<\varepsilon/4}}{|E-e_0|+\delta}+(1+|E|)^{-2}\log\frac1\delta\Bigr].\tag{E1}
+\]
+Indeed, for $|E-e_0|<\varepsilon/4$ write $g=h(e_0)\Id_J+\Id_J(h-h(e_0))$: the step has $|\Id_J-P_\delta*\Id_J|(E)=\frac1\pi\arctan\frac\delta{|E-e_0|}\le\frac\delta{\pi|E-e_0|}$, and $\Id_J(h-h(e_0))$ is bounded and Lipschitz with constant $\le M$, so its smoothing error is $\le CM\int P_\delta(u)\min(|u|,1)\dd u\le CM\delta\log\frac1\delta$. For $|E-e_0|\ge\varepsilon/4$ split $\int P_\delta(E-t)|g(E)-g(t)|\dd t$ at $|t-E|=\varepsilon/8$: on the near part $g=h$ near $E$ and $|h(E)-h(t)|\le CM(1+|E|)^{-2}|t-E|$, giving $CM\delta(1+|E|)^{-2}\log\frac1\delta$; on the far part $P_\delta(u)\le\delta/(\pi u^2)$ and $\int(1+|t|)^{-2}(E-t)^{-2}\Id_{|E-t|\ge\varepsilon/8}\dd t\le C(1+|E|)^{-2}$. Integrating (E1) against $\nu_a$ (dyadic shells $2^k\delta\le|E-e_0|<2^{k+1}\delta$, $k\le\log_2\frac\varepsilon\delta$, each of $\nu_a$-measure $\le C2^k\delta$ by (M)) gives $\int|g-P_\delta*g|\dd\nu_a\le CM\delta\log\frac1\delta$.
+\emph{Two variables:} with $h=(E-E')^{-2}\chi_+(E)\chi_-(E')$, $f_\chi=h\bigl[\Id_{(t_+,\infty)}(E)\Id_{(-\infty,E_F)}(E')+(\Id_{[E_F,\infty)}-\Id_{(t_+,\infty)})(E)\Id_{(-\infty,t_-)}(E')\bigr]$ is a combination of three terms $h\Id_J(E)\Id_{J'}(E')$ with half-lines $J,J'$ whose endpoints lie in $\{E_F,t_\pm\}$; for fixed $E'$ the function $E\mapsto h$ and for fixed $E$ the function $E'\mapsto h$ (supported in $V_{\min}-2\le E'\le E_F+2\varepsilon$ on $J'$) satisfy $|h|+|\partial h|\le C(1+|E|)^{-2}$ on the relevant ranges. For each term write $f-(P_\delta\otimes P_\delta)*f=(f-P_Ef)+P_E(f-P_{E'}f)$; the first part integrates against $\nu_a(\dd E)\nu_b(\dd E')$ to $\le C\delta\log\frac1\delta\cdot\nu_b((-\infty,E_F])$ by the one-edge bound in $E$, and the second, by $\int P_E[F]\dd\nu_a=\int F\nu_a^\delta\dd E$ ($F=|f-P_{E'}f|$ is supported in $E\le\Lambda$), to $\le\int\nu_a^\delta(E)\,C\delta\log\tfrac1\delta\,(1+|E|)^{-2}\dd E\le C\delta\log\frac1\delta$ by the one-edge bound in $E'$ and $\nu_a^\delta\le C(1+|E|)^{1/2}$ from (ii).
+\emph{(iv) Assembly.} $\mathrm{Off}=\iint f\,\dd\mu_\hbar=\iint f_\chi\,\dd\mu_\hbar+O(\Lambda^{-1/2})$, the smoothed integrals in (ii) differ from the model ones by $O(\hbar)$, the remainders are $O(\delta\log\frac1\delta)$ by (iii), and $\iint f_\chi\dd\bar\mu=\iint f\dd\bar\mu+O(\Lambda^{-1/2})=\frac{\theta(p_F,w,P)}{2\pi^2}+O(\Lambda^{-1/2})$ by \eqref{eq:ctoff}. Hence $|\mathrm{Off}-\frac\theta{2\pi^2}|\le C(\Lambda^{-1/2}+\hbar+\delta\log\frac1\delta)=C\hbar^{1/3}\log\frac1\hbar$.
+\end{proof}
+
+\begin{proposition}[Leading term and constant of the variance for every single well]\label{prop:ctlead}\classP\ (given \cite[Theorems~2.5, 4.1, 4.4, Corollary~4.2, eq.~(4.18), Remark~4.3]{Yafaev2011}; Lemmas~\ref{lem:ctweyl}, \ref{lem:ctagmon}, \ref{lem:ctriccati}, \ref{lem:ctoffrate} and Proposition~\ref{prop:ctcut} are proved above)
+Let $V\in C^\infty(\mathbb R,\mathbb R)$ with $V(x)\to+\infty$ as $|x|\to\infty$ (the growth and derivative bounds of the Setting and Yafaev's (Y) are \emph{not} assumed), let $\mathcal K$ be a compact set of regular energies and $x_0\in\bigcap_{E\in\mathcal K}(a(E),b(E))$. Let $\hbar\to0$ and $N=N(\hbar)$ with $E_F=\frac12(E_{N-1}+E_N)\in\mathcal K$. Then, with $LF$ of \eqref{eq:ctLF} at $E_F$:
+\begin{enumerate}
+\item[(i)] there is $C_*=C_*(V,\mathcal K,x_0)$ with $\Bigl|\Tr C(1-C)-\dfrac{\log(1/\hbar)}{2\pi^2}\Bigr|\le C_*$, and $\Tr C(1-C)=\dfrac{\log N}{2\pi^2}+O(1)$;
+\item[(ii)] $\Tr C(1-C)=\dfrac{\log(LF)+1+\gamma_E}{2\pi^2}+O\bigl(\hbar^{1/3}\log\tfrac1\hbar\bigr)$, the $O$ depending only on $V,\mathcal K,x_0$. Since $\hbar\asymp N^{-1}$ (Steps~1(a), 5), the error is $O(N^{-b})$ for every $b<\frac13$.
+\end{enumerate}
+No condition on $V'(x_0)$ and no regularity of $V$ at infinity is used. Since $\hbar LF=4p_F^2T_F\sin(\pi\tau_F)/\pi$ is bounded above and below on $\mathcal K$, (i) is a consequence of (ii) and of Step~5; it is proved first because Steps~1 and~4 are the input of (ii).
+\end{proposition}
+\begin{proof}[Step R: reduction to a well with (Y)]
+Choose $s>0$ such that $\mathcal K_{3s}=\{E:\operatorname{dist}(E,\mathcal K)\le3s\}$ consists of regular energies with $a(E)+\nu<x_0<b(E)-\nu$ for some $\nu>0$ (the regular energies are open, $a,b$ are continuous, $\mathcal K$ is compact). Put $E_*=\max\mathcal K+3s$, $\delta_0=1$ and let $\tilde V$ be the cut potential \eqref{eq:ctcut}: independent of $\hbar$, as in the Setting and satisfying (Y), with the same regular energies in $\mathcal K_{3s}$ and the same classical data; $\tilde H$, $\tilde N$, $\tilde E_F$, $\tilde C$ are its objects. Cover $\mathcal K$ by finitely many intervals $J_i=[c_i-s,c_i+s]$, $c_i\in\mathcal K$, with $\mathcal K\subset\bigcup_i[c_i-\frac s2,c_i+\frac s2]$. Then $J_i^+=[c_i-2s,c_i+2s]\subset\mathcal K_{2s}$ consists of regular energies of $\tilde V$, $\tilde V$ satisfies (Y) for them, and Yafaev's Theorem~4.1, Corollary~4.2 and Remark~4.3 give, exactly as in Step~1(a) below, hypothesis (S) of Proposition~\ref{prop:ctcut} on every $J_i^+$ with constants uniform in $i$. As $E_F\in\mathcal K$ lies in some $[c_i-\frac s2,c_i+\frac s2]$, Proposition~\ref{prop:ctcut}(c) and Corollary~\ref{cor:ctcutC}(i) give, for small $\hbar$: $\tilde N=N$, $|\tilde E_F-E_F|\le\varepsilon_\hbar$ (so $\tilde E_F\in\mathcal K_s$) and $|\Tr C(1-C)-\Tr\tilde C(1-\tilde C)|\le C\varepsilon_\hbar$. By, $LF$ is the same function of the midgap for both potentials, and $\log LF=\log g(E_F)-\log\hbar$ with $g$ smooth, so $|\log\widetilde{LF}(\tilde E_F)-\log LF(E_F)|\le C\varepsilon_\hbar$. Hence (i) and (ii) for $V$ (with $\mathcal K$) follow from (i) and (ii) for $\tilde V$ (with $\mathcal K_s$ and the same $x_0$): the quantities $\log(1/\hbar)$, $\log N$, $\log LF$ and the left sides change by $O(\varepsilon_\hbar)=O(\e^{-c/\hbar})$, which is smaller than every power of $\hbar$. The constants $C_*$ and $C$ of the rate for $V$ are those of $\tilde V$, which depends on $V,\mathcal K,x_0$ only. \emph{From now on $V=\tilde V$: $V=x^2+c$ for $|x|\ge R_1$, so that $V$ is as in the Setting, satisfies (Y), and Lemmas~\ref{lem:ctriccati}, \ref{lem:ctoffrate} apply; the proof below is that of this case.}
+\end{proof}
+\begin{proof}[Proof of (i)]
+\emph{Step 0 (classical data on a window).} Choose $\varepsilon>0$ such that $\mathcal K_{2\varepsilon}=\{E:\operatorname{dist}(E,\mathcal K)\le2\varepsilon\}$ consists of regular energies with $a(E)+\nu<x_0<b(E)-\nu$ for some $\nu>0$, and (Y) holds on it (Step~R: $V$ now satisfies (Y)). On $\mathcal K_{2\varepsilon}$ the functions $T(E)=\int_a^b\dd x/p_E$, $I(E)=\int_a^bp_E\,\dd x$ ($I'=T$), $S(E)=\int_{a(E)}^{x_0}p_E\,\dd x$, $S'(E)=t(E)=\int_{a(E)}^{x_0}\dd x/p_E$, $\tau=t/T$ and $p_E=p_E(x_0)=\sqrt{2(E-V(x_0))}$ are $C^1$, $T\in[T_{\min},T_{\max}]$, $p_E\in[p_{\min},p_{\max}]$ with $T_{\min},p_{\min}>0$, and $\tau\in[\eta,1-\eta]$ for some $\eta>0$ (the travel time from $a$ to $x_0$ is a proper fraction of $T$). Put $p_F=p_{E_F}$, $T_F=T(E_F)$, $\tau_F=\tau(E_F)$, so that $\hbar LF=4p_F^2T_F\sin(\pi\tau_F)/\pi$ (\eqref{eq:ctLF}), and let $E_n$ be the levels, $p_n=p_{E_n}$, with the WKB data $A_n^2=2/T(E_n)$, $\Phi_n=S(E_n)/\hbar-\frac\pi4$. Constants $C,c$ depend on $V,\mathcal K,x_0,\varepsilon$ only; $\hbar\le\hbar_0$ small. Since $E_F\in\mathcal K$, $[E_F-2\varepsilon,E_F+2\varepsilon]\subset\mathcal K_{2\varepsilon}$. Put
+$W_-=\{n<N:E_n\ge E_F-\varepsilon\}$, $W_+=\{l\ge N:E_l\le E_F+\varepsilon\}$, $M_\pm=|W_\pm|$, $\mathcal W=W_+\times W_-$.
+
+\emph{Step 1 (the input).} The equation $-\hbar^2\psi''+v\psi=\lambda\psi$ with $v=2V$, $\lambda=2E$ is $H\psi=E\psi$, with $q=v-\lambda=2(V-E)$, $|q|^{1/2}=p_E$, $\int_{x_-}^{x_+}(\lambda-v)^{-1/2}=T(E)$ and $\Phi(\lambda)$ of \cite[(4.4)]{Yafaev2011} equal to $I(E)$. Assumptions~2.1 and 2.2 of \cite{Yafaev2011} hold for every $\lambda\in2\mathcal K_{2\varepsilon}$ ((Y), regularity, confinement), and by \cite[Remark~4.3]{Yafaev2011} all remainders below are uniform for $E$ in each of finitely many intervals covering $\mathcal K_{2\varepsilon}$.
+(a) \emph{Bohr--Sommerfeld} \cite[Theorem~4.1, Corollary~4.2]{Yafaev2011}, on the interval $\mathcal J=[E_F-2\varepsilon,E_F+2\varepsilon]\subset\mathcal K_{2\varepsilon}$ of regular energies (the only part of $\mathcal K_{2\varepsilon}$ used below; $\mathcal K_{2\varepsilon}$ need not be connected): every eigenvalue $E_n\in\mathcal J$ satisfies $|I(E_n)-\pi\hbar(j_n+\frac12)|\le C\hbar^2$ for an integer $j_n$; conversely each such point $\pi\hbar(j+\frac12)$ in $I(\mathcal J)$ carries exactly one eigenvalue within $C\hbar^2$. Hence consecutive eigenvalues in $\mathcal J$ carry consecutive $j$, and for $E_n,E_l\in\mathcal J$
+\[
+ I(E_l)-I(E_n)=\pi\hbar(l-n)+O(\hbar^2),\qquad\text{so}\quad c\hbar|l-n|\le|E_l-E_n|\le C\hbar|l-n|,\quad c\varepsilon/\hbar\le M_\pm\le C\varepsilon/\hbar .
+\]
+(b) \emph{Values at and near $x_0$} \cite[Theorem~4.4 with (4.17), (4.18), and Theorem~2.5, Corollary~2.6 (2.19)]{Yafaev2011}: the normalised real eigenfunction is $\varphi_n=c_-u_-$ with $u_-$ the solution decaying at $-\infty$, $|c_-|=2^{1/2}\pi^{-1/2}\hbar^{-1/6}T(E_n)^{-1/2}+O(\hbar^{1/6})$ by (4.18), and by (2.19) with $x_1=x_0+\nu/2$ (its remainder is $O(\hbar^{7/6})$ at distance $\ge\nu/2$ from $x_-$), $u_-(x)=\pi^{1/2}\hbar^{1/6}p_{E_n}(x)^{-1/2}\sin(\hbar^{-1}S_n(x)+\frac\pi4)+O(\hbar^{7/6})$ with $S_n(x)=\int_{a(E_n)}^xp_{E_n}$. As $\sin(\theta+\frac\pi4)=\cos(\theta-\frac\pi4)$: for $|x-x_0|\le\nu/2$,
+\begin{multline*}
+ \varphi_n(x)=\sigma_n(1+\eta_n)A_n\, \\
+   p_{E_n}(x)^{-1/2}\cos\bigl(S_n(x)/\hbar-\tfrac\pi4\bigr) \\
+   +e_n(x),\qquad A_n=(2/T(E_n))^{1/2},\ \sigma_n \\
+   =\pm1,\ |\eta_n|\le C\hbar^{1/3},\ |e_n(x)|\le C\hbar.
+\end{multline*}
+(c) \emph{Derivative.} Let $w(x)=\sigma_n(1+\eta_n)A_np_{E_n}^{-1/2}\cos(S_n/\hbar-\frac\pi4)$. Since $S_n'=p_{E_n}$, $\hbar^2w''+p_{E_n}^2w=\hbar^2\sigma_n(1+\eta_n)A_n(p_{E_n}^{-1/2})''\cos(\cdot)=O(\hbar^2)$ (the first-derivative terms cancel: $2(p^{-1/2})'p+p^{-1/2}p'=0$), and $\hbar^2\varphi_n''=-p_{E_n}^2\varphi_n$. So $\hbar^2e_n''=-p_{E_n}^2e_n+O(\hbar^2)$, $|e_n''|\le C\hbar^{-1}$ on $|x-x_0|\le\nu/2$, and Taylor's formula on $[x_0,x_0+\hbar]$ gives $|e_n'(x_0)|\le2\sup|e_n|/\hbar+\frac\hbar2\sup|e_n''|\le C$. With $\hbar w'(x_0)=-\sigma_n(1+\eta_n)A_np_n^{1/2}\sin\Phi_n+O(\hbar)$ we get, with $p_n=p_{E_n}(x_0)$, $\Phi_n=S(E_n)/\hbar-\frac\pi4$, for every $E_n\in\mathcal K_{2\varepsilon}$:
+\begin{multline*}
+ y_n=\sigma_n(1+\eta_n)A_np_n^{-1/2}(\cos\Phi_n+r_n),\qquad\hbar y_n' \\
+   =-\sigma_n(1+\eta_n)A_np_n^{1/2}(\sin\Phi_n+r_n'),\qquad|r_n| \\
+   +|r_n'|\le C\hbar .
+\end{multline*}
+This is the Liouville--Green form of the Cauchy data at $x_0$ on the window, with the amplitude known to relative $O(\hbar^{1/3})$.
+
+\emph{Step 2 (off the window).} By the proof of Proposition~\ref{prop:ctloewner}(b), $\Tr C(1-C)=\sum_{l\ge N>n}C_{ln}^2$. Every pair $l\ge N>n$ outside $\mathcal W$ has $E_l>E_F+\varepsilon$ or $E_n<E_F-\varepsilon$, so lies in $B_1=(C_{ln})_{E_l>E_F+\varepsilon,\,n<N}$ or in $B_2=(C_{ln})_{l\ge N,\,E_n<E_F-\varepsilon}$. Both are blocks of $(1-P)\Id_AP$ (norm $\le\frac12$), and $(E_l-E_n)C_{ln}$ has rank $\le2$ on every block (Proposition~\ref{prop:ctloewner}(a)). The spectra are $[E_0,E_{N-1}]$ and $[E_{l_1},\infty)$ for $B_1$ ($l_1$ the first level above $E_F+\varepsilon$, $E_{l_1}\le E_F+2\varepsilon$ by (a)), and $[E_0,E_{n_1}]$, $[E_N,\infty)$ for $B_2$ ($E_{n_1}<E_F-\varepsilon$), with cross-ratios $\le(E_{l_1}-E_0)/(E_{l_1}-E_{N-1})$ resp.\ $\le(E_N-E_0)/(E_N-E_{n_1})$, both $\le\gamma_0:=(\max\mathcal K+2\varepsilon-\min V)/\varepsilon$ ($E_0\ge\min V$). Lemma~B.14 ($r=2$, $p=1$), after truncation in $l$ and the monotone limit exactly as in the proof of Proposition~\ref{prop:ctloewner}(b), gives
+\[
+ 0\le\sum_{(l,n)\notin\mathcal W,\ l\ge N>n}C_{ln}^2\le\|B_1\|_{\rm HS}^2+\|B_2\|_{\rm HS}^2\le16\Bigl(1+\frac{\log(16\gamma_0)}{2\pi^2}\Bigr).
+\]
+
+\emph{Step 3 (the window entries).} For $(l,n)\in\mathcal W$ insert Step~1(c) into $C_{ln}=\frac{\hbar^2}2(y_ly_n'-y_ny_l')/(E_l-E_n)$. With $\varsigma=\sigma_l\sigma_n(1+\eta_l)(1+\eta_n)$ and $q=p_l/p_n$,
+\begin{multline*}
+ \tfrac{\hbar^2}2(y_ly_n'-y_ny_l') \\
+   =\tfrac\hbar2\varsigma A_lA_n\bigl[q^{1/2}(\cos\Phi_n+r_n)(\sin\Phi_l+r_l')-q^{-1/2}(\cos\Phi_l+r_l)(\sin\Phi_n+r_n')\bigr] \\
+   =\tfrac\hbar2\varsigma A_lA_n\bigl[\sin(\Phi_l-\Phi_n)+O(|q-1|+\hbar)\bigr],
+\end{multline*}
+and $|q-1|\le C|E_l-E_n|\le C\hbar(l-n)$. Next $\frac{\hbar A_lA_n}{2(E_l-E_n)}=\frac\hbar{(E_l-E_n)\sqrt{T(E_l)T(E_n)}}$, and by (a) $(E_l-E_n)\bar T=\pi\hbar(l-n)+O(\hbar^2)$ with $\bar T$ the mean of $T$ over $[E_n,E_l]$, $|\bar T-\sqrt{T(E_l)T(E_n)}|\le C|E_l-E_n|$; hence $\frac{\hbar A_lA_n}{2(E_l-E_n)}=\frac1{\pi(l-n)}(1+O(\hbar(l-n))+O(\hbar/(l-n)))$. Altogether
+\[
+ C_{ln}=\varsigma\bigl(s_{ln}+e_{ln}\bigr),\qquad s_{ln}=\frac{\sin(\Phi_l-\Phi_n)}{\pi(l-n)},\qquad|e_{ln}|\le C\hbar\qquad((l,n)\in\mathcal W).
+\]
+The pairs at distance $l-n=m$ in $\mathcal W$ number $\min(m,M_-,M_+,M_-+M_+-m)$, so $\sum_{\mathcal W}|s_{ln}|\le\sum_{\mathcal W}(l-n)^{-1}\le M_-+M_+\le C/\hbar$ and $|\mathcal W|\le C\hbar^{-2}$; with $\varsigma^2=1+O(\hbar^{1/3})$ and $\sum_{\mathcal W}s_{ln}^2\le\sum_{\mathcal W}(l-n)^{-2}\le C\log(1/\hbar)$ (Step 4),
+\[
+ \sum_{\mathcal W}C_{ln}^2=\sum_{\mathcal W}s_{ln}^2+O\bigl(\hbar^{1/3}\log\tfrac1\hbar+\hbar\cdot\hbar^{-1}+\hbar^2\cdot\hbar^{-2}\bigr)=\sum_{\mathcal W}s_{ln}^2+O(1).
+\]
+
+\emph{Step 4 (the window sum).} $\sum_{\mathcal W}s_{ln}^2=\frac1{2\pi^2}\sum_{\mathcal W}(l-n)^{-2}-\frac1{2\pi^2}\sum_{\mathcal W}\frac{\cos(\theta_l-\theta_n)}{(l-n)^2}$, $\theta_l=2\Phi_l$.
+\emph{Lattice part.} $W_-=\{N-M_-,\dots,N-1\}$, $W_+=\{N,\dots,N+M_+-1\}$; by the pair count, with $m_0=\min(M_-,M_+)$, $\log m_0\le\sum_{m\le m_0}\frac1m\le\sum_{\mathcal W}(l-n)^{-2}\le\sum_{m\le m_0}\frac1m+m_0\sum_{m>m_0}m^{-2}\le\log m_0+2$, and $\log m_0=\log(1/\hbar)+O(1)$ by (a). (The exact value $\log\frac{M_-M_+}{M_-+M_+}+1+\gamma_E+o(1)$ is Step~(6c) below.)
+\emph{Oscillating part.} For $l,l+1\in\mathcal J$, $\delta_l=\theta_{l+1}-\theta_l=\frac2\hbar(S(E_{l+1})-S(E_l))=\frac2\hbar t(\xi)(E_{l+1}-E_l)$ and, by (a), $E_{l+1}-E_l=\pi\hbar/T(\xi')+O(\hbar^2)$ with $\xi,\xi'\in[E_l,E_{l+1}]$; so $\delta_l=2\pi\tau(E_l)+O(\hbar)$, $|\e^{\mathrm i\delta_l}-1|\ge c_0:=\sin\pi\eta$, and $\sum_{l\in W_+}|\delta_{l+1}-\delta_l|\le2\pi\,\mathrm{Lip}(\tau)\cdot3\varepsilon+C\hbar M_+\le C_V$. Summation by parts: with $g_l=f_l/(\e^{\mathrm i\delta_l}-1)$, $\sum_{l=l_1}^{l_2}f_l\e^{\mathrm i\theta_l}=\sum g_l(\e^{\mathrm i\theta_{l+1}}-\e^{\mathrm i\theta_l})=g_{l_2}\e^{\mathrm i\theta_{l_2+1}}-g_{l_1}\e^{\mathrm i\theta_{l_1}}-\sum_{l_1<l\le l_2}(g_l-g_{l-1})\e^{\mathrm i\theta_l}$, and $|g_l-g_{l-1}|\le|f_l-f_{l-1}|/c_0+\sup|f|\,|\delta_l-\delta_{l-1}|/c_0^2$, so
+\[
+ \Bigl|\sum_{l=l_1}^{l_2}f_l\e^{\mathrm i\theta_l}\Bigr|\le\frac{2\sup|f|+\mathrm{TV}(f)}{c_0}+\frac{C_V\sup|f|}{c_0^2}.
+\]
+We call this inequality (PS). For fixed $n\in W_-$ take $f_l=(l-n)^{-2}$ on $W_+$: $\sup|f|+\mathrm{TV}(f)\le2(N-n)^{-2}$, so $|\sum_{l\in W_+}\cos(\theta_l-\theta_n)(l-n)^{-2}|\le C(N-n)^{-2}$, and the sum over $n$ is $\le C\pi^2/6$.
+Hence $\sum_{\mathcal W}s_{ln}^2=\frac{\log(1/\hbar)}{2\pi^2}+O(1)$, and with Steps~2 and 3 the first claim follows.
+
+\emph{Step 5 ($N$).} $N\ge M_-\ge c/\hbar$. Conversely $\varphi_N$ has exactly $N$ zeros (Sturm's oscillation theorem). On each of the half-lines $\{V>E_N\}=(-\infty,a(E_N))\cup(b(E_N),\infty)$ it has at most one zero, since $\varphi_N''=2\hbar^{-2}(V-E_N)\varphi_N$ has the sign of $\varphi_N$ there (a function vanishing at two points and convex where positive, concave where negative, vanishes in between); on $[a,b]$, $-\frac{\hbar^2}2\varphi_N''=(E_N-V)\varphi_N$ with $E_N-V\le E_N-\min V$, and Sturm comparison with $\sin(kx)$, $k=\sqrt{2(E_N-\min V)}/\hbar$, gives at most $(b-a)k/\pi+1$ zeros. So $N\le C/\hbar$ and $\log N=\log(1/\hbar)+O(1)$.
+\end{proof}
+\begin{proof}[Proof of (ii)]
+Keep the notation of the proof of (i); by Step~R, $V=x^2+c$ outside a compact set, so Lemmas~\ref{lem:ctriccati} and~\ref{lem:ctoffrate} apply. Constants $C$ depend on $V,\mathcal K,x_0$ only. Shrinking the $\varepsilon$ of Step~0 we may assume $E-V_0\ge4\varepsilon$ for $E\in\mathcal K$ (possible, as $V<E$ at $x_0$); $\varepsilon$ stays \emph{fixed}, and Steps~0--5 are unchanged. Let $p_E$, $p_F$, $T_F$, $\tau_F$ be as before, $a=|\{n<N:E_n\ge E_F-\varepsilon\}|$, $b=|\{l\ge N:E_l\le E_F+\varepsilon\}|$, $W_-=\{N-a,\dots,N-1\}$, $W_+=\{N,\dots,N+b-1\}$ and
+\[
+ I_F=I(E_F),\qquad u_-=I_F-\pi\hbar a,\quad u_+=I_F+\pi\hbar b,\qquad t_\mp=I^{-1}(u_\mp),\qquad w=p_{t_-},\quad P=p_{t_+}.
+\]
+By Step~1(a), $I(E_n)=\pi\hbar(n+s_0+\frac12)+O(\hbar^2)$ for $E_n\in\mathcal J$ with one integer $s_0$, so $I_F=\pi\hbar(N+s_0)+O(\hbar^2)$, $t_-\in(E_{N-a-1},E_{N-a})$, $t_+\in(E_{N+b-1},E_{N+b})$, and $E_F-t_-$, $t_+-E_F\in[\frac\varepsilon2,2\varepsilon]$ for small $\hbar$. Put $W=\sum_{W_+\times W_-}C_{ln}^2$ and $\mathrm{Off}=\Tr C(1-C)-W$, the sum over the pairs $l\ge N>n$ with $E_l>t_+$ or $E_n<t_-$.
+
+\emph{Step 6 (the window sum, with a rate).}
+\emph{(6a) The model.} For $(l,n)\in W_+\times W_-$ insert Step~1(c) into $C_{ln}=\frac{\hbar^2}2(y_ly_n'-y_ny_l')/(E_l-E_n)$ (Proposition~\ref{prop:ctloewner}(a)). With $q=p_l/p_n$, $\alpha=q^{1/2}+q^{-1/2}$, $\beta=q^{1/2}-q^{-1/2}$, $D=\Phi_l-\Phi_n$, $\Sigma_+=\Phi_l+\Phi_n$ and $\varsigma=\sigma_l\sigma_n(1+\eta_l)(1+\eta_n)$,
+\[
+ C_{ln}=\varsigma\bigl(\widehat C_{ln}+\hat e_{ln}\bigr),\qquad\widehat C_{ln}=\frac{\hbar A_lA_n}{4(E_l-E_n)}\bigl[\alpha\sin D+\beta\sin\Sigma_+\bigr],\qquad|\hat e_{ln}|\le\frac{C\hbar}{l-n},
+\]
+since $q^{1/2}\cos\Phi_n\sin\Phi_l-q^{-1/2}\cos\Phi_l\sin\Phi_n=\frac12(\alpha\sin D+\beta\sin\Sigma_+)$, the $r_n,r_n'$ of Step~1(c) are $O(\hbar)$, $p_n$ is bounded above and below, and $E_l-E_n\ge c\hbar(l-n)$ (Step~1(a)). Also $|\widehat C_{ln}|\le C/(l-n)$, so $\sum_{W_+\times W_-}\widehat C_{ln}^2\le C\sum(l-n)^{-2}\le C\log\frac1\hbar$ (the pairs at distance $d$ number $\le d$; $a,b\le C/\hbar$) and $\sum\hat e_{ln}^2\le C\hbar^2\log\frac1\hbar$. By Cauchy--Schwarz and $\varsigma^2=1+O(\hbar^{1/3})$ (Step~1(c)),
+\[
+ W=\sum_{W_+\times W_-}\widehat C_{ln}^2+O\bigl(\hbar^{1/3}\log\tfrac1\hbar\bigr).
+\]
+\emph{(6b) The decomposition.} Put $\mathrm{pref}=\frac{\hbar^2A_l^2A_n^2}{16(E_l-E_n)^2}=\frac{\hbar^2}{4T_lT_n(E_l-E_n)^2}$ and use $\alpha^2=q+q^{-1}+2$, $\beta^2=q+q^{-1}-2$, $\alpha\beta=q-q^{-1}$, $2\sin D\sin\Sigma_+=\cos2\Phi_n-\cos2\Phi_l$ ($A^2=2/T$) in $\widehat C_{ln}^2=\mathrm{pref}\,[\alpha\sin D+\beta\sin\Sigma_+]^2$; exactly,
+\[
+ \widehat C_{ln}^2=M^s+M^c+M^b+M^x,\quad M^s=\hbar^2\mathcal K,\quad M^c=-\hbar^2\mathcal K_c\cos2D,
+\]
+\[
+ M^b=-\frac{\hbar^2\cos2\Sigma_+}{2T_lT_np_lp_n(p_l+p_n)^2},\qquad M^x=\frac{\hbar^2(\cos2\Phi_n-\cos2\Phi_l)}{2T_lT_np_lp_n(E_l-E_n)},
+\]
+(with $E_l-E_n=\frac12(p_l^2-p_n^2)$, $\beta^2/(E_l-E_n)^2=4/(p_lp_n(p_l+p_n)^2)$, $(q-q^{-1})/(E_l-E_n)=2/(p_lp_n)$), where $\mathcal K(E,E')=\frac{q+q^{-1}}{4TT'(E-E')^2}$, $\mathcal K_c=\frac{q+q^{-1}+2}{8TT'(E-E')^2}$, $q=p_E/p_{E'}$. With $u=I(E)$, $\bar T=\frac{u-u'}{E-E'}$ and $g=\bar T^2/(TT')$, $\mathcal K(u-u')^2=\frac14(q+q^{-1})g$ and $\mathcal K_c(u-u')^2=\frac18(q+q^{-1}+2)g$ are smooth, symmetric and equal to $\frac12$ on the diagonal, hence $\frac12+(E-E')^2h$ with $h$ smooth (a smooth symmetric function equal to a constant on the diagonal differs from it by $(E-E')^2\times$ smooth). So
+$\mathcal K=\frac1{2(u_l-u_n)^2}+r(E_l,E_n)$, $\mathcal K_c=\frac1{2(u_l-u_n)^2}+r_c(E_l,E_n)$ with $r,r_c$ smooth up to the diagonal; on the window $\mathcal K_{2\varepsilon}$ ($T,p$ smooth and positive) $r,r_c$ and the amplitudes $h_b=-1/(2T_lT_np_lp_n(p_l+p_n)^2)$, $h_x=1/(2T_lT_np_lp_n)$ are $C^\infty$ with bounded derivatives.
+\emph{(6c) The smooth part.} By Step~1(a), $u_l-u_n=\pi\hbar(l-n)(1+O(\frac\hbar{l-n}))$, so $\hbar^2/(2(u_l-u_n)^2)=\frac1{2\pi^2(l-n)^2}(1+O(\frac\hbar{l-n}))$ and $\sum M^s=\frac1{2\pi^2}\Sigma_1+\hbar^2\sum r(E_l,E_n)+O(\hbar)$ with $\Sigma_1=\sum_{W_+\times W_-}(l-n)^{-2}$. \emph{Lattice part:} $\Sigma_1=\sum_{i=1}^a\sum_{j=0}^{b-1}(i+j)^{-2}=\sum_{i\le a}[\psi'(i)-\psi'(i+b)]$, $\sum_{i\le a}\psi'(i)=H_a+a\psi'(a+1)=\log a+\gamma_E+1+O(a^{-1})$ and $\sum_{i\le a}\psi'(i+b)=\sum_{m\ge1}\frac{\min(m,a)}{(b+m)^2}=\log\frac{a+b}b+O(b^{-1})$, so
+\[
+ \Sigma_1=\log\frac{ab}{a+b}+1+\gamma_E+O(a^{-1}+b^{-1})=\log\frac{(I_F-u_-)(u_+-I_F)}{\pi\hbar(u_+-u_-)}+1+\gamma_E+O(\hbar)
+\]
+. \emph{Remainder:} the points $u_n$ have spacing $\pi\hbar(1+O(\hbar))$ and lie, up to $O(\hbar^2)$, at the centres of the cells $[I_F-\pi\hbar k,I_F-\pi\hbar(k-1)]$ ($1\le k\le a$) and $[I_F+\pi\hbar(k-1),I_F+\pi\hbar k]$ ($1\le k\le b$), whose union is $[u_-,I_F]\cup[I_F,u_+]$; $r$ is $C^1$ with bounded derivative, so $\hbar^2\sum r=\pi^{-2}\iint_{[I_F,u_+]\times[u_-,I_F]}r\,\dd u\,\dd u'+O(\hbar)$ ($u$ for $l$, $u'$ for $n$). With $r=\mathcal K-\frac1{2(u-u')^2}$ and $\iint\mathcal K\,\dd u\dd u'=\iint\frac{P'^2+w'^2}{(P'^2-w'^2)^2}\dd P'\dd w'$ ($P'=p_E$, $w'=p_{E'}$; $\dd u=TP'\dd P'$, $E-E'=\frac12(P'^2-w'^2)$) one computes on the rectangle cut at $u\ge I_F+\epsilon_u$, $P'\ge p_F+\epsilon'$, $\epsilon_u=T_Fp_F\epsilon'(1+O(\epsilon'))$ (the inner integral is $\frac{w'}{P'^2-w'^2}$, as in \eqref{eq:ctoff}), and lets $\epsilon'\to0$ ($r$ is bounded):
+\[
+ \iint r=\frac12\log\frac{2p_F^2T_F(P-p_F)(u_+-u_-)}{(P+p_F)(u_+-I_F)(I_F-u_-)}-\frac12\log\frac{(P-w)(p_F+w)}{(P+w)(p_F-w)} .
+\]
+Adding $\frac1{2\pi^2}\Sigma_1$, the dependence on $I_F-u_-$, $u_+-I_F$, $u_+-u_-$ cancels and
+\[
+ \sum M^s=\frac1{2\pi^2}\Bigl[\log\frac{2p_F^2T_F}{\pi\hbar}+1+\gamma_E-\theta(p_F,w,P)\Bigr]+O(\hbar),
+\]
+with $\theta$ of \eqref{eq:cttheta}. (The global $T(E)$, the turning points and $E_0$ drop out.)
+\emph{(6d) The cosine part.} With $\theta_j=2\Phi_j$: $2D=\theta_l-\theta_n$ and $\theta_{j+1}-\theta_j=2\pi\tau(E_j)+O(\hbar)$ (Step~4), so (PS) applies to sums over $l\in W_+$ and over $n\in W_-$. We have $\sum M^c=-\frac1{2\pi^2}\sum\frac{\cos2D}{(l-n)^2}+O(\hbar)-\hbar^2\sum r_c\cos2D$, and (PS) in $l$ for fixed $n$ ($f_l=r_c(E_l,E_n)\e^{-\mathrm i\theta_n}$, $\sup+\mathrm{TV}\le C$) gives $|\hbar^2\sum r_c\cos2D|\le C\hbar^2a\le C\hbar$. For the singular part let $D_1=\lceil\hbar^{-1/3}\rceil\le\min(a,b)$. \emph{Far pairs} $l-n\ge D_1$: for fixed $n$, (PS) with $f_l=(l-n)^{-2}$ gives $O(\max(N-n,D_1)^{-2})$, and $\sum_n\max(N-n,D_1)^{-2}\le2/D_1$. \emph{Near pairs} $l-n=d<D_1$: there are exactly $d$ of them, all levels within $C\hbar D_1$ of $E_F$ (Step~1(a)), so $|2D_{ln}-2\pi\tau_Fd|\le C\hbar d^2$ ($\tau$ is Lipschitz) and $\sum_{d<D_1}d^{-1}\cos(2\pi\tau_Fd)=-\log(2\sin\pi\tau_F)+O(D_1^{-1})$ (Abel; $\tau_F\in[\eta,1-\eta]$), the phase error costing $\sum_{d<D_1}d^{-1}\hbar d^2\le\hbar D_1^2$. Hence $\sum M^c=\frac1{2\pi^2}\log(2\sin\pi\tau_F)+O(\hbar^{1/3})$.
+\emph{(6e) The other two terms.} $M^b=\hbar^2h_b\cos2\Sigma_+$ with $\theta_l+\theta_n$ having the increments of $\theta_l$ in $l$: (PS) gives $O(\hbar^2)$ for each $n$, so $\sum M^b=O(\hbar^2a)=O(\hbar)$. $M^x=\hbar^2h_x(\cos\theta_n-\cos\theta_l)/(E_l-E_n)$ (up to smooth factors): the $\cos\theta_l$ part is, for fixed $n$, $O(\hbar^2/(\hbar(N-n)))$ by (PS) (the $\sup$ and $\mathrm{TV}$ of $l\mapsto h_x/(E_l-E_n)$ are $\le C/(\hbar(N-n))$), total $O(\hbar\log\frac1\hbar)$; for the $\cos\theta_n$ part, $H_n=\hbar^2\sum_lh_x/(E_l-E_n)$ has $|H_n|\le C\hbar\log\frac1\hbar$ and $|H_{n+1}-H_n|\le C(\hbar^2\log\frac1\hbar+\hbar/(N-n))$ (an $n$-step changes the smooth factor by $O(\hbar)$ and $1/(E_l-E_n)$ by $O(\hbar/(\hbar(l-n))^2)$), so $\sum_n|H_{n+1}-H_n|\le C\hbar\log\frac1\hbar$ and (PS) in $n$ gives $O(\hbar\log\frac1\hbar)$.
+Altogether, by (6a)--(6e) and $2p_F^2T_F\cdot2\sin\pi\tau_F=\pi\hbar\,LF$,
+\begin{equation}
+ W=\frac1{2\pi^2}\Bigl[\log(LF)+1+\gamma_E-\theta(p_F,w,P)\Bigr]+O\bigl(\hbar^{1/3}\log\tfrac1\hbar\bigr).\label{eq:ctwin}
+\end{equation}
+
+\emph{Step 7 (the off-window sum).} By Lemma~\ref{lem:ctoffrate} (its hypotheses hold: $t_-<E_F<t_+$ lie in gaps of the spectrum and $E_F-t_-$, $t_+-E_F\in[\frac\varepsilon2,2\varepsilon]$),
+\[
+ \mathrm{Off}=\frac{\theta(p_F,w,P)}{2\pi^2}+O\bigl(\hbar^{1/3}\log\tfrac1\hbar\bigr).
+\]
+This is the integral of $(E-E')^{-2}$ against the pair measure of the Cauchy data at $x_0$: its smoothings at height $\hbar^{1/3}$ are the free ones up to $O(\hbar)$ (Lemma~\ref{lem:ctriccati}), and the model integral is the closed form \eqref{eq:ctoff}, which depends on $V$ only through $p_F$ and the thresholds.
+
+\emph{Step 8 (assembly).} $\Tr C(1-C)=W+\mathrm{Off}$, and by \eqref{eq:ctwin} and Step~7 the terms $\mp\theta/(2\pi^2)$ cancel \emph{exactly}, whatever the thresholds:
+\[
+ \Tr C(1-C)=\frac{\log(LF)+1+\gamma_E}{2\pi^2}+O\bigl(\hbar^{1/3}\log\tfrac1\hbar\bigr),
+\]
+uniformly for $E_F\in\mathcal K$.
+\end{proof}
+\emph{The exponent.} The $\frac13$ is not sharp: it is the minimum of three inputs. (1) The normalisation error $O(\hbar^{1/3})$ of \cite[(4.18)]{Yafaev2011} enters $\varsigma^2$ in (6a) (numerically $O(\hbar)$, Step~1(c)); (2) the near/far split of the oscillating lattice sum, (6d), balances $D_1^{-1}$ against $\hbar D_1^2$; (3) the edge smoothing $\delta\log\frac1\delta$ against the Weyl tail $\Lambda^{-1/2}$ and the condition $\hbar\Lambda^{1/2}\delta^{-3/2}\le c_0$ of Lemma~\ref{lem:ctriccati} in Lemma~\ref{lem:ctoffrate} ($\delta=\hbar^{1/3}$, $\Lambda=\hbar^{-2/3}$: all of $\delta\log\frac1\delta$, $\Lambda^{-1/2}$ and $\hbar^{1/6}\le c_0$ are used); the local law itself has error $O(\hbar)$. The same two-part argument (window Liouville--Green plus local Weyl laws of the radial Cauchy data) gives the constants of the bulk channels of balls, Proposition~\ref{prop:tb-const} (\NF{trap_balls}), where the local Weyl laws are exact (Hille--Hardy heat kernel, Lemma~\ref{lem:tb-weyl}) and need no Feynman--Kac argument on the half line; a rate there needs the two ingredients proved here for the effective radial potential, the exact cancellation of the window thresholds and a smoothed local Weyl law (Lemma~\ref{lem:ctriccati} for the radial equation), and is not done.
+
+\begin{proposition}[Leading term of the entropies and of every trace functional, for every single well]\label{prop:ctent}\classP\ (given \cite{Yafaev2011}, as Proposition~\ref{prop:ctlead}; the inputs Lemmas~\ref{lem:tbe-hilbert}, \ref{lem:tbe-words} of \NF{trap_balls_entropy} are recalled)
+Let $V,\mathcal K,x_0,\hbar,N$ be as in Proposition~\ref{prop:ctlead}. Let $H$ be continuous on $[0,\frac14]$ with $|H(x)|\le C_Hx^\alpha$ for some $\alpha>0$, $h(\lambda)=H(\lambda(1-\lambda))$ and $\langle h\rangle=\int_0^1\frac{h(\lambda)}{\lambda(1-\lambda)}\dd\lambda$. Then, uniformly for $E_F\in\mathcal K$,
+\[
+ \Tr h(C)=\frac{\langle h\rangle}{2\pi^2}\log N+o(\log N),
+\]
+and $\Tr[C(1-C)]^p=\frac{B(p,p)}{2\pi^2}\log N+o(\log N)$ for every integer $p\ge1$. In particular:
+\begin{enumerate}
+\item[(i)] $S_A=\frac16\log N+o(\log N)$, and $S_A^{(n)}=\frac{1+n^{-1}}{12}\log N+o(\log N)$ for every $n\in(0,\infty]$, uniformly for $n\in[n_0,\infty]$ for each $n_0>0$; $n=\infty$ is the single-copy entropy $-\Tr\log\max(C,1-C)$, with coefficient $\frac1{12}$;
+\item[(ii)] (counting) with the entanglement energies $e_j=\log\frac{1-\lambda_j}{\lambda_j}$ of the nonzero eigenvalues $\lambda_j\in(0,1)$ of $C$, for $0\le a<b<\infty$,
+ $\#\{j:a\le|e_j|\le b\}=\frac{b-a}{\pi^2}\log N+o(\log N)$; equivalently $\#\{j:\varepsilon\le\lambda_j\le1-\varepsilon\}=\frac1{\pi^2}\log\frac{1-\varepsilon}\varepsilon\,\log N+o(\log N)$ for $0<\varepsilon<\frac12$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{Reduction.} By Step~R of the proof of Proposition~\ref{prop:ctlead} and Corollary~\ref{cor:ctcutC}(i) (each $\Tr[C(1-C)]^p$ is a polynomial in $C$, with trace-norm Lipschitz constant $C_p$), the moments of $C$ and of the correlation matrix $\tilde C$ of the cut potential differ by $O_p(\varepsilon_\hbar)$, with the same $N$; so for the moments we may assume that $V$ satisfies (Y) and is as in the Setting, and use the notation of the proof of Proposition~\ref{prop:ctlead}(i) with $\varepsilon$ fixed.
+\emph{Moments.} Let $\mathcal B=(C_{ln})_{l\ge N>n}$ in the eigenbasis; by the proof of Proposition~\ref{prop:ctloewner}(b), $\Tr[C(1-C)]^p=\|\mathcal B\|_{2p}^{2p}$, $\|\mathcal B\|\le\frac12$, and $\|\mathcal B\|_2^2=\Tr C(1-C)\le C\log N$ (Proposition~\ref{prop:ctlead}(i)). Put $M=\min(M_-,M_+)$, $X=\{N,\dots,N+M-1\}\subset W_+$, $Y=\{N-M,\dots,N-1\}\subset W_-$, and let $\mathcal W$ have the entries $\sigma_l\sigma_ns_{ln}$ on $X\times Y$ and $0$ elsewhere ($s_{ln}$, $\sigma_n$ of Steps~1(c) and 3). Then $\|\mathcal B-\mathcal W\|_2\le C$: off $W_+\times W_-$ by Step~2; on $W_+\times W_-$, $|C_{ln}-\sigma_l\sigma_ns_{ln}|\le|\varsigma-\sigma_l\sigma_n||s_{ln}|+|e_{ln}|\le C\hbar^{1/3}|s_{ln}|+C\hbar$ (Step~3), whose squares sum to $O(\hbar^{2/3}\log\frac1\hbar+\hbar^2|\mathcal W|)=O(1)$; and on $(W_+\times W_-)\setminus(X\times Y)$, $s_{ln}^2\le\pi^{-2}(l-n)^{-2}$ sums to at most $\pi^{-2}\sum_{M\le i\le\max(M_-,M_+)}\frac1i+C\le C$, since $M_\pm\asymp\varepsilon/\hbar$ (Step~1(a)). As in the proof of Proposition~\ref{prop:tbe-moments}, $\|\mathcal W\|\le C$, $\|\mathcal W\|_2^2\le C\log N$, and $\bigl|\|\mathcal B\|_{2p}^{2p}-\|\mathcal W\|_{2p}^{2p}\bigr|\le2p\|\mathcal B-\mathcal W\|_2\max(\|\mathcal B\|_{2p},\|\mathcal W\|_{2p})^{2p-1}\le C_p(\log N)^{1-\frac1{2p}}$. After the diagonal sign conjugation, $\mathcal W$ is the matrix $W$ of Lemma~\ref{lem:tbe-words} with $K=N$ and the phases $\Phi_k$ of Step~1(c): its increments are $\delta_k=2(\Phi_{k+1}-\Phi_k)=2\pi\tau(E_k)+O(\hbar)\in[\pi\eta,2\pi-\pi\eta]$ for small $\hbar$, with $\sum_k|\delta_{k+1}-\delta_k|\le C_V$ (Step~4). So $\|\mathcal W\|_{2p}^{2p}=2\cdot4^{-p}\Tr\mathsf H_M^{2p}+O(1)=\frac{B(p,p)}{2\pi^2}\log M+o(\log M)$ by Lemma~\ref{lem:tbe-hilbert}, and $\log M=\log N+O(1)$ (Steps~1(a), 5).
+\emph{Trace functionals.} Let $d_j\in(0,\frac14]$ be the nonzero eigenvalues of $D=C(1-C)$ and $\mu_N=(\log N)^{-1}\sum_jd_j\delta_{d_j}$, a measure on $[0,\frac14]$ of mass $\Tr D/\log N\le C$. By the moments, $\int t^{m-1}\dd\mu_N\to\frac{B(m,m)}{2\pi^2}=\int t^{m-1}\dd\mu$ for every integer $m\ge1$, where $\mu=(2\pi^2)^{-1}$ times the image of $\dd\lambda$ on $[0,1]$ under $\lambda\mapsto\lambda(1-\lambda)$; polynomials are dense in $C[0,\frac14]$, so $\mu_N\to\mu$ weakly, and $\mu$ has no atoms. Now $\Tr h(C)/\log N=\int F\dd\mu_N$ with $F(t)=H(t)/t$. Fix $0<q<\alpha$; by Proposition~\ref{prop:ctloewner}(b), $\Tr D^q\le C_q(1+\log\gamma_F)\le C_q\log N$, since $E_N-E_{N-1}\ge c\hbar$ (Step~1(a), transferred to $V$ by Proposition~\ref{prop:ctcut}(a)) and $E_N-E_0\le C$. Hence $\int_{[0,\delta)}|F|\dd\mu_N\le C_H\delta^{\alpha-q}(\log N)^{-1}\Tr D^q\le C\delta^{\alpha-q}$, and likewise for $\mu$. On $[\delta,\frac14]$, $F$ is continuous and bounded and $\mu(\{\delta\})=0$, so $\int_{[\delta,1/4]}F\dd\mu_N\to\int_{[\delta,1/4]}F\dd\mu$. Letting $\delta\downarrow0$ gives $\Tr h(C)/\log N\to\int F\dd\mu=\langle h\rangle/2\pi^2$. The same argument applies to $F(t)=\mathbf 1_{t\ge t_\varepsilon}$ times a continuous function (a bounded $F$ whose discontinuity set is $\mu$-null), which is (ii): $\lambda(1-\lambda)\ge\varepsilon(1-\varepsilon)$ iff $\varepsilon\le\lambda\le1-\varepsilon$, $\int_\varepsilon^{1-\varepsilon}\frac{\dd\lambda}{\lambda(1-\lambda)}=2\log\frac{1-\varepsilon}\varepsilon$, and $|e|$ is a decreasing function of $t=\lambda(1-\lambda)$ with $\frac{\dd\lambda}{\lambda(1-\lambda)}=\dd|e|$ on each of the two branches $\lambda\lessgtr\frac12$.
+\emph{Entropies.} The entropy has $H(x)=x\log\frac1x+O(x)$, $\langle h\rangle=\frac{\pi^2}3$; the R\'enyi entropy $h_n$, $0<n<\infty$, has $|h_n|\le C_n(\lambda(1-\lambda))^{\min(n,1)/2}$ and $\langle h_n\rangle=\frac{\pi^2}6(1+\frac1n)$ (proof of Theorem~\ref{thm:tbe-ent}); $h_\infty(\lambda)=-\log\max(\lambda,1-\lambda)\le2\lambda(1-\lambda)$ and $\langle h_\infty\rangle=2\int_0^{1/2}\frac{-\log(1-\lambda)}{\lambda(1-\lambda)}\dd\lambda=\frac{\pi^2}6$. For the uniformity in $n\in[n_0,\infty]$: $0\le h_n\le h_{n_0}$ (the one-mode R\'enyi entropy decreases in $n$), so the bound on $[0,\delta)$ is uniform with $\alpha=\min(n_0,1)/2$; on $[\delta,\frac14]$ the family $\{h_n(t)/t\}$, $1/n\in[0,1/n_0]$, is jointly continuous, hence compact in $C[\delta,\frac14]$, and weak convergence is uniform on compact families. Uniformity in $E_F\in\mathcal K$: the moment errors and the constants above depend on $V,\mathcal K,x_0,\varepsilon$ only, and the $o(\log M)$ of Lemma~\ref{lem:tbe-hilbert} depends on $M$ only; the argument applies to every sequence $(\hbar,E_F)$.
+\end{proof}
+\noindent This is the leading term of the entropy part of Conjecture~\ref{ct:conj}; the constants $\mathcal E_n$ need the lattice and its calibration, since only the quadratic functional can be handled by Hilbert--Schmidt localisation (the remark after Theorem~\ref{thm:tbe-ent} in \NF{trap_balls_entropy}); they are Theorem~\ref{thm:cc-reduction}(c) of \NF{continuum_cut}. \classN\ (the two wells of Proposition~\ref{prop:ctlead}, $N=100,200,400$) $\Tr[C(1-C)]^p-\bigl(\frac{B(p,p)}{2\pi^2}\log LF+E_{x^p}\bigr)$, $p=2,3$, is at most $0.0032$ in modulus and $|S_A-(\frac16\log LF+\mathcal E_1)|\le0.02$: numerical evidence for the entropy constants of the conjecture.
+
+\paragraph{Consistency and comparison.} For $V=\frac12x^2$: $T=\pi$, $p_F^2=2N-x_0^2$, $\sin\pi\tau_F=\sqrt{1-\xi^2}$, so $LF=8N(1-\xi^2)^{3/2}$, Theorem~D.1's scale. For this $V$ the variance has a much better rate than Proposition~\ref{prop:ctlead}(ii) or Theorem~D.1, by citation rather than by the window argument. \classP\ (given \cite[Theorem~1.1]{Charlier}) For fixed $|\xi|<1$,
+$\Tr C(1-C)=\frac{\log(LF)+1+\gamma_E}{2\pi^2}+O(N^{-1}\log^3N)$. \emph{Proof.} $|\Psi|^2$ is the GUE density, and $x=\sqrt{2N}\,y$ turns it into the weight $\e^{-2Ny^2}$ (one-cut regular, $V=2y^2$, support $[-1,1]$) with the cut at $t=\xi$. With one jump-type singularity at $t$, $D_N(\beta)/D_N(0)=\e^{\mathrm i\pi\beta N}\,\mathbb E\,\e^{-2\pi\mathrm i\beta N_{(t,\infty)}}$, so $\partial_\beta^2\log D_N(0)=-4\pi^2\operatorname{Var}N_{(t,\infty)}=-4\pi^2\Tr C(1-C)$. Charlier's Theorem~1.1 ($m=1$, $\alpha_1=0$) gives $\log D_N(\beta)=C_1N^2+C_2N+C_3\log N+C_4+R_N(\beta)$ with $|R_N(\beta)|\le CN^{-1+4|\Re\beta|}\log N$ uniformly for $|\beta|\le\frac18$, where the $C_j$ are analytic in $\beta$ there (polynomials in $\beta$ and $\log G(1+\beta)G(1-\beta)$). $D_N$ is entire and, for large $N$, zero-free on that disc, so $R_N$ is analytic there. On the disc $|\beta|\le r_N=1/(2\log N)$ we have $N^{4|\Re\beta|}\le\e^2$, and the Cauchy estimate gives $|R_N''(0)|\le2\e^2CN^{-1}\log N/r_N^2=O(N^{-1}\log^3N)$. Hence $\Tr C(1-C)=A\log N+B+O(N^{-1}\log^3N)$. Theorem~D.1 gives the same quantity as $\frac{\log(LF)+1+\gamma_E}{2\pi^2}+o(1)$, so $A=\frac1{2\pi^2}$ and $B$ is that constant. \emph{Scope.} The same citation gives the counting statistics for $|\theta|<\frac\pi2$ at this rate. It does not reach $|\theta|\ge\frac\pi2$ or the entropies (the remark after Result~8). Proposition~\ref{prop:ctlead}(ii) is needed for a general $V$, whose gas is not a unitary-invariant ensemble, so the Hankel theory does not apply.
+The two ingredients of $1+\gamma_E$ are those of the sine kernel: $\gamma_E$ and the $+1$ come from the exact lattice sum $R$ ((6c): $\sum_{n<N\le l}(l-n)^{-2}=\log N+\gamma_E+1+O(N^{-1})$ for the full quadrant), and $\log(2\sin\pi\tau_F)$ from the arc kernel $\sin(\pi\tau_F d)/(\pi d)$ ((6d)); the same constant appears in the Dyson--Mehta number variance of the sine kernel, $\frac1{\pi^2}(\log 2\pi L+\gamma_E+1)$ for an interval with two ends. The orbit scale $2p_F^2T_F/(\pi\hbar)$ is produced by the matching of the lattice part with the classical double integral ((6c)); it is local (the global $T(E)$, the position of the turning points and $E_0$ drop out). Proposition~\ref{prop:ctlead}(ii) separates the ingredients: $1+\gamma_E$ and $\log(2\sin\pi\tau_F)$ come from the window, $\theta$ from the local Weyl measures of the Cauchy data off it, and the thresholds cancel exactly. For $V=\frac12x^2$ it re-proves the constant of Theorem~D.1 without the lattice route (with the error $O(\hbar^{1/3}\log\frac1\hbar)$ instead of the $O(N^{-1}\log^3N)$ above).
+Contrast with the harmonic case (Appendix~D): there the constant is obtained through the lattice theory (Theorem~B.12, Lemma~B.9) with the exact Plancherel--Rotach asymptotics; Proposition~\ref{prop:ctlead} needs only the Wronskian formula and the Liouville--Green asymptotics at one point on a fixed energy window.
+
+\subsection{The lattice route}
+By Corollary~\ref{cor:ctreduce}, Conjecture~\ref{ct:conj} is the statement \eqref{eq:TCop}: a calibrated phase lattice for the logits of $C$ with a far block. In the position picture
+(the picture of Theorem~C.4, with $A$ in the role of the site set $W$), Proposition~\ref{prop:ctfsdiv}(a) makes $T_A$ an exact commutant of the cut and Proposition~\ref{prop:ctcomm} makes it an approximate commutant of $P$. What is missing is the continuum
+transcription of Theorems~C.4 and C.11; the three statements of that transcription are (with $X=N^{c_*}$ and $\Omega\asymp\hbar$):
+\begin{enumerate}
+\item[(L1)] \emph{Sturm phase of $T_A$.} $S=\Omega^{-1}T_A$ (Friedrichs realisation at $x_0$: $\psi$ bounded) has discrete spectrum, and its eigenvalues in $[-2X,2X]$ are the levels of a continuous increasing $\Theta$ with
+$\Theta(x)-\Theta(x')=x\log(LF)-\arg\Gamma(\frac12+\mathrm ix)-(x'\mapsto)+O(N^{-b})$, with $LF$ of \eqref{eq:ctLF}. The ingredients: Whittaker corner $(s\psi')'+(p_F^2s/\hbar^2+\Omega x/(\hbar^2g_1))\psi=0$, $g_1=|g'(x_0)|$, at $s=x_0-x\to0$ (this is where $\arg\Gamma$ and the constant of the $\log$ come from);
+Liouville--Green on $(a,x_0)$ with the phase $\int\pi\sin(\pi\tau_c)\,\dd\tau/(\cos\pi\tau-\cos\pi\tau_c)$; the Airy layer at $a$ (decay in the forbidden region) which contributes only through the boundary condition. The expected scale is $\log LF=\log[4p(x_0)^2T\sin(\pi\tau_c)/(\pi\hbar)]$.
+\item[(L2)] \emph{Calibration.} Every eigenfunction $\psi$ of $S$ with $|x|\le X$ has $\|P\psi\|^2/\|\psi\|^2=\nu(2\pi x)+O(N^{-a})$: from the local sine kernel of $P$ at $x_0$, in the energy-index picture the arc kernel $\sin(\varphi(n-m))/(\pi(n-m))$ of Lemma~D.4, with $q\ne0$ of norm $O(\hbar)$.
+\item[(L3)] \emph{Far block.} $\|(1-P)\Id_A P K\|\le C_1$ and $\Tr C'(1-C')\le CN^{-2c_*}\log N$ for the compression $C'$ to the complement of the window.
+\end{enumerate}
+Section~\ref{sec:cc} (\NF{continuum_cut}) proves the conjecture without transcribing them all: (L1) is Lemma~\ref{lem:cc-corner}(d) (a comparison relative to the model at the cut, with polynomial loss in $x$; the turning point enters through a virial multiplier, with no Airy function); (L2) is replaced by a calibration in $L^2$ near the cut (Proposition~\ref{prop:cc-cal}); and (L3) is not needed, since the variance, proved independently, closes the far block (Proposition~\ref{prop:cc-closure}). The pointwise decay of the far modes in (L3) remains unproved and unused. The variance alone does not need them: its constant $\frac{\log(LF)+1+\gamma_E}{2\pi^2}+O(\hbar^{1/3}\log\frac1\hbar)$, and hence its leading term $\frac{\log(1/\hbar)}{2\pi^2}+O(1)$, is Proposition~\ref{prop:ctlead} (proved given \cite{Yafaev2011}, for every smooth single well $V\to\infty$).
+

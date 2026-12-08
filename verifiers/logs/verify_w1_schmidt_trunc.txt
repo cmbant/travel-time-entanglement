@@ -1,0 +1,15 @@
+[1] integrals behind (R) and (M)
+  PASS  Renyi coefficient (1/q - q)/12, q in {0.5, 2, 3, 7}  max err = 1.2e-20
+  PASS  capacity coefficient 1/6 (d e^2), in lambda and in the logit  0.166666666666667, 0.166666666666667
+[2] Legendre transform, counting exponent, consistency
+  PASS  sup_{t<1}[t u - Lambda(t)] = (sqrt(12u-1)-1)^2/12  max err = 1.7e-16
+  PASS  I(1/12 + 3 beta^2) = 3(beta - 1/6)^2 and I''(1/6) = 6 (= 1/Var(H/sqrt(l)))  max err = 2.2e-16, I'' = 6.000003
+  PASS  Sigma(u) = inf_q [q u + (1/q - q)/12] = sqrt((u - 1/12)/3)  max err = 1.1e-16
+[3] homogeneous chain, half filling, block of n sites: exact retained weight vs Phi(z)
+    n=  32  S_1=1.8813  sigma^2=1.6897  sup_z|Pr(H<=S_1+z sigma)-Phi(z)|=0.263 (Berry-Esseen bound 1.223)  W - Phi(z) at z=-1,0,1: +0.387  +0.413  +0.154
+    n= 128  S_1=2.3434  sigma^2=2.1519  sup_z|Pr(H<=S_1+z sigma)-Phi(z)|=0.243 (Berry-Esseen bound 1.100)  W - Phi(z) at z=-1,0,1: +0.388  +0.402  +0.151
+    n= 512  S_1=2.8055  sigma^2=2.6140  sup_z|Pr(H<=S_1+z sigma)-Phi(z)|=0.227 (Berry-Esseen bound 1.008)  W - Phi(z) at z=-1,0,1: +0.400  +0.391  +0.149
+  PASS  exact sandwich Pr{H<=log D} <= W(D) <= Pr{H<=log D+log sigma} + 1/sigma (the two facts of the proof), z in [-2,2], all n  
+  PASS  Berry-Esseen step: sup_z |Pr{H <= S_1 + z sigma} - Phi(z)| <= 0.56 sum E|X_j|^3 / sigma^3, all n  0.263<=1.223  0.243<=1.100  0.227<=1.008
+
+ALL PASS   (0 s)

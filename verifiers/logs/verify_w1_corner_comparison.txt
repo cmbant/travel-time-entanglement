@@ -1,0 +1,60 @@
+[1] Meixner--Pollaczek lemmas (numerical evidence for the constants); c_h = 0.5 Airy lengths (q_{j2} - q_{j2+1})^(-1/3), m_sharp = j_2 + ceil(c_h Airy length)
+   phi=0.600 x=   20 j2=   64 h=  3: ||T||^2 g=3.781 mono/x^(1/3)=2.844 wmass/log=3.383 efflen/airy=0.797 beta*x/((n-j2)^2+1)<=0.000 sum beta=0.000 max rho=1.10
+   phi=0.600 x=   80 j2=  258 h=  5: ||T||^2 g=3.845 mono/x^(1/3)=3.208 wmass/log=2.719 efflen/airy=0.776 beta*x/((n-j2)^2+1)<=0.000 sum beta=0.000 max rho=1.07
+   phi=0.600 x=  320 j2= 1033 h=  8: ||T||^2 g=3.892 mono/x^(1/3)=2.871 wmass/log=2.272 efflen/airy=0.728 beta*x/((n-j2)^2+1)<=0.000 sum beta=0.000 max rho=1.05
+   phi=0.600 x= 1280 j2= 4137 h= 12: ||T||^2 g=3.937 mono/x^(1/3)=2.703 wmass/log=1.963 efflen/airy=0.718 beta*x/((n-j2)^2+1)<=0.000 sum beta=0.000 max rho=1.03
+   phi=1.571 x=   20 j2=   19 h=  2: ||T||^2 g=3.275 mono/x^(1/3)=1.131 wmass/log=0.658 efflen/airy=1.175 beta*x/((n-j2)^2+1)<=0.000 sum beta=0.000 max rho=1.22
+   phi=1.571 x=   80 j2=   79 h=  2: ||T||^2 g=3.464 mono/x^(1/3)=1.179 wmass/log=0.506 efflen/airy=0.875 beta*x/((n-j2)^2+1)<=0.000 sum beta=0.000 max rho=1.18
+   phi=1.571 x=  320 j2=  319 h=  3: ||T||^2 g=3.670 mono/x^(1/3)=1.112 wmass/log=0.406 efflen/airy=0.802 beta*x/((n-j2)^2+1)<=0.000 sum beta=0.000 max rho=1.12
+   phi=1.571 x= 1280 j2= 1279 h=  5: ||T||^2 g=3.782 mono/x^(1/3)=1.127 wmass/log=0.341 efflen/airy=0.778 beta*x/((n-j2)^2+1)<=0.000 sum beta=0.000 max rho=1.08
+   phi=2.400 x=   20 j2=    7 h=  1: ||T||^2 g=4.142 mono/x^(1/3)=0.876 wmass/log=1.974 efflen/airy=1.349 beta*x/((n-j2)^2+1)<=0.000 sum beta=0.000 max rho=1.05
+   phi=2.400 x=   80 j2=   30 h=  2: ||T||^2 g=3.743 mono/x^(1/3)=0.726 wmass/log=1.249 efflen/airy=1.189 beta*x/((n-j2)^2+1)<=0.000 sum beta=0.000 max rho=1.25
+   phi=2.400 x=  320 j2=  123 h=  2: ||T||^2 g=3.387 mono/x^(1/3)=0.693 wmass/log=0.785 efflen/airy=0.843 beta*x/((n-j2)^2+1)<=0.000 sum beta=0.000 max rho=1.21
+   phi=2.400 x= 1280 j2=  497 h=  3: ||T||^2 g=3.603 mono/x^(1/3)=0.726 wmass/log=0.572 efflen/airy=0.849 beta*x/((n-j2)^2+1)<=0.000 sum beta=0.000 max rho=1.12
+PASS lem:mpq: A_n strictly decreasing, j_2 in [x/(2 tan(phi/2)) - 1, 2x/tan(phi/2)], 0.34 <= (q_n - q_{n+1}) n^2/x <= 2.00, g_n/min(1,(n-j_2-1)/x) >= 0.08 for n >= j_2+2, (q_n-2) x/(j_2-n) >= 0.11
+PASS lem:riccati(i): rho_n >= lambda_n on 0 <= n <= j_2 in all 12 cases; negative control: rho_n >= 1.05 lambda_n fails in all of them
+PASS lem:riccati(ii): beta_n x/((n-j_2)^2+1) <= 0.000, sum beta_n <= 0.000 (beta = (1-rho)_+ : rho_n >= 1.018 on j_2 <= n <= m_sharp, so beta = 0 here and the bound is an upper bound), rho_n <= 1.25 on j_2 < n <= m_sharp
+PASS lem:Etransfer: max ||T_{n<-k}||^2 g_{k+1} = 4.14 over k >= m_sharp, flat in x up to 1280 (the entry bound is an upper bound, attained near g ~ 2, not near m_sharp); g_{k+1} x/h >= 0.11
+PASS lem:riccati(iii): effective length sum_i e^{-2K(i,n)} (here sum_i |Psi_i|^2/|Psi_n|^2 for n <= m_sharp) <= 1.35 Airy lengths
+PASS thm:sharpcorner(i): max_{m<=n}|Psi_m|/|Psi_n| <= 3.21 x^(1/3), sum_{k<=n}|Psi_k|^2/((k+1)|Psi_n|^2) <= 3.38 log(2+n) (n >= m_sharp)
+PASS negative control: the power 1/6 does not hold for this quantity (phi = 0.6: mono/x^(1/6) = [4.69, 6.66, 7.51, 8.91] grows with x); the power 1/3 is what is proved
+[2] thm:sharpcorner(ii): L e_n / ((n+1)(n+1+(1+|x|)log(2+|x|))), e_n = |Psi^u_n - Psi^v_n|/|Psi^v_n|
+   gen x=  0.5: L=800,1600,3200: [0.0401, 0.0404, 0.0405]
+PASS gen x=0.5: ratio <= 0.041, flat in L
+   gen x=  2.0: L=800,1600,3200: [0.0421, 0.0432, 0.0437]
+PASS gen x=2.0: ratio <= 0.044, flat in L
+   gen x=  5.0: L=800,1600,3200: [0.0409, 0.0439, 0.0453]
+PASS gen x=5.0: ratio <= 0.045, flat in L
+   gen x= 10.0: L=800,1600,3200: [0.0388, 0.0448, 0.0476]
+PASS gen x=10.0: ratio <= 0.048, flat in L
+   gen x= -5.0: L=800,1600,3200: [0.0409, 0.0386, 0.0374]
+PASS gen x=-5.0: ratio <= 0.041, flat in L
+   gen2 x=  0.5: L=800,1600,3200: [0.0514, 0.0511, 0.051]
+PASS gen2 x=0.5: ratio <= 0.051, flat in L
+   gen2 x=  2.0: L=800,1600,3200: [0.1331, 0.1322, 0.1318]
+PASS gen2 x=2.0: ratio <= 0.133, flat in L
+   gen2 x=  5.0: L=800,1600,3200: [0.1965, 0.1932, 0.1916]
+PASS gen2 x=5.0: ratio <= 0.197, flat in L
+   gen2 x= 10.0: L=800,1600,3200: [0.2562, 0.2442, 0.2385]
+PASS gen2 x=10.0: ratio <= 0.256, flat in L
+   gen2 x= -5.0: L=800,1600,3200: [0.1406, 0.1377, 0.1363]
+PASS gen2 x=-5.0: ratio <= 0.141, flat in L
+   synthetic phi=0.70: x=4,16,64,256: [4.231, 3.211, 3.342, 1.349]
+   synthetic phi=1.57: x=4,16,64,256: [1.36, 0.765, 0.825, 0.546]
+   synthetic phi=2.30: x=4,16,64,256: [0.98, 0.523, 0.882, 0.649]
+PASS synthetic corner perturbations |a^L-a|+|b^L-b| <= K0 (j+1)^2/L (L = 1e8): ratio <= 4.23, no growth in x up to 256
+[3] near-corner piece of calibration.tex: L ||chi_K(u-v)|| / a / ((1+|x|)^2 log^{3/2}(2+|x|)), a = |Psi^u_{n1}|, n1 = ceil 4(1+|x|), K = 4 n1, u an eigenvector of A-hat near x = 1, 3, 6
+   gen rows L=800,1600,3200, cols x~1,3,6: [[6.861, 3.325, 1.583], [5.282, 2.868, 1.908], [5.631, 2.942, 1.837]]
+PASS gen: near-corner ratio <= 6.86, flat in L, not increasing in |x|
+   gen2 rows L=800,1600,3200, cols x~1,3,6: [[7.202, 4.74, 3.624], [8.52, 4.983, 3.246], [8.121, 4.679, 3.372]]
+PASS gen2: near-corner ratio <= 8.52, flat in L, not increasing in |x|
+[4] exponents (exact rationals): b < min(1 - 7c/2, 2kc, 1 - 2c, 1 - c), 0 < c < 1/2
+PASS k=1: b < 4/11 = 0.3636 at c* = 2/11 < 1/2 (interior), phase slack 1-2c-b = 3/11, Renyi n > 11/4, no c on a 1/24000 grid beats it
+PASS    (conditional route, not proved: if the stationary-channel step (3) of lem:c1stat were O((1+|x|)^{3/2}/L) per row, the calibration line is 1-3c and b_k = 2/5)
+PASS k=2: b < 8/15 = 0.5333 at c* = 2/15 < 1/2 (interior), phase slack 1-2c-b = 1/5, Renyi n > 15/8, no c on a 1/24000 grid beats it
+PASS    (conditional route, not proved: if the stationary-channel step (3) of lem:c1stat were O((1+|x|)^{3/2}/L) per row, the calibration line is 1-3c and b_k = 4/7)
+PASS k=3: b < 12/19 = 0.6316 at c* = 2/19 < 1/2 (interior), phase slack 1-2c-b = 3/19, Renyi n > 19/12, no c on a 1/24000 grid beats it
+PASS    (conditional route, not proved: if the stationary-channel step (3) of lem:c1stat were O((1+|x|)^{3/2}/L) per row, the calibration line is 1-3c and b_k = 2/3)
+PASS k=4: b < 16/23 = 0.6957 at c* = 2/23 < 1/2 (interior), phase slack 1-2c-b = 3/23, Renyi n > 23/16, no c on a 1/24000 grid beats it (k=4 rests on rem:k4, numerical)
+PASS    (conditional route, not proved: if the stationary-channel step (3) of lem:c1stat were O((1+|x|)^{3/2}/L) per row, the calibration line is 1-3c and b_k = 8/11)
+RESULT: ALL PASS

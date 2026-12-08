@@ -1,0 +1,77 @@
+[1] exact structure
+  PASS  CD identity off the diagonal (N=120, xi=0.3): max error 2.9e-13
+  PASS  [K_N, C] = 0: relative 1.2e-15
+  PASS  rank-2 displacement: third singular value / first = 4.0e-13
+  PASS  CD identity off the diagonal (N=200, xi=-0.6): max error 1.4e-13
+  PASS  [K_N, C] = 0: relative 2.2e-16
+  PASS  rank-2 displacement: third singular value / first = 2.3e-13
+[2] Plancherel-Rotach
+  PASS  n * |phi_n - PR| / amplitude <= 1 (max 0.40)
+  PASS  d Phi_n / dn = t_n at fixed x
+[3] the block
+  PASS  block links = (j+1) sqrt((N-1-j)/N)/(2 sin phi) (error 2.8e-14)
+  PASS  b_j = -(j+1/2) cot(phi) exactly
+  PASS  |a_j - a_j^MP| <= (j+1)^2/(2 N sin phi) (max ratio 0.952)
+  PASS  block links = (j+1) sqrt((N-1-j)/N)/(2 sin phi) (error 2.8e-14)
+  PASS  b_j = -(j+1/2) cot(phi) exactly
+  PASS  |a_j - a_j^MP| <= (j+1)^2/(2 N sin phi) (max ratio 0.952)
+  PASS  xi=0.3: regular sum + turning tail = log(4 N (1-xi^2)/n_*) (diff +2.5e-04)
+  PASS    2 * [4N(1-xi^2)] * sin(phi) = 8N(1-xi^2)^{3/2}
+  PASS  xi=0.6: regular sum + turning tail = log(4 N (1-xi^2)/n_*) (diff +3.4e-04)
+  PASS    2 * [4N(1-xi^2)] * sin(phi) = 8N(1-xi^2)^{3/2}
+[4] Sturm levels, calibration, corner kernel, far weight
+    xi=+0.3 N= 100: calibration 2.5e-04  ||C - D-block|| 4.3e-13  far lam(1-lam) 3.1e-05  corner kernel 9.0e-03  spacing rel.dev 9.49e-03
+    xi=+0.3 N= 200: calibration 1.6e-04  ||C - D-block|| 6.4e-12  far lam(1-lam) 2.6e-06  corner kernel 5.7e-03  spacing rel.dev 5.75e-03
+    xi=+0.3 N= 400: calibration 7.2e-05  ||C - D-block|| 2.2e-11  far lam(1-lam) 3.2e-06  corner kernel 4.8e-03  spacing rel.dev 6.26e-03
+    xi=+0.3 N= 800: calibration 4.2e-05  ||C - D-block|| 1.4e-10  far lam(1-lam) 1.7e-06  corner kernel 4.2e-03  spacing rel.dev 3.86e-03
+    xi=-0.6 N= 100: calibration 8.9e-04  ||C - D-block|| 2.3e-13  far lam(1-lam) 8.9e-06  corner kernel 1.7e-02  spacing rel.dev 1.41e-02
+    xi=-0.6 N= 200: calibration 5.7e-04  ||C - D-block|| 2.7e-12  far lam(1-lam) 1.6e-05  corner kernel 1.2e-02  spacing rel.dev 7.73e-03
+    xi=-0.6 N= 400: calibration 1.7e-04  ||C - D-block|| 8.8e-12  far lam(1-lam) 9.9e-06  corner kernel 9.8e-03  spacing rel.dev 8.13e-03
+    xi=-0.6 N= 800: calibration 1.0e-04  ||C - D-block|| 5.3e-11  far lam(1-lam) 2.9e-06  corner kernel 9.7e-03  spacing rel.dev 6.50e-03
+  PASS  calibration |lambda_r - nu(2 pi x_r)| on |x| <= N^{1/10}: N=800 below 2e-4 and below the N=100 value
+  PASS  exact commutation: eigenvectors of A are eigenvectors of C (off-block norm < 1e-8, quadrature error)
+  PASS  level spacing = pi/G'(x) on |x| < 2: relative deviation below 0.08 at N=800 and decreasing from N=100
+  PASS  far lambda(1-lambda) at |x| > N^{1/10} below 1e-4
+  PASS  corner kernel ||chi_{N^{0.4}}(C - P_arc)chi|| < 0.02 and decreasing from N=100 to 800
+    xi=+0.3 N=100: ||B~ A|| = 0.097   ||B~ A||_HS^2 = 0.028
+  PASS  ||B~ A|| <= 0.2 (xi=0.3, N=100)
+    xi=+0.3 N=200: ||B~ A|| = 0.104   ||B~ A||_HS^2 = 0.030
+  PASS  ||B~ A|| <= 0.2 (xi=0.3, N=200)
+    xi=+0.3 N=400: ||B~ A|| = 0.102   ||B~ A||_HS^2 = 0.033
+  PASS  ||B~ A|| <= 0.2 (xi=0.3, N=400)
+    xi=-0.5 N=100: ||B~ A|| = 0.105   ||B~ A||_HS^2 = 0.026
+  PASS  ||B~ A|| <= 0.2 (xi=-0.5, N=100)
+    xi=-0.5 N=200: ||B~ A|| = 0.095   ||B~ A||_HS^2 = 0.030
+  PASS  ||B~ A|| <= 0.2 (xi=-0.5, N=200)
+    xi=-0.5 N=400: ||B~ A|| = 0.101   ||B~ A||_HS^2 = 0.033
+  PASS  ||B~ A|| <= 0.2 (xi=-0.5, N=400)
+  PASS  diagonal identity C_nn(1-C_nn) = sum_m C_nm^2 on the corner window (xi=0.3): max defect 3.1e-04
+  PASS    C_nn = 1 - arccos(x0/sqrt(2n+1))/pi on the corner window (max error 6.2e-04)
+  PASS  diagonal identity C_nn(1-C_nn) = sum_m C_nm^2 on the corner window (xi=-0.5): max defect 3.5e-04
+  PASS    C_nn = 1 - arccos(x0/sqrt(2n+1))/pi on the corner window (max error 8.3e-04)
+[5] constants at LF = 8N(1-xi^2)^{3/2}
+    xi=0.3 N=200: V-pred +8.5e-04  S1-pred +5.4e-04  control(LF/2) +0.036  |log chi - Barnes| theta=0.5,1.0: 1.3e-03, theta=1.9: 2.5e-02
+    xi=0.3 N=400: V-pred -6.8e-05  S1-pred -3.9e-05  control(LF/2) +0.035  |log chi - Barnes| theta=0.5,1.0: 7.5e-04, theta=1.9: 1.9e-02
+    xi=0.3 N=800: V-pred +3.3e-04  S1-pred +1.8e-04  control(LF/2) +0.035  |log chi - Barnes| theta=0.5,1.0: 5.3e-04, theta=1.9: 1.5e-02
+    xi=0.6 N=200: V-pred +1.8e-03  S1-pred +1.2e-03  control(LF/2) +0.037  |log chi - Barnes| theta=0.5,1.0: 2.0e-03, theta=1.9: 3.1e-02
+    xi=0.6 N=400: V-pred -9.4e-04  S1-pred -5.8e-04  control(LF/2) +0.034  |log chi - Barnes| theta=0.5,1.0: 1.2e-03, theta=1.9: 2.3e-02
+    xi=0.6 N=800: V-pred -4.4e-04  S1-pred -2.5e-04  control(LF/2) +0.035  |log chi - Barnes| theta=0.5,1.0: 7.3e-04, theta=1.9: 1.8e-02
+  PASS  variance and S_1 within 2e-3 of the prediction on every row
+    xi=0.0 N=200: max(|V-pred|, |S1-pred|) = 1.0e-03
+    xi=0.0 N=400: max(|V-pred|, |S1-pred|) = 5.5e-04
+    xi=0.0 N=800: max(|V-pred|, |S1-pred|) = 3.0e-04
+    xi=0.05 N=200: max(|V-pred|, |S1-pred|) = 6.6e-04
+    xi=0.05 N=400: max(|V-pred|, |S1-pred|) = 7.9e-05
+    xi=0.05 N=800: max(|V-pred|, |S1-pred|) = 2.8e-04
+  PASS  numerical evidence at xi = 0 and 0.05 (not covered by the proof): V and S_1 within 2e-3 of the prediction
+  PASS  LF/2 control off by > 0.03 on every row
+  PASS  log chi(theta) for theta = 0.5, 1.0 within 2e-3 of the Barnes form
+  PASS  log chi(theta) at theta = 1.9 > pi/2 (beyond Its-Krasovsky) within 4e-2 of the Barnes form and closer at N=800 than at N=200
+[6] logit lattice (Corollary intoffset): N(e_{q+1}) = q + 1/2 - Tr C
+    xi=+0.3 N=200: max_(|e|<5) |N(e_(q+1)) - (q + 1/2 - Tr C)| = 7.2e-04   (LF/2 control 0.18)
+    xi=+0.3 N=400: max_(|e|<5) |N(e_(q+1)) - (q + 1/2 - Tr C)| = 1.6e-04   (LF/2 control 0.17)
+    xi=-0.6 N=200: max_(|e|<5) |N(e_(q+1)) - (q + 1/2 - Tr C)| = 2.1e-03   (LF/2 control 0.17)
+    xi=-0.6 N=400: max_(|e|<5) |N(e_(q+1)) - (q + 1/2 - Tr C)| = 3.4e-04   (LF/2 control 0.12)
+  PASS  logit lattice with the offset Tr C + 1/2: deviation below 3e-3, control above 0.1
+
+ALL PASS  (68 s)

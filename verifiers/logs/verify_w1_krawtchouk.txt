@@ -1,0 +1,18 @@
+PASS A. D_mu is quadratic in t with leading coefficient -1 for all p, mu : leading coefficient = -1
+== A. exact commutant for the affine profile
+PASS N=400: ||[T,P]|| <= 1e-12 for the affine profile : ||[T,P]|| = 1.3e-15; t_-, t_+ = 0.0991, 0.9009
+PASS N=800: ||[T,P]|| <= 1e-12 for the affine profile : ||[T,P]|| = 1.5e-15; t_-, t_+ = 0.0995, 0.9005
+PASS N=1600: ||[T,P]|| <= 1e-12 for the affine profile : ||[T,P]|| = 1.9e-15; t_-, t_+ = 0.0998, 0.9002
+== B. far-zone margin of (O)
+PASS N=400: min over the far zones of |b_n - mu_F| - a_n - a_(n-1) >= 0.01 (hopping a_0 = 0.025) : min margin = 0.0831
+PASS N=800: min over the far zones of |b_n - mu_F| - a_n - a_(n-1) >= 0.01 (hopping a_0 = 0.018) : min margin = 0.0826
+PASS N=1600: min over the far zones of |b_n - mu_F| - a_n - a_(n-1) >= 0.01 (hopping a_0 = 0.013) : min margin = 0.0823
+== C. profile of def:tt (constant on the far zones) vs clamp at the turning point
+PASS far zones beyond delta_0 = 0.05: N^2||[T,P]|| falls exponentially (<= 1e-6 at N=1600, decreasing) : N^2||[T,P]|| = 3.0e-04, 1.7e-08, 4.8e-09
+PASS negative regression: clamp at the turning point, N^2||[T,P]|| grows : N^2||[T,P]|| = 18.6, 31.7, 54.6
+== D. calibration and variance (cut 0.42 N)
+PASS N=400: calibration <= 5e-3 and |variance residual| <= 5e-3 : calibration 2.5e-04; LF = 491.7; V - V_pred = -9.1e-04
+PASS N=800: calibration <= 5e-3 and |variance residual| <= 5e-3 : calibration 1.5e-04; LF = 979.5; V - V_pred = -8.3e-05
+PASS N=1600: calibration <= 5e-3 and |variance residual| <= 5e-3 : calibration 7.9e-05; LF = 1955.3; V - V_pred = -7.4e-04
+runtime 5.7 s
+ALL PASS

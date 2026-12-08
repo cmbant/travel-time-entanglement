@@ -1,0 +1,127 @@
+
+\subsection{The turning layer: the Pr\"ufer offset, elementary bounds and the Airy mass}\label{sec:fkt2}
+
+\paragraph{What this part does.} (This part continues Section~\ref{sec:fkt}.)
+(F1) It relates the phase origin $\gamma_L$ of the paper's far-field kernel to (C) (Lemma~\ref{lem:fkt2-off}). The envelope and mass of the turning layer are proved in the paper without the simple-turn theorem of GBVA (Lemmas~C.21 and C.22), the mass to $O(\mathcal N_u)$ by a discrete virial identity (Lemma~C.22(d)), so the paper's results at turning ends hold with $\Lambda_L=1+L\mathcal V$ in \eqref{eq:ff-mass}; Remark~\ref{rem:fkt2-obs} explains why envelope bounds alone stop at $L^{2/3}$.
+(F2) It gives a second proof of hypothesis (M) (Theorem~\ref{thm:fkt2-M}), from the Airy form (G) of the simple-turn theorem, the input from which (C) is derived (Lemma~\ref{lem:fkt2-rec}). On the way: the weight of (2.25) is Bi-sized on the forbidden side, so (2.25) as printed does not make $f_1$ recessive;
+Lemma~\ref{lem:fkt2-rec} supplies the recessiveness, which (2.25) does not give, by the monotonicity of Lemma~C.20(a).
+
+\paragraph{Notation.} The setting (T1)--(T3) of Section~\ref{sec:fkt}; the left end is a turning end (the right end is treated by the mirror statements),
+$h=L^{-1}$, $E$ real with $|E-\mu_F|\le\delta_1$. For a real solution $y$ and an allowed site $n$, $\alpha^y_n$, $\mathcal N^y_n$, $\theta_n$, $\bar w_n:=w_n(E)=-\partial_E\theta_n$ are as in
+Section~{C\,8\,a} of the paper, so that \eqref{eq:fkt2-E1} holds exactly.
+$d_n$ is the distance of $n/L$ from the nearest turning point $t_*(E)$; $u=u(\cdot;E)$ is the left solution ($u_0=0$, $u_1=1$), $\mathcal N_u=\mathcal N^u_m$ at a fixed reference site
+$m\in\mathfrak B_{\delta_0}$; $S_n(E)$, $\Phi_n(E)$, $\tau_n$, $c_n$, $\mathcal T$ are those of Definition~\ref{def:fkt-data}; $\Lambda_L$ is any bound in \eqref{eq:ff-mass} ($1+L\mathcal V$ by Lemma~C.22(d) of the paper, Theorem~\ref{thm:fkt2-M}), $\nu=\Lambda_L/L$, and $K=K_0$ of Lemma~C.47. Constants are uniform in $E$.
+
+\subsubsection*{The Pr\"ufer offset}
+
+\begin{lemma}[The Pr\"ufer offset]\label{lem:fkt2-off}\classP
+Put $\gamma_L(E)=\alpha^u_m(E)+\Phi_m(E)$ for the reference site $m$. For all allowed $x$ with $d_x\ge KL^{-2/3}$,
+\[
+ \alpha^u_x(E)=\gamma_L(E)-\Phi_x(E)+O\bigl(L^{-1}(1+d_x^{-3/2})\bigr),\qquad \partial_E\gamma_L(E)=O(\Lambda_L).
+\]
+Moreover, (C) holds if and only if $\gamma_L(E)\in\beta_L+\pi\mathbb Z+O(L^{-1})$ uniformly in $|E-\mu_F|\le\delta_1$.
+\end{lemma}
+\begin{proof}
+On the layer $\Phi_m-\Phi_x=L\int_{x/L}^{m/L}\bar\theta_E$ (the staggering $\theta_{\rm t}n$ and the shift by $\theta_{\rm t}$ cancel), and the trapezoid sum $\sum_{x<r\le m}\vartheta_r$ of $f(r)=\bar\theta_E(r/L)$
+differs from it by $\le C\sum|f''|\le C\sum h^2d_r^{-3/2}\le Chd_x^{-1/2}$; on the bulk $\Phi$ is the trapezoid phase by definition. Lemma~C.47(a) and its mirror give the first claim.
+$\partial_E\gamma_L=\partial_E\alpha^u_m-S_m=O(\Lambda_L)$ by Lemma~C.48 (its travel time differs from $S_m$ by $O(1)$). If (C) holds, \eqref{eq:fkt2-E1} and the first claim give two forms of $u$ at two consecutive sites with
+$\bar D_E\ge c$, which determine the angle mod $\pi$ Lipschitz-continuously (as in the proof of Lemma~\ref{lem:fkt-eig}); conversely the first claim with $\gamma_L\equiv\beta_L$ and Lemma~C.47(b) is (C) on $d\ge KL^{-2/3}$.
+\end{proof}
+Numerically $N(\gamma_L(\mu_F)-\beta_L)=0.16$ (trap), $0.30$ (non-quadratic trap), $0.22$ (half trap), constant in $N=200,\dots,3200$: (C) holds to $O(1/N)$ (Remark~\ref{rem:fkt2-num}[c]).
+
+\begin{remark}[Why envelope bounds stop at $L^{2/3}$ (heuristic)]\label{rem:fkt2-obs}
+The corridor $|t-t_*|\le Kh^{2/3}$ (the Airy region) carries a mass $\asymp\mathcal N_uL^{2/3}$ (it is $2\pi L^{2/3}\mathcal N_u\int V\mathrm{Ai}(-\xi)^2\dd\xi$ over $|\xi|\le K$ in the notation below), and every bound built from
+envelopes ($u^2\le C\mathcal N\min(d^{-1/2},h^{-1/3})$) or from the cosine form ((C), which is valid only for $d\gg h^{2/3}$: its error $L^{-1}d^{-3/2}$ is $O(1)$ at $d\asymp h^{2/3}$) controls that mass only up to a factor:
+the stretch errors $d_0^{-1}$ and the corridor bound $h^{-1}d_0^{1/2}$ balance at $d_0\asymp h^{2/3}$. An $O(1)$ error needs the corridor mass to relative precision $L^{-2/3}$, i.e.\ the Airy profile of $u$ across the turn
+with a summable weighted error, which is what (G) supplies. The discrete virial identity of Lemma~C.22(d) avoids the profile altogether: it telescopes the mass across the corridor exactly, with a multiplier built from the coefficients, and gives (M) with no Airy input.
+\emph{What (C) adds.} Under (C), its uniformity in $E$ and Lemma~\ref{lem:fkt2-off} give $\gamma_L(E)-\gamma_L(E')=O(L^{-1})$ for $|E-\mu_F|,|E'-\mu_F|\le\delta_1$; then the phase of Lemma~C.49(ii) and the quantisation (i) hold with
+$(1+k^2)L^{-1}$ in place of $(1+|k|)\nu$ (as in Lemma~\ref{lem:fkt-eig}), and $\Lambda_L$ enters \emph{only through the amplitude}, i.e.\ the $k$-independent normalisation $\|u\|^2/\mathcal N_u=\mathcal T(E)+O(\Lambda_L)$. So under (C) the kernel is Theorem~\ref{thm:kt} of \NF{kernel_turning}, whatever $\Lambda_L$. (It also gives (M) on average over energy windows of width $L^{-1}$; pointwise would need $\partial_E^2\gamma_L=O(L)$.)
+\end{remark}
+
+\subsubsection*{The turning-layer mass from the Airy form}
+\paragraph{The input (G).} \emph{(Airy form at a turning end, real energy.)} Let the left end be a turning end, reduced to a band-top turn by $u_n\mapsto(-1)^nu_n$, $b_n-E\mapsto E-b_n$. There are $\delta_c\in(0,\delta_0]$, $c$ such that for
+$|E-\mu_F|\le\delta_1$ there are real solutions $f_1,f_2$ of the recurrence with, for $|n/L-t_*(E)|\le\delta_c$,
+\begin{multline*}
+ f_i(n)=g(t_n)\bigl[\mathcal A_i(x_n)+r_i(n)\bigr],\quad\mathcal A_1=\mathrm{Ai},\ \mathcal A_2=\mathrm{Bi},\qquad|r_i(n)| \\
+   \le c\,L^{-1}\,\mathrm M(x_n),\qquad \mathrm M=\sqrt{\mathrm{Ai}^2+\mathrm{Bi}^2},
+\end{multline*}
+$x_n=-L^{2/3}\zeta_E(t_n)$, $\frac23\zeta_E^{3/2}=\int_{t_*}^t\bar\theta_E$ ($t>t_*$), $\frac23(-\zeta_E)^{3/2}=\int_t^{t_*}\operatorname{arccosh}\frac{E-B}{2\bar A}$ ($t<t_*$), $g=(4|\zeta_E|/|\bar D_E|)^{1/4}$.
+\emph{Source and status.} This is Geronimo~\cite[Theorem~2.6, eq.~(2.25)]{Geronimo2009} (from GBVA~\cite[Theorem~3.8]{GBVA}); its convention, phase, weight and hypotheses are checked against that source in Section~\ref{sec:fkt} (paragraph \emph{(G) in the source}) and Appendix~{G\,3}: there $\psi_i=g\,\mathcal A_i(\epsilon^{-2/3}\rho)$, $\rho=-\zeta$, and the weight is $u_i=g\,|\tilde u_i|$ with $\tilde u_j(x)=(-x/3)^{1/2}\e^{(-1)^{j+1}\mathrm i\pi/6}H^{(j)}_{1/3}(\frac23(-x)^{3/2})$, eq.~(2.22).
+One has $\tilde u_1=\mathrm{Ai}-\mathrm i\,\mathrm{Bi}$, $\tilde u_2=\mathrm{Ai}+\mathrm i\,\mathrm{Bi}$ for $x<0$, so $|\tilde u_j|=\mathrm M$ there; for $x>0$ (forbidden side) $|\tilde u_1|=\mathrm M$ and, with principal branches, $|\tilde u_2|=2\mathrm{Ai}$
+(the entire continuation from $x<0$ has modulus $\mathrm M$ for both). So $|\tilde u_j|\le\mathrm M$ in every reading, which is the weight stated in (G).
+On the forbidden side $\mathrm M\asymp\mathrm{Bi}$, so (2.25) as printed bounds $f_1-\psi_1$ only by a Bi-sized weight and does \emph{not} make $f_1$ recessive (GBVA's own Section~3 prints a recessive weight there, but with the same Hankel formula as Geronimo's (2.22), so its recessive branch $-2\mathrm{Ai}$ is not the Airy continuation across $x=0$ and is not available as a smooth Airy solution). The recessiveness comes from the chain: Lemma~\ref{lem:fkt2-rec} here, Lemma~G.3 in Appendix~{G\,3}.
+
+\begin{lemma}[The physical solution in Airy form]\label{lem:fkt2-rec}\classP\ (given (G))
+Let $X_0=(\frac34\log L)^{2/3}$. For $|E-\mu_F|\le\delta_1$ there are $\kappa=\kappa(E)\ne0$ and $C$ with, for all $n$ with $|t_n-t_*|\le\delta_c$ and $x_n\le X_0+3$,
+\[
+ u_n=\kappa\,g(t_n)\bigl[\mathrm{Ai}(x_n)+r'_n\bigr],\qquad|r'_n|\le CL^{-1}\mathrm M(x_n),\qquad \kappa^2=\pi L^{1/3}\mathcal N_u\,(1+O(L^{-1})).
+\]
+In particular (C) holds (for $L^{-2/3}\ll s_n\le\delta_c$).
+\end{lemma}
+\begin{proof}
+By Lemma~C.21 (or Lemma~C.20(a) with margins $\ge0$), $|u|$ is nondecreasing from the chain end towards the turn on the forbidden side, so Lemma~G.3 of the paper (with $h=L^{-1}$) gives $\kappa\ne0$ and the Airy form with $|r'_n|\le CL^{-1}\mathrm M(x_n)$; the matching $\kappa^2=\pi L^{1/3}\mathcal N(1+O(L^{-1}))$ on the allowed overlap is the one after that lemma, with $\mathcal N$ transported to $m$ by Lemma~C.47(b).
+On the allowed side, by the Airy asymptotics (DLMF 9.7.9), $\mathrm{Ai}(-\xi)=\pi^{-1/2}\xi^{-1/4}[\cos(\frac23\xi^{3/2}-\frac\pi4)+O(\xi^{-3/2})]$, $\mathrm M(-\xi)\le C\xi^{-1/4}$, $\frac23\xi_n^{3/2}=\Phi_n(E)$ and $g\,\xi^{-1/4}=\sqrt2L^{-1/6}\bar D_E^{-1/4}$:
+$u_n=R\bar D_E^{-1/4}[\cos(\Phi_n-\frac\pi4)+O(L^{-1}+L^{-1}s_n^{-3/2})]$, $R=\kappa\sqrt{2/\pi}L^{-1/6}$ (the second error is $O(\xi_n^{-3/2})$), which is (C).
+\end{proof}
+
+\begin{lemma}[An Airy sum]\label{lem:fkt2-airysum}\classP
+Let $\zeta\in C^3[t_*-\delta_c,t_*+\delta_c]$ with $\zeta(t_*)=0$, $\zeta'\ge c$, $W\in C^3$, $W\ge c$, $\varrho\in C^3_c((t_*-\delta_c,t_*+\delta_c))$, and suppose the momentum $\bar\theta:=\zeta^{1/2}\zeta'$ ($t>t_*$) satisfies $\bar\theta\le\pi-\eta$. Then for
+$F(t)=2\pi L^{1/3}W(t)\varrho(t)\mathrm{Ai}(-L^{2/3}\zeta(t))^2$,
+\[
+ \sum_{n\in\mathbb Z}F(n/L)=L\int_{t_*}^{\infty}\varrho\,\frac{W}{\zeta^{1/2}}\,\dd t+O(1).
+\]
+\end{lemma}
+\begin{proof}
+\emph{Poisson summation.} $F\in C^2_c$, so $\sum_nF(n/L)=\sum_{k\in\mathbb Z}L\hat F(kL)$, $\hat F(\nu)=\int F\e^{-2\pi\mathrm i\nu t}\dd t$. Write $\xi=L^{2/3}\zeta(t)$ ($\dd t=\dd\xi/(L^{2/3}\zeta')$) and split $F=F_A+F_B$ with
+$F_A=F\psi(\xi)$, $\psi\in C^\infty$, $\psi=1$ on $\xi\le1$, $0$ on $\xi\ge2$. Each $t$-derivative of $\mathrm{Ai}(-\xi(t))^2$ costs $L^{2/3}$, and $\mathrm{Ai}(-\xi)^2$ decays super-exponentially for $\xi\to-\infty$, so
+$\int|F_A''|\dd t\le CL^{1/3}L^{4/3}L^{-2/3}=CL$ and $|L\hat F_A(kL)|\le L\int|F_A''|/(2\pi kL)^2\le Ck^{-2}$.
+For $F_B$ use the modulus and phase (DLMF 9.8): $\mathrm{Ai}(-\xi)=\mathrm M(-\xi)\cos\vartheta(\xi)$, so $F_B=A_0(1+\cos2\vartheta(\xi))$, $A_0=\pi L^{1/3}W\varrho(1-\psi)\mathrm M(-\xi)^2$, with
+$|\partial_\xi^j\mathrm M(-\xi)^2|\le C_j\xi^{-1/2-j}$ and $\vartheta'(\xi)=(\pi\mathrm M(-\xi)^2)^{-1}=\xi^{1/2}(1+O(\xi^{-3}))$ for $\xi\ge1$. Then $|A_0^{(j)}|\le CL^{1/3}\xi^{-1/2}(L^{2/3}\xi^{-1}+1)^j$, $\int|A_0''|\dd t\le CL$, so the non-oscillating part
+contributes $O(k^{-2})$ as before. The oscillating part has the phase $\phi_k=2\vartheta(\xi(t))-2\pi kLt$ with $\phi_k'=2L\bar\theta(t)(1+O(\xi^{-3}))-2\pi kL$; since $0\le\bar\theta\le\pi-\eta$ and $L\bar\theta\le CL^{2/3}\xi^{1/2}$,
+$|\phi_k'|\ge c|k|L$ for $k\ne0$ on the support ($\delta_c$ small). Two integrations by parts (no boundary terms) bound $|L\int A_0\e^{\mathrm i\phi_k}|$ by
+$CL\int\bigl(|A_0''|\phi_k'^{-2}+|A_0'||\phi_k''||\phi_k'|^{-3}+|A_0|(|\phi_k'''||\phi_k'|^{-3}+\phi_k''^2|\phi_k'|^{-4})\bigr)$, and with $|\phi_k''|\le C(L^{4/3}\xi^{-1/2}+L)$, $|\phi_k'''|\le C(L^2\xi^{-3/2}+L^{4/3})$ each term is
+$\le Ck^{-2}$. So $\sum_{k\ne0}|L\hat F(kL)|=O(1)$.
+\emph{The integral.} $L\int F\dd t=2\pi L^{2/3}\int V(\xi)\mathrm{Ai}(-\xi)^2\dd\xi$ with $V=W\varrho/\zeta'$ as a function of $\xi$, and $L\int_{t_*}\varrho W\zeta^{-1/2}\dd t=L^{2/3}\int V(\xi)\xi_+^{-1/2}\dd\xi$. With
+$G(\xi)=2\pi(\xi\mathrm{Ai}(-\xi)^2+\mathrm{Ai}'(-\xi)^2)-2\xi_+^{1/2}$, $G'=2\pi\mathrm{Ai}(-\xi)^2-\xi_+^{-1/2}$ (from $\mathrm{Ai}''(x)=x\mathrm{Ai}(x)$), $G(-\infty)=0$, the difference is $-L^{2/3}\int V'G\dd\xi$. Here
+$|V'|\le CL^{-2/3}$, $|V''|\le CL^{-4/3}$; $G$ is bounded and super-exponentially small for $\xi\to-\infty$, and for $\xi\ge1$, by DLMF 9.7.9--9.7.10 (coefficients $u_1=\frac5{72}$, $v_1=-\frac7{72}$),
+$G(\xi)=-\frac{\cos(\frac43\xi^{3/2})}{2\xi}+O(\xi^{-5/2})$ The remainder gives $O(L^{-2/3})$; for the main term
+$\frac{\cos(\frac43\xi^{3/2})}{2\xi}=\frac{\dd}{\dd\xi}\frac{\sin(\frac43\xi^{3/2})}{4\xi^{3/2}}+\frac38\xi^{-5/2}\sin(\tfrac43\xi^{3/2})$, and one integration by parts gives $O(\sup|V'|+\int|V''|\xi^{-3/2})=O(L^{-2/3})$. So the difference is $O(1)$.
+\end{proof}
+
+\begin{theorem}[Hypothesis (M)]\label{thm:fkt2-M}\classP\ (with no external input: the mass statement is Lemma~C.22 of the paper, sharp to $O(1)$ by a discrete virial identity; the proof below is a second route, given (G))
+Under (T1)--(T3) and (G) at each turning end, uniformly in $|E-\mu_F|\le\delta_1$: $\sum_{i\le m}u_i^2=\mathcal N_u[S_m(E)+O(1)]$ for $m\in\mathfrak B_{\delta_0}$, and $\|u\|^2=\mathcal N_u[\mathcal T(E)+O(1)]$ at the eigenvalues.
+Equivalently $\partial_E\gamma_L(E)=O(1)$ (Lemma~\ref{lem:fkt2-off}). So $\Lambda_L=1$ in \eqref{eq:ff-mass}, $\nu=L^{-1}$ in Lemma~C.49, and (M) of Remark~\ref{rem:fkt-M} holds (with $O(1)$ in place of $O(1+|k|)$).
+\end{theorem}
+\begin{proof}
+Band-top turn; $\chi\in C^\infty$ with $\chi=1$ for $t\le t_*+\delta_c/2$, $\chi=0$ for $t\ge t_*+\delta_c$; $n_q$ the smallest corridor site with $x_n\le X_0$.
+\emph{(1) Beyond $X_0$.} By Lemma~C.21(b) with $q=n_q$ ($d_q\asymp X_0L^{-2/3}$, so the factors are $\le\e^{-cX_0^{1/2}L^{-1/3}k}$) and the geometric tail, $\sum_{n<n_q}u_n^2\le Cu_{n_q}^2L^{1/3}X_0^{-1/2}$; by Lemma~\ref{lem:fkt2-rec},
+$u_{n_q}^2\le C\kappa^2(\mathrm{Ai}(X_0)^2+L^{-2}\mathrm M(X_0)^2)\le C\kappa^2L^{-1}X_0^{-1/2}$ ($\mathrm{Ai}^2\asymp\e^{-\frac43X_0^{3/2}}X_0^{-1/2}$, $\mathrm{Bi}^2\asymp\e^{\frac43X_0^{3/2}}X_0^{-1/2}$). With $\kappa^2=\pi L^{1/3}\mathcal N_u$ the total is $\le C\mathcal N_uL^{-1/3}X_0^{-1}=o(\mathcal N_u)$.
+\emph{(2) The Airy form.} For $n\ge n_q$, $\chi_nu_n^2=\kappa^2\chi_ng_n^2[\mathrm{Ai}(x_n)^2+2\mathrm{Ai}\,r'_n+r_n'^2]$. On the allowed side $|2\mathrm{Ai}\,r'+r'^2|\le CL^{-1}\mathrm M^2\le CL^{-1}(1+|x|)^{-1/2}$ and
+$\kappa^2g^2\le C\mathcal N_uL^{1/3}$, $\sum_n(1+L^{2/3}d_n)^{-1/2}\le CL^{2/3}$: $O(\mathcal N_u)$. On the forbidden side ($0\le x\le X_0$, $\le CL^{1/3}X_0$ sites):
+$|\mathrm{Ai}\,r'|\le CL^{-1}\mathrm{Ai}\,\mathrm M\le CL^{-1}(\mathrm{Ai}^2+\mathrm{Ai}\,\mathrm{Bi})\le CL^{-1}(1+x)^{-1/2}$ and $r'^2\le CL^{-2}\mathrm{Bi}^2$, with $\sum_{0\le x_n\le X_0}\mathrm{Bi}(x_n)^2\le CL^{1/3}\mathrm{Bi}(X_0)^2\le CL^{4/3}$:
+in all $C\mathcal N_uL^{1/3}(L^{-2/3}X_0^{1/2}+L^{-2/3})=o(\mathcal N_u)$. Extending $\sum\kappa^2\chi g^2\mathrm{Ai}^2$ to all $n$ (smoothly cut at $t_*-\delta_c$) adds $\le C\kappa^2L^{1/3}\mathrm{Ai}(X_0)^2=o(\mathcal N_u)$.
+\emph{(3) The Airy sum.} $\kappa^2g^2=2\pi L^{1/3}\mathcal N_uW(1+O(L^{-1}))$, $W=(|\zeta|/|\bar D_E|)^{1/2}$. $\zeta\in C^3$ with $\zeta'>0$ and $W\in C^3$, $W>0$ across the turn (as in Lemma~C.19: $\int_{t_*}^t\bar\theta=(t-t_*)^{3/2}H(t)$, $H\in C^3$, $H>0$,
+and the arccosh side continues it), and $W\zeta^{-1/2}=\bar D_E^{-1/2}$, $\zeta^{1/2}\zeta'=\bar\theta_E$. Lemma~\ref{lem:fkt2-airysum} with $\varrho=\chi$ (times the smooth cut at $t_*-\delta_c$) gives
+$\sum_n\chi_nu_n^2=\mathcal N_u[L\int_{t_*}^\infty\chi\bar D_E^{-1/2}\dd t+O(1)]$ (the factor $1+O(L^{-1})$ costs $O(1)$).
+\emph{(4) The rest.} $\sum_{n\le m}(1-\chi_n)u_n^2=\mathcal N_u[L\int(1-\chi)\bar D_E^{-1/2}+(\text{bulk weights})+O(1)]$ by Lemma~C.47(b), \eqref{eq:fkt2-E1}, Abel summation with the smooth weight $(1-\chi)\bar w$
+on $d\ge\delta_c/2$, and Lemma~C.5(a) on the bulk (with (T2), $L\mathcal V=O(1)$). Adding, $\sum_{n\le m}u_n^2=\mathcal N_u[S_m(E)+O(1)]$. The right end is the mirror (or Lemma~C.5(a) up to a Dirichlet end),
+and at an eigenvalue $u=\lambda v$ with matching amplitudes on the bulk. The equivalence is Lemma~C.48 at $x=m$.
+\end{proof}
+
+\begin{remark}[Numerical evidence]\label{rem:fkt2-num}\classN\
+Chains: the trap and non-quadratic trap of Remark~\ref{rem:fkt-num}, and its half trap reversed (turning end on the left,
+Dirichlet end on the right); $N=200,\dots,3200$, $L=N$.
+[c] $N(\gamma_L-\beta_L)=0.16$, $0.30$, $0.22$, constant in $N$ ((C) to $O(1/N)$).
+[d] Airy form (G) of the physical solution: $L\max|r'|/\mathrm M\le0.33$ on the allowed corridor and $\le0.04$ on the forbidden side up to $X_0+1$, where $\mathrm M/\mathrm{Ai}$ reaches $3\cdot10^5$; there $|r'|/\mathrm{Ai}\le10^{-3}$, decreasing in $N$
+(the physical solution is recessive, as Lemma~\ref{lem:fkt2-rec} shows).
+\end{remark}
+
+\begin{remark}[Status]\label{rem:fkt2-status}
+\emph{Proved outright} (no (C), no GBVA): Lemmas~\ref{lem:fkt2-off}, \ref{lem:fkt2-airysum}; with Lemma~C.22 of the paper the turning-end input of its far-field and gluing results (Section~{C\,8}) and single-cut theorems is GBVA-free.
+\emph{Given (G)} (given GBVA's Theorem~3.8, checked against Geronimo's restatement in Section~\ref{sec:fkt}): Lemma~\ref{lem:fkt2-rec} (hence (C)) and the second proof of (M) in Theorem~\ref{thm:fkt2-M}.
+\emph{Uses (C), hence (G)}: only the explicit value $\gamma_L\equiv\beta_L$ (Lemma~\ref{lem:fkt-eig}(ii) explicit, Theorem~\ref{thm:kt} of \NF{kernel_turning}, the mid-gap relation $\Phi_{\rm eff}\equiv\beta_L+\beta_R+\frac\pi2$).
+\emph{Flags:} (i) (2.25)'s weight is Bi-sized on the forbidden side, so the recessiveness of $f_1$ does not follow from it; (C) uses Lemma~\ref{lem:fkt2-rec}, and the paper's
+Appendix~{G\,3} (Racah columns, \eqref{eq:airyfactor}, \eqref{eq:airytail}) uses the same monotone-growth argument, while Lemma~C.22 does not use the Airy form.
+(ii) The hypothesis check of (G) (site-centred hopping in the Langer phase, the weight, uniformity in $E$ and in $L$) is done against Geronimo's restatement~\cite{Geronimo2009} in Section~\ref{sec:fkt}. (iii) In Lemma~C.47 the second-order expansions of the angle and the
+norm of the one-step map are stated with their sizes, not expanded symbolically.
+\end{remark}

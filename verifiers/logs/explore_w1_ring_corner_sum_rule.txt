@@ -1,0 +1,78 @@
+== self-tests of the single-corner constants (quadrature vs Barnes closed form)
+E_1 (quad) = 0.2475089541
+E_2: quad 0.2020243600   Barnes 0.2020243600
+E_3: quad 0.1831825846   Barnes 0.1831825846
+B(0.5): quad -0.0100120252   log G(1+b)G(1-b) -0.0100120252
+B(1.0): quad -0.0403426972   log G(1+b)G(1-b) -0.0403426972
+B(2.0): quad -0.1663639347   log G(1+b)G(1-b) -0.1663639347
+B(3.0): quad -0.3957270538   log G(1+b)G(1-b) -0.3957270538
+N=200 done
+N=300 done
+N=400 done
+N=600 done
+N=800 done
+N=1200 done
+N=1600 done
+
+== sum rule residuals (numerics minus K=2 sum-of-corners prediction)
+  N      LF_1      LF_2     Var-res    S1-res     S2-res     S3-res   |dlogchi| th=0.5,1,2,3                 offset(K=2) offset(K=1) #lev
+  200   130.491    96.420 +6.881e-05 +2.123e-04 +8.942e-04 +4.046e-03  9.58e-06 7.73e-05 7.28e-03 5.69e-01   3.27e-04    1.60e+00   7
+  300   195.455   145.427 +4.024e-05 +1.412e-04 -1.144e-03 -7.616e-03  4.17e-06 1.55e-05 5.27e-03 4.28e-01   2.89e-04    1.78e+00   8
+  400   261.052   193.329 +3.044e-05 +1.054e-04 -9.039e-04 -6.600e-03  3.22e-06 8.10e-06 4.29e-03 4.16e-01   1.85e-04    1.77e+00   8
+  600   391.609   290.232 +2.133e-05 +7.008e-05 -3.976e-05 -6.877e-04  2.66e-06 1.60e-05 3.24e-03 4.60e-01   1.09e-04    1.86e+00   8
+  800   522.794   386.020 +1.609e-05 +5.241e-05 +1.080e-04 +6.123e-04  2.06e-06 1.28e-05 2.64e-03 4.76e-01   9.73e-05    2.11e+00   9
+ 1200   783.908   579.836 +1.057e-05 +3.491e-05 -9.551e-05 -1.175e-03  1.29e-06 5.84e-06 1.95e-03 4.19e-01   5.51e-05    2.15e+00   9
+ 1600  1045.650   772.532 +7.880e-06 +2.615e-05 -1.654e-04 -1.979e-03  9.38e-07 2.84e-06 1.58e-03 3.87e-01   4.75e-05    2.31e+00   10
+
+== FCS: |chi/chi_pred - 1| of the theorem's m=0 term, and of the full Fisher-Hartwig sum over m=-3..3 (numerical evidence)
+  theta=0.5: m=0 only: 9.6e-06 4.2e-06 3.2e-06 2.7e-06 2.1e-06 1.3e-06 9.4e-07
+           FH sum  : 8.2e-06 5.4e-06 4.0e-06 2.7e-06 2.0e-06 1.3e-06 1.0e-06
+           predicted decay exponent of the m=-1 term: L^-1.68; slope of FH-sum residual: -1.02
+  theta=1.0: m=0 only: 7.7e-05 1.5e-05 8.1e-06 1.6e-05 1.3e-05 5.8e-06 2.8e-06
+           FH sum  : 3.3e-05 2.2e-05 1.6e-05 1.1e-05 8.0e-06 5.3e-06 4.0e-06
+           predicted decay exponent of the m=-1 term: L^-1.36; slope of FH-sum residual: -1.02
+  theta=2.0: m=0 only: 7.3e-03 5.3e-03 4.3e-03 3.2e-03 2.6e-03 2.0e-03 1.6e-03
+           FH sum  : 1.3e-04 9.0e-05 6.6e-05 4.3e-05 3.2e-05 2.1e-05 1.6e-05
+           predicted decay exponent of the m=-1 term: L^-0.73; slope of FH-sum residual: -1.01
+  theta=3.0: m=0 only: 5.7e-01 4.3e-01 4.2e-01 4.6e-01 4.8e-01 4.2e-01 3.9e-01
+           FH sum  : 3.1e-04 2.2e-04 1.6e-04 9.6e-05 7.3e-05 5.2e-05 3.7e-05
+           predicted decay exponent of the m=-1 term: L^-0.09; slope of FH-sum residual: -1.02
+
+== Renyi first-pole oscillation (numerical evidence): residual, predicted oscillation, residual after subtracting it
+  n=2 N=  200  res +8.942e-04  osc +7.318e-04  res-osc +1.624e-04   ratio |res-osc|/|res| 0.182
+  n=2 N=  300  res -1.144e-03  osc -1.253e-03  res-osc +1.088e-04   ratio |res-osc|/|res| 0.095
+  n=2 N=  400  res -9.039e-04  osc -9.846e-04  res-osc +8.072e-05   ratio |res-osc|/|res| 0.089
+  n=2 N=  600  res -3.976e-05  osc -9.271e-05  res-osc +5.295e-05   ratio |res-osc|/|res| 1.332
+  n=2 N=  800  res +1.080e-04  osc +6.846e-05  res-osc +3.951e-05   ratio |res-osc|/|res| 0.366
+  n=2 N= 1200  res -9.551e-05  osc -1.218e-04  res-osc +2.630e-05   ratio |res-osc|/|res| 0.275
+  n=2 N= 1600  res -1.654e-04  osc -1.851e-04  res-osc +1.970e-05   ratio |res-osc|/|res| 0.119
+  n=3 N=  200  res +4.046e-03  osc +3.947e-03  res-osc +9.927e-05   ratio |res-osc|/|res| 0.025
+  n=3 N=  300  res -7.616e-03  osc -7.740e-03  res-osc +1.235e-04   ratio |res-osc|/|res| 0.016
+  n=3 N=  400  res -6.600e-03  osc -6.694e-03  res-osc +9.376e-05   ratio |res-osc|/|res| 0.014
+  n=3 N=  600  res -6.877e-04  osc -7.216e-04  res-osc +3.387e-05   ratio |res-osc|/|res| 0.049
+  n=3 N=  800  res +6.123e-04  osc +5.863e-04  res-osc +2.600e-05   ratio |res-osc|/|res| 0.042
+  n=3 N= 1200  res -1.175e-03  osc -1.195e-03  res-osc +1.943e-05   ratio |res-osc|/|res| 0.017
+  n=3 N= 1600  res -1.979e-03  osc -1.997e-03  res-osc +1.784e-05   ratio |res-osc|/|res| 0.009
+
+== One common shift of l = sum_i l_i explains the 1/N residuals: delta_l := Var-res * 2 pi^2; the other residuals minus (dObs/dl) delta_l
+  N     N*delta_l   S1-res-d/6   S2res2-d/8   S3res2-d*(1+1/3)/12   |dlogchi|-pred(th=0.5)  (th=1)  (th=2)
+  200    0.2716 -1.404e-05  -7.340e-06  -5.165e-05   9.75e-07 4.29e-05 7.14e-03
+  300    0.2383 +8.812e-06  +9.509e-06  +3.522e-05   8.64e-07 4.64e-06 5.19e-03
+  400    0.2403 +5.254e-06  +5.611e-06  +2.700e-05   5.87e-07 7.12e-06 4.23e-03
+  600    0.2526 -1.037e-07  +3.109e-07  -1.291e-05   5.91e-09 5.34e-06 3.20e-03
+  800    0.2540 -5.062e-07  -1.772e-07  -9.283e-06   4.52e-08 4.76e-06 2.61e-03
+ 1200    0.2504 +1.373e-07  +2.221e-07  -3.752e-06   3.34e-08 5.54e-07 1.93e-03
+ 1600    0.2489 +2.293e-07  +2.565e-07  +5.535e-07   4.68e-08 1.10e-06 1.56e-03
+
+  one-corner-only S1 residual (should NOT vanish): +1.009 +1.078 +1.125 +1.193 +1.240 +1.308 +1.356
+
+== local slopes d log|res| / d log N between consecutive N (negative = decay)
+  var      -1.32 -0.97 -0.88 -0.98 -1.04 -1.02   mean -1.03
+  S1       -1.01 -1.02 -1.01 -1.01 -1.00 -1.00   mean -1.01
+  S2       +0.61 -0.82 -7.70 +3.47 -0.30 +1.91   mean -0.47
+  S3       +1.56 -0.50 -5.58 -0.40 +1.61 +1.81   mean -0.25
+  F0.5     -2.05 -0.90 -0.47 -0.90 -1.15 -1.10   mean -1.09
+  F1.0     -3.97 -2.25 +1.68 -0.78 -1.94 -2.51   mean -1.63
+  F2.0     -0.79 -0.72 -0.69 -0.71 -0.74 -0.74   mean -0.73
+  F3.0     -0.70 -0.09 +0.25 +0.11 -0.32 -0.27   mean -0.17
+  off_K2   -0.30 -1.55 -1.30 -0.40 -1.40 -0.51   mean -0.91

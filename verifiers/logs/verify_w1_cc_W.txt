@@ -1,0 +1,34 @@
+hbar      N     M   E_F        gap/hbar   orthonormality   level shift when M -> 1.25 M
+ 0.040    37   190   1.972209    1.5648     2.89e-15     1.04e-14
+  PASS  hbar=0.04: basis converged (shift < 1e-10) and same N
+ 0.020    75   265   2.003489    1.5696     1.78e-15     1.10e-14
+  PASS  hbar=0.02: basis converged (shift < 1e-10) and same N
+ 0.010   150   415   2.003473    1.5696     2.89e-15     9.16e-15
+  PASS  hbar=0.01: basis converged (shift < 1e-10) and same N
+ 0.005   300   715   2.003469    1.5696     2.42e-15     4.08e-15
+  PASS  hbar=0.005: basis converged (shift < 1e-10) and same N
+
+[2] E(hbar,R) = max_{|rho|<=R}|W-S|:   rows hbar, columns R = 1, 4, 16, 40; then E/hbar
+  hbar= 0.040  2.832e-03  5.109e-03  1.737e-02  2.582e-02   |    0.071    0.128    0.434    0.646
+  hbar= 0.020  1.573e-03  2.189e-03  5.953e-03  1.370e-02   |    0.079    0.109    0.298    0.685
+  hbar= 0.010  8.176e-04  1.276e-03  3.084e-03  6.325e-03   |    0.082    0.128    0.308    0.632
+  hbar= 0.005  3.337e-04  5.680e-04  1.619e-03  3.708e-03   |    0.067    0.114    0.324    0.742
+  PASS  R=1: E/hbar bounded (ratio of E/hbar at smallest vs largest hbar < 2.5)
+  PASS  R=4: E/hbar bounded (ratio of E/hbar at smallest vs largest hbar < 2.5)
+  PASS  R=16: E/hbar bounded (ratio of E/hbar at smallest vs largest hbar < 2.5)
+  hbar= 0.040  max_(|rho|<=hbar^(-1/3)= 2.92) |W-S| = 5.052e-03   hbar^(1/3) log(1/hbar) = 1.101
+  hbar= 0.020  max_(|rho|<=hbar^(-1/3)= 3.68) |W-S| = 2.044e-03   hbar^(1/3) log(1/hbar) = 1.062
+  hbar= 0.010  max_(|rho|<=hbar^(-1/3)= 4.64) |W-S| = 1.276e-03   hbar^(1/3) log(1/hbar) = 0.992
+  hbar= 0.005  max_(|rho|<=hbar^(-1/3)= 5.85) |W-S| = 7.826e-04   hbar^(1/3) log(1/hbar) = 0.906
+  PASS  error on |rho| <= hbar^(-1/3) is below the proved bound hbar^(1/3) log(1/hbar)
+
+[3] sharp cut: max over |rho|<=16 of |W - W_delta|, W_delta = (1/k) P_delta(x0, x0+rho/k), delta = hbar^(1/3); compared with delta log(1/delta)
+  hbar= 0.040  max|W - W_delta| = 2.941e-02   delta log(1/delta) = 0.367
+  PASS  hbar=0.04: |W - W_delta| <= delta log(1/delta)
+  hbar= 0.020  max|W - W_delta| = 2.279e-02   delta log(1/delta) = 0.354
+  PASS  hbar=0.02: |W - W_delta| <= delta log(1/delta)
+  hbar= 0.010  max|W - W_delta| = 1.717e-02   delta log(1/delta) = 0.331
+  PASS  hbar=0.01: |W - W_delta| <= delta log(1/delta)
+  hbar= 0.005  max|W - W_delta| = 1.379e-02   delta log(1/delta) = 0.302
+  PASS  hbar=0.005: |W - W_delta| <= delta log(1/delta)
+ALL PASS

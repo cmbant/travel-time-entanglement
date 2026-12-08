@@ -1,0 +1,10 @@
+NUMERICAL bulk L=400: variance=0.350916718, O(1) prediction=0.355440944, max occupation error=3.613e-04
+NUMERICAL bulk L=800: variance=0.393199691, O(1) prediction=0.390556190, max occupation error=1.727e-04
+NUMERICAL bulk L=1600: variance=0.426850844, O(1) prediction=0.425671437, max occupation error=8.864e-05
+NUMERICAL bulk L=2400: variance=0.446792416, O(1) prediction=0.446212539, max occupation error=6.111e-05
+NUMERICAL edge L=600: max largest-eigenvalue error=8.210e-03, max defect-mean error=2.607e-02, max variance error=1.064e-02
+NUMERICAL edge L=1200: max largest-eigenvalue error=5.218e-03, max defect-mean error=1.723e-02, max variance error=7.030e-03
+NEGATIVE CONTROL: replacing F by F/2 shifts variance by log(2)/(2*pi^2); rejected
+BBEPV normalization: -2*pi*(Omega*xi/2)/Omega = -pi*xi
+figure=paper/figures/w1_spectrum_variance.pdf
+RESULT=PASS (numerical illustration; no asymptotic certification)

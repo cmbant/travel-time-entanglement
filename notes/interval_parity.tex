@@ -1,0 +1,386 @@
+
+\subsection{Block parity of a bulk interval}\label{sec:ipar}
+
+\paragraph{Setting.} Let $A=\{n_1<n\le n_2\}$ be a $2$-cut configuration (Definition~C.33, $\kappa\in(0,\frac14]$): a chain of the global class with (S$_2$) on the orbit bulk, each end of the orbit a Dirichlet end or a simple turning end,
+$n_1\ge L(t_-+\kappa)$, $n_2-n_1\ge\kappa L$, $n_2\le L(t_+-\kappa)$, and the filling $n_F$ arbitrary ($P=\Id(Y<\mu_F)$, $\mu_F$ the midgap of Definition~C.2); in particular $\cos\pi\langle N_{A_i}\rangle$ may be
+arbitrarily close to $0$, where the single-cut parity operators are singular. Put $A_i=\{1,\dots,n_i\}$, $X=A_1$, $Y=\{n_2<n\le N\}$, so that $A^c=X\cup Y$; for $S\subset\{1,\dots,N\}$ let $C_S=\Id_SP\Id_S|_{\ell^2(S)}$, $T_S=\Id_S-2C_S$,
+and $N_X=\Tr C_X=\langle N_{A_1}\rangle$, $N_Y=\Tr C_Y=n_F-\langle N_{A_2}\rangle$. With $\varphi_i,\tau_i,\delta_i$ of Definition~C.33 put
+\[
+ LF_i^{(1)}=\frac{4\sin\varphi_i\sin\pi\tau_i}{\pi\delta_i},\qquad r=\frac{\sin\frac{\pi(\tau_2-\tau_1)}2}{\sin\frac{\pi(\tau_1+\tau_2)}2}=\e^{-2\kappa_r}\in(0,1),\qquad\omega_i=\pi\langle N_{A_i}\rangle .
+\]
+$LF_i^{(1)}$ is the scale of cut $i$ alone (\eqref{eq:mkscaleI} with $K=1$), and by \eqref{eq:mkscaleI} (with $s_1s_2=-1$) the scales of $A$ are $LF_i=LF_i^{(1)}r$.
+
+\begin{theorem}[Block parity of a bulk interval]\label{thm:ip-parity}\classP
+There is $b>0$, depending only on $\kappa$ and the class constants (any $b<\frac1{76}$, and any $b<\frac1{45}$ for two Dirichlet ends), such that, uniformly over the configurations, the chains of the class and all fillings $n_F$, as $L\to\infty$:
+\begin{enumerate}
+\item[(i)] $\displaystyle\langle(-1)^{N_A}\rangle=2\bigl[G(\tfrac12)G(\tfrac32)\bigr]^2(LF_1LF_2)^{-1/4}\Bigl[\cos\pi\langle N_A\rangle+r\cos\pi\bigl(\langle N_{A_1}\rangle+\langle N_{A_2}\rangle\bigr)+O(L^{-b})\Bigr]$, with $G$ the Barnes function ($2G(\frac12)G(\frac32)=1.2900\ldots$);
+\item[(ii)] equivalently, in the single-cut scales,
+$\displaystyle\langle(-1)^{N_A}\rangle=4\bigl[G(\tfrac12)G(\tfrac32)\bigr]^2\allowbreak \bigl(LF_1^{(1)}LF_2^{(1)}\bigr)^{-1/4}\allowbreak \Bigl[\cosh\kappa_r\cos\omega_1\cos\omega_2+\allowbreak \sinh\kappa_r\sin\omega_1\sin\omega_2+O(L^{-b})\Bigr]$;
+\item[(iii)] $\langle(-1)^{N_{A^c}}\rangle=(-1)^{n_F}\langle(-1)^{N_A}\rangle$ (exactly), so the right sides of (i), (ii) multiplied by $(-1)^{n_F}$ are its asymptotics.
+\end{enumerate}
+\end{theorem}
+This is Conjecture~\ref{conj:mk-parity} of \NF{master_cuts} for $K=2$, which it replaces there. The equivalence of (i) and (ii) is the identity $\e^{\kappa_r}[\cos(\omega_2-\omega_1)+\e^{-2\kappa_r}\cos(\omega_1+\omega_2)]=2\cosh\kappa_r\cos\omega_1\cos\omega_2+2\sinh\kappa_r\sin\omega_1\sin\omega_2$,
+with $\pi\langle N_A\rangle=\omega_2-\omega_1$ and $(LF_1LF_2)^{-1/4}=\e^{\kappa_r}(LF_1^{(1)}LF_2^{(1)})^{-1/4}$.
+The reflection-symmetric centred case is Corollary~\ref{cor:ip-sym}; the interval of a single chain without symmetry is new. Neither $A$ nor its complement has a travel-time commutant (Proposition~C.53), and
+the method does not look for one.
+
+\paragraph{Strategy.} (1) $A^c=X\cup Y$ is a prefix and a suffix; $\det T_A=(-1)^{n_F}\det T_{X\cup Y}$ exactly (Lemma~\ref{lem:ip-compl}). (2) On the doubled orbit circle $\Gamma=\mathbb R/2\mathbb Z$, $X$ and $Y$ lift to the single arcs
+$[-\tau_1,\tau_1]$ and $[\tau_2,2-\tau_2]$, and the far block $Z=\Id_XP\Id_Y$ is the chord kernel between them, factored through exponentially decaying Legendre modes (Lemma~\ref{lem:ip-mellin}). (3) A Widom determinant with
+\emph{two independent} fugacities, and the Sokhotski--Plemelj limit at $\theta=\pi$, give $F(t_X,t_Y)=\cosh\kappa_r-\sinh\kappa_r\,t_Xt_Y$ in closed form (Lemma~\ref{lem:ip-widom}), where $t_S$ carries the single-cut resonance $\tan\pi N_S$.
+(4) The overlaps of the window eigenvectors of the single-cut travel-time blocks with the dictionary (Lemma~\ref{lem:ip-overlap}, whose normalisation is the corner-slope Lemma~\ref{lem:ip-slope}) and the calibrated model
+(Lemmas~\ref{lem:ip-model}, \ref{lem:ip-calib}) turn the lattice problem into this one; the $2\times2$ punctured Schur complement (Lemma~\ref{lem:ip-schur}) makes it uniform in the filling.
+
+\subsubsection*{Recalled results}
+All of the following are proved in the paper or in the other sections cited, and are used without proof. Constants $C,c$ depend only on $\kappa$ and the class constants; $c_*=\frac1{18}$ ($\kappa_V=1$ by (S$_2$)).
+\begin{enumerate}
+\item[(R1)] \emph{Single-cut travel-time package} (Lemma~C.3, Theorems~C.4, C.11, C.16, C.13, Lemma~C.14, \eqref{eq:farbound}). For the prefix $X$ (and, by the chain reversal $n\mapsto N+1-n$, which maps the global class to itself, for the suffix $Y$, with $\tau_2\mapsto1-\tau_2$, $LF_2^{(1)}$ unchanged) the block $\hat A_S$ is a Jacobi matrix with positive links and simple spectrum,
+with eigenvalues $x_r$ and normalised eigenvectors $u^S_r$. For $|x|\le2L^{c_*}$ there is a continuous strictly increasing phase $\Theta_S$ whose levels are the eigenvalues, with
+$\Theta_S(x)-\Theta_S(x')=(x-x')\log LF_S-\arg\Gamma(\frac12+\mathrm ix)+\arg\Gamma(\frac12+\mathrm ix')+O(L^{-1/9})$, $LF_X=LF_1^{(1)}$, $LF_Y=LF_2^{(1)}$ (a conservative bound from Theorem~C.4), and
+$\operatorname{dist}(\Theta_S(0)/\pi-N_S-\frac12,\mathbb Z)\le CL^{-b'}$ for every $b'<\frac19$ (Theorem~C.16, using the weaker exponent $1/9$). Consecutive eigenvalues are $\ge c/\log L$ apart. Choose
+$X_S\in[\frac14L^{c_*},\frac12L^{c_*}]$ with both endpoints $\pm X_S$ at distance at least $c/\log L$ from the spectrum, $\Pi_S=\Id_{[-X_S,X_S]}(\hat A_S)$, $\Pi_S'=\Id_S-\Pi_S$, $C_S'=\Pi_S'C_S\Pi_S'$, $D_S=\sum_{|x_r|\le X_S}\lambda_r|u^S_r\rangle\langle u^S_r|$, $\lambda_r=\langle u_r^S,C_Su_r^S\rangle$. Then
+$|\lambda_r-\nu(2\pi x_r)|\le L^{-1/8}$ ($\nu(e)=(1+\e^e)^{-1}$; Theorem~C.11, every $a_0<\frac14-c_*$), $\|C_S-D_S-C_S'\|_1\le CL^{c_*-1}(\log L)^2$, and $\|C_S'(1-C_S')\|\le CL^{-2c_*}$.
+\item[(R2)] \emph{Single-cut parity} (Theorem~B.24 and its proof). With $\chi_S(\theta)=\det[1+(\e^{\mathrm i\theta}-1)C_S]$, $b_\theta=\theta/2\pi$, $a_\theta(\lambda)=1+(\e^{\mathrm i\theta}-1)\lambda$ and every $\beta<\frac1{18}$,
+uniformly for $0\le\theta\le\pi$: $\chi_S(\theta)=\e^{\mathrm i\theta N_S}(LF_S)^{-b_\theta^2}G(1+b_\theta)G(1-b_\theta)[1+\zeta_S(\theta)+O(L^{-\beta})]$, $\zeta_S(\theta)=\e^{-2\pi\mathrm iN_S}(LF_S)^{-(1-2b_\theta)}\Gamma(1-b_\theta)/\Gamma(b_\theta)$.
+Moreover \emph{(punctured product)}: let $\check G_S$ be any real strictly increasing function on $[-X_S,X_S]$ with $\check G_S'=\log LF_S-\operatorname{Re}\psi(\frac12+\mathrm ix)$, let $\check x_r$ be the points with $\check G_S(\check x_r)\in\pi\mathbb Z$, and let $r_*$ index the one nearest to $0$; then for all $\theta\in[0,\pi]$,
+$\prod_{r\ne r_*}|a_\theta(\nu(2\pi\check x_r))|\le C\log L\,(LF_S)^{-b_\theta^2}G(1+b_\theta)G(1-b_\theta)$.
+Indeed, at $\theta_0=\min(\theta,\pi-1/\log LF_S)$ the full product is bounded by \eqref{eq:exactmodelproduct}, which allows any phase constant.
+The individual moduli decrease with the angle, and deleting the factor at $r_*$ at angle $\theta_0$ costs at most $1/\cos(\theta_0/2)\le C\log L$.
+Here $|a_\theta(\nu(2\pi s))|^2=\cos^2\frac\theta2+\sin^2\frac\theta2\tanh^2\pi s$, so $|a_\theta(\nu(2\pi\check x_r))|\ge|\tanh\pi\check x_r|\ge c/\log L$ for $r\ne r_*$.
+\item[(R3)] \emph{Gluing package} (Lemmas~C.59, C.61, C.46, C.68, C.70, C.57, \eqref{eq:ff-cells}). Let $\mathfrak B_L$ be the allowed sites with $d_n\ge\delta_L=L^{-6/19}$ ($d_n$ the distance of $n/L$ to the nearest turning end, $d_n=\infty$ if none), $I_n=[\tau_{n-1/2},\tau_{n+1/2}]$, $\tau_{n\pm1/2}=\frac12(\tau_n+\tau_{n\pm1})$,
+$c_n=w_n/\mathcal T\asymp L^{-1}\min(d_n,1)^{-1/2}$, $|I_n|=c_n+O(h^2d_n^{-3/2})$ ($h=L^{-1}$), and $e_k(u)=2^{-1/2}\e^{\mathrm i\pi(k+\frac12)u}$, $\Pi=\sum_{k\ge0}|e_k\rangle\langle e_k|$ on $L^2(\Gamma)$, with kernel $\Pi(u,u')=\mathrm i/(4\sin\frac{\pi(u-u')}2)$, $u\not\equiv u'$, on $2$-antiperiodic lifts. The chiral dictionary
+$(\bar Jf)(n)=c_n^{-1/2}[\e^{\mathrm i\hat\alpha_n}\int_{-I_n}f+\e^{-\mathrm i\hat\alpha_n}\int_{I_n}f]$ ($n\in\mathfrak B_L$; $0$ otherwise), $\hat\alpha_n=\alpha^u_m(\mu_F)-\Phi_n$, satisfies $\|\bar J\|\le2$ and $(\bar Jf)(n)$ depends only on $f|_{\pm I_n}$. For $Z=\Id_XP\Id_Y$ and $Z_{c,L}=\Id_{\tilde X}\Pi\Id_{\tilde Y}$ ($\tilde S=\bigcup_{n\in S\cap\mathfrak B_L}\pm I_n$): $\|Z-\bar JZ_{c,L}\bar J^*\|_1\le\varepsilon_L$, $\varepsilon_L\le CL^{-1/38}$ ($CL^{-1/2}$ for two Dirichlet ends).
+If $f,g\in L^2(\Gamma)$ have Fourier tail constants $A_f,A_g$ of exponent $\frac14$, then $\|(P\bar J-\bar J\Pi)f\|\le6\eta A_f$ and $|\langle\bar Jf,\bar Jg\rangle-\langle f,g\rangle|\le10\eta A_fA_g$, $\eta\le CL^{-1/38}$ ($CL^{-1/12}$ for two Dirichlet ends); BV functions have such constants (Lemma~C.70(a)).
+\emph{Continuum Widom limit} (Lemma~C.46, \eqref{eq:cg-toep}, \eqref{eq:cg-smooth}): multiplication by $\e^{-\mathrm i\pi u/2}$ takes $\Pi$ to the Riesz projection of the Hardy space, and for smooth $\chi,\chi'$ of disjoint supports and $\gamma\in\mathbb C\setminus(-\infty,-1]$, $\det(1-R_\chi R_{\chi'})=\exp[-\iint\log(1+\gamma\chi)\log(1+\gamma\chi')|\Pi|^2]$, $R_\chi=\gamma T(\chi)(1+\gamma T(\chi))^{-1}$, $T(\chi)=\Pi\chi\Pi$; the proof (Toeplitz form, Widom's theorem, Gr\"umm's lemma) is written for one $\gamma$ but is verbatim for two fugacities $\gamma_X,\gamma_Y$ on $\chi,\chi'$ (the logarithms are then $\log(1+\gamma_X\chi)$ and $\log(1+\gamma_Y\chi')$).
+\item[(R4)] \emph{Corner and transport} (\eqref{eq:MP}, \eqref{eq:Darboux}, Lemma~B.2, Lemma~G.1, Lemma~G.2, Proposition~B.4 and its proof). For the Meixner--Pollaczek chain \eqref{eq:MP} of angle $\varphi\in[\eta,\pi-\eta]$ the polynomial solution $v_n=P_n^{(1/2)}(x;\varphi)$ obeys \eqref{eq:Darboux} for $n\ge C(1+|x|)$ with the Gamma argument continued from $x=0$;
+The following weaker form of Lemma~B.2 (the lemma now has the powers $\frac12$ and $2$ in place of $\frac32$ and $4$) compares a solution $u$ of a chain with the corner form \eqref{eq:cornerform} with $v$, $u_0=v_0$, $u_{-1}=0$: $|\Psi^u_n-\Psi^v_n|\le C\varepsilon|\Psi^v_n|$ and $|\Psi^v_m|\le C(1+|x|)^{3/2}|\Psi^v_n|$ ($m\le n$) if $\varepsilon=(1+|x|)^4(N+1)(N+1+|x|)/L\le\delta$, for $n\le N$, and then $|u_n-v_n|\le C(\varepsilon_n+n/L)|\Psi^v_n|(n+1)^{-1/2}$.
+Prüfer variables ($\Psi_n=S_nZ_n$, $\alpha_n$ the lift of the angle of $Z_n$, $s_n=\sin\theta_n$, $\mathcal N_n=r_ns_n|Z_n|^2$, \eqref{eq:phaseB}) satisfy exactly $u_n^2=\mathcal N_n(2\bar a_ns_n)^{-1}(1+\cos2\alpha_n)$, with Lemma~G.1(ii),(iii) for the drift of $\alpha_n$, $\log\mathcal N_n$ and for oscillatory sums.
+For a solution $u$ from the corner with $u_{-1}=0$ the Wronskian identity \eqref{eq:wronskian} (derived by differentiating the recurrence in $x$) is $a_j(u_j\partial_xu_{j+1}-u_{j+1}\partial_xu_j)=\sum_{i\le j}u_i^2$, and with the angle rule for $S_j^{-1}$ ($\|\partial_xS_j^{\pm1}\|\le C/j$) it gives $\partial_x\alpha_j=\sum_{i\le j}u_i^2/\mathcal N_j+O(j^{-1})$; for a solution $f$ from the far end, $\partial_x\beta=-\sum_{i>j}f_i^2/\mathcal N^f_j+O(L^{-1})$ (the two forms of \eqref{eq:betaslope}, in the proof of Proposition~B.4), where for a block with $\hat Au=xu$, $\|u\|=1$, $\Theta=\alpha-\beta$ and $\Theta'=1/\mathcal N^u_{J'}+O(L^{-1})$, $\Theta'\ge c\log L$.
+\emph{Turning end} (Lemmas~C.22, C.23, $|x|\le L^{1/4}$): the solutions of $(T-x\Omega_T)v=0$ and of $(\hat A_X-x)v=0$ coincide; the one with $v_0=0$ (the Dirichlet end $n=0$) has flux $\mathcal N$ in the corner coordinate $j=n_1-n$ and satisfies $v_i^2\le C\mathcal N\rho_i/L$, $\rho_i=\min(d_i^{-1/2},h^{-1/3})$,
+and its mass before $m_-=\lceil L(t_-+\delta_0)\rceil$ is $\lambda_D(x)=\sum_{i<m_-}v_i^2/\mathcal N_{m_-}=\xi_X(\tau_{m_-})+O((1+|x|)/L)$, where $\xi_X(\tau)=\log\frac{\sin\frac\pi2(\tau_1+\tau)}{\sin\frac\pi2(\tau_1-\tau)}$ is the chord primitive \eqref{eq:chordprim} ($\partial_x\beta=-\lambda_D+O(L^{-1})$ for the far-end angle $\beta$ of the corner coordinate).
+At a Dirichlet end the same mass formula holds by Lemma~G.1(ii),(iii) on $[1,m_-]$, where $s_n\ge c$.
+\item[(R5)] \emph{Sums} (Lemmas~C.50, C.51, C.49(i), C.47(a), C.57). Lemma~C.50 bounds $|\sum u_x\e^{2\mathrm i\sigma\alpha_x}|$ by the sup of $|u_x|/s_x$, the variation $\sum|u_{x+1}-u_x|/s_{x+1}$ and $\sum|u_x||\Delta_{x+1}-\Delta_x|/(s_xs_{x+1})$.
+The proof of Lemma~C.51 shows cell by cell $|\int_{I_n}f-c_nf(\tau_n)|\le C\Lambda_nh^2d_n^{-1}$ with $\Lambda_n$ the Lipschitz constant of $f$ on $I_n$. Lemma~C.49(i) (in its proof) gives, for the eigenvectors $u$ and $f$ of the single chain, $\alpha^u_m(\mu_F)-\alpha^f_m(\mu_F)=(m_F+\frac12)\pi+O(L^{-1})$ for an integer $m_F$ ($\mu_F$ is an exact midgap), and Lemma~C.47(a) gives $\hat\alpha_n=\alpha^u_{m_-}(\mu_F)-\sum_{m_-<k\le n}\vartheta_k(\mu_F)+O(h(1+d_n^{-3/2}))$.
+Lemma~C.57: $\int_{-\tau_1}^{\tau_1}\!\int_{\tau_2}^{2-\tau_2}[16\sin^2\frac{\pi(u-u')}2]^{-1}\dd u'\dd u=\frac1{2\pi^2}\log\frac{\sin\frac\pi2(\tau_1+\tau_2)}{\sin\frac\pi2(\tau_2-\tau_1)}$.
+\end{enumerate}
+
+\subsubsection{The exact reduction and the continuum kernel}
+\begin{lemma}[Complement identity and the arcs]\label{lem:ip-compl}\classP
+(1) For every filling, $\langle(-1)^{N_A}\rangle=\det T_A=(-1)^{n_F}\det T_{X\cup Y}$, $\det T_X=\langle(-1)^{N_{A_1}}\rangle$ and $\det T_Y=(-1)^{n_F}\langle(-1)^{N_{A_2}}\rangle$, where
+$T_{X\cup Y}=\bigl(\begin{smallmatrix}T_X&-2Z\\-2Z^*&T_Y\end{smallmatrix}\bigr)$ on $\ell^2(X)\oplus\ell^2(Y)$.
+(2) Let $\tilde X_0=[-\tau_1,\tau_1]$, $\tilde Y_0=[\tau_2,2-\tau_2]$ (disjoint arcs of $\Gamma$, of lengths in $[c\kappa,2-c\kappa]$ and at distance $\tau_2-\tau_1\ge c\kappa$), $Z_{c,0}=\Id_{\tilde X_0}\Pi\Id_{\tilde Y_0}$. Then $\bar J\Id_{\tilde X_0}=\Id_X\bar J$,
+$\bar J\Id_{\tilde Y_0}=\Id_Y\bar J$, $\bar JZ_{c,0}\bar J^*=\bar JZ_{c,L}\bar J^*=:Z'$, hence $\|Z-Z'\|_1\le\varepsilon_L$, and $\pi^2\|Z_{c,0}\|_2^2=\frac12\log\frac{\sin\frac\pi2(\tau_1+\tau_2)}{\sin\frac\pi2(\tau_2-\tau_1)}=\kappa_r$.
+\end{lemma}
+\begin{proof}
+(1) Let $W=\Id_A$, $G_A=PWP|_{\operatorname{Ran}P}$, $G_{X\cup Y}=P(1-W)P|_{\operatorname{Ran}P}$ on the $n_F$-dimensional space $\operatorname{Ran}P$. Since $(WP)(WP)^*=C_A\oplus0$ and $(WP)^*(WP)=G_A\oplus0$, Sylvester's identity $\det(1+\gamma BB^*)=\det(1+\gamma B^*B)$ at $\gamma=-2$
+gives $\det T_A=\det_{\operatorname{Ran}P}(1-2G_A)$, likewise $\det T_{X\cup Y}=\det_{\operatorname{Ran}P}(1-2G_{X\cup Y})$, and $G_A+G_{X\cup Y}=1$ gives $1-2G_A=-(1-2G_{X\cup Y})$, so the determinants differ by $(-1)^{n_F}$. The same identity with $A_2$ in place of $A$ ($A_2^c=Y$) gives $\det T_Y$, and
+$\det T_X=\langle(-1)^{N_{A_1}}\rangle$ is the definition. The block form is $C_{X\cup Y}=\bigl(\begin{smallmatrix}C_X&Z\\Z^*&C_Y\end{smallmatrix}\bigr)$.
+(2) By Definition~C.33 and $c_n\asymp L^{-1}$ on the orbit bulk, $\tau_1\ge c\kappa$, $\tau_2-\tau_1\ge c\kappa$, $1-\tau_2\ge c\kappa$; for large $L$, $\delta_L<\frac12\kappa$, so both cut links lie in $\mathfrak B_L$. Here $\tau_1=\tau_{n_1+1/2}$ is the right end of $I_{n_1}$ and $\tau_2=\tau_{n_2+1/2}$ the left end of $I_{n_2+1}$,
+and the cells have disjoint interiors in $(0,1)$. Every $n\in X\cap\mathfrak B_L$ has $\pm I_n\subset\tilde X_0$, and every $n\in\mathfrak B_L\setminus X$ has $\pm I_n\cap\tilde X_0\subset\{\pm\tau_1\}$ (a null set); since $(\bar Jf)(n)$ depends only on $f|_{\pm I_n}$, $\bar J\Id_{\tilde X_0}=\Id_X\bar J$.
+Every $n\in Y\cap\mathfrak B_L$ has $I_n\subset[\tau_2,1)$ and $-I_n\equiv2-I_n\subset(1,2-\tau_2]$, so $\pm I_n\subset\tilde Y_0$, while $n\in\mathfrak B_L\setminus Y$ meets $\tilde Y_0$ at most in $\{\tau_2,2-\tau_2\}$; so $\bar J\Id_{\tilde Y_0}=\Id_Y\bar J$. With the same identities for $\tilde X=\bigcup_{n\in X\cap\mathfrak B_L}\pm I_n$ (which differ from $\tilde X_0$ by null sets) the adjoints give $\bar JZ_{c,0}\bar J^*=\bar JZ_{c,L}\bar J^*$, and (R3) gives $\|Z-Z'\|_1\le\varepsilon_L$.
+Finally, with $u=2-\tau$ on $[1,2-\tau_2]$ and evenness in $u'$, $\|Z_{c,0}\|_2^2=\int_0^{\tau_1}\!\int_{\tau_2}^1\frac18[\sin^{-2}\frac{\pi(\tau-\tau')}2+\sin^{-2}\frac{\pi(\tau+\tau')}2]\dd\tau\dd\tau'$, which is $\frac1{2\pi^2}\log\frac{\sin\frac\pi2(\tau_1+\tau_2)}{\sin\frac\pi2(\tau_2-\tau_1)}$ by Lemma~C.57.
+\end{proof}
+
+\begin{lemma}[Legendre factorisation and the Mellin unitary]\label{lem:ip-mellin}\classP
+(i) There are $q=q(\kappa)\in(0,1)$ and $C(\kappa)$ and bounded operators $U:\ell^2(\mathbb N_0)\to L^2(\tilde X_0)$, $V:\ell^2(\mathbb N_0)\to L^2(\tilde Y_0)$ with $Z_{c,0}=UV^*$, $Ue_m=\varsigma_m^{1/2}\hat a_m$, $Ve_m=\varsigma_m^{1/2}\hat b_m$, $\varsigma_m=(m+1)^{12}q^m$, where
+$\hat a_m=\Id_{\tilde X_0}\alpha_m$, $\hat b_m=\Id_{\tilde Y_0}\beta_m$ (on the lift $[\tau_2,2-\tau_2]$) and $\sup_m(\|\alpha_m\|_{C^2}+\|\beta_m\|_{C^2}+\|\hat a_m\|_{\rm BV}+\|\hat b_m\|_{\rm BV})\le C(\kappa)$. An operator $B$ on $\ell^2(\mathbb N_0)$ with $|B_{m'm}|\le M\varsigma_{m'}^{1/2}\varsigma_m^{1/2}$ is trace class, $\|B\|_1\le C_1(\kappa)M$; in particular $\|U^*\bar J^*B\bar JU\|_1\le C(\kappa)\|B\|$ for every bounded $B$ on $\ell^2(X)$, and likewise for $V$.
+(ii) For an arc $I=[a,b]$, $0<b-a<2$, put $\xi_I(u)=\log\frac{\sin\frac\pi2(u-a)}{\sin\frac\pi2(b-u)}$, $\xi_I'(u)=\frac{\pi\sin\frac\pi2(b-a)}{2\sin\frac\pi2(u-a)\sin\frac\pi2(b-u)}$, and $(\mathcal M_If)(x)=(2\pi)^{-1/2}\int_a^b\sqrt{\xi_I'(u)}\,\e^{\mathrm ix\xi_I(u)}f(u)\dd u$. Then $\mathcal M_I:L^2(I)\to L^2(\mathbb R)$ is unitary,
+$\mathcal M_IT_I\mathcal M_I^*=\nu(2\pi\,\cdot)$ and $\mathcal M_I(1-2T_I)\mathcal M_I^*=\tanh(\pi\,\cdot)$, $T_I=\Id_I\Pi\Id_I$.
+(iii) If $b-a\in[c\kappa,2-c\kappa]$ and $f=\Id_I\alpha$, $\alpha\in C^2(I)$, then $\widehat f=\mathcal M_If$ extends holomorphically to $|\operatorname{Im}z|<\frac12$ with $|\widehat f(z)|+|\widehat f'(z)|\le C(\kappa)\|\alpha\|_{C^2}(1+|z|^2)^{-1}$ on $|\operatorname{Im}z|\le\frac13$.
+\end{lemma}
+\begin{proof}
+(i) Let $p_m$ be the orthonormal Legendre polynomials of $\tilde Y_0$ (affine image of $[-1,1]$, half-length $1-\tau_2\ge c\kappa$); Markov's inequality gives $\|p_m\|_{C^2}\le C(m+1)^{9/2}$. For $u\in\tilde X_0$ the singularities $u+2\mathbb Z$ of $u'\mapsto\Pi(u,u')$ are at distance $\ge\tau_2-\tau_1\ge c\kappa$ from $\tilde Y_0$, so $(u,s)\mapsto\partial_u^k\Pi(u,u'(s))$, $k\le2$,
+are holomorphic in $s$ in a Bernstein ellipse $E_\varrho$, $\varrho=1+c'\kappa$, uniformly bounded, and Bernstein's estimate for Legendre coefficients (as in the proof of Lemma~C.45) gives $c_m(u)=\int_{\tilde Y_0}\Pi(u,u')p_m(u')\dd u'$, $\|c_m\|_{C^2(\tilde X_0)}\le C\varrho^{-m}$. Put $q=\varrho^{-1/2}$, $\beta_m=(m+1)^{-6}p_m$, $\alpha_m=(m+1)^{-6}q^{-m}c_m$: both are bounded in $C^2$,
+and $\sum_m\varsigma_m|\hat a_m\rangle\langle\hat b_m|=\sum_m|\Id_{\tilde X_0}c_m\rangle\langle\Id_{\tilde Y_0}p_m|=Z_{c,0}$ in trace norm. $\|\Id_I\alpha\|_{\rm BV}\le7\|\alpha\|_{C^1}$. If $|B_{m'm}|\le M\varsigma_{m'}^{1/2}\varsigma_m^{1/2}$ then $\|B\|_1\le\sum_m\|Be_m\|\le M\sum_m\varsigma_m^{1/2}(\sum_{m'}\varsigma_{m'})^{1/2}$.
+Since $\|\bar J\|\le2$, $|(U^*\bar J^*B\bar JU)_{m'm}|\le4\|B\|\varsigma_{m'}^{1/2}\varsigma_m^{1/2}\|\hat a_{m'}\|\|\hat a_m\|$.
+(ii) $\xi_I:(a,b)\to\mathbb R$ is a diffeomorphism, so $V_If=(u')^{1/2}f(u(\xi))$ is unitary to $L^2(\mathbb R,\dd\xi)$ and $\mathcal M_I=\mathcal F^{-1}V_I$ with $(\mathcal F^{-1}F)(x)=(2\pi)^{-1/2}\int\e^{\mathrm ix\xi}F$. Since $\Pi+\bar\Pi=1$ with $\bar\Pi$ of kernel $-\Pi$, $\Pi=\frac12+\mathrm{PV}$ (symmetric excision) on $L^2(I)$. The identity
+$\sin\frac\pi2(u-a)\sin\frac\pi2(b-u')-\sin\frac\pi2(u'-a)\sin\frac\pi2(b-u)=\sin\frac\pi2(b-a)\sin\frac\pi2(u-u')$ gives
+$\sinh\frac{\xi_I(u)-\xi_I(u')}2=\frac1\pi\sqrt{\xi_I'(u)\xi_I'(u')}\sin\frac{\pi(u-u')}2$; substituting, $(V_IT_IV_I^*F)(\xi)=\frac12F(\xi)+\frac{\mathrm i}{4\pi}\mathrm{PV}\!\int F(\xi')/\sinh\frac{\xi-\xi'}2\,\dd\xi'$. For $h(\zeta)=\e^{\mathrm ix\zeta}/\sinh\frac\zeta2$, $h(\zeta+2\pi\mathrm i)=-\e^{-2\pi x}h(\zeta)$, $\operatorname{Res}_0h=2$, $\operatorname{Res}_{2\pi\mathrm i}h=-2\e^{-2\pi x}$;
+Cauchy's theorem on $[-R,R]\times[0,2\pi\mathrm i]$ indented above $0$ and below $2\pi\mathrm i$ gives $(1+\e^{-2\pi x})\mathrm{PV}\!\int h-2\pi\mathrm i(1-\e^{-2\pi x})=0$, i.e. $\mathrm{PV}\!\int\e^{\mathrm ix\zeta}/\sinh\frac\zeta2\,\dd\zeta=2\pi\mathrm i\tanh\pi x$. So $\mathcal M_IT_I\mathcal M_I^*$ is multiplication by $\frac12+\frac{\mathrm i}{4\pi}2\pi\mathrm i\tanh\pi x=\nu(2\pi x)$.
+(iii) With $\bar u=\frac{a+b}2$, $c_I=\tan\frac{\pi(b-a)}4$: $\tan\frac{\pi(u-\bar u)}2=c_I\tanh\frac\xi2$ and $u'(\xi)=\frac{c_I/\pi}{\cosh^2(\xi/2)(1+c_I^2\tanh^2(\xi/2))}$, so $F=(u')^{1/2}\alpha(u(\xi))\in C^2(\mathbb R)$ and $|F|+|F'|+|F''|+|\xi|(|F|+|F''|)\le C\|\alpha\|_{C^2}\e^{-|\xi|/2}$; hence $\widehat f(z)=(2\pi)^{-1/2}\int\e^{\mathrm iz\xi}F$ is holomorphic in $|\operatorname{Im}z|<\frac12$ and two integrations by parts (for $\widehat f'$, with $\xi F$) give the bound.
+\end{proof}
+
+\begin{lemma}[The two-fugacity determinant]\label{lem:ip-widom}\classP
+Put $\widehat a_m=\mathcal M_{\tilde X_0}\hat a_m$, $\widehat b_m=\mathcal M_{\tilde Y_0}\hat b_m$, $\xi^X_m=\varsigma_m^{1/2}\widehat a_m(0)$, $\xi^Y_m=\varsigma_m^{1/2}\widehat b_m(0)$, $\Phi^X_{m'm}(z)=\overline{\widehat a_{m'}(\bar z)}\,\widehat a_m(z)$, $\Phi^Y_{m'm}$ likewise, and on $\ell^2(\mathbb N_0)$
+\begin{multline*}
+ (M^{\rm PV}_X)_{m'm}=\varsigma_{m'}^{1/2}\varsigma_m^{1/2}\, \\
+   \mathrm{PV}\!\!\int_{\mathbb R}\coth(\pi x)\, \\
+   \Phi^X_{m'm}(x)\dd x,\qquad(\Xi_X)_{m'm} \\
+   =\overline{\xi^X_{m'}}\, \\
+   \xi^X_m\ \ (\text{the rank-one operator }|\bar\xi^X\rangle\langle\bar\xi^X|),
+\end{multline*}
+and $M_Y^{\rm PV},\Xi_Y$ from $\widehat b_m$. Then $M^{\rm PV}_S$ and $\Xi_S$ are trace class with norms $\le C(\kappa)$, and for all $(t_X,t_Y)\in\mathbb C^2$
+\[
+ F(t_X,t_Y):=\det_{\ell^2(\mathbb N_0)}\bigl[1-4(M_X^{\rm PV}+t_X\Xi_X)(M_Y^{\rm PV}+t_Y\Xi_Y)\bigr]=\cosh\kappa_r-\sinh\kappa_r\,t_Xt_Y .
+\]
+In particular $F(t_X,t_Y)\ge\cosh\kappa_r-\frac4{\pi^2}\sinh\kappa_r>(1-\frac4{\pi^2})\cosh\kappa_r>\frac12$ for real $|t_X|,|t_Y|\le\frac2\pi$.
+\end{lemma}
+\begin{proof}
+\emph{Trace class.} By Lemma~\ref{lem:ip-mellin}(iii), $\Phi^X_{m'm}$ is holomorphic in $|\operatorname{Im}z|<\frac12$ with $|\Phi|+|\Phi'|\le C(1+|z|^2)^{-2}$ on $|\operatorname{Im}z|\le\frac13$, uniformly in $m',m$. Writing $\mathrm{PV}\!\int\coth(\pi x)\Phi=\int_{|x|\le1}\coth(\pi x)[\Phi(x)-\Phi(0)]\dd x+\int_{|x|>1}\coth(\pi x)\Phi(x)\dd x$ shows $|(M_X^{\rm PV})_{m'm}|\le C\varsigma_{m'}^{1/2}\varsigma_m^{1/2}$, also $|\widehat a_m(0)|\le C$, and Lemma~\ref{lem:ip-mellin}(i) gives trace class.
+
+\emph{Two-fugacity Widom identity.} Let $\gamma_X,\gamma_Y\in\mathbb C\setminus(-\infty,-1]$, $A=\Id_{\tilde X_0}\Pi$, $B=\Id_{\tilde Y_0}\Pi$, $R_X=\gamma_XA^*A(1+\gamma_XA^*A)^{-1}$, $R_Y=\gamma_YB^*B(1+\gamma_YB^*B)^{-1}$. With $Z_{c,0}=AB^*=UV^*$ and the push-through identity $(1+\gamma AA^*)^{-1}A=A(1+\gamma A^*A)^{-1}$,
+\begin{multline*}
+ \det_{\ell^2(\mathbb N_0)}\bigl[1-(\gamma_XU^*(1+\gamma_XT_{\tilde X_0})^{-1}U)(\gamma_YV^*(1+\gamma_YT_{\tilde Y_0})^{-1}V)\bigr] \\
+   =\det_{L^2(\tilde X_0)}\bigl[1-\gamma_X\gamma_Y(1+\gamma_XT_{\tilde X_0})^{-1}Z_{c,0}(1+\gamma_YT_{\tilde Y_0})^{-1}Z_{c,0}^*\bigr] \\
+   =\det(1-R_XR_Y).
+\end{multline*}
+Since $\Id_{\tilde X_0}\Id_{\tilde Y_0}=0$, $(1+\gamma_X\Id_{\tilde X_0})(1+\gamma_Y\Id_{\tilde Y_0})=1+\gamma_X\Id_{\tilde X_0}+\gamma_Y\Id_{\tilde Y_0}$, so \eqref{eq:cg-toep} holds with $\phi=1+\gamma_X\Id_{\tilde X_0}$, $\psi=1+\gamma_Y\Id_{\tilde Y_0}$, and (R3) (smooth approximations of the indicators with disjoint supports, $s=\log(1+\gamma_X\chi_\epsilon)$, $t=\log(1+\gamma_Y\chi_\epsilon')$, $st=0$, Widom's theorem, Gr\"umm's lemma) gives
+\begin{equation}\label{eq:ip-widom2}
+ \det_{\ell^2(\mathbb N_0)}\bigl[1-(\gamma_XU^*(1+\gamma_XT_{\tilde X_0})^{-1}U)(\gamma_YV^*(1+\gamma_YT_{\tilde Y_0})^{-1}V)\bigr]=\exp\bigl(-\log(1+\gamma_X)\log(1+\gamma_Y)\|Z_{c,0}\|_2^2\bigr).
+\end{equation}
+
+\emph{Sokhotski--Plemelj limit.} For a sign $\pm$ and $\varepsilon\in(0,\frac\pi4)$ let $\gamma_\pm(\varepsilon)=\e^{\pm\mathrm i(\pi-\varepsilon)}-1\to-2$, so $\log(1+\gamma_\pm)=\pm\mathrm i(\pi-\varepsilon)$. By Lemma~\ref{lem:ip-mellin}(ii), using $\e^{\mathrm i(\pi-\varepsilon)}=-\e^{-\mathrm i\varepsilon}$,
+$1+\gamma_+\nu(2\pi x)=\e^{-\mathrm i\varepsilon/2}\sinh(\pi(x+\mathrm i\frac\varepsilon{2\pi}))/\cosh\pi x$, so $\gamma_+/(1+\gamma_+\nu(2\pi x))=\gamma_+\e^{\mathrm i\varepsilon/2}\cosh(\pi x)/\sinh(\pi(x+\mathrm i\frac\varepsilon{2\pi}))$ (complex conjugate for $-$). In $|\operatorname{Im}z|\le\frac14$ the only pole of $\cosh(\pi z)/\sinh(\pi(z+\mathrm i\sigma\frac\varepsilon{2\pi}))$ is at $-\mathrm i\sigma\frac\varepsilon{2\pi}$, on the side $\sigma\operatorname{Im}z<0$.
+Shifting the contour in $(\gamma_\sigma U^*(1+\gamma_\sigma T_{\tilde X_0})^{-1}U)_{m'm}=\varsigma_{m'}^{1/2}\varsigma_m^{1/2}\int\gamma_\sigma\e^{\mathrm i\sigma\varepsilon/2}\frac{\cosh\pi x}{\sinh\pi(x+\mathrm i\sigma\varepsilon/2\pi)}\Phi^X_{m'm}(x)\dd x$ to $\mathbb R+\mathrm i\sigma\frac14$ (allowed by Lemma~\ref{lem:ip-mellin}(iii)), where $|\sinh|\ge\sinh\frac\pi4$, the kernel converges to $-2\coth\pi z$ with error $O(\varepsilon)$; moving back to the real axis, passing on the side $\sigma\operatorname{Im}z>0$ of $z=0$ where $\operatorname{Res}_0\coth\pi z=\frac1\pi$, gives $\int_{\mathbb R+\mathrm i\sigma/4}=\mathrm{PV}\!\int_{\mathbb R}-\mathrm i\sigma\Phi(0)$. Hence
+$|(\gamma_\sigma U^*(1+\gamma_\sigma T_{\tilde X_0})^{-1}U)_{m'm}+2(M_X^{\rm PV}-\mathrm i\sigma\Xi_X)_{m'm}|\le C\varepsilon\varsigma_{m'}^{1/2}\varsigma_m^{1/2}$, so the convergence is in trace norm by Lemma~\ref{lem:ip-mellin}(i); likewise for $Y$. With \eqref{eq:ip-widom2} and continuity of the Fredholm determinant in trace norm, for $\sigma_X,\sigma_Y\in\{\pm1\}$, by Lemma~\ref{lem:ip-compl}(2),
+\[
+ F(-\mathrm i\sigma_X,-\mathrm i\sigma_Y)=\exp\bigl(-(\mathrm i\sigma_X\pi)(\mathrm i\sigma_Y\pi)\|Z_{c,0}\|_2^2\bigr)=\e^{\sigma_X\sigma_Y\kappa_r}.
+\]
+\emph{Interpolation.} For fixed $t_Y$, $1-4A(t_X)B(t_Y)=(1-4M_X^{\rm PV}B)-4t_X|\bar\xi^X\rangle\langle B^*\bar\xi^X|$ is affine in $t_X$ with a rank-one coefficient, so $F$ is affine in $t_X$ (matrix determinant lemma and trace-norm continuity), and by $\det(1-4AB)=\det(1-4BA)$ affine in $t_Y$. Thus $F=c_{00}+c_{10}t_X+c_{01}t_Y+c_{11}t_Xt_Y$, and the four corner values $e^{\pm\kappa_r}$ at $(\mp\mathrm i,\mp\mathrm i)$ give $c_{10}=c_{01}=0$, $c_{00}-c_{11}=\e^{\kappa_r}$, $c_{00}+c_{11}=\e^{-\kappa_r}$, i.e. $c_{00}=\cosh\kappa_r$, $c_{11}=-\sinh\kappa_r$. The last claim follows from $|t_Xt_Y|\le4/\pi^2<0.4053$.
+\end{proof}
+
+\subsubsection{The corner slope and the overlaps}
+\begin{lemma}[Corner slope]\label{lem:ip-slope}\classP
+Let $\varphi\in[\eta,\pi-\eta]$, $v_n=P_n^{(1/2)}(x;\varphi)$ the solution of the Meixner--Pollaczek recurrence \eqref{eq:MP} with $v_{-1}=0$, $v_0=1$, and $\alpha_n(x)$ the lift of the Pr\"ufer angle of $v$, continuous in $n$ and $x$. There are $C,C_\eta$ such that for $M\ge1$, $|x|\le M$ and $n\ge C_\eta(1+M)$
+\[
+ \partial_x\alpha_n(x)=\sum_{i\le n}\frac{v_i^2}{\mathcal N_n}+O\Bigl(\frac1n\Bigr)=\log(2n\sin\varphi)-\operatorname{Re}\psi\bigl(\tfrac12+\mathrm ix\bigr)+O\Bigl(\frac{(1+M)^3\log(2n)}n\Bigr),
+\]
+where $\mathcal N_n=r_ns_n|Z_n|^2$ is the flux of $v$.
+\end{lemma}
+\begin{proof}
+The first equality is (R4) (the Wronskian identity and the angle rule). For the MP chain, $\cos\theta_j=\cos\varphi\frac{j+1/2}{\sqrt{j(j+1)}}+\frac{x\sin\varphi}{\sqrt{j(j+1)}}$ and $r_j=\sqrt{(j+1)/j}$, so for $j\ge C_\eta(1+M)$: $s_j\ge\frac12\sin\eta$, $|\Delta\theta_j|\le C(1+M)j^{-2}$, $|\Delta r_j|\le Cj^{-2}$, $|\Delta^2\theta_j|\le C(1+M)j^{-3}$, and
+$2\bar a_js_j=j(1+O((1+M)/j))$. Lemma~G.1(iii) between $m$ and $n>m\ge C_\eta(1+M)$ therefore gives $\mathfrak e\le C/m$, i.e. $\log(\mathcal N_n/\mathcal N_m)=O(1/m)$ and likewise from every $i\in(m,n]$ to $n$.
+
+\emph{Increments.} Put $S_n=\allowbreak \sum_{i\le n}v_i^2/\mathcal N_n$. Then
+\begin{equation}
+ S_n-S_m=(\mathcal N_m/\mathcal N_n-1)S_m+\sum_{m<i\le n}(\mathcal N_i/\mathcal N_n)(2\bar a_is_i)^{-1}(1+\cos2\alpha_i),
+\end{equation}
+by $v_i^2=\mathcal N_i(2\bar a_is_i)^{-1}(1+\cos2\alpha_i)$. By \eqref{eq:polymono} (applied to $v$ itself, $L=\infty$), $|\Psi^v_j|\le C(1+M)^{3/2}|\Psi^v_m|$ for $j\le m$, so
+$S_m\le C(1+M)^3(1+\log m)$ and the first term is $O((1+M)^3\log(2m)/m)$. In the sum, $\mathcal N_i/\mathcal N_n=1+O(1/i)$ and $(2\bar a_is_i)^{-1}=\frac1i(1+O((1+M)/i))$, so the non-oscillatory part is $\log\frac nm+O((1+M)/m)$. The oscillatory part is bounded by Lemma~G.1(ii) with $p_i=\frac12(\mathcal N_i/\mathcal N_n)(2\bar a_is_i)^{-1}$ ($|p_i|\le C/i$, $|p_{i+1}-p_i|\le C/i^2$, $s_i\ge c$, $\epsilon_i\le C(1+M)/i^2$) by $C/m$. With $D_n:=\partial_x\alpha_n-\log(2n\sin\varphi)$ we get, for $C_\eta(1+M)\le m<n$,
+\begin{equation}\label{eq:ip-slopecauchy}
+ |D_n(x)-D_m(x)|\le\varepsilon(m):=C\frac{(1+M)^3\log(2m)}m\qquad(|x|\le M).
+\end{equation}
+\emph{The limit.} By \eqref{eq:ip-slopecauchy}, $D_n$ converges uniformly on $|x|\le M$ to a continuous $D_\infty$, and $|D_n-D_\infty|\le\varepsilon(n)$. By \eqref{eq:Darboux}, as in the corner paragraph of the proof of Proposition~B.4, $\alpha_n(x)-\alpha_n(0)-x\log(2n\sin\varphi)=-\arg\Gamma(\frac12+\mathrm ix)+O((1+M^2)/n)$ for $|x|\le M$ (the lifted difference cannot jump by a multiple of $2\pi$, by continuity in $x$; $\arg\Gamma(\frac12)=0$). The left side is $\int_0^xD_n$, so $\int_0^xD_\infty=-\arg\Gamma(\frac12+\mathrm ix)$, i.e. $D_\infty=-\operatorname{Re}\psi(\frac12+\mathrm ix)$. Hence $\partial_x\alpha_n=\log(2n\sin\varphi)-\operatorname{Re}\psi(\frac12+\mathrm ix)+O(\varepsilon(n))$, and the first equality turns $S_n$ into the same expression.
+\end{proof}
+
+\begin{lemma}[Overlaps with the dictionary]\label{lem:ip-overlap}\classP
+Let $b_{\rm ov}<\frac18$ (any such exponent, for every kind of ends) and let $G'_S(x)=\log LF_S-\operatorname{Re}\psi(\frac12+\mathrm ix)$.
+(1) For every eigenpair $\hat A_Xu_r=x_ru_r$ of the prefix with $|x_r|\le2\log L$ there is a sign $\epsilon_r\in\{\pm1\}$ (depending on $u_r$ only) such that for every $f=\Id_{\tilde X_0}\alpha$, $\alpha\in C^2([-\tau_1,\tau_1])$,
+\[
+ \Bigl|\langle u_r,\bar Jf\rangle-\epsilon_r\sqrt{\frac\pi{G_X'(x_r)}}\,(\mathcal M_{\tilde X_0}f)(x_r)\Bigr|\le C(\kappa)\|\alpha\|_{C^2}L^{-b_{\rm ov}}.
+\]
+(2) For every eigenpair $\hat A_Yv_s=y_sv_s$ of the suffix with $|y_s|\le2\log L$ there is $\epsilon'_s\in\{+\mathrm i,-\mathrm i\}$ such that for every $g\in L^2(\Gamma)$ with antiperiodic lift $\tilde g=\Id_{\tilde Y_0}\beta$, $\beta\in C^2([\tau_2,2-\tau_2])$,
+$|\langle v_s,\bar Jg\rangle-\epsilon_s'\sqrt{\pi/G'_Y(y_s)}(\mathcal M_{\tilde Y_0}\tilde g)(y_s)|\le C(\kappa)\|\beta\|_{C^2}L^{-b_{\rm ov}}$.
+In particular, for $\widehat f_1,\widehat f_2$ of this form, $\overline{\langle u_r,\bar Jf_1\rangle}\langle u_r,\bar Jf_2\rangle=\frac\pi{G_X'(x_r)}\overline{\widehat f_1(x_r)}\widehat f_2(x_r)+O(\|\alpha_1\|_{C^2}\|\alpha_2\|_{C^2}(L^{-b_{\rm ov}}(\log L)^{-1/2}+L^{-2b_{\rm ov}}))$, and the same for $v_s$.
+\end{lemma}
+\begin{proof}
+We prove (1); (2) follows in Step 6. Put $n_*=\lceil L^{1/3}\rceil$, $m_-=\lceil L(t_-+\delta_0)\rceil$ ($t_-=0$ at a Dirichlet end), $J'=n_1-m_-$, and, at a turning left end, $\delta_L'=L^{-1/4}\gg\delta_L$ (at a Dirichlet end $d_n=\infty$ and every collar term below is absent). Let $s_*=\tau_1-\tau_{n_1-n_*+1/2}$, so $s_*=(n_*+\frac12)\delta_1(1+O(n_*/L))\asymp L^{-2/3}$,
+and let $\mathcal N$ be the flux of $u_r$ at $J'$ in the corner coordinate $j=n_1-n$ of $\hat A_X$. By the eigenvalue equation, $\Theta'(x_r)=1/\mathcal N+O(L^{-1})$ and $\Theta'\ge c\log L$ (R4), so $\mathcal N\le C/\log L$.
+Since $T_{n_1,n_1+1}=(g_{n_1}+g_{n_1+1})a_{n_1}=0$, $u_r$ solves $(T-x_r\Omega_T)u=0$ on $1\le n\le n_1$ with $u_0=0$, so $u_r\propto v^{(x_r)}$, where $v^{(x)}$ denotes the solution with $v^{(x)}_0=0$, $v^{(x)}_1=1$; the Pr\"ufer variables below are those of the chain read in the direction of increasing $n$.
+
+\emph{Step 1 (the phase at $m_-$: exact Wronskian).} Let $u_n$ ($u_0=0$, $u_1=1$) solve $Hu=0$ ($H=Y-\mu_F$) and $v=v^{(0)}$ solve $Tv=0$, $T=gH+Hg$, with $g_n=\mathcal G_n-c_{\rm cut}\ge c$ for $1\le n\le m_-+1$ (the far zone, where $g$ is constant, $\mathcal G$ continued as in Definition~C.2). Put $w_n=g_n^{-1/2}u_n$. Using $2g_n(b_n-\mu_F)w_n=-2g_n^{1/2}(a_nu_{n+1}+a_{n-1}u_{n-1})$ one finds, for every $1\le n\le m_-$,
+\[
+ (Tw)_n=a_n\frac{(\sqrt{g_{n+1}}-\sqrt{g_n})^2}{\sqrt{g_{n+1}}}u_{n+1}+a_{n-1}\frac{(\sqrt{g_{n-1}}-\sqrt{g_n})^2}{\sqrt{g_{n-1}}}u_{n-1}.
+\]
+On the far zone $g$ is constant, so $(Tw)_n=0$; on the rest $|\Delta g|\le CL^{-1}$ (Lemma~C.19) and $g\ge c$, so $|(Tw)_n|\le CL^{-2}(|u_{n+1}|+|u_{n-1}|)$. The $T$-Wronskian $\mathcal W_n=a^T_n(v_{n+1}w_n-v_nw_{n+1})$ has $\mathcal W_0=0$ and $\mathcal W_n-\mathcal W_{n-1}=w_n(Tv)_n-v_n(Tw)_n=-v_n(Tw)_n$.
+By the amplitude bounds $|u_n|\le C(\mathcal N^u)^{1/2}\rho_n^{1/2}$, $|v_n|\le C(\mathcal N^{v})^{1/2}\rho_n^{1/2}$ on $[1,m_-+1]$ (Lemma~C.22, resp.\ Lemma~G.1 at a Dirichlet end, $\rho\equiv1$) and $\sum_{n\le m_-+1}\rho_n\le CL$ (Lemma~C.5(ii)),
+$|\mathcal W_{m_-}|\le CL^{-1}(\mathcal N^v\mathcal N^u)^{1/2}$. At $m_-\in\mathfrak B$ the unit-flux data of $T$ and $H$ agree up to $1+O(L^{-1})$ ($S^T_{m_-}=S_{m_-}(1+O(L^{-1}))$, $\Psi^{w,T}_{m_-}=\sqrt2\Psi^{u,H}_{m_-}(1+O(L^{-1}))$), and $|\mathcal W|=|\det(\Psi^v,\Psi^w)|=(\mathcal N^v\mathcal N^w)^{1/2}|\sin(\alpha^w-\alpha^v)|$; hence $|\sin(\alpha^{u}_{m_-}(\mu_F)-\alpha^{v^{(0)}}_{m_-})|\le CL^{-1}$.
+For the $x$-dependence: the forward Wronskian (R4) for $v^{(x)}$ gives $\partial_x\alpha^{v^{(x)}}_{m_-}=\sum_{n<m_-}v_n^2/\mathcal N_{m_-}+O(L^{-1})=+\lambda_D(x)+O(L^{-1})=\xi_X(\tau_{m_-})+O((1+|x|)L^{-1})$ for $|x|\le L^{1/4}$ (the mass of Lemma~C.23, whose proof treats $T-x\Omega_T$; the sign is $+$ because the angle is read forwards, while $\partial_x\beta=-\lambda_D$ in the corner coordinate). Integrating in $x$,
+\begin{equation}\label{eq:ip-phasem}
+ \alpha^{v^{(x_r)}}_{m_-}\equiv\alpha^u_{m_-}(\mu_F)+x_r\xi_X(\tau_{m_-})+O\bigl((1+x_r^2)L^{-1}\bigr)\pmod\pi .
+\end{equation}
+
+\emph{Step 2 (transport and the amplitude form).} On $\mathcal I_L=\{n\le n_1-n_*:d_n\ge\delta_L'\}$ the block is uniformly elliptic at $x_r$ with $s_n\asymp d_n^{1/2}\ge cL^{-1/8}$. Expanding $(g_{n-1}+g_n)(g_n+g_{n+1})=4g_n^2+2g_n\Delta^2g_{n-1}-\Delta g_{n-1}\Delta g_n$ with $|\Delta g|\le CL^{-1}$ and $g_n\asymp(n_1-n)/L$ near the cut gives $\cos\theta^T_n(0)=\cos\theta_n(\mu_F)(1+O(j^{-2}+(Lj)^{-1}))$, $j=n_1-n$, so $\sum_{\mathcal I_L}|\theta^T_n(0)-\theta_n(\mu_F)|=O(n_*^{-1}+L^{-1}\log L)$ and, from the proof of Theorem~C.4, $-\partial_x\theta^T_n(0)=c_n\xi_X'(\tau_n)(1+O(j^{-2}+L^{-1}))$, $\xi_X'(\tau)=\pi\sin\pi\tau_1/(\cos\pi\tau-\cos\pi\tau_1)$, $|\partial_x^2\theta^T_n|\le Cd_n^{-3/2}j^{-2}$. Lemma~G.1(iii) from $m_-$ to $n\in\mathcal I_L$ (with $\mathfrak e=O(L^{-5/8})$ on the layer segment $\{d\ge\delta'_L,n<m_-\}$ and $O(j^{-1}+L^{-1}\log L)$ on $[m_-,n]$),
+together with \eqref{eq:ip-phasem} and $\hat\alpha_n=\alpha^u_{m_-}(\mu_F)-\sum_{m_-<k\le n}\vartheta_k(\mu_F)+O(L^{-1})$ (R5), gives with one sign $\epsilon_r$ for all $n\in\mathcal I_L$
+\begin{multline}\label{eq:ip-amplitude}
+ u_r(n) \\
+   =\epsilon_r\sqrt{2\mathcal N c_n\xi_X'(\tau_n)}\cos\bigl(\hat\alpha_n+x_r\xi_X(\tau_n)\bigr) \\
+   +\varrho_n, \\
+   \qquad\sum_{n\in\mathcal I_L}\varrho_n^2\le C(\log L)^{-1}\bigl(L^{-1/2}+n_*^{-2}(\log L)^4\bigr)\le CL^{-1/2},
+\end{multline}
+using $u_n^2=\mathcal N_nw_n^{\hat A}(1+\cos2\alpha_n)$ with $w^{\hat A}_n=-\partial_x\theta^T_n$ and $\mathcal N_n=\mathcal N(1+O(\mathfrak e))$.
+
+\emph{Step 3 (the sum over $\mathcal I_L$).} By \eqref{eq:ff-cells} and the midpoint rule on $\pm I_n$ (the cell has length $c_n+O(h^2d_n^{-3/2})$ and midpoint $\tau_n+O(h^2d_n^{-3/2})$),
+$(\bar Jf)(n)=\sqrt{c_n}[\e^{\mathrm i\hat\alpha_n}\alpha(-\tau_n)+\e^{-\mathrm i\hat\alpha_n}\alpha(\tau_n)]+O(\sqrt{c_n}\,(c_n\|\alpha\|_{C^1}+h\min(d_n,1)^{-1}\|\alpha\|_\infty))$; the error terms contribute $\le C\|\alpha\|_{C^2}(L^{-1}+L^{-13/16})$ to the sum with $u_r$ by Cauchy--Schwarz. Multiplying the main terms,
+\begin{multline*}
+ 2\cos(\hat\alpha_n+x_r\xi_X(\tau_n))\bigl[\e^{\mathrm i\hat\alpha_n}\alpha(-\tau_n)+\e^{-\mathrm i\hat\alpha_n}\alpha(\tau_n)\bigr] \\
+   =\bigl[\e^{\mathrm ix_r\xi_X(\tau_n)}\alpha(\tau_n)+\e^{-\mathrm ix_r\xi_X(\tau_n)}\alpha(-\tau_n)\bigr] \\
+   +\bigl[\e^{2\mathrm i\hat\alpha_n+\mathrm ix_r\xi_X(\tau_n)}\alpha(-\tau_n)+\e^{-2\mathrm i\hat\alpha_n-\mathrm ix_r\xi_X(\tau_n)}\alpha(\tau_n)\bigr].
+\end{multline*}
+\emph{Oscillatory terms.} They are $\sum p_n\e^{\pm2\mathrm i\hat\alpha_n}$ with $p_n=c_n\sqrt{\xi_X'(\tau_n)}\e^{\pm\mathrm ix_r\xi_X(\tau_n)}\alpha(\mp\tau_n)$, $|p_n|\le Cc_n(L/j)^{1/2}\|\alpha\|_\infty$, $|p_{n+1}-p_n|\le Cc_n\|\alpha\|_{C^1}(j^{-3/2}L^{1/2}(1+|x_r|)+L^{-1/2}j^{-1/2})$, steps $\vartheta_n$ with $\sin\vartheta_n\ge cL^{-1/8}$ and $|\Delta^2\hat\alpha_n|\le Chd_n^{-1/2}$. Lemma~C.50 bounds them by $C\|\alpha\|_{C^1}[L^{-1/2}n_*^{-1/2}(1+|x_r|)+hL^{1/4}]=O(\|\alpha\|_{C^1}L^{-2/3}\log L)$.
+\emph{Non-oscillatory terms.} As $\xi_X$ is odd and $\xi_X'$ even, they combine to $\sum_{n\in\mathcal I_L}c_n\sqrt{\xi_X'(\tau_n)}\e^{\mathrm ix_r\xi_X(\tau_n)}\alpha(\tau_n)$ and its mirror image. Apply the proof of Lemma~C.51 cell by cell (R5) to $\phi(\tau)=\sqrt{\xi_X'(\tau)}\e^{\mathrm ix_r\xi_X(\tau)}\alpha(\tau)$, whose local Lipschitz constant is $\Lambda(\tau)\le C\|\alpha\|_{C^1}(1+|x_r|)(\tau_1-\tau)^{-3/2}$: the cell errors sum to $\le Ch\int\Lambda\,\dd\tau\le C(1+|x_r|)\|\alpha\|_{C^1}h\,s_*^{-1/2}=O((1+|x_r|)\|\alpha\|_{C^1}L^{-2/3})$ (the global Lipschitz constant on the stretch is of order $L\log L$ and the global form of Lemma~C.51 would give nothing; the cell form does), and the cell-length error $O(h^2d_n^{-3/2})$ gives $O(L^{-3/4})$. So the sum is $\int_{\tau_{\rm col}\le|u|\le\tau_1-s_*}\sqrt{\xi_X'(u)}\e^{\mathrm ix_r\xi_X(u)}\alpha(u)\dd u+O(L^{-2/3})=\sqrt{2\pi}(\mathcal M_{\tilde X_0}f)(x_r)+O(\|\alpha\|_\infty L^{-1/8})$, the last by the continuum bounds of Step 4 for the missing pieces (the cut corner and the collar).
+Altogether $\sum_{\mathcal I_L}u_r(n)(\bar Jf)(n)=\epsilon_r\sqrt{\mathcal N/2}\sqrt{2\pi}(\mathcal M_{\tilde X_0}f)(x_r)+\dots=\epsilon_r\sqrt{\pi\mathcal N}(\mathcal M_{\tilde X_0}f)(x_r)+O(\|\alpha\|_{C^2}L^{-1/8})$, the $\varrho_n$ contributing $\le CL^{-1/4}\|\alpha\|_\infty$.
+
+\emph{Step 4 (excisions).} \emph{Cut corner} $n_1-n_*<n\le n_1$: $|(\bar Jf)(n)|\le2\sqrt{c_n}\|\alpha\|_\infty\le CL^{-1/2}\|\alpha\|_\infty$, so Cauchy--Schwarz gives $\le C\|\alpha\|_\infty(n_*/L)^{1/2}=O(L^{-1/3})$; on the continuum side $|\xi_X|\ge\frac23\log L-C$ there and $|F|\le C\|\alpha\|_\infty\e^{-|\xi|/2}$ (Lemma~\ref{lem:ip-mellin}(iii)) makes the integral $O(L^{-1/3})$.
+\emph{Collar} $d_n<\delta_L'$ (turning end): $\sum_{d_n<\delta'_L}|(\bar Jf)(n)|^2\le C\|\alpha\|_\infty^2\int_0^{\delta_L'}s^{-1/2}\dd s\le C\|\alpha\|_\infty^2L^{-1/8}$, while by Lemma~C.22 for $T-x_r\Omega_T$ (as in the proof of Lemma~C.23) and $\mathcal N\le C/\log L$, $u_r(n)^2\le C(\log L)^{-1}\rho_n/L$, so $\sum_{d_n<\delta_L'}u_r(n)^2\le C(\log L)^{-1}L^{-1/8}$ and the product is $O(\|\alpha\|_\infty L^{-1/8})$; on the continuum side $\{|u|\le\tau_{\rm col}\}$, $\tau_{\rm col}\le C(\delta'_L)^{1/2}$, contributes $O(\|\alpha\|_\infty L^{-1/8})$ as $\xi_X'\le C$ there.
+
+\emph{Step 5 (the normalisation $\mathcal N=1/G_X'(x_r)$).} Let $v^{\rm MP}$ be the Meixner--Pollaczek solution of angle $\varphi_1$ with the data of $u$ at the corner and $\varepsilon_C=(1+|x_r|)^4(n_*+2)(n_*+2+|x_r|)/L\le C(\log L)^4L^{-1/3}$. At the eigenvalue, $u_r\propto f$ (the solution from the far end), $\|u_r\|=1$, and by (R4)
+\[
+ \frac1{\mathcal N}=\Theta'(x_r)+O(L^{-1})=\frac{\sum_{j\le n_*}u_j^2}{\mathcal N_{n_*}}\frac{\mathcal N_{n_*}}{\mathcal N_{J'}}+\sum_{n_*<j\le J'}\frac{\mathcal N_j}{\mathcal N_{J'}}w_j^{\hat A}(1+\cos2\alpha_j)+\lambda_D(x_r)+O(L^{-1}),
+\]
+since $\partial_x\alpha_{J'}=\sum_{j\le J'}u_j^2/\mathcal N_{J'}+O(L^{-1})$ and $-\partial_x\beta=\lambda_D+O(L^{-1})$ (the far block is $f$; $\sum_{j>J'}f_j^2/\mathcal N^f_{J'}=\lambda_D$). The three parts:
+\emph{Regular side.} By Lemma~G.1(ii),(iii) (R4), $\mathcal N_j/\mathcal N_{J'}=1+O(\varepsilon_R)$ with $\varepsilon_R=O(n_*^{-1}+L^{-1}\log L)$, the oscillatory part is $O(\varepsilon_R)$, and $w^{\hat A}_j(x)=-\partial_x\theta_j(x)=w^{\hat A}_j(0)+O(|x|j^{-2})$. By the proof of Theorem~C.4 (Riemann sum and \eqref{eq:chordprim}), $\sum_{n_*<j\le J'}w^{\hat A}_j(0)=\xi_X(\tau_1-s_*)-\xi_X(\tau_{m_-})+O(\varepsilon_R)=\log\frac{2\sin\pi\tau_1}{\pi s_*}-\xi_X(\tau_{m_-})+O(\varepsilon_R)$.
+\emph{Far end.} $\lambda_D(x_r)=\xi_X(\tau_{m_-})+O((1+|x_r|)L^{-1})$ (R4), so $\xi_X(\tau_{m_-})$ cancels against the regular side.
+\emph{Corner.} By \eqref{eq:polycompare} (R4), $|\Psi^u_j-\Psi^{\rm MP}_j|\le C\varepsilon_C|\Psi^{\rm MP}_j|$ and $|u_j-v^{\rm MP}_j|\le C\varepsilon_C|\Psi^{\rm MP}_j|(j+1)^{-1/2}$ for $j\le n_*$; with \eqref{eq:polymono}, $|\sum_{j\le n_*}u_j^2/\mathcal N^u_{n_*}-\sum_{j\le n_*}(v^{\rm MP}_j)^2/\mathcal N^{\rm MP}_{n_*}|\le C\varepsilon_C(1+|x_r|)^3\log n_*$.
+By Lemma~\ref{lem:ip-slope} ($M=2\log L$, $n=n_*$) the MP sum is $\log(2n_*\sin\varphi_1)-\operatorname{Re}\psi(\frac12+\mathrm ix_r)+O((\log L)^3L^{-1/3}\log L)$.
+Adding, $\log(2n_*\sin\varphi_1)+\log\frac{2\sin\pi\tau_1}{\pi s_*}=\log LF_1^{(1)}+O(n_*/L)$ (as $s_*=(n_*+\frac12)\delta_1(1+O(n_*/L))$), hence
+\[
+ \mathcal N^{-1}=G_X'(x_r)+O\bigl(L^{-1/3}(\log L)^8\bigr),\qquad\sqrt{\pi\mathcal N}=\sqrt{\pi/G_X'(x_r)}\,\bigl(1+O(L^{-1/3}(\log L)^8)\bigr).
+\]
+Steps 3--5 prove (1) with $b_{\rm ov}<\frac18$ (the collar term of Step 4 is the limiting one; with two Dirichlet ends there is none and the other terms are $O(L^{-1/4})$).
+
+\emph{Step 6 (the suffix).} Under $\check n=N+1-n$ the suffix $Y$ is the prefix $\check X=\{1,\dots,N-n_2\}$ of the reversed chain, with $\check\tau=1-\tau$, cut time $1-\tau_2$, scale $LF_2^{(1)}$, $\hat A_{\check X}=\hat A_Y$ and $u^{\check X}_s(\check n)=v_s(n)$. The $\mu_F$-solution from the left end of the reversed chain is the far-end solution $f$ of the original one, and by Lemma~C.49(i) (R5) the dictionary phases satisfy on $Y\cap\mathfrak B_L$
+$\hat\alpha_n=(m_F+\frac12)\pi-\check{\hat\alpha}_{\check n}+O(h(1+d_n^{-3/2}))$, i.e. $\e^{\pm\mathrm i\hat\alpha_n}=(-1)^{m_F}(\pm\mathrm i)\e^{\mp\mathrm i\check{\hat\alpha}_{\check n}}+O(h(1+d_n^{-3/2}))$. For $n\in Y\cap\mathfrak B_L$, $\tau_n=1-\check\tau_{\check n}\in[\tau_2,1)$, $g(\tau_n)=\tilde g(1-\check\tau_{\check n})$ and, by $2$-antiperiodicity of $\tilde g$, $g(-\tau_n)=-\tilde g(2-\tau_n)=-\tilde g(1+\check\tau_{\check n})$. With $\check g(v)=\tilde g(1+v)$ on $[-(1-\tau_2),1-\tau_2]$,
+$\e^{\mathrm i\hat\alpha_n}g(-\tau_n)+\e^{-\mathrm i\hat\alpha_n}g(\tau_n)=(-1)^{m_F}(-\mathrm i)[\e^{\mathrm i\check{\hat\alpha}_{\check n}}\check g(-\check\tau_{\check n})+\e^{-\mathrm i\check{\hat\alpha}_{\check n}}\check g(\check\tau_{\check n})]+O(\|\beta\|_\infty h(1+d_n^{-3/2}))$. Since $\xi_{\tilde Y_0}(1+v)=\xi_{\check X_0}(v)$, $\mathcal M_{\check X_0}\check g=\mathcal M_{\tilde Y_0}\tilde g$. Part (1) for $(\check Y,\check X,\check g)$ gives (2) with $\epsilon'_s=(-1)^{m_F}(-\mathrm i)\epsilon_s^{\check X}$.
+The last assertion follows from (1), (2), $|\epsilon_r|=1$, $\epsilon_r'\overline{\epsilon_r'}=1$, and $|\widehat f(x)|\le C(\log L)^{0}$ with $\sqrt{\pi/G'}\le C(\log L)^{-1/2}$.
+\end{proof}
+
+\subsubsection{The calibrated model and the resolvent}
+\begin{definition}[Calibrated model]\label{def:ip-model}
+Let $c_*=\frac1{18}$, $S\in\{X,Y\}$, and for $|x_r|\le X_S$ choose, by \textup{(R1)}, integers $m_0^S$ with $|\Theta_S(0)-\pi(N_S+\frac12+m_0^S)|\le CL^{-1/12}$. Put (holomorphic in $|\operatorname{Im}z|<\frac12$)
+\[
+ \check G_S(z)=\pi\bigl(N_S+\tfrac12+m_0^S\bigr)+z\log LF_S-\frac1{2\mathrm i}\log\frac{\Gamma(\frac12+\mathrm iz)}{\Gamma(\frac12-\mathrm iz)},
+\]
+real and strictly increasing on $\mathbb R$ with $\check G_S'=G_S'$ there. For the window eigenvalues $x_r$ with levels $\Theta_S(x_r)=\pi n_r$ let $\check x_r$ be the root of $\check G_S(\check x_r)=\pi n_r$, and
+\[
+ \tilde C_X=\sum_{|x_r|\le X_X}\nu(2\pi\check x_r)|u_r^X\rangle\langle u_r^X|+C_X',\qquad\tilde C_Y=\sum_{|y_s|\le X_Y}\nu(2\pi\check y_s)|v_s^Y\rangle\langle v_s^Y|+C_Y'.
+\]
+Let $r_*$ (resp.\ $s_*$) be the index of the level nearest to $0$, $\delta_S=\frac1\pi\check G_S(0)-n_{*}\in[-\frac12,\frac12)$ the offset of $0$ from it, $Q^X=\Id_X-|u^X_{r_*}\rangle\langle u^X_{r_*}|$, $Q^Y=\Id_Y-|v^Y_{s_*}\rangle\langle v^Y_{s_*}|$, $\tilde C^\circ_S=Q^S\tilde C_SQ^S|_{\operatorname{Ran}Q^S}$, and the real bounded Hurwitz remainders
+\[
+ \tau_S^\circ=\frac1{\pi\delta_S}-\cot(\pi\delta_S)\in\bigl[-\tfrac2\pi,\tfrac2\pi\bigr],\qquad\tau_S^\circ:=0\text{ at }\delta_S=0.
+\]
+(The map $t\mapsto\frac1t-\cot t$ increases from $-\frac2\pi$ to $\frac2\pi$ on $[-\frac\pi2,\frac\pi2]$.) Finally $b_1=\frac1{38}$ ($\frac1{15}$ for two Dirichlet ends), $\varepsilon_0=\min(\frac12b_1,\frac1{45})$, $\varepsilon_L=L^{-\varepsilon_0}$, $\theta_L=\pi-\varepsilon_L$.
+\end{definition}
+
+\begin{lemma}[The model and the punctured product]\label{lem:ip-model}\classP
+(i) $\|C_X-\tilde C_X\|_1+\|C_Y-\tilde C_Y\|_1\le CL^{-1/15}$, and $0\le\tilde C_S\le1$.
+(ii) Let $0\le C\le1$ be self-adjoint on $\ell^2(S)$ with $\|C-\tilde C_S\|_1\le KL^{-1/15}$, $\theta\in[\pi-\varepsilon_L,\pi]$, $\gamma=\e^{\mathrm i\theta}-1$. Then $|\det(1+\gamma C)|\le C_K\log L(LF_S)^{-1/4}$ and $\|(1+\gamma C)^{-1}\|\le(\sin\frac{\pi-\theta}2)^{-1}$ for $\theta<\pi$. For $\tilde C_S^\circ$: $\|(1+\gamma\tilde C_S^\circ)^{-1}\|\le C\log L$ and $|\det(1+\gamma\tilde C^\circ_S)|\le C\log L(LF_S)^{-1/4}$.
+\end{lemma}
+\begin{proof}
+(i) By (R1) and Theorem~C.4 with $\Theta_S(0)=\pi(N_S+\frac12+m_0^S)+O(L^{-1/12})$, $|\check G_S(x_r)-\pi n_r|\le CL^{-1/12}$ and $\check G_S'\ge c\log L$, so $|\check x_r-x_r|\le CL^{-1/12}/\log L$. Then
+$\sum_{|x_r|\le X_X}|\lambda_r-\nu(2\pi\check x_r)|\le n_XL^{-1/8}+\sum|\nu(2\pi x_r)-\nu(2\pi\check x_r)|\le CL^{1/18-1/8}\log L+CL^{-1/12}\log L\le CL^{-1/15}$ ($n_X\le CL^{c_*}\log L$, $|\nu'(2\pi s)|\le2\pi\e^{-2\pi|s|}$; $|x_r|\le\log L$ gives $O((\log L)^2)$ modes), and $\|C_X-D_X-C_X'\|_1\le CL^{-17/18}(\log L)^2$.
+(ii) Let $\lambda_i$ be the eigenvalues of $C$ and $\tilde\lambda_i$ those of $\tilde C_S$, both in decreasing order: $\sum|\lambda_i-\tilde\lambda_i|\le\|C-\tilde C_S\|_1$ (Lidskii). Since $|a_\theta(\lambda)-a_\theta(\lambda')|\le2|\lambda-\lambda'|$ and $|a_\theta|\le1$ on $[0,1]$, and $|a_\theta(\tilde\lambda_r)|\ge c/\log L$ for the window modes $r\ne r_*$, while the partners of the eigenvalues of $C'_S$ and of $r_*$ are bounded by $1$,
+\begin{multline*}
+ |\det(1+\gamma C)|\le\prod_{r\ne r_*}|a_\theta(\nu(2\pi\check x_r))|\exp\Bigl(\frac{C\log L}{1}\sum_i|\lambda_i-\tilde\lambda_i|\Bigr) \\
+   \le C\log L(LF_S)^{-b_\theta^2}G(1+b_\theta)G(1-b_\theta)\,\e^{CKL^{-1/15}\log L}
+\end{multline*}
+by the punctured product in (R2); and $(LF_S)^{-b_\theta^2}G(1+b_\theta)G(1-b_\theta)\le C(LF_S)^{-1/4}$ for $|b_\theta-\frac12|\le\varepsilon_L/2\pi$ since $\varepsilon_L\log L\to0$. The resolvent bound is $|a_\theta(\lambda)|^2=1-4\cos^2\frac{\pi-\theta}2\lambda(1-\lambda)\ge\sin^2\frac{\pi-\theta}2$. For $\tilde C^\circ_S$ (a direct sum of the diagonal part on $r\ne r_*$ and $C'_S$ on $\operatorname{Ran}\Pi'_S$): $|a_\theta(\lambda)|\ge|1-2\lambda|$ since $1-\cos\theta\le2$, so $\|(1+\gamma\tilde C_S^\circ)^{-1}\|\le\max(C\log L,2)$ (on $C'_S$, $\lambda(1-\lambda)\le CL^{-1/9}$ gives $|1-2\lambda|\ge\frac12$). For the determinant, $|a_\theta(\nu(2\pi s))|\le|\tanh\pi s|+\cos\frac\theta2$ gives $|a_\theta(\nu(2\pi\check x_r))|\le|\tanh\pi\check x_r|(1+C\varepsilon_L\log L)$ for the $O((\log L)^2)$ modes with $|\check x_r|\le\log L$ (and $\le1$ for the others), so the product over $r\ne r_*$ is at most $\exp(C\varepsilon_L(\log L)^3)\prod_{r\ne r_*}|\tanh\pi\check x_r|\le C\log L(LF_S)^{-1/4}$ by (R2) at $\theta=\pi$; and $|\det(1+\gamma C'_S)|\le1$.
+\end{proof}
+
+\begin{lemma}[Calibrated resolvent]\label{lem:ip-calib}\classP
+Let $\gamma_L=\e^{\mathrm i\theta_L}-1$, $\delta=\frac{\varepsilon_L}{2\pi}$, $z_*=-\mathrm i\delta$, and for $S\in\{X,Y\}$
+\begin{multline*}
+ w_S=\pi N_S \\
+   -\mathrm i\delta\,G_S'(0),\qquad t_S=\tan w_S,\qquad P_S(z)_{m'm} \\
+   =\varsigma_{m'}^{1/2}\varsigma_m^{1/2}\overline{\widehat f^S_{m'}(\bar z)}\widehat f^S_m(z) \\
+   \quad(\widehat f^X=\widehat a,\ \widehat f^Y=\widehat b).
+\end{multline*}
+Then $\operatorname{rank}P_S(z_*)\le1$, $\|P_S(z_*)-\Xi_S\|_1\le C\varepsilon_L$, $|t_S|\le C(\varepsilon_L\log L)^{-1}$ for every value of $N_S$, and uniformly in the filling:
+\begin{enumerate}
+\item[(1)] \emph{(unpunctured, $\theta=\theta_L$)} $\gamma_LU^*\bar J^*(1+\gamma_L\tilde C_X)^{-1}\bar JU=-2(M_X^{\rm bulk}+t_XP_X(z_*))$ and likewise for $Y$, where $\|M_S^{\rm bulk}-M_S^{\rm PV}\|_1\le C(L^{\varepsilon_0-b_1}\log L+L^{-\varepsilon_0})$;
+\item[(2)] \emph{(punctured, every $\theta\in[\pi-\varepsilon_L,\pi]$)} with $\gamma=\e^{\mathrm i\theta}-1$,
+$\|\gamma U^*\bar J^*Q^X(1+\gamma\tilde C_X^\circ)^{-1}Q^X\bar JU+2(M_X^{\rm PV}+\tau_X^\circ\Xi_X)\|_1+\|\gamma V^*\bar J^*Q^Y(1+\gamma\tilde C^\circ_Y)^{-1}Q^Y\bar JV+2(M_Y^{\rm PV}+\tau_Y^\circ\Xi_Y)\|_1\le C/\log L$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We write $X$; for $Y$ the phases $\epsilon'_s$ of Lemma~\ref{lem:ip-overlap}(2) satisfy $|\epsilon'_s|=1$ and cancel in $|v_s\rangle\langle v_s|$. $|t_S|=|\tan w_S|\le\coth|\operatorname{Im}w_S|\le C(\varepsilon_L\log L)^{-1}$ since $|\operatorname{Im}w_S|=\delta G'_S(0)\ge c\varepsilon_L\log L$.
+\emph{Exact splitting.} Let $\theta=\pi-\varepsilon$, $\varepsilon\in[0,\varepsilon_L]$, $\gamma=-2\e^{-\mathrm i\varepsilon/2}\cos\frac\varepsilon2$, $a=a_\theta$. As $|a(\lambda)|^2=1-4\cos^2\frac\varepsilon2\lambda(1-\lambda)$,
+\[
+ \frac\gamma{a(\lambda)}=\gamma\overline{a(\lambda)}+\frac{4\gamma\cos^2\frac\varepsilon2\,\lambda(1-\lambda)}{a(\lambda)}\qquad(\lambda\in[0,1]),
+\]
+and we sandwich both terms by $U^*\bar J^*(\cdot)\bar JU$.
+\emph{First term.} $\gamma\overline{a(\tilde C_X)}=-2(1-2\tilde C_X)+O(\varepsilon)$ in norm ($\gamma=-2+O(\varepsilon)$, $|\gamma|^2=4\cos^2\frac\varepsilon2$), and by Lemma~\ref{lem:ip-model}(i) and Lemma~\ref{lem:ip-mellin}(i) this may be replaced by $-2(1-2C_X)$ at the cost $O_{\|\cdot\|_1}(L^{-1/15}+\varepsilon)$. By Lemma~\ref{lem:ip-compl}(2) $\Id_X\bar JU=\bar JU$, so $\bar J^*C_X\bar JU=\bar J^*P\bar JU$; the functions $\hat a_m$ are BV (Lemma~\ref{lem:ip-mellin}(i)), so (R3) and $\bar J\Pi$-intertwining give $|\langle\bar J\hat a_{m'},(1-2P)\bar J\hat a_m\rangle-\langle\hat a_{m'},(1-2T_{\tilde X_0})\hat a_m\rangle|\le C\eta$, and by Lemma~\ref{lem:ip-mellin}(ii)
+$\gamma U^*\bar J^*\overline{a(\tilde C_X)}\bar JU=-2M_X^{\tanh}+O_{\|\cdot\|_1}(\eta+L^{-1/15}+\varepsilon)$, $(M_X^{\tanh})_{m'm}=\varsigma_{m'}^{1/2}\varsigma_m^{1/2}\int\tanh(\pi x)\Phi^X_{m'm}(x)\dd x$. For the punctured version, removing the mode $r_*$ (where $|1-2\nu(2\pi\check x_{r_*})|\le C/\log L$ and $|\langle u_{r_*},\bar J\hat a_m\rangle|^2\le C/\log L$ by Lemma~\ref{lem:ip-overlap}) changes this by $O_{\|\cdot\|_1}((\log L)^{-2})$.
+\emph{Far block.} On $\operatorname{Ran}\Pi_X'$, $|a(\lambda)|\ge|1-2\lambda|\ge\frac12$ and $\lambda(1-\lambda)\le\|C_X'(1-C_X')\|\le CL^{-1/9}$ by (R1), so the contribution of $C_X'$ to the second term has norm $\le CL^{-1/9}$, hence trace norm $\le C(\kappa)L^{-1/9}$ after Lemma~\ref{lem:ip-mellin}(i).
+\emph{Window sum.} With $\nu(1-\nu)=(4\cosh^2\pi x)^{-1}$ and $a(\nu(2\pi x))=\e^{-\mathrm i\varepsilon/2}\sinh(\pi(x+\mathrm i\frac\varepsilon{2\pi}))/\cosh\pi x$, the multiplier of the second term is
+\[
+ \psi_\varepsilon(x)=\frac{4\gamma\cos^2\frac\varepsilon2\,\nu(1-\nu)}{1+\gamma\nu}=\frac{-2\cos^3\frac\varepsilon2}{\cosh(\pi x)\sinh(\pi(x+\mathrm i\frac\varepsilon{2\pi}))},\qquad|\psi_\varepsilon(x)|\le8\e^{-2\pi|x|}\ (|x|\ge1).
+\]
+Choose $X_0\in[\log L,\log L+1]$ midway between two zeros of $\sin\check G_X$. The modes with $X_0<|\check x_r|\le X_X$ contribute $O_{\|\cdot\|_1}(L^{-5})$. For $|\check x_r|<X_0\le2\log L$, Lemma~\ref{lem:ip-overlap} with $|\check x_r-x_r|\le CL^{-1/12}/\log L$, $|G'_X(x_r)-G_X'(\check x_r)|\le CL^{-1/12}/\log L$ and Lemma~\ref{lem:ip-mellin}(iii) gives
+$|\langle\bar J\hat a_{m'},u_r\rangle\langle u_r,\bar J\hat a_m\rangle-\frac\pi{G_X'(\check x_r)}\Phi^X_{m'm}(\check x_r)|\le CL^{-b_1}$. In the unpunctured case at $\varepsilon=\varepsilon_L$, $|\sinh(\pi(\check x_r+\mathrm i\frac{\varepsilon_L}{2\pi}))|\ge(\sinh^2\pi\check x_r+\sin^2\frac{\varepsilon_L}2)^{1/2}$ gives $\sum_r|\psi_{\varepsilon_L}(\check x_r)|\le C(\varepsilon_L^{-1}+(\log L)^2)$, so this replacement costs $O_{\|\cdot\|_1}(L^{\varepsilon_0-b_1}\log L)$; in the punctured case ($r\ne r_*$, $|\check x_r|\ge c/\log L$) $\sum|\psi_\varepsilon(\check x_r)|\le C(\log L)^2$ for all $\varepsilon\le\varepsilon_L$ and the cost is $O_{\|\cdot\|_1}(L^{-b_1}(\log L)^2)$.
+\emph{Cauchy contour.} Let $h_{m'm}(z;\varepsilon)=\psi_\varepsilon(z)\Phi^X_{m'm}(z)\pi\cot\check G_X(z)$ on $\mathcal R=[-X_0,X_0]\times[-\frac18,\frac18]$, counterclockwise. $\operatorname{Res}_{\check x_r}\pi\cot\check G_X=\pi/G_X'(\check x_r)$; the only other pole of $h$ in $\mathcal R$ is $z_*(\varepsilon)=-\mathrm i\frac\varepsilon{2\pi}$ (a simple pole of $\psi_\varepsilon$, residue $-\frac2\pi\cos^2\frac\varepsilon2$; $\sin\check G_X$ has no non-real zeros in the strip, since $\operatorname{Im}\check G_X(x\pm\mathrm iy)$ has the sign of $\pm y$ and $|{\operatorname{Im}}\check G_X(x\pm\frac{\mathrm i}8)|\ge\frac1{16}\log L$).
+\emph{Boundary:} on the vertical sides $|\psi_\varepsilon|\le CL^{-6}$ and $|\cot\check G_X|\le C$ (choice of $X_0$); on the horizontal sides $\cot\check G_X(x\pm\frac{\mathrm i}8)=\mp\mathrm i+O(L^{-1/8})$ and $\psi_\varepsilon=\psi_0+O(\varepsilon\e^{-2\pi|x|})$, $\psi_0(z)=-4/\sinh2\pi z$. Moving the two lines to the real axis, the half residues at $0$ from above and below cancel, so
+$\frac1{2\pi\mathrm i}\oint_{\partial\mathcal R}h=-4\,\mathrm{PV}\!\int\frac{\Phi^X_{m'm}(x)}{\sinh2\pi x}\dd x+O(\varepsilon_L+L^{-1/8})$, and since $\tanh\pi x+\frac2{\sinh2\pi x}=\coth\pi x$, adding $-2\int\tanh(\pi x)\Phi^X_{m'm}$ from the first term gives $-2(M_X^{\rm PV})_{m'm}\varsigma_{m'}^{-1/2}\varsigma_m^{-1/2}+O(\varepsilon_L+L^{-1/8})$.
+\emph{Part (1)} ($\varepsilon=\varepsilon_L$, all modes). Residues give $\sum_{|\check x_r|<X_0}\frac\pi{G_X'}\psi_{\varepsilon_L}\Phi=\frac1{2\pi\mathrm i}\oint h+2\cos^2\frac{\varepsilon_L}2\Phi(z_*)\cot\check G_X(z_*)$. Now $\check G_X(z_*)=\pi(N_X+\frac12+m_0^X)-\mathrm i\delta G_X'(0)+O(\delta^3)=w_X+\frac\pi2+\pi m_0^X+O(\varepsilon_L^3)$ (as $\check G_X-\check G_X(0)$ is odd, $\check G_X''(0)=0$), $\cot(w+\frac\pi2+\pi m_0)=-\tan w$ and $|\tan(w_X+O(\varepsilon_L^3))-\tan w_X|\le C\varepsilon_L^3(1+|t_X|^2)\le C\varepsilon_L(\log L)^{-2}$. So the last term is $-2t_X\Phi^X_{m'm}(z_*)+O(\varepsilon_L(\log L)^{-1})$, which with $\|P_X(z_*)-\Xi_X\|_1\le C|z_*|$ (Lemma~\ref{lem:ip-mellin}(iii)) proves (1).
+\emph{Part (2)} (punctured, $\varepsilon\in[0,\varepsilon_L]$). The punctured sum is $\frac1{2\pi\mathrm i}\oint h-\mathcal R_*(\varepsilon)$, $\mathcal R_*$ the sum of the residues at $z_*$ and $\check x_{r_*}$. Put $\eta=\frac\varepsilon{2\pi}G_X'(0)\le C\varepsilon_L\log L$, $z=\pi u/G'_X(0)$: $\check G_X=\pi n_*+\pi(\delta_X+u)+O(u^2(\log L)^{-2})$ and $\psi_\varepsilon=\frac{G_X'(0)}\pi[\frac{-2}{\pi u+\mathrm i\eta}+O((\log L)^{-2})]$ for $|u|\le\frac34$. If $|\delta_X|\ge\frac14$ the two poles $u=-\delta_X$, $u=-\mathrm i\eta/\pi$ are at distance $\ge\frac15$ and their residues are computed directly; if $|\delta_X|<\frac14$ integrate on $|u|=\frac12$, which encloses exactly these two poles. In both cases
+$-\mathcal R_*(\varepsilon)=-2\Phi(0)\bigl[\frac1{\pi\delta_X-\mathrm i\eta}-\cot(\pi\delta_X-\mathrm i\eta)\bigr]+O((\log L)^{-1})\allowbreak =-2\tau_X^\circ\Phi(0)+O((\log L)^{-1})$, because $\zeta\mapsto\frac1\zeta-\cot\zeta=\sum_{n\ge1}\frac{2\zeta}{\pi^2n^2-\zeta^2}$ is holomorphic on $|\zeta|<\pi$, so $O(\eta)$-close to its value at $\eta=0$. Adding the first term proves (2).
+\end{proof}
+
+\subsubsection{The punctured Schur complement and the proof}
+\begin{lemma}[Uniform $2\times2$ punctured Schur stability]\label{lem:ip-schur}\classP
+Let $\mathcal H_0=\operatorname{span}\{u^X_{r_*},v^Y_{s_*}\}$, $\mathcal H_1=\operatorname{Ran}Q^X\oplus\operatorname{Ran}Q^Y$, $\tilde C_{X\cup Y}=\bigl(\begin{smallmatrix}\tilde C_X&Z'\\Z'^*&\tilde C_Y\end{smallmatrix}\bigr)$, and for $\theta\in[\pi-\varepsilon_L,\pi]$, $\gamma=\e^{\mathrm i\theta}-1$,
+$\tilde M(\theta)=1+\gamma\tilde C_{X\cup Y}$, $\tilde M_{11}$ its compression to $\mathcal H_1$. With $a_2=\frac1{38}$ ($\frac1{15}$ for two Dirichlet ends), $C_2=2$ and $\mathcal S=(LF_XLF_Y)^{-1/4}$, uniformly in the filling:
+\begin{enumerate}
+\item[(1)] $\tilde M_{11}(\theta)$ is invertible, $\|\tilde M_{11}(\theta)^{-1}\|\le C\log L$ and $|\det_{\mathcal H_1}\tilde M_{11}(\theta)|\le C(\log L)^{C_2}\mathcal S$;
+\item[(2)] $|\det T_{X\cup Y}-\det\tilde M(\pi)|\le C\mathcal SL^{-a_2}(\log L)^{C_2+3}$ and
+\begin{equation}
+ \bigl|\e^{-\mathrm i\pi(N_X+N_Y)}\det\tilde M(\pi)-\e^{-\mathrm i\theta_L(N_X+N_Y)}\det\tilde M(\theta_L)\bigr|\le C\mathcal S\varepsilon_L(\log L)^{C_2+3}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Put $D_S=1+\gamma\tilde C_S^\circ$ on $\operatorname{Ran}Q^S$, $e_X=Q^X\bar JU$, $e_Y=Q^Y\bar JV$ (so $Q^XZ'Q^Y=e_Xe_Y^*$), and $\tilde M_{11}=\bigl(\begin{smallmatrix}D_X&\gamma e_Xe_Y^*\\\gamma e_Ye_X^*&D_Y\end{smallmatrix}\bigr)$. By Lemma~\ref{lem:ip-model}(ii), $\|D_S^{-1}\|\le C\log L$ and $|\det D_S|\le C\log L(LF_S)^{-1/4}$.
+\emph{Overlap bound.} $\|D_X^{-1}e_X\|\le C(\log L)^{1/2}$: for a unit $c\in\ell^2(\mathbb N_0)$, $f=Uc=\Id_{\tilde X_0}\alpha$ has $\|\alpha\|_{C^2}\le C$, and expanding in the eigenvectors of $\tilde C_X^\circ$, the modes $r\ne r_*$ with $|x_r|\le1$ contribute $\sum|a_\theta(\nu(2\pi\check x_r))|^{-2}|\langle u_r,\bar Jf\rangle|^2\le C\sum_{k\ge1}\frac{(\log L)^2}{k^2}\bigl[\frac1{\log L}+L^{-2b_{\rm ov}}\bigr]\le C\log L$ (the $k$-th level on either side of $0$ has $|\check x|\ge ck/\log L$, so $|a_\theta|\ge|\tanh\pi\check x|\ge ck/\log L$, and Lemma~\ref{lem:ip-overlap}, Lemma~\ref{lem:ip-mellin}(iii) bound the overlaps); the modes $1<|x_r|\le X_X$ and $C_X'$ have $|a_\theta|\ge c$ and contribute $\le C\|\bar Jf\|^2\le C$. The same holds for $D_Y^{-1}e_Y$.
+\emph{Factorisation.} Let $A=\gamma e_X^*D_X^{-1}e_X$, $B=\gamma e_Y^*D_Y^{-1}e_Y$ (operators on $\ell^2(\mathbb N_0)$, the objects of Lemma~\ref{lem:ip-calib}(2)) and $K_{11}=AB$. Sylvester's identity gives $\det_{\mathcal H_1}(\operatorname{diag}(D_X,D_Y)^{-1}\tilde M_{11})=\det(1-K_{11})$, hence $\det\tilde M_{11}=\det D_X\det D_Y\det(1-K_{11})$. By Lemma~\ref{lem:ip-calib}(2) and Lemma~\ref{lem:ip-widom},
+$\|K_{11}\|_1\le C$ and $|\det(1-K_{11})|=F(\tau_X^\circ,\tau_Y^\circ)+O((\log L)^{-1})\ge\frac13$ for every filling and every $\theta\in[\pi-\varepsilon_L,\pi]$; so $\|(1-K_{11})^{-1}\|\le C$ (Fredholm's bound $\|(1-K)^{-1}\|\le\e^{\|K\|_1+1}/|\det(1-K)|$), and likewise $\|(1-BA)^{-1}\|\le C$ and $|\det\tilde M_{11}|\le C(\log L)^{C_2}\mathcal S$.
+The Schur complement $S_X=D_X-\gamma^2e_Xe_Y^*D_Y^{-1}e_Ye_X^*=D_X-\gamma e_XBe_X^*$ is inverted by Woodbury,
+\[
+ S_X^{-1}=D_X^{-1}+\gamma D_X^{-1}e_XB(1-AB)^{-1}e_X^*D_X^{-1},\qquad S_X^{-1}e_X=D_X^{-1}e_X(1-BA)^{-1}
+\]
+(the second since $1+B(1-AB)^{-1}A=(1-BA)^{-1}$), so $\|S_X^{-1}\|\le C\log L+C\|D_X^{-1}e_X\|^2\|B\|\|(1-AB)^{-1}\|\le C\log L$ and $\|S_X^{-1}e_X\|\le C(\log L)^{1/2}$; similarly for $S_Y$. The off-diagonal block of $\tilde M_{11}^{-1}$ is $-\gamma S_X^{-1}e_X(D_Y^{-1}e_Y)^*$, of norm $\le C\log L$. Hence $\|\tilde M_{11}^{-1}\|\le C\log L$.
+
+(2) Let $E=T_{X\cup Y}-\tilde M(\pi)=-2(C_{X\cup Y}-\tilde C_{X\cup Y})$; by Lemma~\ref{lem:ip-compl}(2) and Lemma~\ref{lem:ip-model}(i), $\|E\|_1\le2\|C_X-\tilde C_X\|_1+2\|C_Y-\tilde C_Y\|_1+4\|Z-Z'\|_1\le CL^{-a_2}$. Along $M(s)=\tilde M(\pi)+sE$, $s\in[0,1]$, the block $M_{11}(s)$ stays invertible with $\|M_{11}(s)^{-1}\|\le C\log L$ (as $\|E\|\log L\ll1$) and $|\det M_{11}(s)|\le2|\det\tilde M_{11}(\pi)|$ ($|\partial_s\log\det M_{11}|\le\|M_{11}^{-1}\|\|E\|_1\ll1$). Write $\det M(s)=\det M_{11}(s)\det S_0(s)$ with the $2\times2$ matrix $S_0=M_{00}-M_{01}M_{11}^{-1}M_{10}$; $\|S_0\|\le C\log L$, $\|\partial_sS_0\|\le C\|E\|(\log L)^2$, so $|\partial_s\det M(s)|\le|\det M_{11}|(C\|E\|_1\log L\cdot\log L+C\|E\|_1(\log L)^3)$, which integrates to the first claim.
+For the second, $|\Tr\tilde C_{X\cup Y}-(N_X+N_Y)|\le CL^{-1/15}$, so replacing $N_X+N_Y$ by $\tilde N=\Tr\tilde C_{X\cup Y}$ in the phase costs $O(\varepsilon_LL^{-1/15})$ in the relative error. Factor $\e^{-\mathrm i\theta\tilde N}\det\tilde M(\theta)=[\e^{-\mathrm i\theta\Tr\tilde C_{11}}\det\tilde M_{11}][\e^{-\mathrm i\theta\Tr\tilde C_{00}}\det\tilde S_0]$. As $\dim\mathcal H_0=2$, $\|\tilde C_{X\cup Y}\|\le2$, $\|\partial_\theta\tilde M\|\le2$, $\|\tilde S_0\|\le C\log L$, $\|\partial_\theta\tilde S_0\|\le C(\log L)^2$: the second bracket has $\theta$-derivative $\le C(\log L)^3$ and modulus $\le C(\log L)^2$. On $\mathcal H_1$,
+$\mathrm i\e^{\mathrm i\theta}\tilde C_{11}-\mathrm i\tilde C_{11}\tilde M_{11}=\mathrm i\gamma\tilde C_{11}(1-\tilde C_{11})$ gives
+$\frac{\dd}{\dd\theta}[\e^{-\mathrm i\theta\Tr\tilde C_{11}}\det\tilde M_{11}]=\mathrm i\gamma[\cdots]\Tr[\tilde M_{11}^{-1}\tilde C_{11}(1-\tilde C_{11})]$, and $\|\tilde C_{11}(1-\tilde C_{11})\|_1\le\Tr[C_{X\cup Y}(1-C_{X\cup Y})]+C\le C\log L$ (\eqref{eq:mkvarpair}, Lemma~C.14; $|x(1-x)-y(1-y)|\le C|x-y|$, $\operatorname{codim}\mathcal H_1=2$), so the trace is $\le C(\log L)^2$ by (1). The product rule bounds $|\frac{\dd}{\dd\theta}[\e^{-\mathrm i\theta\tilde N}\det\tilde M]|\le C\mathcal S(\log L)^{C_2+3}$ on $[\pi-\varepsilon_L,\pi]$; integrate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ip-parity}]
+Let $\beta=\frac1{20}$, $\varepsilon_0,\varepsilon_L,\theta_L,\gamma_L,\delta$ as in Definition~\ref{def:ip-model} and Lemma~\ref{lem:ip-calib} ($\varepsilon_0<\frac12\beta$, $2\varepsilon_0<\frac1{15}$ in all cases; $\varepsilon_0=\frac1{76}$, resp.\ $\frac1{45}$). By Lemma~\ref{lem:ip-compl}(1) it suffices to prove the asymptotics of $\det T_{X\cup Y}$ (and (iii) is that lemma).
+
+\emph{Step 1 (evaluation at $\theta_L$).} For $0\le\tilde C_S\le1$, $\|(1+\gamma_L\tilde C_S)^{-1}\|\le(\sin\frac{\varepsilon_L}2)^{-1}\le3L^{\varepsilon_0}$. The Schur complement with respect to $\ell^2(X)\oplus\ell^2(Y)$, Sylvester's identity and $Z'=(\bar JU)(\bar JV)^*$ give
+\[
+ \e^{-\mathrm i\theta_L(N_X+N_Y)}\det\tilde M(\theta_L)=\prod_{S\in\{X,Y\}}\bigl[\e^{-\mathrm i\theta_LN_S}\det(1+\gamma_L\tilde C_S)\bigr]\cdot\tilde F(t_X,t_Y),
+\]
+$\tilde F(t_X,t_Y)=\det_{\ell^2(\mathbb N_0)}[1-4(M_X^{\rm bulk}+t_XP_X(z_*))(M_Y^{\rm bulk}+t_YP_Y(z_*))]$, $t_S=\tan w_S$, by Lemma~\ref{lem:ip-calib}(1).
+
+\emph{Step 2 (single-cut factors).} Interpolate $C_S(s)=(1-s)C_S+s\tilde C_S$ ($0\le C_S(s)\le1$, $\|C_S(s)-\tilde C_S\|_1\le CL^{-1/15}$): $|\partial_s\log\det(1+\gamma_LC_S(s))|\le2\|(1+\gamma_LC_S(s))^{-1}\|\|C_S-\tilde C_S\|_1\le CL^{\varepsilon_0-1/15}$ and Lemma~\ref{lem:ip-model}(ii) bounds the determinants, so $|\det(1+\gamma_L\tilde C_S)-\chi_S(\theta_L)|\le C(LF_S)^{-1/4}L^{\varepsilon_0-1/15}\log L$. Now (R2) at $\theta_L$, $b_L=\frac12-\delta$: from $G(\frac32-\delta)G(\frac12+\delta)=\Gamma(\frac12-\delta)G(\frac12-\delta)G(\frac12+\delta)$ and the evenness of $\delta\mapsto G(\frac12-\delta)G(\frac12+\delta)$,
+\[
+ (LF_S)^{-b_L^2}G(1+b_L)G(1-b_L)=G(\tfrac12)G(\tfrac32)(LF_S)^{-1/4}\e^{\delta G_S'(0)}(1+O(\varepsilon_L^2\log L)),
+\]
+and $\zeta_S(\theta_L)=\e^{-2\pi\mathrm iN_S}(LF_S)^{-2\delta}\Gamma(\frac12+\delta)/\Gamma(\frac12-\delta)=\e^{-2\pi\mathrm iN_S-2\delta G'_S(0)+O(\delta^3)}$, so $\e^{\delta G_S'(0)}(1+\zeta_S)=\e^{\delta G_S'(0)}+\e^{-2\pi\mathrm iN_S-\delta G_S'(0)}+O(\varepsilon_L^3)=2\e^{-\mathrm i\pi N_S}\cos w_S+O(\varepsilon_L^3)$. Hence
+\begin{multline*}
+ \e^{-\mathrm i\theta_LN_S}\det(1+\gamma_L\tilde C_S) \\
+   =2G(\tfrac12)G(\tfrac32)(LF_S)^{-1/4}\e^{-\mathrm i\pi N_S}[\cos w_S+\eta_S], \\
+   \qquad|\eta_S| \\
+   \le C(L^{-\beta}+L^{-2\varepsilon_0}\log L+L^{\varepsilon_0-1/15}\log L).
+\end{multline*}
+\emph{Step 3 (the bilinear remainder).} $\operatorname{rank}P_S(z_*)\le1$, so $\tilde F$ is bilinear, $\tilde F=\tilde c_{00}+\tilde c_{10}t_X+\tilde c_{01}t_Y+\tilde c_{11}t_Xt_Y$ (as in Lemma~\ref{lem:ip-widom}); evaluating $\tilde F-F$ at the four points $\{0,1\}^2$, where the operators have trace norm $\le C$, Lemma~\ref{lem:ip-calib} gives $\max|\tilde c_{ij}-c_{ij}|\le CL^{-\varepsilon_0}\log L$ ($\varepsilon_0\le\frac12b_1$). With $\cos w_S\,t_S=\sin w_S$, $|\cos w_S|,|\sin w_S|\le2$ and $|\eta_St_S|\le C|\eta_S|L^{\varepsilon_0}\le CL^{-\varepsilon_0}\log L$ ($|t_S|\le C(\varepsilon_L\log L)^{-1}$), every cross term is $O(L^{-\varepsilon_0}\log L)$, and by Lemma~\ref{lem:ip-widom} ($c_{00}=\cosh\kappa_r$, $c_{10}=c_{01}=0$, $c_{11}=-\sinh\kappa_r$)
+\begin{multline*}
+ \e^{-\mathrm i\theta_L(N_X+N_Y)}\det\tilde M(\theta_L) \\
+   =4[G(\tfrac12)G(\tfrac32)]^2\mathcal S\, \\
+   \e^{-\mathrm i\pi(N_X+N_Y)}\bigl[\cosh\kappa_r\cos w_X\cos w_Y-\sinh\kappa_r\sin w_X\sin w_Y+O(L^{-\varepsilon_0}\log L)\bigr].
+\end{multline*}
+(No exponential in $|t_S|$ is ever used: the dependence on the resonant $t_S$ is through the four coefficients and the products $\cos w_S\,t_S=\sin w_S$.)
+
+\emph{Step 4 (to $\theta=\pi$ and assembly).} $|w_S-\pi N_S|=\delta G_S'(0)\le CL^{-\varepsilon_0}\log L$; multiplying by $\e^{\mathrm i\pi(N_X+N_Y)}$ and using Lemma~\ref{lem:ip-schur}(2) (twice, the second error is $\varepsilon_L(\log L)^{C_2+3}$, the first $L^{-a_2}(\log L)^{C_2+3}$, both $\le L^{-b}$ for $b<\varepsilon_0$), we get
+\[
+ \det T_{X\cup Y}=4[G(\tfrac12)G(\tfrac32)]^2\mathcal S\bigl[\cosh\kappa_r\cos\pi N_X\cos\pi N_Y-\sinh\kappa_r\sin\pi N_X\sin\pi N_Y+O(L^{-b})\bigr].
+\]
+With $\pi N_X=\omega_1$, $\pi N_Y=\pi n_F-\omega_2$: $\cos\pi N_Y=(-1)^{n_F}\cos\omega_2$, $\sin\pi N_Y=-(-1)^{n_F}\sin\omega_2$. Multiplying by $(-1)^{n_F}$ (Lemma~\ref{lem:ip-compl}(1)) gives (ii) ($\mathcal S=(LF_1^{(1)}LF_2^{(1)})^{-1/4}$), and (ii)$\Rightarrow$(i) is the identity stated after the theorem. The implied constants and $b$ depend only on $\kappa$ and the class constants, and nothing depends on $n_F$: the resonances $\cos\pi N_S\approx0$ enter only through $t_S$ (Step 3, bilinear) and the punctured, filling-independent bounds of Lemma~\ref{lem:ip-schur}.
+\end{proof}
+
+\begin{corollary}[The centred interval]\label{cor:ip-sym}\classP
+For a reflection-symmetric chain of the global class with (S$_2$) on the orbit bulk and $A=\{n_1<n\le N-n_1\}$, $n_1\le(\frac12-\kappa)L$ and, at a turning end, $n_1\ge L(t_-+\kappa)$, with $\tau_1$ the travel time of the left cut and $LF$ of \eqref{eq:si-scale} of \NF{symmetric_intervals}, $\langle(-1)^{N_A}\rangle=2[G(\frac12)G(\frac32)]^2(LF)^{-1/2}[\cos\pi\langle N_A\rangle+(-1)^{n_F}\cos\pi\tau_1+O(L^{-b})]$.
+\end{corollary}
+\begin{proof}
+$RYR=Y$ gives $RPR=P$, and $R\Id_{A_1}R=\Id_{A_2^c}$ (with $n_2=N-n_1$), so $\langle N_{A_1}\rangle=\Tr(\Id_{A_1}P)=n_F-\langle N_{A_2}\rangle$ and $\cos\pi(\langle N_{A_1}\rangle+\langle N_{A_2}\rangle)=(-1)^{n_F}$. With $\tau_{N+1-n}=1-\tau_n$ (exactly in the symmetrised convention, up to $O(L^{-1})$ otherwise), $\tau_1+\tau_2=1$ and $r=\sin\frac\pi2(1-2\tau_1)=\cos\pi\tau_1$; by Proposition~\ref{prop:si-scale} $LF_1=LF_2=LF$ up to $O(L^{-1})$, so $(LF_1LF_2)^{-1/4}=(LF)^{-1/2}(1+O(L^{-1}))$, and Theorem~\ref{thm:ip-parity}(i) reads $2[G(\frac12)G(\frac32)]^2(LF)^{-1/2}[\cos\pi\langle N_A\rangle+(-1)^{n_F}\cos\pi\tau_1+O(L^{-b})]$, which is the claim.
+\end{proof}
+
+\begin{remark}[$K\ge3$]\label{rem:ip-K3}\classO
+For $K\ge3$ neither $A$ nor $A^c$ is a union of prefixes and suffixes: the one containing the site $1$ is a separated union of a prefix, at most one suffix and $\lfloor\frac{K-1}2\rfloor\ge1$ \emph{interior} intervals $B=\{n_a<n\le n_b\}$. On $\Gamma$ such a $B$ lifts to two disjoint arcs $[\tau_a,\tau_b]$ and $[-\tau_b,-\tau_a]$ (the two chiral branches), not to one arc, and the single-arc Mellin diagonalisation and the closed form of Lemma~\ref{lem:ip-widom} are not available; the branches of Conjecture~\ref{conj:mk-parity} with $\sigma_a=+\sigma_b$ correspond to opposite non-zero windings on the two arcs. For $\theta<\pi$ Proposition~C.40 avoids this because $\log\chi_A(\theta)$ is additive in the cuts.
+Two ideas (not tried): (A) the exact identity $T_B^{-1}=T_B-4Z_{B,B^c}T_{B^c}^{-1}Z_{B^c,B}$ for any projection $P$ (from $(1-2P)^2=1$, $T_BZ_{B,B^c}+Z_{B,B^c}T_{B^c}=0$) expresses the resolvent of an interior interval through that of $B^c$, which for $K=3$ is the $2$-cut set treated above, so Lemma~\ref{lem:ip-overlap} would have to be extended to the vectors $Z_{B^c,B}f$, with a logarithmic corner profile at the shared cuts; (B) a two-corner quasimode of $C_B$ gluing the Meixner--Pollaczek corners at $n_a$ and $n_b$ through the two chiral waves, whose quantisation couples the two digamma lattices. For reflection-symmetric chains and $K=2m$ the sector factorisation of \NF{symmetric_intervals} reduces the symmetric configurations to $m$ cuts on a half chain.
+\end{remark}
+
+\begin{remark}[Numerical evidence on the rate]\label{rem:ip-num}\classN
+Theorem~\ref{thm:ip-parity} on $30$ consecutive fillings per size, including $\min_i|\cos\pi\langle N_{A_i}\rangle|=0.018$, for an asymmetric chain with two Dirichlet ends and an asymmetric single-well trap (two simple turning ends): the maximal error relative to the amplitude $2[G(\frac12)G(\frac32)]^2(LF_1LF_2)^{-1/4}$ is $5.6\cdot10^{-3},\,2.5\cdot10^{-3},\,1.4\cdot10^{-3},\,6.0\cdot10^{-4}$ for $N=400,\dots,3200$ (Dirichlet) and $6.4\cdot10^{-3},\,3.1\cdot10^{-3},\,1.6\cdot10^{-3}$ for $L=400,800,1600$ (turning ends). The observed rate is $O(L^{-1})$; the proved exponent is a small power.
+\end{remark}

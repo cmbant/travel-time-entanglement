@@ -1,0 +1,9 @@
+PASS: Krawtchouk, N=200: profile, commutator identity, central eigenvalues/modes, calibration error 1.14e-03 < 1/N
+PASS: Krawtchouk, N=400: profile, commutator identity, central eigenvalues/modes, calibration error 5.26e-04 < 1/N
+PASS: Krawtchouk, N=800: profile, commutator identity, central eigenvalues/modes, calibration error 2.43e-04 < 1/N
+PASS: Hahn, N=200: profile, commutator identity, central eigenvalues/modes, calibration error 9.46e-04 < 1/N
+PASS: Hahn, N=400: profile, commutator identity, central eigenvalues/modes, calibration error 4.93e-04 < 1/N
+PASS: Hahn, N=800: profile, commutator identity, central eigenvalues/modes, calibration error 1.65e-04 < 1/N
+PASS: Krawtchouk: calibration error decays, ratio N=200/N=800 = 4.69 >= 3
+PASS: Hahn: calibration error decays, ratio N=200/N=800 = 5.73 >= 3
+All exact-Heun comparison regressions passed.

@@ -1,0 +1,13 @@
+  Hahn (0,0): max |residual| at N=400..3200: 2.5e-03, 1.4e-03, 9.7e-04, 4.1e-04; min far-zone margin 0.075, 0.078, 0.079, 0.078
+PASS [1] Hahn (0,0): far-zone margin of (O) positive
+PASS [2] Hahn (0,0): variance matches res:constants, residual < 1e-3 at N=3200 and below N=400
+PASS [3] Hahn (0,0): negative control (orbit time doubled) fails by > 1e-2
+  Hahn (1,2): max |residual| at N=400..3200: 3.0e-03, 1.7e-03, 7.2e-04, 4.6e-04; min far-zone margin 0.068, 0.074, 0.074, 0.077
+PASS [1] Hahn (1,2): far-zone margin of (O) positive
+PASS [2] Hahn (1,2): variance matches res:constants, residual < 1e-3 at N=3200 and below N=400
+PASS [3] Hahn (1,2): negative control (orbit time doubled) fails by > 1e-2
+  Hahn (-0.5,3): max |residual| at N=400..3200: 2.9e-03, 1.8e-03, 7.4e-04, 4.8e-04; min far-zone margin 0.064, 0.072, 0.073, 0.077
+PASS [1] Hahn (-0.5,3): far-zone margin of (O) positive
+PASS [2] Hahn (-0.5,3): variance matches res:constants, residual < 1e-3 at N=3200 and below N=400
+PASS [3] Hahn (-0.5,3): negative control (orbit time doubled) fails by > 1e-2
+RESULT: ALL PASS

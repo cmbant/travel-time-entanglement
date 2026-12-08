@@ -1,0 +1,17 @@
+Fontconfig error: No writable cache directories
+== trap N=1200, cut n0=456 (x0=0.3804), turning points x-=0.1463, x+=0.8537, Omega_T=1.037e-02
+PASS (b) the weight vanishes at the cut link: g_{n0} + g_{n0+1} = 0
+PASS (b) the weight is positive on the block and the ramp has its slope at the cut (to 2%)
+PASS (b) near the cut the weight is half the travel time to the cut: Omega^-1 g_{n0-5} = (S_cut - S_{n0-5})/2 to 2% (S in sites) : 1.3808 vs 1.3846
+     weight at the left end of A 82.8, ramp there 114.6
+PASS (c) each exact level is paired with a distinct, ordered prediction
+     10 exact entanglement energies with |e| < 12.0; max |e - 2 pi x| = 2.75e-02; central spacing 2.184
+PASS (c) every exact entanglement energy with |e| < 12 is within 4e-2 of a level of 2 pi A-hat (spacing > 2), and the counts agree on |e| < 11 : max error 2.7e-02, central error 3.0e-03
+PASS (c) negative control: the ramp with the same slope at the cut misses some level with |e| < 12 by more than 0.3 : max ramp error 0.55
+     N=1000: max |V - orbit prediction| on cuts >= 0.08 inside the orbit = 2.70e-03
+     N=4000: max |V - orbit prediction| on cuts >= 0.08 inside the orbit = 6.39e-04
+PASS (d) orbit prediction within 6e-3 (N=1000) and 3e-3 (N=4000) for cuts at least 0.08 inside the orbit
+PASS (d) cuts in the forbidden region: variance below 1e-3 (N=4000)
+figure=paper/figures/w1_physical_picture.pdf
+runtime 8.1 s
+RESULT=PASS (physical-picture figure; numerical illustration of res:tt, thm:cbglobal, cor:ttvar)

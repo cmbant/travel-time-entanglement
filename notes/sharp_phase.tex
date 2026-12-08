@@ -1,0 +1,449 @@
+
+\subsection{Sharp Sturm phase of a block with Meixner--Pollaczek corner}\label{sec:sharpphase}
+
+\paragraph{Claim classes.}
+\emph{Proved} (Proposition~\ref{prop:sharp}: the abstract sharp-phase theorem on any Jacobi block satisfying (C2), (D), (E), (V), with error $O(\varepsilon_L+\mathcal V)$ when (V) holds with $L^{-1}+\mathcal V$; Section~\ref{sec:sharpS2}: for the travel-time block of every chain of the global class, the hypotheses (C2), (D), (E), (V) hold on the elliptic range $0\le j\le J'$ with $L^{-1}+\mathcal V$ in (V) and $L^{-1}$ under (S$_2$) outside the layers, the slope satisfies $\Delta_{\rm TT}=(\gamma_{\rm cut}-1)\log L+O(L^{-1}+\mathcal V+n_*^{-2})$ when the smooth layers end at distance $\ge cL$ from the cut, and $|\Delta_{\rm TT}|\le C(L^{-1}\log L+\mathcal V)$ in general (Proposition~\ref{prop:DeltaTT}), and Theorem~\ref{thm:sharpTT} holds on the window $|x|\le2L^{c_*}$, $c_*<\frac12$, for every chain of the global class with a Dirichlet left end, and with a simple turning left end under (S$_2$) outside the layers, or under (S$_1$), (V) alone when the smooth layers end at distance $\ge cL$ from the cut (the hypothesis of Theorem~\ref{thm:sharpturn} of \NF{sharp_phase_turning}) — combining Proposition~\ref{prop:DeltaTT} at a Dirichlet left end with Theorem~\ref{thm:sharpturn} at a simple turning left end);
+\emph{numerical evidence} (floating point): the growth of the curvature term (Remark~\ref{rem:LFeff}) and a negative control (Remark~\ref{rem:S2num}).
+
+\paragraph{Notation.}
+For a block as in Proposition~B.4 write $\theta_j(x)=\arccos\frac{x-b_j}{2\sqrt{a_ja_{j-1}}}$, $r_j=\sqrt{a_j/a_{j-1}}$,
+$S_j=\operatorname{diag}(1,r_j)M(\theta_j)$, $Z_j=S_j^{-1}\Psi_j$ as in \eqref{eq:phaseB}, and identify $(u,v)^{\mathsf T}\leftrightarrow u+\mathrm iv$.
+Put $\Delta\theta_j=\theta_j-\theta_{j-1}$, $\Delta^2\theta_j=\theta_{j+1}-2\theta_j+\theta_{j-1}$, $\eta_j=1-r_{j-1}/r_j$ (note that $\eta_j$ does not depend on $x$), $\Delta\eta_j=\eta_j-\eta_{j-1}$,
+$e_j(x)=|\Delta\theta_j|+|\eta_j|$, and $m_j=j+\frac12$. Superscript MP denotes the Meixner--Pollaczek block \eqref{eq:MP} of angle $\varphi$ (so $a^{\rm MP}_j=\frac{j+1}{2\sin\varphi}$, $b^{\rm MP}_j=-m_j\cot\varphi$); $u$ denotes the block under study.
+For the Meixner--Pollaczek block at $x=0$ one has exactly
+\begin{equation}\label{eq:MPderiv}
+ \partial_x\theta^{\rm MP}_j(0)=-\frac{\sin\varphi}{\sqrt{m_j^2\sin^2\varphi-\frac14}},\qquad
+ \partial^2_x\theta^{\rm MP}_j(0)=-\frac{m_j\cos\varphi\,\sin^2\varphi}{(m_j^2\sin^2\varphi-\frac14)^{3/2}} ,
+\end{equation}
+since $\sqrt{j(j+1)}\sin\theta^{\rm MP}_j(0)=\sqrt{m_j^2\sin^2\varphi-\frac14}$ and $\partial_x^2\theta=-\cot\theta\,(\partial_x\theta)^2$.
+
+\subsubsection*{The one-step identity}
+\begin{lemma}[Exact one-step Pr\"ufer identity]\label{lem:onestep}\classP
+Let $\theta_j,\theta_{j-1}\in[\eta,\pi-\eta]$, $r_j,r_{j-1}\in[r_-,r_+]$ and $e_j\le\epsilon_1(\eta,r_\pm)$ small. Then
+\begin{equation}\label{eq:onestep}
+ Z_j=\e^{-\mathrm i\theta_j}\bigl(p_jZ_{j-1}+q_j\overline{Z_{j-1}}\bigr),\quad
+ \begin{aligned}
+ p_j&=\tfrac{\sin\sigma_j}{\sin\theta_j}\e^{\mathrm i\Delta\theta_j/2}-\tfrac{\eta_j}2(1-\mathrm i\cot\theta_j),\\
+ q_j&=\tfrac{\sin(\Delta\theta_j/2)}{\sin\theta_j}\e^{\mathrm i\sigma_j}-\tfrac{\eta_j}2(1-\mathrm i\cot\theta_j),
+ \end{aligned}\qquad\sigma_j=\tfrac{\theta_j+\theta_{j-1}}2 .
+\end{equation}
+Moreover $\operatorname{Re}p_j>0$, $|p_j|>|q_j|$, $\kappa_j:=q_j/p_j=\kappa(\theta_j,\Delta\theta_j,\eta_j)$ with $\kappa$ smooth, $\kappa(\theta,0,0)=0$, so $|\kappa_j|\le Ce_j$,
+\begin{equation}\label{eq:kappadiff}
+ |\kappa_{j+1}-\kappa_j|\le C\bigl(|\Delta^2\theta_j|+|\Delta\eta_{j+1}|+e_je_{j+1}+e_{j}^2+e_{j+1}^2\bigr),
+\end{equation}
+and, with $\alpha_j$ the continuous lift of $\arg Z_j$ defined by the principal values below,
+\begin{multline}\label{eq:alphastep}
+ \alpha_j-\alpha_{j-1}=-\theta_j+\arg p_j \\
+   +\operatorname{Im}\log\bigl(1+\kappa_j\e^{-2\mathrm i\alpha_{j-1}}\bigr),\qquad
+ \arg p_j=\tfrac12\Delta\theta_j \\
+   +\tfrac12\eta_j\cot\theta_j+\varrho_j,\ \ |\varrho_j|\le C|\eta_j|e_j .
+\end{multline}
+Consequently, for $m<N$ with all $e_j$ ($m<j\le N$) small,
+\begin{multline}\label{eq:adiabatic2}
+ \alpha_N-\alpha_m=-\sum_{j=m+1}^N\theta_j+\tfrac12(\theta_N-\theta_m) \\
+   +\tfrac12\sum_{j=m+1}^N\eta_j\cot\theta_j \\
+   +\mathcal E_{m,N},\quad
+ |\mathcal E_{m,N}|\le C\Bigl(e_{m+1}+e_N+\sum_{j=m+1}^{N-1}|\Delta^2\theta_j|+\sum_{j=m+1}^{N}\bigl(|\Delta\eta_j|+e_j^2\bigr)\Bigr).
+\end{multline}
+\end{lemma}
+\begin{proof}
+With $\rho_j=r_{j-1}/r_j=1-\eta_j$, $S_j^{-1}S_{j-1}=M(\theta_j)^{-1}\operatorname{diag}(1,\rho_j)M(\theta_{j-1})=\bigl(\begin{smallmatrix}a&0\\c&d\end{smallmatrix}\bigr)$ with $a=\rho_j$,
+$c=\frac{\cos\theta_{j-1}-\cos\theta_j}{\sin\theta_j}+\eta_j\cot\theta_j$, $d=\frac{\sin\theta_{j-1}}{\sin\theta_j}$ (using $M(\theta)^{-1}=\bigl(\begin{smallmatrix}0&1\\1/\sin\theta&-\cot\theta\end{smallmatrix}\bigr)$),
+and $B_j=S_jR(-\theta_j)S_j^{-1}$ gives $Z_j=\e^{-\mathrm i\theta_j}S_j^{-1}S_{j-1}Z_{j-1}$. A real matrix $\bigl(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\bigr)$ acts on $\mathbb C$ as
+$z\mapsto pz+q\bar z$, $p=\frac12(a+d+\mathrm i(c-b))$, $q=\frac12(a-d+\mathrm i(c+b))$, and $\det=|p|^2-|q|^2>0$. Now
+$\sin\theta_j+\sin\theta_{j-1}+\mathrm i(\cos\theta_{j-1}-\cos\theta_j)=2\sin\sigma_j\,\e^{\mathrm i\Delta\theta_j/2}$ and
+$\sin\theta_j-\sin\theta_{j-1}+\mathrm i(\cos\theta_{j-1}-\cos\theta_j)=2\sin\frac{\Delta\theta_j}2\,\e^{\mathrm i\sigma_j}$ (both signs checked: $\cos\theta_{j-1}-\cos\theta_j=2\sin\sigma_j\sin\frac{\Delta\theta_j}2$),
+and the $\eta_j$ part of $\frac12(a-1+\mathrm i(c-c|_{\eta=0}))$ is $-\frac{\eta_j}2(1-\mathrm i\cot\theta_j)$. This is \eqref{eq:onestep}.
+For small $e_j$, $\frac{\sin\sigma_j}{\sin\theta_j}=1+O(|\Delta\theta_j|)>0$, so $\operatorname{Re}p_j>0$ and $\arg p_j=\frac12\Delta\theta_j$ exactly when $\eta_j=0$; for $\eta_j\neq0$,
+$\arg p_j-\frac12\Delta\theta_j=-\operatorname{Im}\frac{\eta_j}{2p_j^0}(1-\mathrm i\cot\theta_j)+O(\eta_j^2)=\frac12\eta_j\cot\theta_j+O(|\eta_j|(|\Delta\theta_j|+|\eta_j|))$, with $p^0_j$ the first term of $p_j$. The same expression shows that $q_j$, and hence $\kappa$, vanishes at $\Delta\theta=\eta=0$ for every $\theta$; therefore $\partial_\theta\kappa=O(|\Delta\theta|+|\eta|)$,
+$\partial_{\Delta\theta}\kappa,\partial_\eta\kappa=O(1)$, and the chain rule gives \eqref{eq:kappadiff}. Since $|\kappa_j|<1$, $\operatorname{Im}\log(1+\kappa_j\e^{-2\mathrm i\alpha_{j-1}})$ is the principal value and \eqref{eq:alphastep} is $Z_j=\e^{-\mathrm i\theta_j}p_jZ_{j-1}(1+\kappa_j\e^{-2\mathrm i\alpha_{j-1}})$ in logarithmic form.
+For \eqref{eq:adiabatic2}: $|\operatorname{Im}\log(1+z)-\operatorname{Im}z|\le|z|^2$ for $|z|\le\frac12$. Put $E_j=\e^{-2\mathrm i\alpha_j}$. By \eqref{eq:alphastep}, $\alpha_j-\alpha_{j-1}=-\theta_j+O(e_j)$, so
+$E_j-E_{j-1}=E_{j-1}(\e^{2\mathrm i\theta_j}-1)+O(e_j)$ and, as $|\e^{2\mathrm i\theta_j}-1|=2\sin\theta_j\ge2\sin\eta$, $E_{j-1}=(E_j-E_{j-1})/(\e^{2\mathrm i\theta_j}-1)+O(e_j)$. With $c_j=\kappa_j/(\e^{2\mathrm i\theta_j}-1)$,
+Abel summation gives $\sum_{j=m+1}^N\operatorname{Im}(\kappa_jE_{j-1})=\operatorname{Im}\bigl[c_NE_N-c_{m+1}E_m-\sum_{j=m+1}^{N-1}(c_{j+1}-c_j)E_j\bigr]+O(\sum e_j^2)$ with $|c_{j+1}-c_j|\le C(|\kappa_{j+1}-\kappa_j|+|\kappa_j||\Delta\theta_{j+1}|)$.
+Summing \eqref{eq:alphastep} over $j$ and using \eqref{eq:kappadiff} gives \eqref{eq:adiabatic2} ($\kappa_{j+1}-\kappa_j$ is needed for $j\le N-1$, hence $\Delta^2\theta_j$ for $j\le N-1$ and $\Delta\eta_{j+1}$ for $j+1\le N$).
+\end{proof}
+
+\subsubsection*{Second-order Darboux expansion of the Meixner--Pollaczek solution}
+\begin{lemma}[Second-order Darboux phase]\label{lem:darboux2}\classP
+Let $\varphi\in[\eta,\pi-\eta]$ and $v_n=P^{(1/2)}_n(x;\varphi)$. There is $C_1$ such that for $n\ge C_1(1+|x|)$ the lift $\alpha^v_n(x)$ of $\arg Z^v_n$ ($Z^v_n=(S^{\rm MP}_n)^{-1}\Psi^v_n$), continuous in $n$ and $x$, satisfies modulo a constant in $2\pi\mathbb Z$
+\begin{multline}\label{eq:darboux2}
+ \alpha^v_n(x)=-m_n\varphi+\frac\pi4 \\
+   +x\log(2m_n\sin\varphi)-\arg\Gamma(\tfrac12+\mathrm ix) \\
+   -\frac{(4x^2-1)\cot\varphi}{8m_n} \\
+   +\mathcal R_n(x),\qquad|\mathcal R_n(x)|\le C\frac{1+|x|^3}{n^2}.
+\end{multline}
+\end{lemma}
+\begin{proof}
+For $j\ge C_1(1+|x|)$, $\cos\theta^{\rm MP}_j=\bigl(\cos\varphi+\frac{x\sin\varphi}{m_j}\bigr)\bigl(1+\frac1{8m_j^2}+O(m_j^{-4})\bigr)$ and $\arccos(\cos\varphi+\delta)=\varphi-\frac\delta{\sin\varphi}-\frac{\cot\varphi}{2\sin^2\varphi}\delta^2+O(\delta^3)$ give
+\[
+ \theta^{\rm MP}_j=\varphi-\frac x{m_j}-\frac{(4x^2+1)\cot\varphi}{8m_j^2}+O\Bigl(\frac{1+|x|^3}{m_j^3}\Bigr),\qquad
+ \tfrac12\eta^{\rm MP}_j\cot\theta^{\rm MP}_j=-\frac{\cot\varphi}{4m_j^2}+O\Bigl(\frac{1+|x|}{m_j^3}\Bigr),
+\]
+using $\eta^{\rm MP}_j=-\frac1{2m_j^2}-\frac1{2m_j^3}+O(m_j^{-4})$. Also $e^{\rm MP}_j\le C(1+|x|)m_j^{-2}$, $|\Delta^2\theta_j^{\rm MP}|\le C(1+|x|)m_j^{-3}$, $|\Delta\eta^{\rm MP}_j|\le Cm_j^{-3}$, so the error in \eqref{eq:adiabatic2} (Lemma~\ref{lem:onestep}, all hypotheses hold uniformly for $j\ge n$) is $\le C(1+|x|)n^{-2}$.
+Summing, with $\sum_{j=n+1}^N m_j^{-1}=\log\frac{N+1/2}{m_n}-\frac1{2m_n}+\frac1{2N+1}+O(n^{-2})$ and $\sum_{j>n}m_j^{-2}=m_n^{-1}+O(n^{-2})$,
+\[
+ \alpha^v_N-\alpha^v_n=-(N-n)\varphi+x\log\frac{N+\frac12}{m_n}+\frac{(4x^2-1)\cot\varphi}{8m_n}+O\Bigl(\frac{1+|x|^3}{n^2}\Bigr)+O\Bigl(\frac{1+|x|}N\Bigr)
+\]
+(the terms $\pm\frac x{2m_n}$ from $\sum m_j^{-1}$ and from $\frac12(\theta_n-\theta_N)$ cancel, and likewise at $N$). Finally \eqref{eq:Darboux} with \eqref{eq:angletaylor}, as in the corner paragraph of the proof of Proposition~B.4, gives $\alpha^v_N=-m_N\varphi+\frac\pi4+x\log(2m_N\sin\varphi)-\arg\Gamma(\frac12+\mathrm ix)+O(\frac{1+x^2}N)$ mod $2\pi$, with the Gamma argument continued from $x=0$. Subtract and let $N\to\infty$.
+\end{proof}
+
+\subsubsection*{Hypotheses and the sharp phase}
+Let $\hat A$ be a Jacobi block on the sites $0\le j\le J$, $cL\le J\le CL$, with links $a_j>0$ ($0\le j\le J$, $a_J$ fictitious as in Proposition~B.4), so that $x\in\operatorname{spec}\hat A$ iff $u_{J+1}(x)=0$. Let $1\le M$, $(1+M)^2\log(2+M)\le\delta L$, $n_1=\lceil C_1(1+M)\rceil$, $2n_1\le n_*\le c_0L$, and $|x|\le M$ throughout. Write $\delta\theta_j=\theta_j-\theta^{\rm MP}_j$, $\delta\eta_j=\eta_j-\eta^{\rm MP}_j$ (angle $\varphi\in[\eta,\pi-\eta]$).
+\begin{enumerate}
+\item[(C2)] (quadratic corner) $c(j+1)\le a_j\le C(j+1)$ and $|a_j-a^{\rm MP}_j|+|b_j-b^{\rm MP}_j|\le K_0\frac{(j+1)^2}L$ for $0\le j\le n_*+1$.
+\item[(D)] (smooth deviation from the corner) for $n_1<j\le n_*$: $|\Delta\delta\theta_j(x)|+|\delta\eta_j|\le K_0/L$ and $\sum_{n_1<j<n_*}(|\Delta^2\delta\theta_j(x)|+|\Delta\delta\eta_j|)\le K_0(1+M)/L$.
+\item[(E)] (ellipticity) for $n_1\le j\le J$: $\theta_j(x)\in[\eta,\pi-\eta]$, $r_j\in[r_-,r_+]$, $c(j+1)\le a_j\le C(j+1)$.
+\item[(V)] (variation) for $n_1\le j\le J$: $e_j(x)\le K_0((1+|x|)j^{-2}+L^{-1})$, and for $n_1\le m<J$: $\sum_{j=m+1}^{J-1}|\Delta^2\theta_j(x)|+\sum_{j=m+1}^{J}|\Delta\eta_j|\le K_0((1+|x|)m^{-2}+L^{-1})$ ($\Delta^2\theta_j$ needs $\theta_{J+1}$ at $j=J$, which does not exist).
+\end{enumerate}
+(E) gives $|\partial_x^k\theta_j|\le Cj^{-k}$ ($k\le3$), in particular the Dirichlet-end condition (D) of Proposition~B.4 with $J'=J$, $D=S_J$.
+Define, with $j_0=j_0(\eta)$ such that $\theta_j^{\rm MP}(0)$ and $\theta_j(0)$ are uniformly elliptic for $j\ge j_0$ (for $L$ large), and $\partial=\partial_x|_{x=0}$,
+\begin{equation}\label{eq:IQ}
+\begin{aligned}
+ \mathcal I_L(n_*)&=\log\bigl(2m_{n_*}\sin\varphi\bigr)-\tfrac12\partial\theta^{\rm MP}_{n_*}+\sum_{j=j_0}^{n_*}\bigl(-\partial\theta_j+\partial\theta^{\rm MP}_j\bigr)+\sum_{j=n_*+1}^{J-1}\bigl(-\partial\theta_j\bigr)+\tfrac32\bigl(-\partial\theta_J\bigr),\\
+ \mathcal Q_L(n_*)&=-\frac{\cot\varphi}{m_{n_*}}-\tfrac12\partial^2\theta^{\rm MP}_{n_*}+\sum_{j=j_0}^{n_*}\bigl(-\partial^2\theta_j+\partial^2\theta^{\rm MP}_j\bigr)+\sum_{j=n_*+1}^{J-1}\bigl(-\partial^2\theta_j\bigr)+\tfrac32\bigl(-\partial^2\theta_J\bigr),
+\end{aligned}
+\end{equation}
+and
+\begin{equation}\label{eq:epsL}
+ \varepsilon_L=\varepsilon_L(M,n_*):=C\,\frac{(1+M)^2\log(2+M)+(1+M)\log L}{L}+C\,\frac{(1+M)^3}{n_*^2}.
+\end{equation}
+
+\begin{proposition}[Sharp Sturm phase]\label{prop:sharp}\classP
+Assume (C2), (D), (E), (V). Then the phase $\Theta=\alpha_J-(\theta_J-\frac\pi2)$ is the continuous increasing phase of Proposition~B.4(i) (its levels in $\pi\mathbb Z$ are the eigenvalues in $[-M,M]$), and for $|x|,|x'|\le M$
+\begin{equation}\label{eq:sharp}
+ \Theta(x)-\Theta(x')=(x-x')\,\mathcal I_L+\tfrac12(x^2-x'^2)\,\mathcal Q_L-\arg\Gamma(\tfrac12+\mathrm ix)+\arg\Gamma(\tfrac12+\mathrm ix')+O(\varepsilon_L),
+\end{equation}
+with $\mathcal I_L=\mathcal I_L(n_*)$, $\mathcal Q_L=\mathcal Q_L(n_*)$ (and if the summed bounds in (D) and (V) hold with $L^{-1}+\mathcal V$ in place of $L^{-1}$, then \eqref{eq:sharp} holds with error $O(\varepsilon_L+\mathcal V)$, since they enter only the Abel summation of Step~2 and the adiabatic remainder $\mathcal E_{n_*,J}$ of \eqref{eq:adiabatic2} in Step~3). Moreover
+(i) $|\mathcal I_L(n_*)-\mathcal I_L(n_*+1)|+|\mathcal Q_L(n_*)-\mathcal Q_L(n_*+1)|\le Cn_*^{-3}$, so both have limits $\mathcal I_\infty,\mathcal Q_\infty$ with $|\mathcal I_L(n_*)-\mathcal I_\infty|\le Cn_*^{-2}$; explicitly
+\begin{equation}\label{eq:Kinf}
+ \mathcal I_\infty=\sum_{j=j_0}^{J-1}(-\partial\theta_j)+\tfrac32(-\partial\theta_J)+K_\infty(\varphi),\quad
+ K_\infty(\varphi)=\lim_{n\to\infty}\Bigl[\log(2m_n\sin\varphi)+\sum_{j=j_0}^n\partial\theta^{\rm MP}_j-\tfrac12\partial\theta^{\rm MP}_n\Bigr],
+\end{equation}
+and $\mathcal Q_\infty$ likewise with $K_\infty^{(2)}(\varphi)=\lim[-\cot\varphi/m_n-\frac12\partial^2\theta^{\rm MP}_n+\sum_{j=j_0}^n\partial^2\theta_j^{\rm MP}]$, $\partial\theta_j^{\rm MP}$ from \eqref{eq:MPderiv};
+(ii) if (C2) holds for $0\le j\le\delta L$ ($\delta$ small), then for every $n_*$ in the range of the hypotheses $|\mathcal Q_L|\le C\bigl(\frac{\log L}L+n_*^{-2}\bigr)$; in particular $|\mathcal Q_L|\le C\frac{\log L}L$ for $n_*=\lceil L^{1/2}\rceil$ and for $n_*=\lfloor\delta L\rfloor$.
+\end{proposition}
+\begin{proof}
+\emph{Phase.} $x\in\operatorname{spec}\hat A$ iff $Z^u_J\parallel Z^f_J$ with $Z^f_J=S_J^{-1}\sqrt{a_J}(0,1)^{\mathsf T}\propto(\sin\theta_J,-\cos\theta_J)$, whose angle is $\beta_*=\theta_J-\frac\pi2$ exactly; the monotonicity and the level statement are the paragraph ``Phase and slopes'' of the proof of Proposition~B.4 with $J'=J$ ((E) gives $\sum_je_j\le C$ and $|\Psi^u_j|\asymp|Z^u_J|$ for $n_*\le j\le J$, so $\Theta'\ge c\log L$).
+
+\emph{Step 1 (corner exit).} By (C2) and Theorem~\ref{thm:sharpcorner} of \NF{corner_comparison} at $N=n_1$ ($\varepsilon_{n_1}=(n_1+1)(n_1+1+(1+M)\log(2+M))/L\le C(1+M)^2\log(2+M)/L\le\delta$), $|\Psi^u_{n_1}-\Psi^v_{n_1}|\le C(1+M)^2\log(2+M)L^{-1}|\Psi^v_{n_1}|$, $v$ the MP solution with $v_0=u_0$. $S^u_{n_1}-S^{\rm MP}_{n_1}=O(n_1/L)$ by (C2), so for the lifts $\alpha^u,\alpha^v$ at $n_1$ (chosen continuous in $x$) $|\delta\alpha_{n_1}(x)|\le C(1+M)^2\log(2+M)/L$ for all $|x|\le M$, $\delta\alpha_j:=\alpha^u_j-\alpha^v_j$.
+
+\emph{Step 2 (co-rotating comparison on $n_1<j\le n_*$).} Subtract the identities \eqref{eq:alphastep} for $u$ and for MP (both satisfy the hypotheses of Lemma~\ref{lem:onestep} by (E), (V) and Lemma~\ref{lem:darboux2}):
+\begin{equation}\label{eq:deltaalpha}
+\begin{aligned}
+ \delta\alpha_j-\delta\alpha_{j-1}={}&-\delta\theta_j+\tfrac12\Delta\delta\theta_j+\tfrac12\bigl(\eta_j\cot\theta_j-\eta^{\rm MP}_j\cot\theta^{\rm MP}_j\bigr)+(\varrho_j-\varrho^{\rm MP}_j)\\
+ &+\operatorname{Im}\bigl(\kappa_j\e^{-2\mathrm i\alpha^u_{j-1}}-\kappa^{\rm MP}_j\e^{-2\mathrm i\alpha^v_{j-1}}\bigr)+(\lambda_j-\lambda^{\rm MP}_j),
+\end{aligned}
+\end{equation}
+$\lambda_j=O(|\kappa_j|^2)$ the remainder of $\operatorname{Im}\log(1+z)-\operatorname{Im}z$. Each term except the first two is summed over $n_1<j\le n_*$ and evaluated at $x$ and at $0$ (for the third, only the difference $x$ versus $0$):
+\begin{itemize}
+\item \emph{radial--cotangent:} $\eta_j\cot\theta_j-\eta^{\rm MP}_j\cot\theta^{\rm MP}_j=\delta\eta_j\cot\theta_j+\eta^{\rm MP}_j(\cot\theta_j-\cot\theta^{\rm MP}_j)$ and $|\partial_x\cot\theta_j|\le C/j$, $|\partial_x(\cot\theta_j-\cot\theta^{\rm MP}_j)|\le C/L$ (from (C2)); by (D), $\sum_j|\cdot|_0^x\le C|x|\sum_{j>n_1}\bigl(L^{-1}j^{-1}+j^{-2}L^{-1}\bigr)\le C(1+M)\frac{\log L}L$.
+\item $\varrho_j-\varrho^{\rm MP}_j$: $\le C|\delta\eta_j|(e_j+e^{\rm MP}_j)+C|\eta^{\rm MP}_j||\Delta\delta\theta_j|+C|\delta\theta_j|(e_j+e^{\rm MP}_j)^2$ (the last from the $\theta$-dependence of $\varrho$; $|\delta\theta_j|\le Cj/L$) $\le C(1+M)^2(j^2L)^{-1}+CL^{-2}$; sum $\le C(1+M)/L$ as $n_1\ge c(1+M)$. Likewise $\lambda_j-\lambda^{\rm MP}_j\le C|z_j-z^{\rm MP}_j|(|z_j|+|z_j^{\rm MP}|)$ with $|z_j-z_j^{\rm MP}|\le|\delta\kappa_j|+|\kappa^{\rm MP}_j|\min(2,2|\delta\alpha_{j-1}|)\le C(1+M)\log(2+M)/L$ by \eqref{eq:aprioridelta}: sum $\le C(1+M)\log(2+M)/L$.
+\item \emph{oscillatory:} write $\kappa_j\e^{-2\mathrm i\alpha^u_{j-1}}-\kappa^{\rm MP}_j\e^{-2\mathrm i\alpha^v_{j-1}}=\delta\kappa_j\e^{-2\mathrm i\alpha^u_{j-1}}+w_{j-1}\e^{-2\mathrm i\alpha^v_{j-1}}$, $w_{j-1}=\kappa^{\rm MP}_j(\e^{-2\mathrm i\delta\alpha_{j-1}}-1)$. By the chain rule for $\kappa$ and (C2), (D): $|\delta\kappa_j|\le C(|\Delta\delta\theta_j|+|\delta\eta_j|+(1+M)(jL)^{-1})\le C/L$ and $\sum_j|\Delta\delta\kappa_j|\le C(1+M)/L$. Abel summation as in Lemma~\ref{lem:onestep} (with $E^u_j$) bounds $\sum\delta\kappa_j\e^{-2\mathrm i\alpha^u_{j-1}}$ by $C(1+M)/L$. For $w$ use the a priori bound
+\begin{multline}\label{eq:aprioridelta}
+ |\delta\alpha_j-\delta\alpha_{j-1}|\le C\frac jL \\
+   +Cj^{-2}(1+M)|\delta\alpha_{j-1}|\ \Longrightarrow\ |\delta\alpha_j|\le C\frac{j^2+(1+M)^2\log(2+M)}L, \\
+   \quad|\Delta\delta\alpha_j|\le C\frac{j+(1+M)\log(2+M)}L
+\end{multline}
+(from \eqref{eq:deltaalpha}, (D), Gronwall and Step 1; the second bound uses $j\ge n_1\ge c(1+M)$: $(1+M)j^{-2}|\delta\alpha_{j-1}|\le C(1+M)\log(2+M)/L$), together with $|\kappa^{\rm MP}_j|\le C(1+M)j^{-2}$, $|\Delta\kappa^{\rm MP}_j|\le C(1+M)j^{-3}$ and $|\e^{-2\mathrm i\delta\alpha}-1|\le\min(2,2|\delta\alpha|)$. Abel summation with $E^v_j$ gives
+$|\sum w_{j-1}\e^{-2\mathrm i\alpha^v_{j-1}}|\le C\bigl(|w_{n_1}|+|w_{n_*}|+\sum_j(|\Delta\kappa^{\rm MP}_j||\e^{-2\mathrm i\delta\alpha_{j-1}}-1|+|\kappa_j^{\rm MP}||\Delta\delta\alpha_j|+|w_j|e_j)\bigr)\le C\frac{(1+M)\log L+(1+M)^2\log(2+M)}L$ (the last term because $\sum_je_j\le C$): indeed $|w_{j}|\le C(1+M)\min(j^{-2},(1+(1+M)^2\log(2+M)j^{-2})L^{-1})\le C(1+M)\log(2+M)/L$ for $j\le\sqrt L$ by \eqref{eq:aprioridelta} and, for $j>\sqrt L$, by $|\e^{-2\mathrm i\delta\alpha}-1|\le2$ ($\le2(1+M)j^{-2}\le2(1+M)/L$), and the sums are $\sum_{j\le\sqrt L}\frac{1+M}{jL}+\sum_{j>\sqrt L}(1+M)j^{-3}$ plus $\frac{(1+M)^3\log(2+M)}{n_1^2L}\le\frac{C(1+M)\log(2+M)}L$ (the same two regimes cover $n_*>\sqrt L$).
+\end{itemize}
+(The first-order oscillatory sum for MP itself is not estimated here: it is in $\alpha^v$, Lemma~\ref{lem:darboux2}.) Hence, since $-\frac12\delta\theta_{n_1}|_0^x$ and $\delta\alpha_{n_1}|_0^x$ are $O((1+M)^2\log(2+M)/L)$,
+\begin{equation}\label{eq:matching}
+ \delta\alpha_{n_*}\big|_0^x=-\sum_{n_1<j\le n_*}\delta\theta_j\big|_0^x+\tfrac12\delta\theta_{n_*}\big|_0^x+O\Bigl(\frac{(1+M)^2\log(2+M)+(1+M)\log L}L\Bigr).
+\end{equation}
+By (C2) and ellipticity, $|\partial_x^3\delta\theta_j(\xi)|\le Cj^{-3}\cdot\frac jL=C/(j^2L)$, so Taylor expansion to second order at $x=0$ of $\sum_{n_1<j\le n_*}\delta\theta_j|_0^x$ costs $\le CM^3/(n_1L)\le CM^2/L$; extending the Taylor sums down to $j_0$ costs $\le C(M+M^2\log L)/L$ ($|\partial\delta\theta_j|\le C/L$, $|\partial^2\delta\theta_j|\le C/(jL)$).
+
+\emph{Step 3 (regular side and the cancellation at $n_*$).} Lemma~\ref{lem:onestep} on $n_*<j\le J$ with (E), the pointwise part of (V) and $\sum_{j>n_*}|\eta_j|\,|\cot\theta_j(x)-\cot\theta_j(0)|\le CM\sum_{j>n_*}(j^{-2}+L^{-1})j^{-1}\le CM(n_*^{-2}+L^{-1}\log L)$ ($|\eta_j|\le e_j\le C(j^{-2}+L^{-1})$ by the pointwise part of (V)) gives $\alpha_J^u-\alpha^u_{n_*}=-\sum_{n_*<j\le J}\theta_j+\frac12(\theta_J-\theta_{n_*})+\frac12\sum\eta_j\cot\theta_j+O(\frac{1+M}{n_*^2}+\frac{(1+M)\log L}L)$ at $x$ and at $0$. With $\Theta=\alpha_J-\theta_J+\frac\pi2$ (so the endpoint $\theta_J$ enters with weight $-1$ from the sum, $+\frac12$ from the boundary term and $-1$ from $\beta_*$, i.e.\ $-\frac32$):
+\begin{equation}\label{eq:regular}
+ \Theta\big|_0^x=\alpha^u_{n_*}\big|_0^x-\tfrac12\theta_{n_*}\big|_0^x-\sum_{n_*<j<J}\theta_j\big|_0^x-\tfrac32\theta_J\big|_0^x+O\Bigl(\frac{1+M}{n_*^2}+\frac{(1+M)\log L}L\Bigr).
+\end{equation}
+Insert $\alpha^u_{n_*}|_0^x=\alpha^v_{n_*}|_0^x+\delta\alpha_{n_*}|_0^x$, \eqref{eq:matching} and Lemma~\ref{lem:darboux2}: the terms $+\frac12\theta^u_{n_*}|_0^x$ (from $\frac12\delta\theta_{n_*}$) and $-\frac12\theta^u_{n_*}|_0^x$ cancel, leaving $-\frac12\theta^{\rm MP}_{n_*}|_0^x$,
+\begin{multline*}
+ \Theta\big|_0^x \\
+   =\Bigl[x\log(2m_{n_*}\sin\varphi)-\arg\Gamma(\tfrac12+\mathrm ix)-\frac{x^2\cot\varphi}{2m_{n_*}}\Bigr] \\
+   -\tfrac12\theta^{\rm MP}_{n_*}\Big|_0^x \\
+   -\sum_{j\le n_*}(\theta_j-\theta^{\rm MP}_j)\Big|_0^x \\
+   -\sum_{n_*<j<J}\theta_j\Big|_0^x-\tfrac32\theta_J\Big|_0^x+O(\varepsilon_L).
+\end{multline*}
+Taylor expansion at $0$ to second order with $|\partial_x^3\theta_j|\le Cj^{-3}$ on $j>n_*$ (remainder $\le CM^3\sum_{j>n_*}j^{-3}\le CM^3n_*^{-2}$; at $j=J$: $CM^3L^{-3}$) and $\theta^{\rm MP}_{n_*}|_0^x=x\partial\theta^{\rm MP}_{n_*}+\frac{x^2}2\partial^2\theta^{\rm MP}_{n_*}+O(M^3n_*^{-3})$ gives \eqref{eq:sharp} with $\frac{x^2}2$ times $-\frac{\cot\varphi}{m_{n_*}}$ from the Darboux term, i.e.\ exactly \eqref{eq:IQ}. The $x^2/n_*$ terms cancel because $-\frac{\cot\varphi}{m_{n_*}}$ (from $\alpha^v$) and $\sum_{j>n_*}(-\partial^2\theta_j)\approx+\frac{\cot\varphi}{m_{n_*}}$ (from the regular side) enter $\mathcal Q_L$ together; this is the whole mechanism, and $\mathcal Q_L$ is small (ii).
+
+\emph{(i).} Increase $n_*$ by one in \eqref{eq:IQ}: the $u$-sums over $j\le n_*$ and $j>n_*$ together do not change, and
+$\mathcal I_L(n_*+1)-\mathcal I_L(n_*)=\log\frac{m_{n_*}+1}{m_{n_*}}+\frac12\bigl(\partial\theta^{\rm MP}_{n_*+1}+\partial\theta^{\rm MP}_{n_*}\bigr)=O(n_*^{-3})$ by \eqref{eq:MPderiv} ($\partial\theta^{\rm MP}_n=-m_n^{-1}(1+O(m_n^{-2}))$); similarly for $\mathcal Q_L$, where $\frac{\cot\varphi}{m_nm_{n+1}}+\partial^2\theta^{\rm MP}_{n+1}=O(n^{-3})$ since $\partial^2\theta^{\rm MP}_n=-\cot\varphi\,m_n^{-2}(1+O(m_n^{-2}))$ (with either sign of the $\frac12\partial^2\theta^{\rm MP}_{n_*}$ term, which is why the sign was not detected by this invariance). \eqref{eq:Kinf} is the same telescoping.
+\emph{(ii).} By (C2) up to $\delta L$ $|\partial^2\theta_j-\partial^2\theta^{\rm MP}_j|\le C/(jL)$ for $j\le\delta L$ (a smooth function of $(a_j,a_{j-1},b_j)$, homogeneous of degree $-2$, evaluated at coefficients that differ by relative $O(j/L)$), $\sum_{\delta L<j\le J}|\partial^2\theta_j|\le C/L$ (by (E), $|\partial^2\theta_j|\le Cj^{-2}$), and $\sum_{j>n_*}(-\partial^2\theta^{\rm MP}_j)=\frac{\cot\varphi}{m_{n_*}}+O(n_*^{-2})$ by \eqref{eq:MPderiv}. So $|\mathcal Q_L|\le C(\log L/L+n_*^{-2})$.
+\end{proof}
+
+\paragraph{Consequences, and what is and is not needed.}
+(1) \emph{The sharp rate holds in the form $O(L^{-1}\mathrm{polylog}\,L)$ with the explicit slope $\mathcal I_L$ of \eqref{eq:IQ}.} For $M\le c\log L$ and $n_*=\lceil L^{1/2}\rceil$, $\varepsilon_L=O(L^{-1}(\log L)^2\log\log L)$ (the term $(1+M)^2\log(2+M)$ comes only from Theorem~\ref{thm:sharpcorner} at $n_1\asymp M$; the data are consistent with it, Section~\ref{sec:sharpTT}).
+(2) \emph{The curvature term $\frac12x^2\mathcal Q_L$ is not needed for this rate:} $x^2|\mathcal Q_L|\le CM^2\log L/L$, which is of the order of the corner term of $\varepsilon_L$ up to $\log L/\log(2+M)$.
+(3) \emph{The definition of $\mathcal I_L,\mathcal Q_L$ is independent of $n_*$ up to $O(n_*^{-2})$}, so $n_*$ is a device of the proof only.
+(4) \emph{Cancellation of $O(x^2/n_*)$ and $O(1/n_*)$ terms across $n_*$ is real} and is exactly the statement that $\mathcal Q_L$ and $\mathcal I_L$ in \eqref{eq:IQ} contain the same $u$-sum over all $j$ plus the $u$-independent constants $K_\infty,K_\infty^{(2)}$ of \eqref{eq:Kinf}.
+
+\subsubsection*{The travel-time block}\label{sec:sharpTT}
+Let $\hat A$ be the travel-time block of Definition~C.2 in the corner coordinate $j=n_0-n$ for a chain of the global class of Definition~C.1 (Dirichlet or simple turning ends, with or without smooth $C^4$ layers, under (S$_1$) and (V), $\mu_F$ mid-gap), with $a_n=A(n/L)$ (linking $n,n+1$), $b_n=B(n/L)$ where a profile is used (only in Lemma~\ref{lem:gammacut}(ii)). Let $J'=J=n_0-1$ when the left (block-side) end is a Dirichlet end, and $J'=n_0-m_-$ ($m_-=\lceil L(t_-+\delta_0)\rceil$) when the left end is a simple turning end.
+\paragraph{Hypotheses.}
+On $0\le j\le J'$, (C2) is \eqref{eq:ttcorner}, (E) is Lemma~C.3, and (D), (V) are Lemma~\ref{lem:S2hyp} (Section~\ref{sec:sharpS2}): (C2), (D), (E) and the pointwise part of (V) hold across the entire global class using (S$_1$) alone, while the summed part of (V) holds with $L^{-1}+\mathcal V$ (hence with $L^{-1}$ whenever (S$_2$) holds outside the layers, i.e.\ $\mathcal V\le C/L$, including chains with smooth $C^4$ layers and/or turning ends). Write $\Gamma(s)=\cos\pi(\tau_c-s)-\cos\pi\tau_c$, $s_j=\tau_c-\tau_{n_0-j}$ and $\kappa_0=\cos\pi\tau_c-\frac12(\cos\pi\tau_{n_0}+\cos\pi\tau_{n_0+1})=\cos\pi\tau_c\,(1-\cos\frac{\pi\delta_c}2)$ (exactly, $\tau_{n_0}=\tau_c-\frac{\delta_c}2$). Then $g_{n_0-j}=\Gamma(s_j)+\kappa_0$ exactly, $s_j=\delta_c\bigl(m_j+\sum_{i<j}(\hat\varpi_{n_0-i}/\delta_c-1)\bigr)$, and
+$a^{\hat A}_j=[\Gamma(s_j)+\Gamma(s_{j+1})+2\kappa_0]a_{n_0-j-1}/\Omega_T$, $b^{\hat A}_j=2[\Gamma(s_j)+\kappa_0](b_{n_0-j}-\mu_F)/\Omega_T$.
+Hence $a^{\hat A}_j=(j+1)\mathfrak a_j$ with $\mathfrak a_j=\mathfrak a(j/L)+O(\delta_c/(j+1))$, where $\delta_c/(j+1)$ is the constant $\kappa_0\asymp\delta_c^2$ divided by $j\delta_c$: its first and second differences are $O(\delta_c j^{-2})$ and $O(\delta_cj^{-3})$. The pointwise bound $|\Delta\eta_j|\le C(j^{-3}+L^{-3})$ fails at the fictitious link; the summed form of (V) is what holds.
+For every chain in the global class with a Dirichlet left end (with or without smooth layers, with a Dirichlet or turning right end, and under (S$_1$), (V)), Proposition~\ref{prop:sharp} therefore gives the first display \eqref{eq:sharp} \classP\ with error $O(\varepsilon_L+\mathcal V)$ — and with error $O(\varepsilon_L)$ whenever (S$_2$) holds outside the layers ($\mathcal V\le C/L$). At a simple turning left end, \eqref{eq:sharp} holds \classP\ for the corner-to-bulk phase $\alpha^u_{J'}(x)-\alpha^u_{J'}(x')$ up to $J'$ (Lemma~\ref{lem:cornerJ} of \NF{sharp_phase_turning}) under (S$_2$) outside the layers, and under (S$_1$), (V) alone when the smooth layers end at distance $\ge cL$ from the cut.
+
+\paragraph{The slope.} Define $\Delta_{\rm TT}:=\mathcal I_L-\log\frac{4\sin\varphi\sin\pi\tau_c}{\pi\delta_c}$ ($=\mathcal I_L-\log(LF)$ with the $F$ of \eqref{eq:ttphase}) and $\gamma_{\rm cut}=\Omega_T\mathcal T/(2\pi\sin\pi\tau_c)$. Exactly, $\gamma_{\rm cut}=\sin\varphi\,a_{n_0-1}\,\mathcal T\,(\cos\pi\tau_{n_0-1}-\cos\pi\tau_{n_0+1})/(\pi\sin\pi\tau_c)$ (from $g_{n_0-1}+g_{n_0}=\cos\pi\tau_{n_0-1}-\cos\pi\tau_{n_0+1}$); it is $1+O(L^{-1})$ and has the closed $L^{-1}$ coefficient of Lemma~\ref{lem:gammacut}(ii), which is $-A'/(2A)$ plus a term from the centring of $[\tau_{n_0-1},\tau_{n_0+1}]$ at $\tau_{n_0}=\tau_c-\delta_c/2$, not at $\tau_c$. It vanishes, and $\gamma_{\rm cut}=1+O(L^{-2})$, when the data are symmetric about the cut.
+\begin{itemize}
+\item \classP\ (Proposition~\ref{prop:DeltaTT}, Dirichlet left end): $\Delta_{\rm TT}=(\gamma_{\rm cut}-1)\log L+O(L^{-1}+\mathcal V+n_*^{-2})$ across the global class when the smooth layers end at distance $\ge cL$ from the cut, and $|\Delta_{\rm TT}|\le C(L^{-1}\log L+\mathcal V)$ in general (and $O(L^{-1}+n_*^{-2})$ under (S$_2$) outside the layers), so $|\Delta_{\rm TT}|\le C(\log L/L+\mathcal V)$ and $\log LF_{\rm eff}=\gamma_{\rm cut}\log LF+O(L^{-1}+\mathcal V)$. For a generic cut $L\Delta_{\rm TT}$ does not converge: it grows like $\log L$.
+\end{itemize}
+\begin{theorem}[Sharp phase of the travel-time block]\label{thm:sharpTT}\classP
+Let the chain be in the global class of Definition~C.1 (Dirichlet or simple turning ends, with or without smooth $C^4$ layers, under (S$_1$) and (V), $\mu_F$ mid-gap; if the left end is a simple turning end, either (S$_2$) holds outside the layers or the smooth layers end at distance $\ge cL$ from the cut), $0<c_*<\frac12$, $X_L=L^{c_*}$. Then for $1\le M\le2X_L$, $|x|,|x'|\le M$, and the $F$ of \eqref{eq:ttphase},
+\[
+ \Theta(x)-\Theta(x')=(x-x')\log(LF)-\arg\Gamma(\tfrac12+\mathrm ix)+\arg\Gamma(\tfrac12+\mathrm ix')+O\Bigl(\frac{(1+M)^2\log L}L+(1+M)\mathcal V\Bigr),
+\]
+where $\mathcal V\le C/L$ whenever (S$_2$) holds outside the layers (so the error is $O\bigl(\frac{(1+M)^2\log L}L\bigr)$ for every chain with (S$_2$) outside the layers, with Dirichlet or simple turning ends and with or without layers). For two Dirichlet ends, no layers and (S$_2$) this is Theorem~\ref{thm:sharpS2}(c) (which also gives the version with $\mathcal I_L$ and $\mathcal Q_L$); for a simple turning left end it is Theorem~\ref{thm:sharpturn} of \NF{sharp_phase_turning}. The phase error exponent of Theorem~C.4 improves from $\min(\frac13-4c_*,\kappa_V)$ to $\min(1-2c_*,\kappa_V-c_*)$ (and to $1-2c_*$ under (S$_2$) outside the layers), on the window $c_*<\frac12$.
+\end{theorem}
+\begin{proof}
+A simple turning left end is Theorem~\ref{thm:sharpturn} of \NF{sharp_phase_turning}. Let the left end be Dirichlet ($J'=J$); the right end, layers, (S$_1$) and (V) are arbitrary within the class. By Lemma~\ref{lem:S2hyp}, Proposition~\ref{prop:sharp} applies with $n_*=k_*=\lfloor\delta L\rfloor$, and its summed bounds hold with $L^{-1}+\mathcal V$, so \eqref{eq:sharp} holds with error $O(\varepsilon_L+\mathcal V)$, $\varepsilon_L\le C[(1+M)^2\log(2+M)+(1+M)\log L]/L$ as in the proof of Theorem~\ref{thm:sharpS2}; the far end enters only through Lemma~\ref{lem:farend}. Proposition~\ref{prop:sharp}(ii) uses (C2) up to $\delta L$ and (E) ($n_*=\lfloor\delta L\rfloor$ in the Dirichlet case), so $|\mathcal Q_L|\le C(\log L/L+n_*^{-2})\le C\log L/L$. The general-class paragraph of the proof of Proposition~\ref{prop:DeltaTT} gives $|\mathcal I_L-\log(LF)|=|\Delta_{\rm TT}|\le C(L^{-1}\log L+\mathcal V)$. Inserting, $|x-x'||\Delta_{\rm TT}|\le C(1+M)(L^{-1}\log L+\mathcal V)$ and $\frac12|x^2-x'^2||\mathcal Q_L|\le CM^2\log L/L$. The exponents: $(1+M)^2\log L/L\le L^{2c_*-1+o(1)}$ and $(1+M)\mathcal V\le CL^{c_*-\kappa_V}$.
+\end{proof}
+
+\subsection{The sharp phase of the travel-time block under (S$_2$)}\label{sec:sharpS2}
+
+\paragraph{Claim classes.}
+\emph{Proved} (Lemmas~\ref{lem:S2hyp}--\ref{lem:slope2}, Proposition~\ref{prop:DeltaTT}, Theorem~\ref{thm:sharpS2}): global class of Definition~C.1, \emph{two Dirichlet ends}, no layers, (S$_2$), $\mu_F$ the mid-gap Fermi level of Definition~C.2, window $|x|\le M\le2X_L$, $X_L=L^{c_*}$, $0<c_*<\frac12$. \emph{Extended to the global class} (Dirichlet or simple turning left end, smooth layers, (S$_1$), (V); the extra term $\mathcal V$; Theorem~\ref{thm:sharpTT}): the same lemmas, with the general-class parts of Lemmas~\ref{lem:S2hyp}, \ref{lem:slope2} and Proposition~\ref{prop:DeltaTT} proved here (\classP: Lemma~\ref{lem:calinputsS1} gives the first-difference inputs that Lemmas~\ref{lem:calinputs} and \ref{lem:calphase} give under (S$_2$), whose second-difference parts fail for a kink, and the second-difference sums of Lemma~\ref{lem:S2hyp} are written out term by term), the exact slope formula of Proposition~\ref{prop:DeltaTT} needing smooth layers that end at distance $\ge cL$ from the cut; at a turning left end through Theorem~\ref{thm:sharpturn} of \NF{sharp_phase_turning}.
+The proofs combine Proposition~\ref{prop:sharp} (proved there under (C2), (D), (E), (V)) with the lemmas of \NF{calibration}, cited by label and not reproved.
+\emph{Exact-symbolic} (derived from the exact formula for $\gamma_{\rm cut}$): the closed form of $\lim L(\gamma_{\rm cut}-1)$, Lemma~\ref{lem:gammacut}(ii).
+\emph{Numerical evidence} (floating point, $L\le3200$, two profiles, five cuts): the sharpness of the rate $L^{-1}\log L$ of the curvature term (Remark~\ref{rem:LFeff}) and a negative control (Remark~\ref{rem:S2num}).
+The exponents of the constants that the phase gives are Corollary~\ref{cor:exponents} of \NF{far_weight_higher}; the variance itself has the rate $O(L^{-1}\log L)$ on this class by Theorem~\ref{thm:cv} of \NF{chord_variance}.
+
+\paragraph{Setting.}
+As in Section~\ref{sec:calibration}: corner coordinate $j=n_0-n\in\{0,\dots,J\}$, $J=n_0-1$, $m_j=j+\frac12$, fictitious link $a^{\hat A}_J=(g_0+g_1)a_0/\Omega_T$ ($a_0:=a_1$),
+$p_k=\tau_{n_0-k+1}-\tau_{n_0-k}$ ($p_0=\delta_c$), $s_k=\tau_c-\tau_{n_0-k}$, $c_n=w_n/\mathcal T$, $\mathsf A=\pi\sin\pi\tau_c$, $\Gamma(s)=\cos\pi(\tau_c-s)-\cos\pi\tau_c$, $\mathsf h=\mathsf A/\Gamma=\frac1s+\tilde{\mathsf h}$ \eqref{eq:c1H},
+$\Lambda=\frac{2\sin\pi\tau_c}{\pi\delta_c}$, $t_k=t(\tau_{n_0-k})$ (Lemma~\ref{lem:c1map}), $\kappa_0=\cos\pi\tau_c(1-\cos\frac{\pi\delta_c}2)$, $\Upsilon_k$ of \eqref{eq:calUps}, $\varsigma_k=m_k/\sqrt{k(k+1)}$,
+$\hat S(c,\Upsilon)=\Upsilon\sqrt{1-c^2}/\sqrt{1-c^2\Upsilon^2}$, $\hat S_k=\hat S(\cos\varphi,\varsigma_k)$. At $x=0$ write
+\[
+ f_k:=-\partial\theta^{\hat A}_k(0),\quad f^{\rm MP}_k:=-\partial\theta^{\rm MP}_k(0)=\frac{\hat S_k}{m_k},\quad \ell_k:=\log\frac{t_k}{t_{k-1}}=\int_{s_{k-1}}^{s_k}\mathsf h,\quad\lambda_k:=\log\frac{m_k}{m_{k-1}} .
+\]
+The paper's scale is $LF=\frac{4\sin\varphi\sin\pi\tau_c}{\pi\delta_c}=2\Lambda\sin\varphi$ (Theorem~C.4); the slope of Proposition~\ref{prop:sharp} is $\mathcal I_L(n_*)$ of \eqref{eq:IQ}, $LF_{\rm eff}:=\e^{\mathcal I_L}$,
+$\Delta_{\rm TT}(n_*):=\mathcal I_L(n_*)-\log(LF)$, and $\gamma_{\rm cut}:=\Omega_T\mathcal T/(2\mathsf A)$. $C,c$ depend only on the class constants; $L\ge L_0$.
+For $L\ge L_0$ and $|x|\le2X_L$: $n_1(x)<k_*=\lfloor\delta L\rfloor$ and $(1+2X_L)^2\log(2+2X_L)\le CL^{2c_*}\log L\le\delta L$ ($c_*<\frac12$), so Lemma~\ref{lem:calinputs}, whose proof needs only $C_1(1+|x|)\le n_1<k_*$, applies at every $|x|\le2X_L$, and so does Theorem~\ref{thm:sharpcorner} at $N\asymp1+|x|$.
+
+\subsubsection*{The hypotheses of Proposition~\ref{prop:sharp}}
+\begin{lemma}[First differences of the block under (S$_1$), up to $J'$]\label{lem:calinputsS1}\classP
+Let the chain be in the global class of Definition~C.1, $J'$ as in Lemma~\ref{lem:S2hyp}, $L\ge L_0$, $|x|\le2X_L$, $|\xi|\le|x|$, and $n_1\ge C_1(1+|x|)$ with $C_1\ge2$ large (the ellipticity threshold of Lemma~C.3, as in Section~\ref{sec:calibration}); $\hat a_i,\hat b_i,\delta\theta_i=\delta\theta_i(\xi),\delta\eta_i,\varsigma_i,\Upsilon_i$ are as in Section~\ref{sec:calibration}. Using (S$_1$) alone, with $C$ depending only on the class constants:
+\begin{enumerate}
+\item[(i)] for $0\le i\le J'$: $c\le\hat a_i\le C$ and $|\hat a_i-\hat a^{\rm MP}|+|\hat b_i-\hat b^{\rm MP}|\le C(i+1)/L$; for $1\le i\le J'$: $|\Delta\hat a_i|+|\Delta\hat b_i|\le C/L$;
+\item[(ii)] for $n_1\le i\le J'$: $|\cos\theta^{\hat A}_i(\xi)|,|\cos\theta^{\rm MP}_i(\xi)|\le1-\eta$ with $\eta=\eta(\eta_0)>0$, and
+\[
+ |\delta\theta_i|\le C\min\bigl(1,\tfrac iL\bigr),\quad|\Delta\delta\theta_i|\le\frac CL,\quad|\delta\eta_i|\le\frac CL,\quad|\partial\delta\theta_i|\le\frac CL,\quad|\partial^2\delta\theta_i|\le\frac C{iL};
+\]
+\item[(iii)] for $1\le i\le J'$: $\Upsilon_i=\varsigma_i+O\bigl(\frac1{m_iL}\bigr)$, which is \eqref{eq:calUps2}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+These are the first-difference parts of Lemma~\ref{lem:calinputs}(i), (ii) and the statement \eqref{eq:calUps2} of Lemma~\ref{lem:calphase}, whose proofs in \NF{calibration} are written under (S$_2$). The second-difference parts of Lemma~\ref{lem:calinputs}(ii), (iii) fail for a kink and are not claimed; Lemma~\ref{lem:S2hyp} replaces them by summed bounds. The proof follows that of Lemma~\ref{lem:calinputs} with the second-difference bounds removed. Throughout $p_k=\tau_{n_0-k+1}-\tau_{n_0-k}$, $\pi_i=p_i/\delta_c$, $s_k=\tau_c-\tau_{n_0-k}=\frac12\delta_c+\sum_{i\le k}p_i$, $\Gamma(s)=sE(s)$ with $E$ smooth and $E\ge c$ on $[0,\tau_c]$ (the proof of Lemma~\ref{lem:calinputs}(i); it needs only $\sin\pi\tau_c\ge c$, i.e.\ (C)), and $g_{n_0-k}=\Gamma(s_k)+\kappa_0$, $|\kappa_0|\le C\delta_c^2$.
+
+\emph{Inputs.} (P) $p_k\asymp L^{-1}$ and $|p_{k+1}-p_k|\le CL^{-2}$ for $0\le k\le J'$ (for $k=J$ at a Dirichlet end, $p_{J+1}=\varpi_1/\mathcal T$ with $w_0=w_1$): by (S$_1$) and Lemma~C.19, the travel-time steps satisfy these bounds across $\mathfrak B$, including across a layer junction $n_-$ (the increments of $\tau$ on its two sides agree to relative $O(L^{-1})$, proof of Lemma~C.19). Hence $\pi_i\asymp1$ and $|\Delta\pi_i|\le C/L$. (Q) The sites $n_0-i$, $0\le i\le J'+1$, lie outside the far zones (with $a_0:=a_1$ at a Dirichlet end), so $c_0\le a_n\le C_0$ and $|\Delta a_n|+|\Delta b_n|\le C/L$ there by (S$_1$) (and on a layer, where $a_n=A(n/L)$, $b_n=B(n/L)$ with $A,B\in C^4$); the same holds for every smooth function of $(a_n,a_{n-1},b_n)$ on $a\ge c_0$, in particular $\bar a_n$ and $\cos\theta_n(\mu_F)=(\mu_F-b_n)/(2\bar a_n)$. (R) $s_k-m_kp_k=\frac12(\delta_c-p_k)+\sum_{i=1}^k(p_i-p_k)=O(k^2L^{-2})$ by (P), and $s_k\ge cm_k/L$, so $s_k=m_kp_k\bigl(1+O(k/L)\bigr)$ and $s_k\asymp m_k/L$; in particular $|\kappa_0|\le C\delta_c^2\le s_k\,O(L^{-1})$.
+
+\emph{(i)} Put $\sigma_j=s_j/(m_j\delta_c)$, the average of $\pi_0=1,\pi_1,\dots,\pi_j$ with weights $\frac1{2m_j},\frac1{m_j},\dots,\frac1{m_j}$ (they sum to $1$). So $\sigma_j\asymp1$, and $e_j:=\pi_{j+1}-\sigma_j$ satisfies $|e_j|\le C(j+1)/L$ because $|\pi_{j+1}-\pi_i|\le C(j+1-i)/L$. From $s_{j+1}=s_j+p_{j+1}$ one gets $\Delta\sigma_{j+1}=e_j/m_{j+1}$, hence $|\Delta\sigma_j|\le C/L$. Let $\mathfrak g_j:=g_{n_0-j}/(\delta_cm_j)=E(s_j)\sigma_j+(\kappa_0/\delta_c)m_j^{-1}$. Then $\mathfrak g_j\asymp1$ ($\Gamma(s_j)\asymp s_j\asymp\delta_cm_j$ and $|\kappa_0|/\Gamma(s_j)\le C\delta_c$) and $|\Delta\mathfrak g_j|\le C/L$, because $|\Delta s_j|=p_j\le C/L$, $\kappa_0/\delta_c=O(L^{-1})$ and $|\Delta m_j^{-1}|\le Cj^{-2}$. The exact formulas of the proof of Lemma~\ref{lem:calinputs}(i) (algebra from (R1) of Section~\ref{sec:calibration}; at $i=J$ with $g_0$, $a_0=a_1$ and the fictitious link) are
+\[
+ \hat a_i=\frac{a_{n_0-i-1}}{a_{n_0-1}}\frac{\hat{\mathfrak g}_i}{2\sin\varphi\,\hat{\mathfrak g}_0},\quad\hat{\mathfrak g}_i=\mathfrak g_i+\mathfrak g_{i+1}+\frac{\Delta\mathfrak g_{i+1}}{2(i+1)},\qquad
+ \hat b_i=\frac{2}{\sin\varphi\,\hat{\mathfrak g}_0}\,\mathfrak g_i\,\frac{\bar a_{n_0-i}}{a_{n_0-1}}\cos\theta_{n_0-i}(\mu_F).
+\]
+Here $\hat{\mathfrak g}\asymp1$ and $|\Delta\hat{\mathfrak g}_i|\le C/L$ (the last term of $\hat{\mathfrak g}_i$ is $O(L^{-1}(i+1)^{-1})$), and the three ratios are bounded, the first two bounded below, with first differences $\le C/L$ by (Q). Hence $c\le\hat a_i\le C$ and $|\Delta\hat a_i|+|\Delta\hat b_i|\le C/L$. At $i=0$, $\hat a_0=\frac1{2\sin\varphi}=\hat a^{\rm MP}$ exactly, and since $\hat{\mathfrak g}_0=2\mathfrak g_0+O(L^{-1})$, $\bar a_{n_0}/a_{n_0-1}=1+O(L^{-1})$ and $\cos\theta_{n_0}=\cos\varphi$, $\hat b_0=\cot\varphi\,(1+O(L^{-1}))=\hat b^{\rm MP}+O(L^{-1})$; summing the first differences gives the bound $C(i+1)/L$.
+
+\emph{(ii)} Put $q_i=(i(i+1))^{-1/2}$, $\hat\beta_i=\hat b_i/(2\bar{\hat a}_i)$, $\hat\xi_i=1/(2\bar{\hat a}_i)$, $\bar{\hat a}_i=\sqrt{\hat a_i\hat a_{i-1}}$. As in the proof of Lemma~\ref{lem:calinputs}(ii), $\cos\theta^{\hat A}_i(\xi)=\varsigma_i\hat\beta_i+\xi\hat\xi_iq_i$ and $\cos\theta^{\rm MP}_i(\xi)=\varsigma_i\cos\varphi+\xi\sin\varphi\,q_i$, and $\tilde\beta=\hat\beta-\cos\varphi$, $\tilde\xi=\hat\xi-\sin\varphi$ are smooth functions of $(\hat b_i,\hat a_i,\hat a_{i-1})$ (with $\hat a\ge c$) vanishing at the MP values, so by (i) $|\tilde\beta_i|+|\tilde\xi_i|\le C\min(1,i/L)$ and $|\Delta\tilde\beta_i|+|\Delta\tilde\xi_i|\le C/L$. Since $i\ge n_1\ge C_1(1+|\xi|)$, $|\xi|q_i\le C_1^{-1}$, and $|\Delta^r\varsigma_i|\le Ci^{-2-r}$, $|\Delta^rq_i|\le Ci^{-1-r}$ ($r\ge1$). Then $d_i:=\cos\theta^{\hat A}_i-\cos\theta^{\rm MP}_i=\varsigma_i\tilde\beta_i+\xi\tilde\xi_iq_i$ satisfies $|d_i|\le C\min(1,i/L)$ and
+\[
+ |\Delta d_i|\le|\varsigma_i||\Delta\tilde\beta_i|+|\tilde\beta_{i-1}||\Delta\varsigma_i|+|\xi|\bigl(|\Delta\tilde\xi_i|q_i+|\tilde\xi_{i-1}||\Delta q_i|\bigr)\le\frac CL+C\frac i Li^{-3}+C|\xi|\Bigl(\frac1{iL}+\frac iLi^{-2}\Bigr)\le\frac CL .
+\]
+Ellipticity of $\hat A$ at $\xi$ is Lemma~C.3; for MP, $|\cos\theta^{\rm MP}_i(\xi)|\le\varsigma_i|\cos\varphi|+C_1^{-1}\le1-\eta$ for $C_1$ large, as $\varphi\in[\eta_0,\pi-\eta_0]$. Both $\cos\theta$'s lie in $[-1+\eta,1-\eta]$, so $\delta\theta_i=d_i\Lambda_i$ with $\Lambda_i=\int_0^1\arccos'(c^{\rm MP}_i+td_i)\,\dd t$, $c^{\rm MP}_i=\cos\theta^{\rm MP}_i$, bounded and a smooth function of $(c^{\rm MP}_i,d_i)$, so $|\Delta\Lambda_i|\le C(|\Delta c^{\rm MP}_i|+|\Delta d_i|)\le C((1+|\xi|)i^{-2}+L^{-1})$ (as $|\Delta c^{\rm MP}_i|\le C(1+|\xi|)i^{-2}$). Hence $|\delta\theta_i|\le C\min(1,i/L)$ and
+\[
+ |\Delta\delta\theta_i|\le|\Lambda_i||\Delta d_i|+|d_{i-1}||\Delta\Lambda_i|\le\frac CL+C\frac iL\Bigl(\frac{1+|\xi|}{i^2}+\frac1L\Bigr)\le\frac CL ,
+\]
+using $(1+|\xi|)/i\le1/C_1$ and $i\le J'\le CL$.
+For $\delta\eta$: $1-\eta_i=a_{i-1}/\sqrt{a_ia_{i-2}}$, so $1-\eta^{\hat A}_i=\mu_iQ_i$ and $1-\eta^{\rm MP}_i=\mu_i$ with $\mu_i=i/\sqrt{i^2-1}$ and $Q_i=\hat a_{i-1}/\sqrt{\hat a_i\hat a_{i-2}}=\exp(-\frac12\Delta^2\log\hat a_{i-1})$, $\Delta^2\log\hat a_{i-1}=\Delta\log\hat a_i-\Delta\log\hat a_{i-1}$. By (i), $|\Delta^2\log\hat a_{i-1}|\le C/L$, so $|\delta\eta_i|=\mu_i|Q_i-1|\le C/L$.
+For $\partial=\partial_\xi$: $\partial\theta_i=-(2\sqrt{a_ia_{i-1}}\sin\theta_i)^{-1}$ with $\sqrt{a^{\hat A}_ia^{\hat A}_{i-1}}=\sqrt{i(i+1)}\,\bar{\hat a}_i$ and $\sqrt{a^{\rm MP}_ia^{\rm MP}_{i-1}}=\sqrt{i(i+1)}\,\hat a^{\rm MP}$, so
+$|\partial\delta\theta_i|\le\frac1{2\sqrt{i(i+1)}}\bigl|\frac1{\bar{\hat a}_i\sin\theta^{\hat A}_i}-\frac1{\hat a^{\rm MP}\sin\theta^{\rm MP}_i}\bigr|\le\frac Ci\bigl(|\bar{\hat a}_i-\hat a^{\rm MP}|+|d_i|\bigr)\le\frac Ci\min\bigl(1,\frac iL\bigr)\le\frac CL$, by (i), $\sin\theta\ge c$ and $|\sin\theta^{\hat A}_i-\sin\theta^{\rm MP}_i|\le C|d_i|$. For $\partial^2$: $\partial^2\theta=-\cot\theta(\partial\theta)^2$, so
+\[
+ |\partial^2\delta\theta_i|\le|\cot\theta^{\hat A}_i-\cot\theta^{\rm MP}_i||\partial\theta^{\hat A}_i|^2+C|\partial\theta^{\hat A}_i+\partial\theta^{\rm MP}_i||\partial\delta\theta_i|\le C\min\bigl(1,\tfrac iL\bigr)i^{-2}+\frac CiL^{-1}\le\frac C{iL}.
+\]
+This uses $|\delta\theta_i|$ and $|\partial\delta\theta_i|$ only, not $\Delta^2\sigma$.
+
+\emph{(iii)} Let $n=n_0-i$, $1\le i\le J'$. By \eqref{eq:calUps} and \eqref{eq:calid}, $\Upsilon_i^{-2}=\bigl(1+\frac{\Delta^2g_{n-1}}{4g_n}\bigr)^2-\bigl(\frac{\bar\Delta g_n}{2g_n}\bigr)^2$, where $\bar\Delta g_n=\frac12(g_{n-1}-g_{n+1})$ and $g_{n-1},g_n,g_{n+1}=\Gamma(s_{i+1})+\kappa_0,\Gamma(s_i)+\kappa_0,\Gamma(s_{i-1})+\kappa_0$. First, $\Delta^2g_{n-1}=\Gamma(s_{i+1})-2\Gamma(s_i)+\Gamma(s_{i-1})=\Gamma'(s_i)(p_{i+1}-p_i)+O((p_{i+1}^2+p_i^2)\sup|\Gamma''|)=O(L^{-2})$ by (P). Second, by the mean value theorem $\bar\Delta g_n=\frac12\Gamma'(\zeta)(p_i+p_{i+1})$ with $|\zeta-s_i|\le C/L$, and $\Gamma'(\zeta)=\mathsf A(1+O(i/L))$, $p_i+p_{i+1}=2p_i(1+O(L^{-1}))$ by (P); while $g_n=\Gamma(s_i)+\kappa_0=\mathsf As_i(1+O(i/L))$ by (R). So $\frac{\bar\Delta g_n}{2g_n}=\frac{p_i}{2s_i}\bigl(1+O(\tfrac iL)\bigr)=\frac1{2m_i}\bigl(1+O(\tfrac iL)\bigr)$, using $s_i=m_ip_i(1+O(i/L))$ (R). Hence $\frac{\Delta^2g_{n-1}}{4g_n}=O\bigl(\frac{L^{-2}}{s_i}\bigr)=O\bigl(\frac1{m_iL}\bigr)$, $\bigl(\frac{\bar\Delta g_n}{2g_n}\bigr)^2=\frac1{4m_i^2}+O\bigl(\frac1{m_iL}\bigr)$, and $\Upsilon_i^{-2}=1-\frac1{4m_i^2}+O(\frac1{m_iL})$. As $1-\frac1{4m_i^2}\ge\frac89$ for $i\ge1$ and $x\mapsto x^{-1/2}$ is Lipschitz on $[\frac12,1]$, $\Upsilon_i=(1-\frac1{4m_i^2})^{-1/2}+O(\frac1{m_iL})=\varsigma_i+O(\frac1{m_iL})$ for $L\ge L_0$. At $i=J'=J$ the same holds with $g_0$ and the convention $a_0=a_1$ (\eqref{eq:calUps}, \eqref{eq:calid} are exact there), $p_{J+1}=\varpi_1/\mathcal T$ being covered by (P).
+\end{proof}
+
+\begin{lemma}[(C2), (D), (E), (V) on the global class]\label{lem:S2hyp}\classP
+Let $1\le M\le2X_L$, $n_1=\lceil C_1(1+M)\rceil$ ($C_1$ the larger of the thresholds of Proposition~\ref{prop:sharp} and of Section~\ref{sec:calibration}) and $2n_1\le n_*\le k_*=\lfloor\delta L\rfloor$. For any chain in the global class of Definition~C.1, let $J'=J=n_0-1$ at a Dirichlet left end and $J'=n_0-m_-$ at a simple turning left end.
+Then the travel-time block $\hat A$ (with its fictitious link at a Dirichlet end) satisfies (C2), (D), (E) and the pointwise part of (V) of Section~\ref{sec:sharpphase} on $|x|\le M$ and $0\le j\le J'$, with a class constant $K_0$, using (S$_1$) alone; and the summed bound of (V) (with $\Delta^2\theta_j$ summed over $j\le J'-1$ and $\Delta\eta_j$ over $j\le J'$, and similarly the summed bound of (D) on $n_1<j<n_*$) holds with $L^{-1}+\mathcal V$ across the entire global class, and with $L^{-1}$ whenever (S$_2$) holds outside the layers ($\mathcal V\le C/L$).
+\end{lemma}
+\begin{proof}
+(C2) and (E): by Lemma~C.3 (\eqref{eq:ttcorner}, proved for the entire global class), $a^{\hat A}_j=(j+1)\hat a_j$, $b^{\hat A}_j=-m_j\hat b_j$ with $c\le\hat a_j\le C$ on $0\le j\le J'$ (including $a_J\asymp L$ at a Dirichlet end), $|\hat a_j-\hat a^{\rm MP}|+|\hat b_j-\hat b^{\rm MP}|\le C(j+1)/L$ for $0\le j\le k_*$, and $\theta^{\hat A}_j(\xi)\in[\eta,\pi-\eta]$, $r_j^2=\frac{j+1}j\frac{\hat a_j}{\hat a_{j-1}}\in[r_-^2,r_+^2]$ for $n_1\le j\le J'$ and $|\xi|\le M$.
+(D) and pointwise (V): on $1\le j\le J'$ the site $n=n_0-j$ lies in the elliptic bulk $\mathfrak B$ (or in a smooth layer), and Lemma~\ref{lem:calinputsS1}, whose inputs are (S$_1$), Lemma~C.19 and Lemma~C.3 (in particular $p_k\asymp L^{-1}$ and $|\Delta p_k|\le CL^{-2}$, also across a layer junction $n_-$), gives $|\Delta\hat a_j|+|\Delta\hat b_j|\le C/L$, $|\delta\eta_j|\le C/L$, $|\Delta\delta\theta_j(\xi)|\le C/L$, $|\partial\delta\theta_j|\le C/L$ and $|\partial^2\delta\theta_j|\le C/(jL)$ for $n_1\le j\le J'$. (Lemma~\ref{lem:calinputs} is written under (S$_2$) in \NF{calibration}; its second-difference parts (ii), (iii) fail for a kink, and only these first differences are used.) Together with $|\Delta\theta^{\rm MP}_j(\xi)|\le C(1+|\xi|)j^{-2}$ and $|\eta^{\rm MP}_j|\le Cj^{-2}$ this gives $e_j(\xi)\le C((1+|\xi|)j^{-2}+L^{-1})$ for $n_1\le j\le J'$.
+For the summed bounds, write $\Delta^2\theta_j=\Delta^2\theta^{\rm MP}_j+\Delta^2\delta\theta_j$, $\Delta\eta_j=\Delta\eta^{\rm MP}_j+\Delta\delta\eta_j$.
+The Meixner--Pollaczek part has $|\Delta^2\theta^{\rm MP}_j(\xi)|\le C(1+|\xi|)j^{-3}$ and $|\Delta\eta^{\rm MP}_j|\le Cj^{-3}$ for $j\ge n_1$, whose sum over $j>m$ is $\le C(1+|\xi|)m^{-2}$.
+For the deviation part, put $\pi_i=p_i/\delta_c$ and $d_j=m_j\pi_{j+1}-s_j/\delta_c=\sum_{l=0}^j(l+\frac12)\Delta\pi_{l+1}$. For every sequence $(\pi_i)$ one has the exact identity
+\[
+ m_{j+1}\Delta\pi_{j+2}-\frac{2d_j}{m_j}=m_{j+1}\Delta^2\pi_{j+1}-\frac{\Delta\pi_{j+1}}{4m_j}+\frac1{m_j}\sum_{r=0}^{j-1}(r+1)^2\Delta^2\pi_{r+1},
+\]
+and the left side is $m_{j+1}m_{j+2}\Delta^2\sigma_{j+1}$ (with $\sigma_j=s_j/(m_j\delta_c)$, so $d_j/m_j=\pi_{j+1}-\sigma_j$), so $|\Delta^2\sigma_{j+1}|\le C\bigl(j^{-1}|\Delta^2\pi_{j+1}|+j^{-3}|\Delta\pi_{j+1}|+j^{-3}\sum_{r=0}^{j-1}(r+1)^2|\Delta^2\pi_{r+1}|\bigr)$. By Lemma~C.3, $|\Delta^2p_i|\le CL^{-1}(|\Delta^2a_{n_0-i}|+|\Delta^2b_{n_0-i}|+L^{-2})$ except at a layer junction $j_*=n_0-n_-$ where $|\Delta^2p_{j_*}|\le CL^{-2}$, so Fubini's theorem gives
+\[
+ \sum_{j=1}^{J'-1}|\Delta^2\sigma_j|\le C\sum_{r=1}^{J'}(r+1)^2|\Delta^2\pi_r|\sum_{j\ge r}\frac1{j^3}+\frac CL\le CL\sum_{r=1}^{J'}|\Delta^2p_r|+\frac CL\le C\Bigl(\frac1L+\mathcal V\Bigr),
+\]
+so that $\sum_j|\Delta^2\sigma_j|\le C(L^{-1}+\mathcal V)$. It remains to pass from $\sigma$ to $\delta\theta,\delta\eta$ through the chain $\sigma\to\mathfrak g\to\hat{\mathfrak g}\to\hat a,\hat b\to\hat\beta,\hat\xi\to d\to\delta\theta,\delta\eta$ of the proof of Lemma~\ref{lem:calinputs}(ii), now with second differences only \emph{summed}. Fix $|\xi|\le M$, $m\ge n_1$, and notation as in the proof of Lemma~\ref{lem:calinputsS1} (there $\mathfrak g_j=g_{n_0-j}/(\delta_cm_j)=E(s_j)\sigma_j+(\kappa_0/\delta_c)m_j^{-1}$, $\hat{\mathfrak g}$, $\hat a_i,\hat b_i$, $d_i=\cos\theta^{\hat A}_i-\cos\theta^{\rm MP}_i$, $\delta\theta_i=d_i\Lambda_i$, $\delta\eta_i=-\mu_i(Q_i-1)$). Every sequence below has first differences $\le C/L$ (Lemma~\ref{lem:calinputsS1} and its proof), hence second differences $\le C/L$; so the at most six last indices before $J'$ (where the formulas reach the fictitious link or $g_0$ at a Dirichlet end) cost $\le C/L$ each, and we sum over $m<i\le J'-6$, writing $\mathfrak d(f):=\sum_{m<i\le J'-6}|\Delta^2f_i|$. Two rules are used.
+\emph{(F)} If $F$ is $C^2$ on a convex compact set $K\subset\mathbb R^k$ and $y_i\in K$ with $|\Delta y_i|\le C/L$, then $\mathfrak d(F(y))\le C\mathfrak d(y)+C/L$: Taylor's formula gives $|\Delta^2F(y_i)-\nabla F(y_i)\cdot\Delta^2y_i|\le C(|\Delta y_{i+1}|^2+|\Delta y_i|^2)$ and $\sum_{i\le J'}|\Delta y_i|^2\le CJ'L^{-2}\le C/L$ ($J'\le N\le C_0L$). Sums and products of bounded sequences are included.
+\emph{(P)} $\Delta^2(fg)_i=f_{i+1}\Delta^2g_i+g_i\Delta^2f_i+(g_i-g_{i-1})(f_{i+1}-f_{i-1})$, for the products with an explicit factor.
+The terms, with their bounds:
+\begin{itemize}
+\item[(a)] $\mathfrak d(\sigma)\le C(L^{-1}+\mathcal V)$: the bound just proved.
+\item[(b)] $\Delta^2s_j=p_{j+1}-p_j=O(L^{-2})$, so $\mathfrak d(s)\le CJ'L^{-2}\le C/L$ and, by (F), $\mathfrak d(E(s_\cdot))\le C/L$; $|\Delta^2m_j^{-1}|\le Cj^{-3}$ and $\kappa_0/\delta_c=O(L^{-1})$ give $\mathfrak d\bigl((\kappa_0/\delta_c)m_\cdot^{-1}\bigr)\le C/L$. By (F) for the product $E(s_j)\sigma_j$: $\mathfrak d(\mathfrak g)\le C(L^{-1}+\mathcal V)$.
+\item[(c)] $\hat{\mathfrak g}_i=\mathfrak g_i+\mathfrak g_{i+1}+h_i$, $h_i=\Delta\mathfrak g_{i+1}/(2(i+1))$. By (P) with $f=\Delta\mathfrak g_{i+1}$, $g=1/(2(i+1))$ ($|f|\le C/L$, $|\Delta g_i|\le Ci^{-2}$, $|\Delta^2g_i|\le Ci^{-3}$, $\Delta^2f_i=\Delta^2\mathfrak g_{i+1}-\Delta^2\mathfrak g_i$): $|\Delta^2h_i|\le C(L^{-1}i^{-3}+L^{-1}i^{-2})+(i+1)^{-1}(|\Delta^2\mathfrak g_{i+1}|+|\Delta^2\mathfrak g_i|)$, so $\sum|\Delta^2h_i|\le C/L+2\mathfrak d(\mathfrak g)$ (this is $\sum|\Delta^3\mathfrak g|/i\le2\sum|\Delta^2\mathfrak g|$). Hence $\mathfrak d(\hat{\mathfrak g})\le C(L^{-1}+\mathcal V)$.
+\item[(d)] $\sum_i|\Delta^2(a_{n_0-i-1}/a_{n_0-1})|\le\mathcal V/c_0$ (each site once); $\bar a_n/a_{n_0-1}$ and $\cos\theta_n(\mu_F)=(\mu_F-b_n)/(2\bar a_n)$ are smooth functions of $(a_n,a_{n-1},b_n)$ with $a\ge c_0$, so by (F) their $\mathfrak d$ are $\le C(\mathcal V+L^{-1})$ (each site's second difference is counted at most three times).
+\item[(e)] $\hat a_i$ and $\hat b_i$ are the products and quotients displayed in the proof of Lemma~\ref{lem:calinputsS1}, of the bounded sequences of (c), (d) (with $\hat{\mathfrak g}_0$ and $\sin\varphi$ constants, and $\hat{\mathfrak g},a\ge c$), so by (F) $\mathfrak d(\hat a)+\mathfrak d(\hat b)\le C(L^{-1}+\mathcal V)$.
+\item[(f)] $\hat\beta_i=\hat b_i/(2\bar{\hat a}_i)$, $\hat\xi_i=1/(2\bar{\hat a}_i)$ are smooth functions of $(\hat b_i,\hat a_i,\hat a_{i-1})$ with $\hat a\ge c$; by (F) $\mathfrak d(\tilde\beta)+\mathfrak d(\tilde\xi)\le C(L^{-1}+\mathcal V)$.
+\item[(g)] $d_i=\varsigma_i\tilde\beta_i+\xi\tilde\xi_iq_i$. By (P) and $|\tilde\beta_{i+1}|,|\tilde\xi_{i+1}|\le Ci/L$, $|\Delta\tilde\beta|,|\Delta\tilde\xi|\le C/L$, $|\Delta^2\varsigma_i|\le Ci^{-4}$, $|\Delta\varsigma_i|\le Ci^{-3}$, $|\Delta^2q_i|\le Ci^{-3}$, $|\Delta q_i|\le Ci^{-2}$: $|\Delta^2d_i|\le C|\Delta^2\tilde\beta_i|+C\frac{|\xi|}i|\Delta^2\tilde\xi_i|+C\frac{1+|\xi|}{i^2L}$. As $|\xi|/i\le1/C_1$ and $\sum_{i\ge n_1}\frac{1+|\xi|}{i^2L}\le\frac C{L}$ ($n_1\ge C_1(1+|\xi|)$), $\mathfrak d(d)\le C(L^{-1}+\mathcal V)$.
+\item[(h)] $\delta\theta_i=d_i\Lambda_i$, $\Lambda_i=F(c^{\rm MP}_i,d_i)$ with $F(c,d)=\int_0^1\arccos'(c+td)\,\dd t$, smooth on the convex compact set $\{c,c+d\in[-1+\eta,1-\eta]\}$. By (P), $|\Delta^2\delta\theta_i|\le|\Lambda_{i+1}||\Delta^2d_i|+|d_i||\Delta^2\Lambda_i|+|\Delta d_i||\Lambda_{i+1}-\Lambda_{i-1}|$; by Taylor, $|\Delta^2\Lambda_i|\le C(|\Delta^2c^{\rm MP}_i|+|\Delta^2d_i|+|\Delta c^{\rm MP}_{i+1}|^2+|\Delta c^{\rm MP}_i|^2+|\Delta d_{i+1}|^2+|\Delta d_i|^2)$ and $|\Lambda_{i+1}-\Lambda_{i-1}|\le C(|\Delta c^{\rm MP}_{i+1}|+|\Delta c^{\rm MP}_i|+|\Delta d_{i+1}|+|\Delta d_i|)$. With $|d_i|\le C\min(1,\frac iL)$, $|\Delta d_i|\le C/L$, $|\Delta c^{\rm MP}_i|\le C(1+|\xi|)i^{-2}$, $|\Delta^2c^{\rm MP}_i|\le C(1+|\xi|)i^{-3}$, the terms other than $C|\Delta^2d_i|$ sum to $\le C\sum_{i\ge n_1}\bigl[\frac{(1+|\xi|)}{i^2L}+\frac{(1+|\xi|)^2}{i^3L}+\frac1{L^2}\bigr]\le C/L$. So $\sum_{i>m}|\Delta^2\delta\theta_i|\le C\mathfrak d(d)+C/L\le C(L^{-1}+\mathcal V)$.
+\item[(i)] $\delta\eta_i=-\mu_i(Q_i-1)$, $\mu_i=i/\sqrt{i^2-1}$, $Q_i=\exp(-\frac12\Delta^2\log\hat a_{i-1})$. Then $\Delta\delta\eta_i=-\mu_i\Delta Q_i-(Q_{i-1}-1)\Delta\mu_i$ with $|\Delta\mu_i|\le Ci^{-3}$, $|Q_{i-1}-1|\le C/L$ and, $\exp$ being Lipschitz on the bounded range of $\Delta^2\log\hat a$, $|\Delta Q_i|\le C(|\Delta^2\log\hat a_{i-1}|+|\Delta^2\log\hat a_{i-2}|)$. By (F) for $\log$ and (e), $\sum_{i>m}|\Delta\delta\eta_i|\le C\mathfrak d(\hat a)+C/L\le C(L^{-1}+\mathcal V)$.
+\end{itemize}
+Adding (h), (i) and the last six indices, $\sum_{j=m+1}^{J'-1}|\Delta^2\delta\theta_j(\xi)|+\sum_{j=m+1}^{J'}|\Delta\delta\eta_j|\le C(L^{-1}+\mathcal V)$ (the $O(1)$ indices of $E_J$ at a Dirichlet end add $\le C/L$). Under (S$_2$) outside the layers, $\mathcal V\le C/L$.
+\end{proof}
+
+\begin{lemma}[What is used at the far end]\label{lem:farend}\classP
+In the proof of Proposition~\ref{prop:sharp} the Dirichlet end of the block enters only through: (a) the exact locking: $u_{J+1}(x)=0$ iff $Z^u_J\parallel(\sin\theta_J,-\cos\theta_J)$, i.e.\ $\Theta=\alpha_J-(\theta_J-\frac\pi2)\in\pi\mathbb Z$, for any value of the fictitious link $a_J>0$;
+(b) (E) and (V) up to $j=J$, including the $O(1)$ indices $E_J$, each of which costs $O(L^{-1})$; (c) $|\partial^k_x\theta_J|\le CL^{-k}$, so the endpoint term $\frac32(-\partial\theta_J)$ of \eqref{eq:IQ} is $O(L^{-1})$.
+All three hold under (S$_2$) (Lemma~\ref{lem:S2hyp}, Lemma~\ref{lem:calinputs}(i) for $a_J\asymp L$). The right end $N+1$ of the chain is not an end of the block: it enters only through $\mathcal T$, hence through $\tau_c$, $\delta_c$ and $\Lambda$, and needs no hypothesis.
+Condition (D) of Proposition~B.4 (the far-end map $D=S_J$ with $\|\partial_xD\|\le C/L$, error $\varepsilon_F=M/L$) is replaced by (a), which is exact; at a turning end the far end is the turning layer ((D$'$) with $\varepsilon_D=(1+M)^2L^{-1}$, Lemma~C.23), and the sharp phase there is Theorem~\ref{thm:sharpturn} of \NF{sharp_phase_turning}.
+\end{lemma}
+\begin{proof}
+(a) is the paragraph ``Phase'' of the proof of Proposition~\ref{prop:sharp} (and the paragraph ``Locking'' of Lemma~\ref{lem:c1phase}): $\Psi^u_J=\sqrt{a_J}(u_{J+1},u_J)^{\mathsf T}$ and $S_J^{-1}\sqrt{a_J}(0,1)^{\mathsf T}\propto(\sin\theta_J,-\cos\theta_J)$; $a_J$ changes $\Theta$ but not its $\pi$-levels.
+(b) is where Step 3 of that proof uses Lemma~\ref{lem:onestep} on $n_*<j\le J$. (c): $-\partial\theta_J=(2\sqrt{a_Ja_{J-1}}\sin\theta_J)^{-1}$, $\partial^2\theta=-\cot\theta(\partial\theta)^2$, and $a_J,a_{J-1}\asymp L$.
+\end{proof}
+
+\subsubsection*{The slope}
+\begin{lemma}[$\gamma_{\rm cut}$]\label{lem:gammacut}
+(i) \classP\ Under (S$_1$) and (C), $|\gamma_{\rm cut}-1|\le C/L$.
+(ii) \classP\ (exact-symbolic: an expansion of the exact formula for $\gamma_{\rm cut}$) Under (S$_2$) and (C),
+\begin{equation}\label{eq:gammaclosed}
+ \gamma_{\rm cut}=\sqrt{\frac{a_{n_0-1}}{a_{n_0}}}\Bigl(1-\frac{\pi\delta_c}2\cot\pi\tau_c\Bigr)+O(L^{-2}),\qquad
+ \lim_{L\to\infty}L(\gamma_{\rm cut}-1)=-\frac{A'(t_0)}{2A(t_0)}-\frac\pi2\cot(\pi\tau_c)\,\lim_{L\to\infty}(L\delta_c)
+\end{equation}
+for a chain $a_n=A(n/L)$, $A\in C^1$, with $t_0=n_0/L$ the cut position, $\tau_c=\frac12(\tau_{n_0}+\tau_{n_0+1})$ the travel-time fraction of the cut and $\delta_c=\tau_{n_0+1}-\tau_{n_0}=\varpi_{n_0+1}/\mathcal T$ (Definition~C.2); $L\delta_c\to w(t_0)/\int_0^1w$ with $w$ the continuum limit of $w_n$. In particular $L(\gamma_{\rm cut}-1)$ is bounded, and it vanishes for data symmetric about the cut ($A'(t_0)=0$, $\tau_c=\frac12$) and is generically nonzero.
+\end{lemma}
+\begin{proof}
+(i) $g_{n_0-1}+g_{n_0}=\cos\pi\tau_{n_0-1}-\cos\pi\tau_{n_0+1}=\pi\sin(\pi\xi)\,(\tau_{n_0+1}-\tau_{n_0-1})$ for some $\xi\in(\tau_{n_0-1},\tau_{n_0+1})$, so $\sin\pi\xi=\sin\pi\tau_c+O(L^{-1})$, and $\sin\pi\tau_c\ge c$ by (C).
+$\tau_{n_0+1}-\tau_{n_0-1}=(\varpi_{n_0}+\varpi_{n_0+1})/\mathcal T=(w_{n_0-1}+2w_{n_0}+w_{n_0+1})/(2\mathcal T)=2w_{n_0}(1+O(L^{-1}))/\mathcal T$ ($w$ is a smooth function of $(a_n,a_{n-1},b_n)$, so $|\Delta w|\le C/L$).
+Hence $\gamma_{\rm cut}=\Omega_T\mathcal T/(2\mathsf A)=2\sin\varphi\,a_{n_0-1}w_{n_0}(1+O(L^{-1}))=\frac{a_{n_0-1}}{\bar a_{n_0}}(1+O(L^{-1}))=1+O(L^{-1})$, using $w_{n_0}=(2\bar a_{n_0}\sin\theta_{n_0})^{-1}$, $\varphi=\theta_{n_0}$.
+(ii) Under (S$_2$), $|\Delta^2w|\le CL^{-2}$ and $|\Delta\varpi|\le C/L$. The midpoint of $[\tau_{n_0-1},\tau_{n_0+1}]$ is $\tau_{n_0}+(\varpi_{n_0+1}-\varpi_{n_0})/(2\mathcal T)=\tau_c-\frac{\delta_c}2+O(L^{-2})$, and $\mathcal T(\tau_{n_0+1}-\tau_{n_0-1})=2w_{n_0}+\frac12\Delta^2w_{n_0}=2w_{n_0}(1+O(L^{-2}))$. So
+$g_{n_0-1}+g_{n_0}=2\sin(\text{midpoint}\cdot\pi)\sin(\frac\pi2(\tau_{n_0+1}-\tau_{n_0-1}))=\pi(\tau_{n_0+1}-\tau_{n_0-1})\bigl[\sin\pi\tau_c-\frac{\pi\delta_c}2\cos\pi\tau_c+O(L^{-2})\bigr]$, and with the exact $2\sin\varphi\,a_{n_0-1}w_{n_0}=\sqrt{a_{n_0-1}/a_{n_0}}$ the first formula of \eqref{eq:gammaclosed} follows. For $a_n=A(n/L)$: $\sqrt{a_{n_0-1}/a_{n_0}}=1-\frac{A'(t_0)}{2A(t_0)L}+O(L^{-2})$, and multiplying by $L$ gives the limit (the cot term is bounded since $\sin\pi\tau_c\ge c$, and $L\delta_c=L\varpi_{n_0+1}/\mathcal T$ converges).
+\end{proof}
+\noindent Notation and conventions: $A(\cdot)$ and $t_0=n_0/L$ are the profile and the cut position of the chain $a_n=A(n/L)$, $b_n=B(n/L)$ of Definition~C.2 (the ``$a$'' and ``$t_0$'' of the closed form); the term $-\frac12 A'/A$ is the ratio $a_{n_0-1}/a_{n_0}$ and the cot term comes from the centring of $[\tau_{n_0-1},\tau_{n_0+1}]$ at $\tau_c-\frac{\delta_c}2$.
+
+\begin{lemma}[Slope matching to second order]\label{lem:slope2}\classP
+Let $r_0$ be as in Lemma~\ref{lem:calphase} (enlarged so that $\frac{p_k}{s_k},\frac1{m_k}\le\frac12$ for $k\ge r_0$). For $r_0\le k\le J'$ put
+\[
+ r_k:=\bigl[f_k-\ell_k\bigr]-\bigl[f^{\rm MP}_k-\lambda_k\bigr]-(\gamma_{\rm cut}-1)\,c_n\mathsf h(s_k)\hat S_k\qquad(n=n_0-k).
+\]
+Under (S$_2$) with no layers, $|r_k|\le C\bigl(\frac1{k^2L}+\frac1{L^2}\bigr)$ for $r_0\le k\le J-4$ and $|r_k|\le CL^{-2}$ for $J-3\le k\le J$, so $\bigl|\sum_{k=r_0}^Jr_k\bigr|\le C/L$. More generally, for every chain in the global class (with or without smooth layers and under (S$_1$), (V)), $\bigl|\sum_{k=r_0}^{J'}r_k\bigr|\le C(L^{-1}\log L+\mathcal V)$, and $\le C(L^{-1}+\mathcal V)$ if the smooth layers end at distance $\ge cL$ from the cut ($n_-\le n_0-cL$); both are $\le C\log L/L$, resp.\ $C/L$, whenever (S$_2$) holds outside the layers. The condition is needed: for a layer reaching the cut $\delta c_n=O(L^{-2})$ systematically and $L\sum r_k$ drifts like $\log L$ (numerically).
+\end{lemma}
+\begin{proof}
+By the exact formula in the proof of Lemma~\ref{lem:c1angles}(a), $f_k=\frac{\Omega_Tw_n}{2g_n}\hat S(\cos\theta_n,\Upsilon_k)$, and $\Omega_Tw_n=2\mathsf A\gamma_{\rm cut}c_n$, $g_n=\Gamma(s_k)+\kappa_0$ exactly; so
+$f_k=\gamma_{\rm cut}c_n\mathsf h(s_k)(1+\kappa_0/\Gamma(s_k))^{-1}\hat S(\cos\theta_n,\Upsilon_k)$. Adding and subtracting gives the exact decomposition
+\[
+ r_k=R^{(1)}_k+R^{(2)}_k+R^{(3)}_k,\quad
+ \begin{aligned}
+ R^{(1)}_k&=\gamma_{\rm cut}c_n\mathsf h(s_k)\bigl[(1+\kappa_0/\Gamma(s_k))^{-1}\hat S(\cos\theta_n,\Upsilon_k)-\hat S_k\bigr],\\
+ R^{(2)}_k&=(\hat S_k-1)\bigl(c_n\mathsf h(s_k)-m_k^{-1}\bigr),\qquad R^{(3)}_k=c_n\mathsf h(s_k)-\ell_k-m_k^{-1}+\lambda_k .
+ \end{aligned}
+\]
+\emph{$R^{(1)}$.} $c_n\mathsf h(s_k)\le C/k$ (Lemma~\ref{lem:c1map}(c)); $\kappa_0/\Gamma(s_k)\le C\delta_c^2/s_k\le C/(kL)$; and $\hat S(\cos\theta_n,\Upsilon_k)-\hat S_k=O(\frac1{kL})$, because $\partial_c\hat S=O(|\Upsilon-1|)=O(k^{-2})$, $|\cos\theta_n-\cos\varphi|\le Ck/L$ and $\Upsilon_k-\varsigma_k=O(\frac1{m_kL})$ \eqref{eq:calUps2} (valid for $1\le k\le J'$ under (S$_1$) alone: Lemma~\ref{lem:calinputsS1}(iii); the proof of Lemma~\ref{lem:calphase} is written via $m_i\omega_i\le C/L$, an (S$_2$) bound). So $|R^{(1)}_k|\le C/(k^2L)$.
+\emph{$R^{(2)}$.} $|\hat S_k-1|\le Ck^{-2}$, and $c_n\mathsf h(s_k)-m_k^{-1}=\frac{c_n}{s_k}-\frac1{m_k}+c_n\tilde{\mathsf h}(s_k)=O(L^{-1})$ by \eqref{eq:c1weights} (from $|\Delta p|\le CL^{-2}$); so $|R^{(2)}_k|\le C/(k^2L)$.
+\emph{$R^{(3)}$, smooth part.} $c_n\tilde{\mathsf h}(s_k)-\int_{s_{k-1}}^{s_k}\tilde{\mathsf h}=(c_n-p_k)\tilde{\mathsf h}(s_k)+O(p_k^2)=O(L^{-2})$.
+\emph{$R^{(3)}$, singular part.} With $y=p_k/s_k$, $y_0=1/m_k$ and $\mathfrak X(y)=y+\log(1-y)$ it is $\frac{c_n-p_k}{s_k}+\mathfrak X(y)-\mathfrak X(y_0)$ (as in the proof of Lemma~\ref{lem:c1angles}(a)).
+By \eqref{eq:c1weights}, $s_k-m_kp_k=O(k^2L^{-2})$ and $s_k\ge ck/L$, so $y-y_0=(m_kp_k-s_k)/(s_km_k)=O(L^{-1})$; since $\mathfrak X'(y_0)=-y_0/(1-y_0)=-y_0+O(y_0^2)$ and $|\mathfrak X''|\le C$ on $[0,\frac12]$,
+$\mathfrak X(y)-\mathfrak X(y_0)=-y_0(y-y_0)+O(\frac1{k^2L}+\frac1{L^2})$. Hence the singular part is, up to $O(\frac1{k^2L}+\frac1{L^2})$,
+\[
+ \frac{c_n-p_k}{s_k}-\frac1{m_k}\Bigl(\frac{p_k}{s_k}-\frac1{m_k}\Bigr)=\frac{B_k}{s_km_k^2},\qquad B_k:=m_k^2(c_n-p_k)+s_k-m_kp_k .
+\]
+\emph{The cancellation in $B_k$.} With $d_l:=p_{l+1}-p_l$ and $\delta c_n:=c_n-\frac12(p_k+p_{k+1})$, writing $p_i-p_k=-\sum_{l=i}^{k-1}d_l$ and $d_l=d_k-\sum_{j=l}^{k-1}\Delta^2p_{j+1}$ in $s_k-m_kp_k=\frac12(p_0-p_k)+\sum_{i=1}^{k-1}(p_i-p_k)$ and noting $\frac12(m_k^2-k^2)=\frac{4k+1}8$ gives the exact algebraic identity, valid for every sequence $(p_0,\dots,p_{k+1})$:
+\begin{equation}\label{eq:Bkexact}
+ B_k=\frac{4k+1}8\,d_k+m_k^2\,\delta c_n+\sum_{j=0}^{k-1}\frac{(j+1)^2}2\,\Delta^2p_{j+1}.
+\end{equation}
+Under (S$_2$) with no layers ($k\le J-4$), $|d_k|\le CL^{-2}$, $|\delta c_n|=\frac14|\Delta^2c_n|\le CL^{-3}$ and $|\Delta^2p_{j+1}|\le CL^{-3}$, so $|B_k|\le C((k+1)L^{-2}+(k+1)^3L^{-3})$ and $|B_k|/(s_km_k^2)\le C(\frac1{k^2L}+\frac1{L^2})$.
+In the general global class (with (S$_1$), (V) and optional smooth layers), $|d_k|\le CL^{-2}$ gives $\sum_{k=r_0}^{J'}\frac{(4k+1)|d_k|}{8s_km_k^2}\le C/L$; outside a layer ($n>n_-$), $\delta c_n=-\frac14\Delta^2c_n$, so $\sum_{n>n_-}\frac{|\delta c_n|}{s_{n_0-n}}\le CL\sum_{n>n_-}|\Delta^2c_n|\le C(L^{-1}+\mathcal V)$, while on a layer ($m_-\le n\le n_-$) $|\delta c_n|\le CL^{-2}$ and $s_k\ge ck/L$, contributing $\le C\sum_kL^{-2}\cdot L/k\le C\log L/L$ in general and $\le C/L$ when $k=n_0-n\ge cL$ on the layer; and Fubini's theorem on the last term of \eqref{eq:Bkexact} gives
+\begin{multline*}
+ \sum_{k=r_0}^{J'}\frac1{s_km_k^2}\sum_{j=0}^{k-1}\frac{(j+1)^2}2|\Delta^2p_{j+1}| \\
+   \le CL\sum_{j=0}^{J'-1}(j+1)^2|\Delta^2p_{j+1}|\sum_{k>j}\frac1{k^3}\le CL\sum_{j=0}^{J'-1}|\Delta^2p_{j+1}|\le C\Bigl(\frac1L+\mathcal V\Bigr).
+\end{multline*}
+\emph{The last four indices at a Dirichlet end.} For $J-3\le k\le J$ Lemma~\ref{lem:c1angles}(a) gives $|[f_k-\ell_k]-[f^{\rm MP}_k-\lambda_k]|\le C(\frac1{kL}+\frac1{L^2})\le CL^{-2}$, and $|(\gamma_{\rm cut}-1)c_n\mathsf h(s_k)\hat S_k|\le CL^{-1}k^{-1}\le CL^{-2}$ (Lemma~\ref{lem:gammacut}).
+\end{proof}
+
+\begin{proposition}[The slope of the sharp phase]\label{prop:DeltaTT}\classP
+In the setting above, for $\lceil L^{1/2}\rceil\le n_*\le k_*$ (any $n_*\ge r_0$ for the first identity),
+\begin{multline}\label{eq:DeltaTT}
+ \Delta_{\rm TT}(n_*)=\mathcal I_L(n_*)-\log(LF)=(\gamma_{\rm cut}-1)\log L \\
+   +O\Bigl(\frac1L+\frac1{n_*^2}\Bigr),\qquad\text{so} \\
+   \qquad|\log LF_{\rm eff}-\log LF|\le C\frac{\log L}L .
+\end{multline}
+The same holds for $\mathcal I_\infty$ of \eqref{eq:Kinf} with error $O(L^{-1})$. Equivalently $\log LF_{\rm eff}=\gamma_{\rm cut}\log(LF)+O(L^{-1}+n_*^{-2})$. In the global class with a Dirichlet left end (layers, (S$_1$), (V)) the same proof with Lemma~\ref{lem:S2hyp} and the general bound of Lemma~\ref{lem:slope2} gives \eqref{eq:DeltaTT} with error $O(L^{-1}+\mathcal V+n_*^{-2})$ if the smooth layers end at distance $\ge cL$ from the cut, and $|\Delta_{\rm TT}|\le C(L^{-1}\log L+\mathcal V)$ in general.
+\end{proposition}
+\begin{proof}
+Fix $k_1:=\max(j_0,r_0,C_1,2)$, $j_0$ of \eqref{eq:IQ}; changing $j_0$ by $O(1)$ changes $\mathcal I_L$ by $O(L^{-1})$ since $|f_j-f^{\rm MP}_j|=|\partial\delta\theta_j(0)|\le C/L$ (Lemma~\ref{lem:calinputs}(ii)). Write $e_k:=[f_k-\ell_k]-[f^{\rm MP}_k-\lambda_k]=(\gamma_{\rm cut}-1)c_n\mathsf h(s_k)\hat S_k+r_k$.
+By \eqref{eq:IQ}, $-\partial\theta^{\rm MP}_{n_*}=f^{\rm MP}_{n_*}$, and telescoping $\sum\ell_k$, $\sum\lambda_k$,
+\begin{align*}
+ \mathcal I_L(n_*)&=\log(2\sin\varphi)+\log m_{n_*}+\tfrac12f^{\rm MP}_{n_*}+\sum_{j_0\le j<k_1}(f_j-f^{\rm MP}_j)+\sum_{j=k_1}^Jf_j-\sum_{j=k_1}^{n_*}f^{\rm MP}_j+\tfrac12f_J\\
+ &=\log(2\sin\varphi\,t_J)+\mathsf T(n_*)+\log\frac{m_{k_1-1}}{t_{k_1-1}}+\sum_{j_0\le j<k_1}(f_j-f^{\rm MP}_j)+\tfrac12f_J+\sum_{k=k_1}^Je_k,
+\end{align*}
+with $\mathsf T(n_*):=\frac12f^{\rm MP}_{n_*}+\sum_{n_*<j\le J}(f^{\rm MP}_j-\lambda_j)$. Since $f^{\rm MP}_j=m_j^{-1}+O(m_j^{-3})$ \eqref{eq:MPderiv} and $\lambda_j=m_j^{-1}+\frac12m_j^{-2}+O(m_j^{-3})$,
+$\mathsf T(n_*)=\frac1{2m_{n_*}}-\frac12\sum_{j>n_*}m_j^{-2}+O(n_*^{-2}+J^{-1})=O(n_*^{-2}+L^{-1})$. Further $|\log(t_J/\Lambda)|\le C/L$ and $|t_{k_1-1}-m_{k_1-1}|\le C/L$ (Lemma~\ref{lem:c1map}(c)), the sum over $j<k_1$ has $O(1)$ terms of size $C/L$, and $f_J\le C/L$.
+Finally $\sum_{k=k_1}^Je_k=(\gamma_{\rm cut}-1)\Sigma+O(L^{-1})$ by Lemma~\ref{lem:slope2}, with $\Sigma:=\sum_{k=k_1}^Jc_n\mathsf h(s_k)\hat S_k$. From the decomposition in that proof, $c_n\mathsf h(s_k)\hat S_k-\ell_k=(f^{\rm MP}_k-\lambda_k)+R^{(2)}_k+R^{(3)}_k=O(k^{-2}+(kL)^{-1})$
+(the bound on $R^{(3)}$ there; at $k\ge J-3$ use $c_n\mathsf h\hat S_k,\ell_k\le C/L$), so $\Sigma=\log(t_J/t_{k_1-1})+O(1)=\log L+O(1)$ ($\Lambda\asymp L$), and $(\gamma_{\rm cut}-1)\Sigma=(\gamma_{\rm cut}-1)\log L+O(L^{-1})$ by Lemma~\ref{lem:gammacut}.
+With $\log(LF)=\log(2\sin\varphi\,\Lambda)$ this is \eqref{eq:DeltaTT}. For $\mathcal I_\infty$ use $|\mathcal I_L(n_*)-\mathcal I_\infty|\le Cn_*^{-2}$ (Proposition~\ref{prop:sharp}(i)) with $n_*=k_*$. The last form: $(\gamma_{\rm cut}-1)(\log L-\log LF)=O(L^{-1})$ since $c\le F\le C$.
+
+\emph{General class} (Dirichlet left end, layers, (S$_1$), (V); here $J'=J$). The above used (S$_2$) only through Lemma~\ref{lem:calinputs}(ii), Lemma~\ref{lem:slope2} and Lemma~\ref{lem:gammacut}. (1) $|f_j-f^{\rm MP}_j|=|\partial\delta\theta_j(0)|\le C/L$ is Lemma~\ref{lem:calinputsS1}(ii) ($j\ge C_1$). (2) $\sum_{k=k_1}^{J'}e_k=(\gamma_{\rm cut}-1)\Sigma+\sum r_k$ with $\sum r_k=O(L^{-1}\log L+\mathcal V)$, and $O(L^{-1}+\mathcal V)$ if the layers end at distance $\ge cL$ from the cut, by the general bound of Lemma~\ref{lem:slope2}; $|\gamma_{\rm cut}-1|\le C/L$ by Lemma~\ref{lem:gammacut}(i). (3) $\Sigma=\log L+O(1)$ needs $\sum_k(c_n\mathsf h(s_k)\hat S_k-\ell_k)=O(1)$: by the decomposition in the proof of Lemma~\ref{lem:slope2}, $c_n\mathsf h(s_k)\hat S_k-\ell_k=(f^{\rm MP}_k-\lambda_k)+R^{(2)}_k+R^{(3)}_k$, with $\sum_k|f^{\rm MP}_k-\lambda_k|\le C\sum k^{-2}$, $\sum_k|R^{(2)}_k|\le C\sum(k^2L)^{-1}$, and $\sum_k|R^{(3)}_k|\le C$ because the smooth part of $R^{(3)}_k$ is $O(L^{-2})$ for $J'\le CL$ indices and the singular part is $B_k/(s_km_k^2)+O((k^2L)^{-1}+L^{-2})$ with $\sum_k|B_k|/(s_km_k^2)\le C(L^{-1}\log L+\mathcal V)$ (the three sums of absolute values in the proof of Lemma~\ref{lem:slope2}). The remaining terms ($\mathsf T(n_*)$, $\log(t_{J'}/\Lambda)$, $t_{k_1-1}-m_{k_1-1}$, $f_{J'}$) are as above. This gives \eqref{eq:DeltaTT} with the stated errors.
+\end{proof}
+
+\subsubsection*{The sharp phase}
+\begin{theorem}[Sharp Sturm phase of the travel-time block, two Dirichlet ends, (S$_2$)]\label{thm:sharpS2}\classP
+Global class, two Dirichlet ends, no layers, (S$_2$), $\mu_F$ mid-gap; $X_L=L^{c_*}$ with $0<c_*<\frac12$, $1\le M\le2X_L$, $n_*=k_*=\lfloor\delta L\rfloor$, $L\ge L_0$. Then $\Theta=\alpha_J-(\theta_J-\frac\pi2)$ is a continuous increasing phase on $[-M,M]$ whose $\pi$-levels are exactly the eigenvalues of $\hat A$ there, and for $|x|,|x'|\le M$:
+\begin{enumerate}
+\item[(a)] $\Theta(x)-\Theta(x')=(x-x')\mathcal I_L+\frac12(x^2-x'^2)\mathcal Q_L-\arg\Gamma(\frac12+\mathrm ix)+\arg\Gamma(\frac12+\mathrm ix')+O\bigl(L^{-1}[(1+M)^2\log(2+M)+(1+M)\log L]\bigr)$;
+\item[(b)] $\mathcal I_L=\log(LF)+(\gamma_{\rm cut}-1)\log L+O(L^{-1})$, $|\gamma_{\rm cut}-1|\le C/L$, $|\mathcal Q_L|\le C\log L/L$;
+\item[(c)] with the paper's $F$ of \eqref{eq:ttphase},
+\begin{equation}\label{eq:sharpS2}
+ \Theta(x)-\Theta(x')=(x-x')\log(LF)-\arg\Gamma(\tfrac12+\mathrm ix)+\arg\Gamma(\tfrac12+\mathrm ix')+O\Bigl(\frac{(1+M)^2\log L}L\Bigr).
+\end{equation}
+\end{enumerate}
+In particular \eqref{eq:ttphase} of Theorem~C.4 holds on $[-2X_L,2X_L]$ with the exponent $b_{\rm ph}=1-2c_*$ (any smaller value; the paper has every $b<\min(\frac13-2c_*,\kappa_V)$ on $c_*<\frac16$), \emph{relative to the paper's $LF$}; for $M\le c\log L$ the error is $O(L^{-1}(\log L)^3)$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:S2hyp}, Proposition~\ref{prop:sharp} applies with $J$ the Dirichlet end (Lemma~\ref{lem:farend}) under $(1+M)^2\log(2+M)\le C L^{2c_*}\log L\le\delta L$; with $n_*=k_*=\lfloor\delta L\rfloor$ ($2n_1\le n_*\le k_*$ as Lemma~\ref{lem:S2hyp} allows), $\varepsilon_L$ of \eqref{eq:epsL} is $\le C[(1+M)^2\log(2+M)+(1+M)\log L]/L$ (the term $(1+M)^3n_*^{-2}$ is $\le C(1+M)/L$). This gives the phase statement and (a).
+(b) is Proposition~\ref{prop:DeltaTT} ($n_*^{-2}\le CL^{-2}$), Lemma~\ref{lem:gammacut} and Proposition~\ref{prop:sharp}(ii) (whose input $|\partial^2\delta\theta_j|\le C/(jL)$ for $j\le k_*=\lfloor\delta L\rfloor$ follows from (C2) up to $k_*$, Lemma~\ref{lem:calinputs}(ii)).
+(c): insert (b) in (a); $|x-x'||\Delta_{\rm TT}|\le CM\log L/L$ and $\frac12|x^2-x'^2||\mathcal Q_L|\le CM^2\log L/L$; and $(1+M)^2\log(2+M)+(1+M)\log L\le C(1+M)^2\log L$.
+The inputs (C2), (D), (E), (V) are Lemma~\ref{lem:S2hyp}, which uses Lemma~\ref{lem:calinputs}, whose proof needs only $C_1(1+|x|)\le n_1<k_*$, i.e.\ $c_*<1$. For $M=2X_L=2L^{c_*}$ the error is $\le CL^{2c_*-1}\log L$.
+\end{proof}
+Part (c) uses only $|\Delta_{\rm TT}|\le C\log L/L$.
+
+\begin{corollary}[Spacing and counting on the window $c_*<\frac12$]\label{cor:spacing2}\classP
+In the setting of Theorem~\ref{thm:sharpS2}, consecutive eigenvalues of $\hat A$ in $[-2X_L,2X_L]$ are between $c/\log L$ and $C/\log L$ apart, $[-X,X]$ contains at most
+$CX\log L$ of them ($1\le X\le2X_L$), and every eigenvalue in $[-X_L,X_L]$ has both neighbours at distance $\ge c/\log L$. Thus the spacing and counting of Theorem~C.4 and Lemma~B.6(o) hold on $X_L=L^{c_*}$ for every $c_*<\frac12$ in this class.
+\end{corollary}
+\begin{proof}
+$\Theta$ is continuous and increasing with $\pi$-levels exactly the eigenvalues (Proposition~\ref{prop:sharp}, ``Phase''; this part uses no window). Let $G(x)=x\log(LF)-\arg\Gamma(\frac12+\mathrm ix)$:
+$G'(x)=\log(LF)-\operatorname{Re}\psi(\frac12+\mathrm ix)\in[\log(LF)-\log(2+|x|)-C,\ \log(LF)+C]$, so $\frac12(1-c_*)\log L\le G'\le2\log L$ on $|x|\le2X_L$ for $L\ge L_0$. By \eqref{eq:sharpS2}
+with $M=2X_L$, $\pi=\Theta(x_{r+1})-\Theta(x_r)=G(x_{r+1})-G(x_r)+O(\varepsilon)$, $\varepsilon=CL^{2c_*-1}\log L\to0$. Hence $x_{r+1}-x_r\in[\frac{\pi-C\varepsilon}{2\log L},\frac{2(\pi+C\varepsilon)}{(1-c_*)\log L}]$, and the
+number of levels in $[-X,X]$ is $\le(G(X)-G(-X)+C\varepsilon)/\pi+1\le CX\log L$. Eigenvalues in $[-X_L,X_L]$ have their neighbours in $[-2X_L,2X_L]$.
+\end{proof}
+
+\begin{remark}[$LF_{\rm eff}$ versus $LF$, and what is sharp]\label{rem:LFeff}
+(1) \emph{The paper's $LF$ suffices.} $\log LF_{\rm eff}-\log LF=(\gamma_{\rm cut}-1)\log L+O(L^{-1})=O(L^{-1}\log L)$: there is no $O(1)$ (nor $O(L^{-1/2})$) correction, and $LF$ need not be replaced by $LF_{\rm eff}$ at the rate $L^{-1}\mathrm{polylog}\,L$.
+(2) \emph{The $\log L$ is real.} $L(\gamma_{\rm cut}-1)$ has a nonzero limit for generic cuts (Lemma~\ref{lem:gammacut}(ii)), so $L\Delta_{\rm TT}$ grows like $\log L$ and $C\log L/L$ cannot be improved to $C/L$ with the scale $LF$. It can with the exact correction: $\log LF_{\rm eff}=\gamma_{\rm cut}\log(LF)+O(L^{-1})$, i.e.\ the scale $(LF)^{\gamma_{\rm cut}}$, or equivalently: in the variable $\tilde x=\gamma_{\rm cut}x$ (the spectrum of $\frac{\mathcal T}{2\mathsf A}WTW$, normalised by the travel time instead of $\Omega_T$) the slope is $\log(LF)+O(L^{-1})$, since $|\arg\Gamma(\frac12+\mathrm i\tilde x)-\arg\Gamma(\frac12+\mathrm ix)|\le CM\log(2+M)/L$.
+The whole $\log L$ comes from $\gamma_{\rm cut}$: the other $(kL)^{-1}$ terms of the slope matching cancel (the $B_k$ cancellation of Lemma~\ref{lem:slope2}).
+(3) \emph{The curvature.} $|\mathcal Q_L|\le C\log L/L$ is what is proved, and \classN\ the $\log L$ is there too ($L\mathcal Q_L=1.20\to1.84$ and $1.91\to3.01$ for $L=200\to3200$, second profile, cuts $0.5$, $0.3$). So the $(1+M)^2\log L/L$ of \eqref{eq:sharpS2} is attained by the curvature term at the level of the proof, and the corner term $(1+M)^2\log(2+M)/L$ (Theorem~\ref{thm:sharpcorner} at $n_1$) is of the same order up to $\log L/\log(2+M)$.
+(4) \emph{The absolute phase} $\Theta(0)$ is not determined by any of this: it is fixed modulo $\pi$ by $\operatorname{Tr}C$ (Proposition~B.7).
+\end{remark}
+
+\begin{remark}[Numerical evidence]\label{rem:S2num}\classN{}
+Profiles $a=1+0.3\sin^2(2\pi t)$, $b=0.3\cos t$, $\mu=0.2$ (cuts $0.5,0.35,0.2$) and $a=1+0.4t+0.1\sin3t$, $b=0.5t-0.2+0.1t^2$, $\mu=0.1$ (cuts $0.5,0.3$), $L=200,\dots,3200$.
+[2] Negative control for Lemma~\ref{lem:slope2}: for a chain with only (S$_1$), a kink in $A$ at $\sqrt L$ sites from the cut, $\max_k|r_k|/(\frac1{k^2L}+\frac1{L^2})$ grows ($3.81\to5.88\to10.99$ for $L=400,1600,6400$; smooth $\le4.0$), as the use of $|\Delta^2p|\le CL^{-3}$ in the $B_k$ cancellation predicts.
+[4b] $L\mathcal Q_L$ grows like $\log L$ (Remark~\ref{rem:LFeff}(3)).
+
+\end{remark}
+
+\paragraph{What remains.}
+(i) The constant $C$ in Theorem~\ref{thm:sharpS2} is polynomial in $M$ with the power $2$ (and a logarithm) from Theorem~\ref{thm:sharpcorner} and the curvature; it does not bind the exponents (the phase line has slack $\frac3{4k+7}$ at the optimum, Remark~\ref{rem:pphase}).
+(ii) The refinement $\mathcal Q_L=O(\log L/L)$ is not sharpened; it is not needed.
+(iii) Across the full global class, chains with only (S$_1$), (V) carry the variation term $(1+M)\mathcal V$ in Theorem~\ref{thm:sharpTT} (while chains with (S$_2$) outside the layers, with Dirichlet or simple turning ends and with or without smooth $C^4$ layers, have $\mathcal V\le C/L$ and error $O(L^{-1}(1+M)^2\log L)$, combining Theorem~\ref{thm:sharpS2} and Theorem~\ref{thm:sharpturn} of \NF{sharp_phase_turning}).
+(iv) The exponents of the constants beyond $k=3$ need the far weights (Remark~\ref{rem:k4}), and beyond $b=\frac{4k}{4k+7}$ the calibration window sum (Theorem~\ref{thm:calone}); neither involves the phase any more.

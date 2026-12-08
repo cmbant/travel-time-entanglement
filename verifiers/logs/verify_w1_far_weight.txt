@@ -1,0 +1,66 @@
+[1] formal words (exact)
+PASS every monomial of D_{k,i} (k<=6) has k factors, sum m_r = k-i, at least i undifferentiated g
+PASS D33 = 8 g^3
+PASS k=2 forms
+PASS D32 = -20 ad(g)g^2 - 12 g ad(g) g - 4 g^2 ad(g)
+PASS D31 = 16 ad2 g g + 4 g ad2 g + 18 ad ad g + 6 ad g ad + 2 g ad ad
+[2] exact normal ordering on random Jacobi matrices (T = gH+Hg)
+PASS k=1: P T^k = sum F_i D_ki (relative error < 1e-12), bandwidth <= k-i
+PASS k=2: P T^k = sum F_i D_ki (relative error < 1e-12), bandwidth <= k-i
+PASS k=3: P T^k = sum F_i D_ki (relative error < 1e-12), bandwidth <= k-i
+PASS k=4: P T^k = sum F_i D_ki (relative error < 1e-12), bandwidth <= k-i
+PASS word expansion of D_{k,i} (i<k, k<=4) equals the matrix recurrence (< 1e-12)
+PASS negative: the report's D32 (-24,-16,-4) and D31 (8,12) forms fail
+PASS negative: with the report's T = (Hg+gH)/2 the identity holds only with the extra factor 2^-k
+[3] difference counting near the node and in the bulk (numerical evidence)
+   gen L= 200 near-end L^2|ad1| L^2|ad2| L^3|ad3| L^4|ad4| = [  131.3    52.6    55.4 24836.3] ; node dg L^2,L^2,L^3 = [75.37 13.98 32.27]
+   gen L= 400 near-end L^2|ad1| L^2|ad2| L^3|ad3| L^4|ad4| = [1.3330e+02 5.2900e+01 5.9200e+01 5.3005e+04] ; node dg L^2,L^2,L^3 = [76.81 14.1  31.78]
+   gen L= 800 near-end L^2|ad1| L^2|ad2| L^3|ad3| L^4|ad4| = [1.341000e+02 5.310000e+01 6.120000e+01 1.095206e+05] ; node dg L^2,L^2,L^3 = [77.5  14.16 31.47]
+   gen L=1600 near-end L^2|ad1| L^2|ad2| L^3|ad3| L^4|ad4| = [1.346000e+02 5.310000e+01 6.220000e+01 2.223225e+05] ; node dg L^2,L^2,L^3 = [77.87 14.19 31.35]
+PASS generic (A'(0),B'(0) != 0): near-end entries of ad^m(g), m=1,2,3 are O(L^-2), O(L^-2), O(L^-3)
+PASS bulk: ad^m(g) = O(L^-m) and Delta^s g = O(L^-s), s,m <= 3
+PASS even extension of g across the node: Delta g, Delta^2 g = O(L^-2), Delta^3 g = O(L^-3)
+PASS negative: near-end ad^4(g) on generic is not O(L^-4) (L^4 max grows like L)
+PASS A'(0)=B'(0)=0: near-end ad^4(g) = O(L^-4)
+[4] Theorem B (numerical evidence): ||B A^k||, ||B A^k||_HS^2 / log L
+   gen   L=100 k=1 op 0.100 hs 5.61e-03; k=2 op 0.054 hs 1.64e-03; k=3 op 0.042 hs 1.26e-03; k=4 op 0.069 hs 2.70e-03;
+   gen   L=200 k=1 op 0.103 hs 5.20e-03; k=2 op 0.053 hs 1.66e-03; k=3 op 0.042 hs 1.24e-03; k=4 op 0.097 hs 3.43e-03;
+   gen   L=400 k=1 op 0.105 hs 4.97e-03; k=2 op 0.050 hs 1.66e-03; k=3 op 0.043 hs 1.22e-03; k=4 op 0.136 hs 4.75e-03;
+   gen   L=800 k=1 op 0.105 hs 4.93e-03; k=2 op 0.053 hs 1.64e-03; k=3 op 0.041 hs 1.22e-03; k=4 op 0.191 hs 7.14e-03;
+   flat0 L=100 k=1 op 0.105 hs 5.17e-03; k=2 op 0.054 hs 1.64e-03; k=3 op 0.043 hs 1.20e-03; k=4 op 0.048 hs 1.64e-03;
+   flat0 L=200 k=1 op 0.087 hs 5.25e-03; k=2 op 0.054 hs 1.58e-03; k=3 op 0.038 hs 1.20e-03; k=4 op 0.048 hs 1.63e-03;
+   flat0 L=400 k=1 op 0.105 hs 4.84e-03; k=2 op 0.049 hs 1.63e-03; k=3 op 0.043 hs 1.19e-03; k=4 op 0.047 hs 1.63e-03;
+   flat0 L=800 k=1 op 0.093 hs 4.92e-03; k=2 op 0.053 hs 1.58e-03; k=3 op 0.043 hs 1.19e-03; k=4 op 0.046 hs 1.64e-03;
+   kink  L=100 k=1 op 0.105 hs 5.33e-03; k=2 op 0.054 hs 1.66e-03; k=3 op 0.043 hs 1.41e-03; k=4 op 0.467 hs 5.02e-02;
+   kink  L=200 k=1 op 0.105 hs 4.93e-03; k=2 op 0.048 hs 1.69e-03; k=3 op 0.044 hs 1.45e-03; k=4 op 1.101 hs 2.60e-01;
+   kink  L=400 k=1 op 0.105 hs 4.92e-03; k=2 op 0.050 hs 1.65e-03; k=3 op 0.053 hs 1.69e-03; k=4 op 3.514 hs 2.19e+00;
+   kink  L=800 k=1 op 0.098 hs 4.96e-03; k=2 op 0.054 hs 1.60e-03; k=3 op 0.070 hs 2.00e-03; k=4 op 8.727 hs 1.26e+01;
+PASS generic S_2 chain: ||B A^k|| and ||B A^k||_HS^2/log L flat for k=2,3 (L=100..800, ratio < 1.3)
+PASS generic chain: ||B A^4|| grows (x2.77 from L=100 to 800, ~ L^0.5)
+PASS A'(0)=B'(0)=0 chain: k=4 flat
+PASS interior kink (S_1 only): k=2 flat, k=3 grows (S_2 needed)
+[5] Corollary C and the Bessel inequality
+PASS L=200: Tr C'(1-C') = ||B Pi'||_HS^2 + ||Pi' C Pi||_HS^2 (< 1e-12)
+PASS L=200: ||B Pi'||_HS^2 <= X^-2k ||B A^k||_HS^2, k=1,2,3 (X=2.69)
+PASS L=200: Bessel sum_r|C_sr|^2 (|x_s|-X)^2 <= eps^2 (ratio 3.5e-03); ||Pi' C Pi||_HS^2 = 8.4e-12 <= eps^2 log^2 L
+PASS L=800: Tr C'(1-C') = ||B Pi'||_HS^2 + ||Pi' C Pi||_HS^2 (< 1e-12)
+PASS L=800: ||B Pi'||_HS^2 <= X^-2k ||B A^k||_HS^2, k=1,2,3 (X=3.00)
+PASS L=800: Bessel sum_r|C_sr|^2 (|x_s|-X)^2 <= eps^2 (ratio 1.0e-03); ||Pi' C Pi||_HS^2 = 3.4e-13 <= eps^2 log^2 L
+PASS Bessel inequality on random symmetric matrices (non-vacuous, ratio 0.05)
+[6] Lemma D2 (Pythagorean identity)
+PASS L=200: Tr C(1-C) = sum lam(1-lam) + Tr C'(1-C') - ||PiCPi-D||^2 - 2||Pi'CPi||^2 (< 1e-12)
+PASS L=800: Tr C(1-C) = sum lam(1-lam) + Tr C'(1-C') - ||PiCPi-D||^2 - 2||Pi'CPi||^2 (< 1e-12)
+[7] Lemma D1: contour-strip rate (numerical evidence)
+   I*LF*2pi^2/sin(2 theta0) = [[-0.99037, -0.99889, -0.9999, -0.99999, -1.0, -1.0], [-0.99037, -0.99889, -0.9999, -0.99999, -1.0, -1.0], [-0.99037, -0.99889, -0.9999, -0.99999, -1.0, -1.0]]
+PASS I = -sin(2 theta0)/(2 pi^2 LF) (1+O(LF^-2)), theta0 = 0.3, 1.1, 2.0, LF = 10..3000
+PASS log-log slope of |I| against LF is -0.9998: the strip rate is (LF)^-1 (y0 -> 1/2), not (LF)^-1/4
+[8] calibration error (numerical evidence)
+   L * max calibration error, |x|<=2.5, L=200..1600: [0.0111, 0.012, 0.0119, 0.0129]
+PASS calibration error ~ 0.01/L (flat in L*err)
+[9] exponents (exact rational arithmetic)
+PASS paper calibration, k=1: c*=1/18, b<1/9 = 0.1111, Renyi threshold n>9
+PASS paper calibration, k=2: c*=1/26, b<2/13 = 0.1538, Renyi threshold n>13/2
+PASS paper calibration, k=3: c*=1/34, b<3/17 = 0.1765, Renyi threshold n>17/3
+PASS paper calibration, k=4: c*=1/42, b<4/21 = 0.1905, Renyi threshold n>21/4
+PASS k=3: no c* on a 1/20000 grid beats 3/17
+RESULT: ALL PASS

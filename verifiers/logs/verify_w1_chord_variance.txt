@@ -1,0 +1,47 @@
+PASS [1] cell identity: quadrature = log form = x y + e_2(x,y), max error 1.5e-31
+PASS [1] sum_{d>=2} d e_2(1/d,1/d) = 0.115931515658412 = log 2 - gamma_E (error 3.7e-32); partial sums = telescoped closed form
+PASS [2] K^2 = N+O1+O2+X, cuts [80, 180, 300], s1=+1: max pointwise error 3.8e-17 (A has pairs m<n and m>n); opposite sign of X: 1.2e-03
+PASS [2] K^2 = N+O1+O2+X, cuts [120, 280], s1=-1: max pointwise error 4.5e-17 (A has pairs m<n and m>n); opposite sign of X: 1.9e-03
+   profile A N= 200 done (0 s)
+   profile A N= 400 done (0 s)
+   profile A N= 800 done (1 s)
+   profile A N=1600 done (2 s)
+   profile A N=3200 done (5 s)
+   profile B N= 200 done (5 s)
+   profile B N= 400 done (5 s)
+   profile B N= 800 done (5 s)
+   profile B N=1600 done (6 s)
+   profile B N=3200 done (10 s)
+   profile A, N*|sum K^2 - sum P^2|, max over 8 configs, N=[200, 400, 800, 1600, 3200]: 0.001 0.001 0.001 0.000 0.000
+   profile A, N*|2pi^2 sum N - constant|, max over 8 configs, N=[200, 400, 800, 1600, 3200]: 10.216 10.352 10.421 10.455 10.472
+   profile A, N*|2pi^2 sum O1 - sum log(2 sin phi)|, max over 8 configs, N=[200, 400, 800, 1600, 3200]: 0.037 0.028 0.022 0.014 0.004
+   profile A, N*|variance remainder|, max over 8 configs, N=[200, 400, 800, 1600, 3200]: 2.505 2.610 1.963 2.623 3.268
+   profile B, N*|sum K^2 - sum P^2|, max over 8 configs, N=[200, 400, 800, 1600, 3200]: 0.006 0.007 0.004 0.002 0.001
+   profile B, N*|2pi^2 sum N - constant|, max over 8 configs, N=[200, 400, 800, 1600, 3200]: 9.730 9.822 9.869 9.892 9.904
+   profile B, N*|2pi^2 sum O1 - sum log(2 sin phi)|, max over 8 configs, N=[200, 400, 800, 1600, 3200]: 0.051 0.034 0.018 0.016 0.014
+   profile B, N*|variance remainder|, max over 8 configs, N=[200, 400, 800, 1600, 3200]: 2.345 3.348 2.694 6.595 3.473
+PASS [3] Lemma cv-red: N|sum K^2 - sum P^2| <= 0.0065 (< 0.05) over both profiles, 8 configs, N=[200, 400, 800, 1600, 3200]
+PASS [4] Lemma cv-N: N|2pi^2 sum N - const| <= 10.47 (< 12), and converges: |value(N=3200) - value(N=1600)| <= 0.017
+PASS [5] Lemma cv-O: N|2pi^2 sum O1 - sum log(2 sin phi)| <= 0.051 (< 0.5)
+   K=1: max N|rem| over profiles A, B and 3 configs, N=[200, 400, 800, 1600, 3200]: 1.26 1.29 1.50 1.48 1.74
+   K=2: max N|rem| over profiles A, B and 2 configs, N=[200, 400, 800, 1600, 3200]: 2.34 1.98 2.23 1.32 3.47
+   K=3: max N|rem| over profiles A, B and 1 configs, N=[200, 400, 800, 1600, 3200]: 2.51 2.05 1.49 4.05 3.14
+   K=4: max N|rem| over profiles A, B and 2 configs, N=[200, 400, 800, 1600, 3200]: 2.17 3.35 2.69 6.59 3.27
+PASS [6] Theorem thm:cv: N|Tr C_A(1-C_A) - sum_i(ell_i+1+gamma_E)/2pi^2| <= 6.59 (< 10) for K=1..4, profiles A, B, N=[200, 400, 800, 1600, 3200]
+   N 2pi^2 sum(O2+X), profile A, K=1, 11 cut shifts: N=400 rms 17.0 max 19.2; N=800 rms 11.8 max 20.3; N=1600 rms 23.4 max 26.0; N=3200 rms 23.4 max 28.6
+PASS [5] N 2pi^2 sum(O2+X) bounded by 28.6 (< 60) over 11 cut shifts, N=[400, 800, 1600, 3200] (oscillating in the cut position; class N)
+   ring profile A done (29 s)
+   ring profile B done (37 s)
+   ring profile A, K=2: max N|rem| at N=200..1600: 0.0019 0.0004 0.0002 0.0002
+   ring profile B, K=2: max N|rem| at N=200..1600: 0.0069 0.0038 0.0020 0.0009
+   ring profile A, K=4: max N|rem| at N=200..1600: 0.0183 0.0217 0.0164 0.0018
+   ring profile B, K=4: max N|rem| at N=200..1600: 0.0285 0.0135 0.0049 0.0009
+   ring profile A, K=6: max N|rem| at N=200..1600: 0.0261 0.0053 0.0019 0.0006
+   ring profile B, K=6: max N|rem| at N=200..1600: 0.0120 0.0036 0.0013 0.0022
+PASS [7] ring, K=2,4,6 (cuts incl. link (0,1) and the origin link (N-1,0)): N|rem| <= 0.0285, N|sum K_arc^2 - sum P^2| <= 0.0344 (both < 0.05), N^2|rem| <= 13.2 (< 20: numerically O(N^-2))
+   controls N=1600, K=2: constant without gamma_E-log2: 375.3 | no image term in N: 1343.8 | no chord factors: 105.5 | O1 dropped: 112.6
+   controls N=1600, K=3: constant without gamma_E-log2: 563.3 | no image term in N: 1700.1 | no chord factors: 211.6 | O1 dropped: 169.3
+PASS [8] negative controls fail by a factor ~N: N*error >= 375, 1344, 105, 113 (against N*|rem| <= 10)
+PASS [8] kernel with the wrong image sign fails at pair level: max L d|P-K| = 0.22 (correct) vs 424.7 (sign -), N=400
+elapsed 37 s
+RESULT=PASS

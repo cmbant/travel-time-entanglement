@@ -1,0 +1,60 @@
+PASS [1a] Abel sum of Pi_+ on R/Z: sum_{m>=0} r^m e^{2 pi i m D} -> i e^{-i pi D}/(2 sin pi D): max err 8.3e-06
+PASS [1b] Jbar Pcal Jbar^* = sqrt(c_x c_y)[e^{i dXihat} Pi_+ + c.c.] = K_arc = -sqrt(cc) sin dXi/sin pi dtau, real, minus sign, incl. seam pairs: max dev < 1e-14
+PASS [1c] control: it is not +K_arc (dev 7.7e-02)
+PASS [1d] P(x,y) = K_arc(x,y) + O(1/(L^2 kappa)) at N=800, seam pairs included: max dev 7.3e-06 (entries of size 1e-3)
+   [2] L max ||(1-Pi_(r)) Jbar e^sigma_r||/(1+r^2), r=-3..3; overlaps of the real eigenvectors of the r=0 doublet with Jbar e^+_0
+     profile A N= 200: dictionary error 0.598, norm defect 0.008, chirality overlap 0.003 (all scaled by L/(1+r^2)); r=0 overlaps 0.500, 0.500; closed-shell defect < 1e-14; doublets on the correct side: True
+     profile A N= 400: dictionary error 0.599, norm defect 0.004, chirality overlap 0.001 (all scaled by L/(1+r^2)); r=0 overlaps 0.500, 0.500; closed-shell defect < 1e-14; doublets on the correct side: True
+     profile A N= 800: dictionary error 0.608, norm defect 0.002, chirality overlap 0.001 (all scaled by L/(1+r^2)); r=0 overlaps 0.500, 0.500; closed-shell defect < 1e-14; doublets on the correct side: True
+     profile A N=1600: dictionary error 0.609, norm defect 0.001, chirality overlap 0.000 (all scaled by L/(1+r^2)); r=0 overlaps 0.500, 0.500; closed-shell defect < 1e-14; doublets on the correct side: True
+     profile B N= 200: dictionary error 0.741, norm defect 0.008, chirality overlap 0.004 (all scaled by L/(1+r^2)); r=0 overlaps 0.500, 0.500; closed-shell defect < 1e-14; doublets on the correct side: True
+     profile B N= 400: dictionary error 0.698, norm defect 0.004, chirality overlap 0.002 (all scaled by L/(1+r^2)); r=0 overlaps 0.500, 0.500; closed-shell defect < 1e-14; doublets on the correct side: True
+     profile B N= 800: dictionary error 0.679, norm defect 0.002, chirality overlap 0.001 (all scaled by L/(1+r^2)); r=0 overlaps 0.500, 0.500; closed-shell defect < 1e-14; doublets on the correct side: True
+     profile B N=1600: dictionary error 0.676, norm defect 0.001, chirality overlap 0.000 (all scaled by L/(1+r^2)); r=0 overlaps 0.500, 0.500; closed-shell defect < 1e-14; doublets on the correct side: True
+PASS [2a] profile A: L ||(1-Pi_(r)) Jbar e_r^sigma||/(1+r^2) bounded and flat (0.598 .. 0.609); doublets r>=0 below mu_F, r<0 above
+PASS [2c] profile A: ||Jbar e|| = 1 + O((1+r^2)/L), <Jbar e^+_r, Jbar e^-_r> = O((1+r^2)/L), and P Pi_(0) = Pi_(0) to 1e-12 (closed shell)
+PASS [2a] profile B: L ||(1-Pi_(r)) Jbar e_r^sigma||/(1+r^2) bounded and flat (0.741 .. 0.676); doublets r>=0 below mu_F, r<0 above
+PASS [2c] profile B: ||Jbar e|| = 1 + O((1+r^2)/L), <Jbar e^+_r, Jbar e^-_r> = O((1+r^2)/L), and P Pi_(0) = Pi_(0) to 1e-12 (closed shell)
+PASS [2b] real eigenvectors of the r=0 doublet are not close to Jbar e_0 (|overlap|^2 in [0.500, 0.500]): only the doublet projection converges
+   [3] ||(P Jbar - Jbar Pcal) f||, |<Jbar f, Jbar g> - <f, g>| for envelopes f (smooth, indicators truncated at |m| <= 400)
+     smooth N= 200: strong intertwining defect 1.55e-03, weak isometry defect 6.29e-05
+     smooth N= 400: strong intertwining defect 7.19e-04, weak isometry defect 1.43e-05
+     smooth N= 800: strong intertwining defect 3.70e-04, weak isometry defect 3.75e-06
+     smooth N=1600: strong intertwining defect 1.82e-04, weak isometry defect 9.16e-07
+     ind    N= 200: strong intertwining defect 1.29e-02, weak isometry defect 2.37e-03
+     ind    N= 400: strong intertwining defect 9.68e-03, weak isometry defect 1.75e-03
+     ind    N= 800: strong intertwining defect 3.55e-03, weak isometry defect 4.88e-04
+     ind    N=1600: strong intertwining defect 6.76e-05, weak isometry defect 3.56e-05
+PASS [3a] smooth envelope: intertwining defect 1.5e-03 -> 1.8e-04 (~1/L), weak isometry defect 9.2e-07
+PASS [3b] indicator envelope: intertwining defect 1.29e-02 -> 6.76e-05, weak isometry defect 2.4e-03 -> 3.6e-05 (decaying)
+   [4] X = arc (0.10,0.30)N, Y = arc (0.50,0.80)N: N||Z-K_arc||_2, ||Z||_1, N|||Z||^2 - closed form|, N||Z - Jbar Z_cL Jbar*||_2
+     N= 200: 0.0538  0.2814  0.0037  0.0550
+     N= 400: 0.0493  0.2815  0.0014  0.0499
+     N= 800: 0.0518  0.2815  0.0008  0.0521
+     N=1600: 0.0507  0.2815  0.0002  0.0509
+PASS [4a] N||Z - K_arc||_2 flat (0.054 .. 0.051), ||Z||_1 <= 0.282
+PASS [4b] N | ||Z||^2 - (1/2pi^2) log[...] at the cell edges | <= 0.0037; N||Z - Jbar Z_cL Jbar*||_2 flat (0.055 .. 0.051)
+PASS [4c] ||Z||^2 = (1/2pi^2) sum eps eps' log|sin pi(s-s')| over the cell edges, N=1600: N|diff| = two_arcs 0.0002, three_arcs 0.0001, seam 0.0000 (||Z||^2 = 0.0353, 0.0294, 0.0434)
+PASS [5a] singular values of the one-chirality block 1.3e-01, 3.5e-04, 6.9e-07, ratios <= 0.058; 2 sum s^2 = closed form to < 1e-13
+PASS [5b] Widom on R/Z (one chirality; a finite Toeplitz matrix has two sharp edges, so x2): log det(1-R_X R_Y)/(theta^2||Z_c^+||^2) = 2.0005, 2.0002 -> 2
+PASS [5c] exact: D(t(1-t)) = -2||Z||^2 for every configuration, profile, N and shift: max |diff| < 1e-11
+PASS [6a] prop:cgr-poly D(p_2)+||Z||^2/3, two_arcs -> 0: 1.3e-04, 5.2e-05, 1.4e-05, 4.8e-06
+PASS [6a] prop:cgr-poly D(p_2)+||Z||^2/3, three_arcs -> 0: 1.4e-04, 5.1e-05, 5.9e-06, 2.6e-06
+PASS [6a] prop:cgr-poly D(t^3)-3||Z||^2, two_arcs -> 0: 1.1e-04, 3.4e-05, 1.7e-05, 6.1e-06
+PASS [6a] prop:cgr-poly D(t^3)-3||Z||^2, three_arcs -> 0: 1.8e-04, 7.9e-05, 3.9e-05, 1.8e-05
+PASS [6b] thm:cgr profile A two_arcs   |D(g_1)+2<.>||Z||^2| = 1.1e-04, 4.4e-05, 1.7e-05, 6.1e-06 (||Z||^2 = 0.0348, cross term 0.035)
+PASS [6b] thm:cgr profile A two_arcs   |D(S_1)+2<.>||Z||^2| = 5.7e-05, 1.7e-05, 3.7e-06, 9.9e-07 (||Z||^2 = 0.0348, cross term 0.229)
+PASS [6b] thm:cgr profile A three_arcs |D(g_1)+2<.>||Z||^2| = 1.1e-04, 4.5e-05, 2.0e-05, 7.3e-06 (||Z||^2 = 0.0297, cross term 0.030)
+PASS [6b] thm:cgr profile A three_arcs |D(S_1)+2<.>||Z||^2| = 8.2e-05, 2.3e-05, 4.3e-06, 1.3e-06 (||Z||^2 = 0.0297, cross term 0.196)
+PASS [6b] thm:cgr profile A seam       |D(g_1)+2<.>||Z||^2| = 1.2e-04, 5.3e-05, 2.0e-05, 8.4e-06 (||Z||^2 = 0.0430, cross term 0.043)
+PASS [6b] thm:cgr profile A seam       |D(S_1)+2<.>||Z||^2| = 2.8e-05, 1.7e-05, 3.2e-06, 4.5e-07 (||Z||^2 = 0.0430, cross term 0.283)
+PASS [6b] thm:cgr profile B two_arcs   |D(g_1)+2<.>||Z||^2| = 1.4e-04, 4.9e-05, 2.3e-05, 7.4e-06 (||Z||^2 = 0.0466, cross term 0.047)
+PASS [6b] thm:cgr profile B two_arcs   |D(S_1)+2<.>||Z||^2| = 5.7e-05, 1.2e-05, 3.7e-06, 1.0e-06 (||Z||^2 = 0.0466, cross term 0.307)
+PASS [6b] thm:cgr profile B three_arcs |D(g_1)+2<.>||Z||^2| = 1.5e-04, 3.7e-05, 2.5e-05, 8.7e-06 (||Z||^2 = 0.0264, cross term 0.026)
+PASS [6b] thm:cgr profile B three_arcs |D(S_1)+2<.>||Z||^2| = 1.4e-04, 1.9e-05, 6.2e-06, 1.0e-06 (||Z||^2 = 0.0264, cross term 0.173)
+PASS [6c] Fredholm form, two arcs, theta=1: |logdet - theta^2||Z||^2| = 8.3e-05, 4.9e-05, 7.8e-06 (N=200,400,800); equals D(g_1) to < 1e-11
+PASS [7a] g1 without the term -2<h>||Z||^2: rms 3.48e-02 > 20x the residual 6.1e-06
+PASS [7a] S1 without the term -2<h>||Z||^2: rms 2.29e-01 > 20x the residual 9.9e-07
+PASS [7b] weight <t^3> = -3/2 fits (6.1e-06); the wrong weight -1 is off by ||Z||^2 = 0.035
+runtime 5 s
+RESULT=PASS

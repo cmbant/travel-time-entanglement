@@ -1,0 +1,15 @@
+  N=  400 K=2 cuts at (0.12, 0.55): max rel. error 1.23e-02; principal terms only: max rel. error 0.32; max |Im| 6e-17
+  N=  400 K=2 cuts at (0.3, 0.8): max rel. error 1.06e-02; principal terms only: max rel. error 0.94; max |Im| 1e-16
+  N=  400 K=3 cuts at (0.15, 0.4, 0.7): max rel. error 1.09e-02; principal terms only: max rel. error 0.12; max |Im| 2e-13
+  N=  400 K=4 cuts at (0.1, 0.3, 0.55, 0.8): max rel. error 2.56e-02; principal terms only: max rel. error 0.11; max |Im| 1e-16
+  N=  800 K=2 cuts at (0.12, 0.55): max rel. error 6.39e-03; principal terms only: max rel. error 0.14; max |Im| 9e-17
+  N=  800 K=2 cuts at (0.3, 0.8): max rel. error 4.48e-03; principal terms only: max rel. error 0.48; max |Im| 9e-17
+  N=  800 K=3 cuts at (0.15, 0.4, 0.7): max rel. error 7.06e-03; principal terms only: max rel. error 0.12; max |Im| 3e-13
+  N=  800 K=4 cuts at (0.1, 0.3, 0.55, 0.8): max rel. error 1.03e-02; principal terms only: max rel. error 0.11; max |Im| 2e-16
+  N= 1600 K=2 cuts at (0.12, 0.55): max rel. error 2.87e-03; principal terms only: max rel. error 0.22; max |Im| 1e-16
+  N= 1600 K=2 cuts at (0.3, 0.8): max rel. error 2.12e-03; principal terms only: max rel. error 0.03; max |Im| 1e-16
+  N= 1600 K=3 cuts at (0.15, 0.4, 0.7): max rel. error 3.44e-03; principal terms only: max rel. error 0.06; max |Im| 7e-13
+  N= 1600 K=4 cuts at (0.1, 0.3, 0.55, 0.8): max rel. error 6.46e-03; principal terms only: max rel. error 0.12; max |Im| 2e-16
+PASS [1] the 2^K-term sum: relative error decreases from N=400 to 1600 and is < 2e-2 at N=1600 (K=2: 1.2e-02->2.9e-03, K=2: 1.1e-02->2.1e-03, K=3: 1.1e-02->3.4e-03, K=4: 2.6e-02->6.5e-03)
+PASS [2] NEGATIVE: principal terms alone miss by >= 0.57 of the amplitude (max over fillings, min over N and configurations)
+ALL CHECKS PASSED

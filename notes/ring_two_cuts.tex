@@ -1,0 +1,612 @@
+\subsection{Rings: two cuts}\label{sec:ring}
+This subsection carries Theorem~C.13, Proposition~C.15 and Corollary~C.17 to a \emph{ring}: a periodic nearest-neighbour
+chain whose Fermi level meets one closed classical orbit, with an interval $A$ between two cuts. The orbit has no end and no turning point; the cuts
+are two corners of the block $A$, and its entanglement spectrum is one calibrated phase lattice whose phase is the \emph{sum} of the two single-corner phases
+(Theorem~\ref{thm:ring}). What changes from an open chain is the following. (i) The levels come in \emph{doublets} (Lemma~\ref{lem:ringlevels}), because a
+ring carries two chiral waves; the doublet splitting is $O(L^{-2}+L^{-1}\mathcal V)$ and replaces the non-degenerate spacing of Lemma~C.5. (ii) The travel
+time is a full period, so the profile is a single harmonic $\cos2\pi(\tau-\phi)$ of period one, and a commutator
+$\|[T,P]\|=O(L^{-1-\kappa_V})$ needs a \emph{closed} shell (Propositions~\ref{prop:ringcomm}, \ref{prop:ringopen}); the profile is again forced
+(Proposition~\ref{prop:ringrigid}). (iii) The block has two Meixner--Pollaczek corners, with equal scales (Lemma~\ref{lem:ringdecouple}), and its Sturm phase is the
+case (C2) of Proposition~B.4. (iv) Kernel decay, the corner kernel and the far weight are re-proved for doublets and ring distance
+(Section~\ref{sec:ringkernels}), and the calibration has two corners (Proposition~\ref{prop:calcore2}). (v) The constants are sums over the two cuts
+(Section~\ref{sec:ringconst}). Claims are proved unless tagged; the only external input is the Floquet theory of periodic Jacobi matrices, cited at (F1)--(F2).
+
+\subsubsection{The ring class and the levels of a ring}
+Let $Y$ be a periodic Jacobi matrix on $\mathbb Z/N$ with $N=L$: $(Yu)_n=a_nu_{n+1}+a_{n-1}u_{n-1}+b_nu_n$, with $a_n>0$ the coefficient of the
+link $(n,n+1)$ and all indices mod $N$. A ring with one closed classical orbit at the Fermi energy has no ends and no turning points, so
+Definition~C.1 simplifies as follows. Differences are cyclic, $\Delta x_n=x_{n+1}-x_n$, $\Delta^2x_n=x_{n+1}-2x_n+x_{n-1}$, and
+$\bar a_n=\sqrt{a_na_{n-1}}$.
+\begin{definition}[Ring class]\label{def:ringclass}
+$(Y_L,\mu_L)$ is in the \emph{ring class} if there are $c_0,C_0,\eta_0>0$ and $\kappa_V\in(0,1]$ with
+\begin{enumerate}
+\item[(S$_1$)] $c_0\le a_n\le C_0$, $|b_n|\le C_0$, $|\Delta a_n|+|\Delta b_n|\le C_0L^{-1}$ for all $n\in\mathbb Z/N$;
+\item[(V)] $\mathcal V:=\sum_{n\in\mathbb Z/N}(|\Delta^2a_n|+|\Delta^2b_n|)\le C_0L^{-\kappa_V}$;
+\item[(F$_g$)] $|\mu-b_n|\le2(1-\eta_0)\bar a_n$ for all $n$ (the orbit bulk is the whole ring).
+\end{enumerate}
+\end{definition}
+As in Definition~C.1, $|\Delta^2a_n|+|\Delta^2b_n|\le C_0L^{-2}$ implies (V) with $\kappa_V=1$; (V) allows finitely many kinks. Constants $c,C$ depend only on
+$c_0,C_0,\eta_0$, and write
+\[
+ \varepsilon_\circ:=L^{-1}+\mathcal V\ \ (\le CL^{-\kappa_V}),\qquad \delta_1:=\tfrac14\eta_0c_0,\qquad J:=[\mu-2\delta_1,\mu+2\delta_1].
+\]
+\paragraph{Travel time on the ring.} For $E\in J$ one has $|E-b_n|\le2(1-\eta_0/2)\bar a_n$. Define $\theta_n(E)\in(0,\pi)$ by $2\bar a_n\cos\theta_n=E-b_n$,
+$w_n(E)=(2\bar a_n\sin\theta_n)^{-1}$, $S(E)=\sum_{n\in\mathbb Z/N}w_n(E)$ and $\Phi(E)=\sum_{n=1}^N\theta_n(E)$. Then $\sin\theta_n\ge c$, $w_n\in[c,C]$,
+$\partial_E\theta_n=-w_n$, $|\partial_Ew_n|\le C$, so
+\begin{equation}
+ \Phi'(E)=-S(E),\qquad cL\le S(E)\le CL,\qquad |S(E)-S(E')|\le CL|E-E'| .                                              \label{eq:ringS}
+\end{equation}
+At a reference energy $E_*$ put $\varpi_r=\frac12(w_{r-1}+w_r)$, so that $\sum_{r\in\mathbb Z/N}\varpi_r=S(E_*)=:S$ (the travel time around the ring, in sites), and
+\[
+ \tau_n=\frac1S\sum_{0<r\le n}\varpi_r\ (0\le n\le N,\ \tau_N=1),\qquad \sigma_n=\frac1S\sum_{0<r\le n}w_r,\qquad \omega=\frac{2\pi}S\asymp L^{-1}.
+\]
+Since $\sum_{0<r\le n}(\varpi_r-w_r)=\frac12(w_0-w_n)$, $|\tau_n-\sigma_n|\le C/L$. (On the ring the travel time is a full period, so the profile harmonic is
+$2\pi$, not $\pi$: $\omega=2\pi/S$ replaces $\omega=\pi/\mathcal T$ of Lemma~C.7.)
+
+\paragraph{Floquet theory (the only external input).} Let $\mathfrak T_n(E)=\begin{psmallmatrix}t_n&-r_n^{-1}\\ r_n&0\end{psmallmatrix}$, $t_n=(E-b_n)/\bar a_n$, $r_n=\sqrt{a_n/a_{n-1}}$,
+be the unit-flux transfer matrices \eqref{eq:phaseB} ($\Psi_n=\sqrt{a_n}(u_{n+1},u_n)^{\mathsf T}=\mathfrak T_n\Psi_{n-1}$ for solutions of $Yu=Eu$ on $\mathbb Z$ with the
+$N$-periodic coefficients), $\mathfrak M(E)=\mathfrak T_N\cdots\mathfrak T_1\in SL(2,\mathbb R)$ the monodromy, and $\mathfrak t(E)=\operatorname{tr}\mathfrak M(E)$, a real
+polynomial of degree $N$ with positive leading coefficient. Then
+\begin{enumerate}
+\item[(F1)] $\det(E-Y)=\bigl(\prod_na_n\bigr)\,(\mathfrak t(E)-2)$ (so $E$ is an eigenvalue of $Y$ on $\mathbb Z/N$ iff $\mathfrak t(E)=2$, with the multiplicity of the zero; the
+multiplicity is $2$ iff $\mathfrak M(E)=\Id$);
+\item[(F2)] all zeros of $\mathfrak t^2-4$ are real, listed increasingly as $E_0<E_1\le E_2<E_3\le\dots\le E_{2N-2}<E_{2N-1}$; $|\mathfrak t|<2$ exactly on the
+\emph{bands} $(E_{2j},E_{2j+1})$, on each of which $\mathfrak t$ is strictly monotone; $|\mathfrak t|\ge2$ on the \emph{gaps} $[E_{2j-1},E_{2j}]$. Consequently the two
+edges of a gap carry the same value $\mathfrak t=\pm2$, and the two edges of a band opposite values.
+\end{enumerate}
+(F1) is the standard expansion of the periodic Jacobi determinant, (F2) the Floquet--Lyapunov structure; see e.g. \cite[Ch.~7]{Teschl} or \cite{vMoerbeke}. Nothing else about Floquet theory is used. In particular the proofs use no parity of the level index. (Consequence of (F2): counted from the top, the eigenvalues of $Y$ on $\mathbb Z/N$ are one simple level followed by doublets $(E_{2j-1},E_{2j})$ with $\mathfrak t=+2$ at both edges, and, for even $N$, a simple lowest level.)
+
+\subsubsection{Levels, doublets and the chiral WKB basis}
+\begin{lemma}[Levels and eigenvectors of a ring]\label{lem:ringlevels}\classP
+Let $(Y,\mu)$ be in the ring class. There are $C,c>0$ and $L_0$ such that for $L\ge L_0$ the following holds. Let $(E^*_m)_m$ be the solutions in $J$ of $\Phi(E)\in2\pi\mathbb Z$,
+labelled so that $E^*_m<E^*_{m+1}$ (the labels are defined up to a common shift), and $I_m=[E^*_m-C\varepsilon_\circ/L,\ E^*_m+C\varepsilon_\circ/L]$.
+\begin{enumerate}
+\item[(i)] \emph{(Doublets.)} The eigenvalues of $Y$ in $[\mu-\delta_1,\mu+\delta_1]$ lie in $\bigcup_mI_m$, and each $I_m$ with $E^*_m\in[\mu-\delta_1,\mu+\delta_1]$ contains
+exactly two eigenvalues, counted with multiplicity: $E_{m,-}\le E_{m,+}$ (the \emph{doublet} or \emph{shell} $m$). Their splitting satisfies
+\[
+ E_{m,+}-E_{m,-}\ \le\ C\,\varepsilon_\circ/L\ =\ C\,(L^{-2}+L^{-1}\mathcal V).
+\]
+\item[(ii)] \emph{(Shell spacing.)} Let $E_*\in[\mu-\delta_1,\mu+\delta_1]$, $S_*=S(E_*)$, $\eta\ge1/L$, and let $m<m'$ with $E^*_m,E^*_{m'}\in[E_*-\eta,E_*+\eta]$. For any eigenvalues
+$E\in I_m$, $E'\in I_{m'}$,
+\[
+ (E'-E)\,S_*=2\pi(m'-m)\bigl(1+O(\eta)\bigr)+O(\varepsilon_\circ).
+\]
+For consecutive shells this is $(E_{m+1,\pm}-E_{m,\pm})S(E^*_m)=2\pi+O(\varepsilon_\circ)$ (the ring analogue of \eqref{eq:ttgap}, with $\pi$ replaced by $2\pi$ because the doublet
+carries two chiral waves).
+Moreover $E^*_{m'}-E^*_m\ge2\pi(m'-m)/(CL)$ for all $m<m'$.
+\item[(iii)] \emph{(Delocalisation.)} Every normalised eigenvector $\varphi$ of $Y$ with eigenvalue in $[\mu-\delta_1,\mu+\delta_1]$ satisfies $\varphi(n)^2\le C/L$ for all $n$.
+\item[(iv)] \emph{(Chiral WKB description.)} For a shell $m$ put $c_n^{(m)}=w_n(E^*_m)/S(E^*_m)$, $\Xi^{(m)}_n=\sum_{r=1}^n\theta_r(E^*_m)-\frac12\theta_n(E^*_m)$ and
+$\psi^{(m)}_\pm(n)=\sqrt{c^{(m)}_n}\,\e^{\pm\mathrm i\Xi^{(m)}_n}$ ($n=1,\dots,N$, regarded as vectors on $\mathbb Z/N$). Then $\|\psi_\pm^{(m)}\|=1$,
+$|\langle\psi^{(m)}_+,\psi^{(m)}_-\rangle|\le C/L$, and if $\Pi_m$ is the spectral projection of $Y$ onto $\mathcal D_m=\operatorname{span}\{\varphi_{m,-},\varphi_{m,+}\}$ (the
+eigenspaces of the two eigenvalues of (i)) and $\Pi^{\rm WKB}_m$ the orthogonal projection onto $\operatorname{span}_{\mathbb C}\{\psi^{(m)}_+,\psi^{(m)}_-\}$, then
+\[
+ \|\Pi_m-\Pi^{\rm WKB}_m\|\le C\varepsilon_\circ .
+\]
+Explicitly, the real eigenvectors of the doublet are $\varphi_{m,s}(n)=\sqrt{2c_n^{(m)}}\bigl(\cos(\Xi_n^{(m)}-\vartheta_s)+O(\varepsilon_\circ)\bigr)$ uniformly in $n$, with
+$\vartheta_+-\vartheta_-=\pi/2+O(\varepsilon_\circ)$ modulo $\pi$. For shells $m$, $m+d$ ($d\ge1$) with $E^*_m,E^*_{m+d}\in[E_*-\eta,E_*+\eta]$,
+\begin{multline*}
+ \bigl|\Xi^{(m)}_n-\Xi^{(m+d)}_n-2\pi d\,\sigma_n\bigr| \\
+   \le Cd(\eta+L^{-1}),\qquad \bigl|c^{(m)}_n \\
+   -c^{(m+d)}_n\bigr|\le Cd\,\eta/L\qquad(\sigma_n\text{ computed at }E_*).
+\end{multline*}
+\end{enumerate}
+\end{lemma}
+The proof occupies the next four steps. The point is that on a ring the Prüfer variables of the paper (the unit-flux variables of Appendix~{G\,2}) can be followed around the whole
+circle: the adiabatic phase accumulates to $\Phi(E)$, the diagonal ``drift'' terms telescope because the coefficients are periodic, and the \emph{only} thing that stops a level from
+being a double one is the backscattering entry of the monodromy, an Abel sum.
+
+\paragraph{Step 1: the one-step map.} Let $E\in J$. As in \eqref{eq:phaseB} write $\mathfrak T_n=S_nR(-\theta_n)S_n^{-1}$ with $S_n=\operatorname{diag}(1,r_n)M(\theta_n)$,
+$M(\theta)=\begin{psmallmatrix}\cos\theta&\sin\theta\\1&0\end{psmallmatrix}$, and $R(-\theta)$ the rotation by $-\theta$. Put $Z_n=S_n^{-1}\Psi_n$ and identify
+$\mathbb R^2\ni(z_1,z_2)$ with $\zeta=z_1+\mathrm iz_2$, so that $Z_n=|Z_n|(\cos\alpha_n,\sin\alpha_n)$ has $\zeta_n=|Z_n|\e^{\mathrm i\alpha_n}$ and $u_n=|Z_n|\cos\alpha_n/\sqrt{a_{n-1}}$.
+Then $Z_n=R(-\theta_n)K_nZ_{n-1}$ with $K_n=S_n^{-1}S_{n-1}$, and a real-linear map of $\mathbb R^2$ acts on $\zeta$ as $\zeta\mapsto(1+p)\zeta+q\bar\zeta$; for $K_n$ write
+$(p_n,q_n)$, and
+\[
+ \delta_n=\theta_n-\theta_{n-1},\quad\rho_n=r_{n-1}/r_n,\quad\lambda_n=\e^{2\mathrm i\theta_n},\quad e_n=|\delta_n|+|\rho_n-1|,\quad s_n=\frac{q_n}{\lambda_n-1}.
+\]
+\begin{lemma}[One step]\label{lem:ringone}
+Uniformly for $E\in J$ and $n\in\mathbb Z/N$:
+\begin{enumerate}
+\item[(a)] $K_n=M(\theta_n)^{-1}\operatorname{diag}(1,\rho_n)M(\theta_{n-1})$, $\det K_n=|1+p_n|^2-|q_n|^2=\rho_n\sin\theta_{n-1}/\sin\theta_n$, $|p_n|+|q_n|\le Ce_n$, $|s_n|\le Ce_n$.
+\item[(b)] $|\operatorname{Im}p_n-\frac12\delta_n|\le C(\delta_n^2+|\rho_n-1|)$.
+\item[(c)] $|s_n-s_{n-1}|\le C\bigl(|\delta_n-\delta_{n-1}|+\delta_n^2+\delta_{n-1}^2+|\rho_n-1|+|\rho_{n-1}-1|\bigr)$.
+\item[(d)] $\sum_ne_n\le C$, $\sum_ne_n^2\le C/L$, $\sum_n\bigl(|\delta_n-\delta_{n-1}|+|\rho_n-1|\bigr)\le C\varepsilon_\circ$; consequently $\sum_n|s_n-s_{n-1}|\le C\varepsilon_\circ$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $S_n^{-1}=M(\theta_n)^{-1}\operatorname{diag}(1,r_n^{-1})$ gives the formula, and $\det M(\theta)=-\sin\theta$ gives the determinant. $K_n$ is a real-analytic function of $(\theta_{n-1},\delta_n,\rho_n)$ on the compact set
+$\theta\in[\eta,\pi-\eta]$, $|\delta|\le\delta_*$, $\rho\in[\frac12,2]$ and equals $\Id$ at $(\delta,\rho)=(0,1)$; hence $|p_n|+|q_n|\le Ce_n$, and $|\lambda_n-1|\ge c$ gives $|s_n|\le Ce_n$.
+(b) To first order in $(\delta,\rho-1)$ (direct expansion of $K_n=M(\theta_n)^{-1}\operatorname{diag}(1,\rho_n)M(\theta_{n-1})$) $p=-\frac{\mathrm i\delta}{\lambda-1}+\frac{(\rho-1)\lambda}{\lambda-1}$ with $\lambda=\e^{2\mathrm i\theta}$, and $-\mathrm i/(\lambda-1)=\frac12\mathrm i-\frac12\cot\theta$, so
+$\operatorname{Im}p=\frac12\delta+O(|\rho-1|)$; the remainder is $O(\delta^2+|\rho-1|)$. Also $q=\frac{(\mathrm i\delta+\rho-1)\lambda}{\lambda-1}+O(e^2)$.
+(c) $s_n=F(\theta_{n-1},\delta_n,\rho_n)$ with $F=q/(\e^{2\mathrm i(\theta+\delta)}-1)$ analytic and vanishing at $(\delta,\rho)=(0,1)$, so $F=\delta F_1+(\rho-1)F_2$ with $F_{1,2}$ analytic (Hadamard). Then
+$s_n-s_{n-1}=(\delta_n-\delta_{n-1})F_1+\delta_{n-1}[F_1(\cdot_n)-F_1(\cdot_{n-1})]+(\rho_n-1)F_2(\cdot_n)-(\rho_{n-1}-1)F_2(\cdot_{n-1})$, and the bracket is $\le C(|\delta_{n-1}|+|\delta_n-\delta_{n-1}|+|\rho_n-1|+|\rho_{n-1}-1|)$ with $|\delta_{n-1}|\le C$.
+(d) $\theta_n=\Theta(a_n,a_{n-1},b_n)$ with $\Theta=\arccos\frac{E-b}{2\sqrt{aa'}}$ smooth on a compact set (by (F$_g$) at $E\in J$). So $|\delta_n|\le C(|\Delta a|+|\Delta b|)\le C/L$ and, by Taylor expansion,
+$|\delta_n-\delta_{n-1}|\le C(|\Delta^2a_{n-1}|+|\Delta^2a_{n-2}|+|\Delta^2b_{n-1}|+L^{-2})$, whose sum over the ring is $\le C(\mathcal V+L^{-1})$. Next $\log\rho_n=-\frac12\Delta^2\log a_{n-1}$, so $|\rho_n-1|\le C(|\Delta^2a_{n-1}|+L^{-2})$ and
+$\sum|\rho_n-1|\le C\varepsilon_\circ$. Thus $\sum e_n\le CN/L+C\le C$, $\sum e_n^2\le C\sum e_n/L\le C/L$, and (c) gives the last claim.
+\end{proof}
+
+\paragraph{Step 2: the monodromy in a dressed rotating frame.} For $0\le n\le N$ put $\Phi_n=\sum_{r=1}^n\theta_r$ (so $\Phi_N=\Phi(E)$), $x_n=\e^{2\mathrm i\Phi_{n-1}}$ ($x_{n+1}=\lambda_nx_n$, $x_1=1$), $\eta_n=\e^{\mathrm i\Phi_n}\zeta_n$ and $v_n=(\eta_n,\bar\eta_n)^{\mathsf T}$. Then
+\begin{equation}
+ v_n=\mathcal G_nv_{n-1},\qquad\mathcal G_n=\begin{pmatrix}1+p_n&q_nx_n\\ \bar q_n\bar x_n&1+\bar p_n\end{pmatrix},\qquad (1\le n\le N).                         \label{eq:ringstep}
+\end{equation}
+Free propagation is $\eta_n=\eta_{n-1}$; the off-diagonal entries carry the oscillating phase $x_n=\e^{2\mathrm i\Phi_{n-1}}$ and are of size $e_n$, with $\sum e_n=O(1)$, so one cannot expand the product naively.
+Remove the first-order off-diagonal part by the near-identity change of variables (periodic $s_0:=s_N$)
+\[
+ \Upsilon_n=\begin{pmatrix}1&s_nx_{n+1}\\ \bar s_n\bar x_{n+1}&1\end{pmatrix}\quad(0\le n\le N),\qquad \mathcal G_n'=\Upsilon_n^{-1}\mathcal G_n\Upsilon_{n-1}.
+\]
+\begin{lemma}[Monodromy normal form]\label{lem:ringmono}
+Let $E\in J$, $L\ge L_0$. Then $\mathcal G'_n=\begin{psmallmatrix}d_n&x_ny_n\\ \bar x_n\bar y_n&\bar d_n\end{psmallmatrix}$ with $|d_n-1|\le Ce_n$, $|\arg d_n-\frac12\delta_n|\le C\zeta_n$ and $|y_n|\le C\zeta_n$, where
+\[
+ \zeta_n:=|s_n-s_{n-1}|+e_n^2+e_{n-1}^2+|\rho_n-1|,\qquad\sum_n\zeta_n\le C\varepsilon_\circ .
+\]
+The product $G'_n=\mathcal G'_n\cdots\mathcal G_1'=\begin{psmallmatrix}\mathfrak a'_n&\beta'_n\\ \bar\beta'_n&\bar{\mathfrak a}'_n\end{psmallmatrix}$ satisfies, for $0\le n\le N$,
+\begin{enumerate}
+\item[(a)] $|\beta'_n|\le C\varepsilon_\circ$;
+\item[(b)] $|\mathfrak a'_n|^2-|\beta'_n|^2=\dfrac{1-|s_0|^2}{1-|s_n|^2}\,\dfrac{r_0\sin\theta_0}{r_n\sin\theta_n}$, hence $|\mathfrak a'_n|\ge c$;
+\item[(c)] $|\arg\mathfrak a'_n-\frac12(\theta_n-\theta_0)|\le C\varepsilon_\circ$ (continuous argument, $\mathfrak a'_0=1$).
+\end{enumerate}
+Consequently every real solution satisfies, for $0\le n\le N$ (with $\alpha_n$ a continuous lift)
+\begin{equation}
+ |Z_n|^2r_n\sin\theta_n=|Z_0|^2r_0\sin\theta_0\,(1+O(\varepsilon_\circ)),\qquad \alpha_n=\alpha_0-\Phi_n+\tfrac12(\theta_n-\theta_0)+O(\varepsilon_\circ),                      \label{eq:ringunif}
+\end{equation}
+uniformly in $E\in J$, $n$ and the initial vector. The monodromy $U(E)=S_0^{-1}\mathfrak M(E)S_0$ of $Z$ ($S_N=S_0$) acts as $\zeta\mapsto\mathfrak a\zeta+\beta\bar\zeta$, with
+\begin{equation}
+ |\mathfrak a|^2-|\beta|^2=1,\qquad |\beta(E)|\le C\varepsilon_\circ,\qquad |\arg\mathfrak a(E)+\Phi(E)|\le C\varepsilon_\circ,\qquad \mathfrak t(E)=2\operatorname{Re}\mathfrak a(E).          \label{eq:ringbeta}
+\end{equation}
+More precisely $|\beta|\le C\bigl(\sum_n\zeta_n+L^{-1}\operatorname{dist}(\Phi(E),\pi\mathbb Z)+\varepsilon_\circ/L\bigr)$.
+\end{lemma}
+\begin{proof}
+\emph{The dressed step.} Write $\kappa_1=1+p_n$, $\kappa_2=q_n$ and $x=x_n$. Then $\mathcal G_n\Upsilon_{n-1}=\begin{psmallmatrix}\kappa_1+\kappa_2\bar s_{n-1}&x(\kappa_1s_{n-1}+\kappa_2)\\ \cdot&\cdot\end{psmallmatrix}$,
+and multiplying by $\Upsilon_n^{-1}=(1-|s_n|^2)^{-1}\begin{psmallmatrix}1&-s_nx_{n+1}\\ -\bar s_n\bar x_{n+1}&1\end{psmallmatrix}$, with $x_{n+1}=\lambda_nx_n$, gives $\mathcal G_n'$ of the stated form with
+\begin{align*}
+ d_n&=(1-|s_n|^2)^{-1}\bigl[1+p_n+q_n\bar s_{n-1}-\lambda_ns_n(1+\bar p_n)\bar s_{n-1}-\lambda_ns_n\bar q_n\bigr],\\
+ y_n&=(1-|s_n|^2)^{-1}\bigl[(s_{n-1}-s_n)+p_ns_{n-1}-\lambda_n\bar p_ns_n-\lambda_n\bar q_ns_ns_{n-1}\bigr],
+\end{align*}
+where in $y_n$ we used $s_n(\lambda_n-1)=q_n$: this is exactly the choice of $s_n$ that cancels the first-order off-diagonal term $q_n-s_n(\lambda_n-1)$ (the Abel summation of the paper, carried out once and for all).
+By Lemma~\ref{lem:ringone}, $|y_n|\le C(|s_n-s_{n-1}|+e_ne_{n-1}+e_n^2)\le C\zeta_n$, $d_n=1+p_n+O(e_n^2+e_{n-1}^2)$ and so, by Lemma~\ref{lem:ringone}(b), $|\arg d_n-\frac12\delta_n|\le C(\delta_n^2+|\rho_n-1|+e_n^2+e_{n-1}^2)\le C\zeta_n$; $\sum\zeta_n\le C\varepsilon_\circ$ by Lemma~\ref{lem:ringone}(d).
+
+\emph{(a)--(c).} The matrices $\mathcal G'_n$ have the conjugation-symmetric form, hence so does the product, and $\mathfrak a'_n=d_n\mathfrak a'_{n-1}+x_ny_n\bar\beta'_{n-1}$, $\beta'_n=d_n\beta'_{n-1}+x_ny_n\bar{\mathfrak a}'_{n-1}$.
+With $m_n=|\mathfrak a_n'|+|\beta'_n|$ we get $m_n\le(1+Ce_n+C\zeta_n)m_{n-1}$, so $m_n\le\exp(C\sum e+C\sum\zeta)\le C$ (as $\sum e_n\le C$); then $|\beta'_n|\le(1+Ce_n)|\beta'_{n-1}|+C\zeta_n$ gives $|\beta'_n|\le C\sum_k\zeta_k\le C\varepsilon_\circ$: this is (a).
+(b) $\det\mathcal G'_n=\frac{1-|s_{n-1}|^2}{1-|s_n|^2}\det K_n$ and $\det K_n=\rho_n\sin\theta_{n-1}/\sin\theta_n$ telescope. Since $r_n\in[c,C]$, $\sin\theta_n\ge c$, $|\mathfrak a_n'|\ge c$.
+(c) By (b), $\mathfrak a'_n=d_n\mathfrak a'_{n-1}(1+\chi_n)$ with $|\chi_n|\le C\zeta_n|\beta'_{n-1}|\le C\zeta_n\varepsilon_\circ$, so $\arg\mathfrak a'_n=\sum_{k\le n}\arg d_k+O(\varepsilon_\circ^2)=\frac12\sum_{k\le n}\delta_k+O(\varepsilon_\circ)=\frac12(\theta_n-\theta_0)+O(\varepsilon_\circ)$.
+
+\emph{Undoing the dressing.} $v_n=\Upsilon_nG'_n\Upsilon_0^{-1}v_0$ and $\eta_0=\zeta_0$. Write $\sigma_n=s_nx_{n+1}$, so $\sigma_0=s_N$, $|\sigma_n|\le C/L\le C\varepsilon_\circ$. Multiplying out,
+\[
+ \eta_n=\mathfrak a_n\eta_0+\beta_n\bar\eta_0,\quad \mathfrak a_n=\mathfrak a_n'+O(\varepsilon_\circ/L),\quad \beta_n=\beta'_n+\sigma_n\bar{\mathfrak a}'_n-\sigma_0\mathfrak a'_n+O(\varepsilon_\circ/L),
+\]
+so $|\beta_n|\le C\varepsilon_\circ$ and $|\mathfrak a_n|\ge c$. Then $|\eta_n|=|\mathfrak a_n||\eta_0|(1+O(\varepsilon_\circ))$ with $|\mathfrak a_n|^2=\frac{r_0\sin\theta_0}{r_n\sin\theta_n}(1+O(\varepsilon_\circ^2))$ by (b), and $\arg\eta_n=\arg\eta_0+\arg\mathfrak a_n'+O(\varepsilon_\circ)$; since $|Z_n|=|\eta_n|$ and $\alpha_n=-\Phi_n+\arg\eta_n$ this is \eqref{eq:ringunif}.
+For $n=N$: $\zeta_N=\e^{-\mathrm i\Phi(E)}\eta_N$, so $U$ acts as $\mathfrak a=\e^{-\mathrm i\Phi}\mathfrak a_N$, $\beta=\e^{-\mathrm i\Phi}\beta_N$. The unimodularity $|\mathfrak a|^2-|\beta|^2=\det U=1$ follows from $\det$ of the real matrix (and from (b), because $s_N=s_0$, $r_N=r_0$, $\theta_N=\theta_0$). By (c), $\arg\mathfrak a'_N=O(\varepsilon_\circ)$ because $\theta_N=\theta_0$, which gives the second and third claims of \eqref{eq:ringbeta}. The refined bound: $\sigma_N=s_N\e^{2\mathrm i\Phi}$, so
+$\sigma_N\bar{\mathfrak a}'_N-\sigma_0\mathfrak a'_N=s_N|\mathfrak a'_N|\bigl(\e^{2\mathrm i(\Phi-\arg\mathfrak a'_N)}-1\bigr)$ has modulus $\le C|s_N|(\operatorname{dist}(\Phi,\pi\mathbb Z)+\varepsilon_\circ)$. Finally the real matrix of $U$ is $\begin{psmallmatrix}\operatorname{Re}\mathfrak a+\operatorname{Re}\beta&-\operatorname{Im}\mathfrak a+\operatorname{Im}\beta\\ \operatorname{Im}\mathfrak a+\operatorname{Im}\beta&\operatorname{Re}\mathfrak a-\operatorname{Re}\beta\end{psmallmatrix}$, whose trace is $2\operatorname{Re}\mathfrak a$, and $\operatorname{tr}U=\operatorname{tr}\mathfrak M$.
+\end{proof}
+
+\paragraph{Step 3: Floquet counting.} For $E\in J$, $|\mathfrak a(E)e^{\mathrm i\Phi(E)}-1|\le C\varepsilon_\circ$ by \eqref{eq:ringbeta}, so $\chi(E):=\arg(\e^{\mathrm i\Phi}\mathfrak a)\in(-\frac\pi2,\frac\pi2)$ is a continuous function with $|\chi|\le C\varepsilon_\circ$, and
+\begin{equation}
+ \mathfrak t(E)=2|\mathfrak a(E)|\cos\tilde\Phi(E),\qquad \tilde\Phi:=\Phi-\chi,\quad |\mathfrak a|=\sqrt{1+|\beta|^2}\in[1,1+C\varepsilon_\circ^2],\quad|\tilde\Phi-\Phi|\le C\varepsilon_\circ.          \label{eq:ringtrace}
+\end{equation}
+(One does \emph{not} need any bound on $\tilde\Phi'$ or $|\beta|'$: $\Phi$ is explicit and monotone, $\tilde\Phi$ only has to be $C\varepsilon_\circ$-close to it.)
+\begin{lemma}[Counting]\label{lem:ringfloquet}
+For $L\ge L_0$, with $C_1$ large: (a) every zero $E\in J$ of $\mathfrak t-2$ satisfies $\operatorname{dist}(\Phi(E),2\pi\mathbb Z)\le C_1\varepsilon_\circ$, and no zero of $\mathfrak t+2$ in $J$ has $\operatorname{dist}(\Phi,2\pi\mathbb Z)\le\pi/4$;
+(b) if $E_m^*\in[\mu-\frac32\delta_1,\mu+\frac32\delta_1]$, then $\mathfrak t-2$ has exactly two zeros in $\{E:|\Phi(E)-\Phi(E^*_m)|\le\pi/4\}$, counted with multiplicity, and both lie in $I_m$.
+\end{lemma}
+\begin{proof}
+(a) By \eqref{eq:ringtrace}, $\mathfrak t=2$ means $\cos\tilde\Phi=(1+|\beta|^2)^{-1/2}$, i.e.\ $\operatorname{dist}(\tilde\Phi,2\pi\mathbb Z)=\arctan|\beta|\le C\varepsilon_\circ$, and $\mathfrak t=-2$ means $\operatorname{dist}(\tilde\Phi,2\pi\mathbb Z+\pi)\le C\varepsilon_\circ$.
+
+(b) Let $W=\{E:|\Phi(E)-\Phi(E^*_m)|\le\pi/4\}$; by \eqref{eq:ringS} it is an interval of length $\le C/L$ around $E_m^*$, contained in $J$. By (a) all zeros of $\mathfrak t\mp2$ in $W$ are zeros of $\mathfrak t-2$ and lie in $I_m$ (use $|\Phi'|\ge cL$).
+
+\emph{Existence.} Since $\tilde\Phi$ is continuous and $|\tilde\Phi-\Phi|\le C\varepsilon_\circ$, there is $E^\sharp\in W$ with $\tilde\Phi(E^\sharp)=\Phi(E^*_m)$ ($\in2\pi\mathbb Z$). There $\mathfrak t(E^\sharp)=2|\mathfrak a|\ge2$. If $|\mathfrak a(E^\sharp)|>1$, then $\mathfrak t(E^\sharp)>2$; let $G$ be the component of $\{E\in J:\mathfrak t(E)>2\}$ containing $E^\sharp$, an open interval. On $G$, $|\mathfrak a|\cos\tilde\Phi>1$, so $\cos\tilde\Phi>0$ and, $\tilde\Phi$ being continuous with $\tilde\Phi(E^\sharp)=\Phi(E^*_m)$, $\tilde\Phi$ stays in $(\Phi(E^*_m)-\frac\pi2,\Phi(E^*_m)+\frac\pi2)$ on $G$. As $|\tilde\Phi-\Phi|\le C\varepsilon_\circ$ and $|\Phi'|\ge cL$, $G$ stays within distance $C/L\ll\delta_1$ of $E^*_m$, hence away from $\partial J$, and so $G=(E_-,E_+)$ is a gap of (F2) with $\mathfrak t(E_\pm)=2$ and $E_-<E_+$. By (a), $E_\pm\in I_m\subset W$: two distinct zeros. If $|\mathfrak a(E^\sharp)|=1$ then $\beta(E^\sharp)=0$, $\mathfrak a=\e^{-\mathrm i\tilde\Phi}=1$, so $U=\Id$, $\mathfrak M(E^\sharp)=\Id$, and $E^\sharp$ is a double zero by (F1).
+
+\emph{Uniqueness.} The zeros of $\mathfrak t-2$ in $W$ are edges of gaps (or of collapsed gaps) of (F2), none of which is an edge of a band adjacent to a zero of $\mathfrak t+2$ inside $W$. Suppose $\mathfrak t-2$ had a zero $E_k$ in $W$ other than the (double or distinct) pair $\{E_{2j-1},E_{2j}\}\ni E_\pm$ found above, say $k<2j-1$ (the case $k>2j$ is symmetric). Then $E_{2j-2}\in[E_k,E_{2j-1})\subset W$, and $E_{2j-2},E_{2j-1}$ are the two edges of a band, so by (F2) $\mathfrak t(E_{2j-2})=-\mathfrak t(E_{2j-1})=-2$: a zero of $\mathfrak t+2$ in $W$, contradicting (a).
+\end{proof}
+
+\paragraph{Step 4: proof of Lemma~\ref{lem:ringlevels}.}
+\emph{(i)} Eigenvalues are the zeros of $\mathfrak t-2$ (F1). Every eigenvalue $E$ with $|E-\mu|\le\delta_1$ has $\operatorname{dist}(\Phi(E),2\pi\mathbb Z)\le C_1\varepsilon_\circ$ by Lemma~\ref{lem:ringfloquet}(a), hence $|E-E^*_m|\le C_1\varepsilon_\circ/(cL)$ for a unique $m$ (the $E^*_m$ are $\ge c/L$ apart by \eqref{eq:ringS}), and then $E^*_m\in[\mu-\frac32\delta_1,\mu+\frac32\delta_1]$ for large $L$; enlarging $C$ gives $E\in I_m$, and Lemma~\ref{lem:ringfloquet}(b) shows that each such $I_m$ contains exactly two eigenvalues. The width of $I_m$ is the splitting bound.
+
+\emph{(ii)} From $\Phi(E^*_{m'})-\Phi(E^*_m)=-2\pi(m'-m)$ and $\Phi'=-S$: $2\pi(m'-m)=\int_{E^*_m}^{E^*_{m'}}S(E)\,\dd E$. By \eqref{eq:ringS}, $S(E)\le CL$ gives the last claim, and for $E^*_m,E^*_{m'}$ within $\eta$ of $E_*$, $S(E)=S_*(1+O(\eta))$, hence $(E^*_{m'}-E^*_m)S_*=2\pi(m'-m)(1+O(\eta))$. Since eigenvalues in $I_m,I_{m'}$ differ from $E^*_m,E^*_{m'}$ by $O(\varepsilon_\circ/L)$ and $S_*\le CL$ this gives the claim; for consecutive shells use $\eta=C/L\le C\varepsilon_\circ$.
+
+\emph{(iii)} Let $\varphi$ be a normalised eigenvector with $|E-\mu|\le\delta_1$; it is a periodic real solution, so \eqref{eq:ringunif} applies with $Z_0$ its initial vector. As $r_n\sin\theta_n\in[c,C]$, $|Z_n|\asymp|Z_0|$ for all $n$, and $|\Psi_n|\asymp|Z_n|$ since $S_n,S_n^{-1}$ are bounded. With $|\Psi_n|^2=a_n(\varphi(n+1)^2+\varphi(n)^2)$:
+$\varphi(n)^2\le C|Z_0|^2$ for all $n$ while $2=\sum_n(\varphi(n+1)^2+\varphi(n)^2)=\sum_n|\Psi_n|^2/a_n\ge cL|Z_0|^2$. Hence $\varphi(n)^2\le C|Z_0|^2\le C/L$. (No oscillatory summation is needed; also the same bound holds for every unit vector of a doubly degenerate eigenspace.)
+
+\emph{(iv)} Let $E\in I_m$ be an eigenvalue and $u$ its eigenvector, $\|u\|=1$. By \eqref{eq:ringunif}, with $\mathcal N=|Z_0|^2r_0\sin\theta_0$, $u_n^2=|Z_n|^2\cos^2\alpha_n/a_{n-1}=2\mathcal Nw_n(E)\cos^2\alpha_n(1+O(\varepsilon_\circ))$ (using $a_{n-1}r_n=\bar a_n$), and
+$\cos\alpha_n=\cos(\Xi_n(E)-\vartheta)+O(\varepsilon_\circ)$ with $\Xi_n(E)=\Phi_n(E)-\frac12\theta_n(E)$, $\vartheta=\alpha_0-\frac12\theta_0$; so $u_n=\sqrt{2\mathcal Nw_n(E)}\,(\cos(\Xi_n(E)-\vartheta)+O(\varepsilon_\circ))$.
+Now $\sum_nw_n\cos(2\Xi_n-2\vartheta)=O(1)$ by Abel summation (the phase advances by $2\theta_n+O(L^{-1})$ per site, $2\theta_n\in[2\eta,2\pi-2\eta]$, and $\sum|\Delta w_n|\le C$), so $1=\|u\|^2=\mathcal NS(E)(1+O(\varepsilon_\circ))$. Moreover $|\partial_E\Xi_n|\le\sum_rw_r+w_n\le CL$ and $|E-E_m^*|\le C\varepsilon_\circ/L$, hence $\Xi_n(E)=\Xi_n^{(m)}+O(\varepsilon_\circ)$ and $w_n(E)/S(E)=c^{(m)}_n(1+O(\varepsilon_\circ/L))$; so
+\begin{equation}
+ \varphi_{m,s}(n)=\sqrt{2c^{(m)}_n}\bigl(\cos(\Xi^{(m)}_n-\vartheta_s)+O(\varepsilon_\circ)\bigr)\quad\text{uniformly in }n,                                       \label{eq:ringwkb}
+\end{equation}
+for the normalised eigenvectors $\varphi_{m,\pm}$ (in the case $E_{m,+}=E_{m,-}$ take any orthonormal basis of the eigenspace). The error vector has $\ell^2$-norm $\le C\varepsilon_\circ$ since $\sum2c_n=2$. The functions $\mathrm e^{\pm2\mathrm i\Xi_n}c_n$ sum to $O(1/L)$ by Abel
+summation, which gives $\langle\psi_+,\psi_-\rangle=O(L^{-1})$ (while $\|\psi_\pm\|^2=\sum_nc_n=1$), and, by the same computation, $0=\langle\varphi_{m,+},\varphi_{m,-}\rangle=\cos(\vartheta_+-\vartheta_-)+O(\varepsilon_\circ)$, i.e.\ $\vartheta_+-\vartheta_-=\frac\pi2+O(\varepsilon_\circ)$ mod $\pi$.
+By \eqref{eq:ringwkb}, $\varphi_{m,s}=\cos\vartheta_sf_c+\sin\vartheta_sf_s+O(\varepsilon_\circ)$ in $\ell^2$, with $f_c=\sqrt{2c^{(m)}}\cos\Xi^{(m)}$, $f_s=\sqrt{2c^{(m)}}\sin\Xi^{(m)}$ spanning the same complex plane as $\psi_\pm$. Hence each unit vector of $\mathcal D_m$ is within $C\varepsilon_\circ$ of that plane; as both spaces are two-dimensional, $\|\Pi_m-\Pi_m^{\rm WKB}\|\le C\varepsilon_\circ$.
+Finally $\Xi^{(m)}_n-\Xi^{(m+d)}_n=\int_{E^*_m}^{E^*_{m+d}}\bigl(\sum_{r\le n}w_r(E)-\frac12w_n(E)\bigr)\dd E=(E^*_{m+d}-E^*_m)\bigl(S_*\sigma_n(1+O(\eta))+O(1)\bigr)$ and $(E^*_{m+d}-E^*_m)S_*=2\pi d(1+O(\eta))$ by (ii); likewise $|w_n(E^*_m)-w_n(E^*_{m+d})|\le C\eta$ and $|S(E^*_m)-S(E^*_{m+d})|\le CL\eta$. \qed
+
+\begin{remark}[Size of the backscattering entry]\label{rem:ringbeta}
+By \eqref{eq:ringbeta} and the refined bound, $|\beta(E)|\le C(\sum_n\zeta_n+L^{-1}\operatorname{dist}(\Phi,\pi\mathbb Z)+\varepsilon_\circ/L)$ with $\sum\zeta_n\le C\varepsilon_\circ$. The boundary terms of the Abel summation, of size $|s_N|\le C/L$, carry the factor $\e^{2\mathrm i\Phi(E)}-1$ and cancel at every doublet energy; what is left is $\sum|s_n-s_{n-1}|+\sum e_n^2\le C(\mathcal V+L^{-1})$,
+where $L^{-1}$ comes from the products $(\Delta a)^2$ of the smooth part, and one Abel summation cannot remove it (a second one needs third differences, which (S$_1$), (V) do not control). So $|\beta|\le C(L^{-1}+\mathcal V)$ and a doublet splitting $O(L^{-2}+L^{-1}\mathcal V)$ is the output of the method, as needed in Proposition~\ref{prop:ringcomm}.
+\classN\ It is attained in the class: for $a_n=1+0.4|\sin(\pi n/N)|$ (one kink, $\mathcal V\asymp L^{-1}$) the largest splitting times $L^2$ is $3.24$--$3.32$ for $N=100,\dots,800$, flat in $N$, while for rings with trigonometric $a,b$ it is below $10^{-6}$ for $N\ge200$ (round-off level).
+\end{remark}
+\subsubsection{The commutator with the travel-time operator on a ring}
+Fix $n_F$ with $E_{n_F}<E_{n_F+1}$ (levels increasing), $\mu_F=\frac12(E_{n_F}+E_{n_F+1})$ with $|\mu_F-\mu|\le\delta_1/2$, $H=Y-\mu_F$, $P=\Id(H\le0)$ (rank $n_F$), and take $E_*=\mu_F$ in the notation
+above: $\theta_n,w_n,\varpi_r,S,\tau_n,\omega$ are computed at $\mu_F$. For real $\phi,c_0$ put
+\[
+ \mathcal G_n=\cos2\pi(\tau_n-\phi),\qquad g_n=\mathcal G_n-c_0,\qquad T=gH+Hg,\qquad c=\operatorname{diag}(\mathcal G_n)
+\]
+($n\in\mathbb Z/N$; $\tau_N=1$ makes $g$ periodic). The shell $\mathcal D_m$ is \emph{closed at the filling} $n_F$ if $E_{n_F}$ and $E_{n_F+1}$ belong to different doublets of Lemma~\ref{lem:ringlevels}(i)
+(equivalently $E_{n_F+1}-E_{n_F}\ge\omega/2$, by Lemma~\ref{lem:ringlevels}(i),(ii)); the filling is \emph{open} if they belong to the same doublet. Counted from the top, closed fillings are those with an odd number of empty levels,
+$N-n_F$ odd; for even $N$ this is $n_F$ odd, for odd $N$ it is $n_F$ even.
+
+\begin{lemma}[Fermi-surface division on the ring]\label{lem:ringdiv}\classP
+Let $(Y,\mu)$ be in the ring class, $\mu_F\in[\mu-\delta_1,\mu+\delta_1]$ arbitrary (not necessarily a gap midpoint), $H=Y-\mu_F$, $\theta_n,w_n,\varpi,S,\tau,\omega,g,c$ as above computed at $\mu_F$, $\varsigma_n=|\Delta^2a_n|+|\Delta^2b_n|$ and $Q=\operatorname{ad}_H^2(g)-\omega^2c$. There are a real symmetric cyclic tridiagonal $B_1$ and a real symmetric cyclic pentadiagonal $R$ with
+\begin{multline*}
+ Q=\{H,B_1\} \\
+   +R,\qquad\|B_1\|\le CL^{-2}, \\
+   \qquad|R_{nm}|\le CL^{-1}\Bigl(L^{-2}+\sum_{|j-n|\le6}\varsigma_j\Bigr), \\
+   \quad\sum_{n,m}|R_{nm}|\le C(L^{-2}+L^{-1}\mathcal V),
+\end{multline*}
+uniformly in $\phi,c_0$ and $\mu_F$.
+\end{lemma}
+\begin{proof}
+This is the proof of Lemma~C.7 with the set $\mathcal E$ of exceptional sites empty: Steps~1--5 of that proof involve only the coefficients within distance $6$ of $n$, never use a chain end or a layer, and use of the profile only through
+(i) the increments $\delta_n=u_{n+1}-u_n$ of the phase $u_n=2\pi(\tau_n-\phi)$, namely $\delta_n=\omega\varpi_{n+1}$ with $\omega=2\pi/S$, and (ii) that $g=\cos u-c_0$, the constant $c_0$ dropping out of $\operatorname{ad}_H^2g$. We list the steps, writing $h=L^{-1}$,
+$B_n=b_n-\mu_F$ (not to be confused with the matrix $B_1$), $p_n=g_{n+1}-g_n$, $\Delta^2g_n=g_{n+2}-2g_{n+1}+g_n$ and $\varepsilon_2(n)=L^{-2}+\sum_{|j-n|\le6}\varsigma_j$.
+
+\emph{Step 1 (data).} By (S$_1$), (F$_g$): $w_n=(4a_na_{n-1}-B_n^2)^{-1/2}$ is a smooth function of $(a_n,a_{n-1},b_n)$ on a compact set, so $|\Delta w|,|\Delta\varpi|\le Ch$ and $|\Delta^2w|,|\Delta^2\varpi|\le C\varepsilon_2(n)$. Hence
+$\delta_n\asymp h$, $|\Delta\delta_n|\le Ch^2$, $|\Delta^2\delta_n|\le Ch\varepsilon_2$ and, from the trigonometric identities for $\cos(u+\delta)$, $|p_n|\le Ch$, $|\Delta^2g_n|\le Ch^2$, $|\Delta^3g_n|\le Ch\varepsilon_2$ ($\Delta^3g_n=\Delta^2g_{n+1}-\Delta^2g_n$). The nonzero entries of $Q$ are
+$Q_{n,n+2}=a_na_{n+1}\Delta^2g_n$, $Q_{n,n+1}=-a_np_n\Delta B_n$, $Q_{nn}=-2(a_n^2p_n-a_{n-1}^2p_{n-1})-\omega^2\mathcal G_n$, all $O(h^2)$.
+
+\emph{Step 2 (the matrix $B_1$).} With $\kappa_n=\frac14(\Delta^2g_{n-1}+\Delta^2g_n)$, $\gamma_n=a_n\kappa_n$, $r_n=-p_n\Delta B_n-\kappa_n(B_n+B_{n+1})$, $\beta_n=\frac14(r_{n-1}+r_n)$ let $B_1$ be cyclic tridiagonal with diagonal $\beta_n$ and entry $\gamma_n$ at
+$(n,n+1)$ and $(n+1,n)$; all entries are $O(h^2)$, so $\|B_1\|\le CL^{-2}$. $R:=Q-\{H,B_1\}$ is pentadiagonal and
+$\{H,B_1\}_{n,n+2}=a_n\gamma_{n+1}+a_{n+1}\gamma_n$, $\{H,B_1\}_{n,n+1}=a_n(\beta_n+\beta_{n+1})+\gamma_n(B_n+B_{n+1})$, $\{H,B_1\}_{nn}=2B_n\beta_n+2a_n\gamma_n+2a_{n-1}\gamma_{n-1}$.
+
+\emph{Step 3 (off-diagonal entries).} $R_{n,n+2}=-\frac14a_na_{n+1}(\Delta^3g_n-\Delta^3g_{n-1})=O(h\varepsilon_2)$, and since $Q_{n,n+1}-\gamma_n(B_n+B_{n+1})=a_nr_n$, $R_{n,n+1}=-\frac14a_n(r_{n+1}-2r_n+r_{n-1})=O(h\varepsilon_2)$.
+
+\emph{Step 4 (diagonal entries reduce to a symbol).} With $\cos\theta_n=-B_n/(2\bar a_n)$: $R_{nn}=q_n+O(h\varepsilon_2)$, $q_n=Q_{nn}+\cos\theta_n(Q_{n-1,n}+Q_{n,n+1})+2\cos2\theta_nQ_{n-1,n+1}$.
+
+\emph{Step 5 ($q_n=O(h\varepsilon_2)$).} Write $s=\sin u_n$, $c=\cos u_n$; then $q_n=sS_n+cC_n$ with $C_n=a_n^2\delta_n^2+a_{n-1}^2\delta_{n-1}^2-\omega^2-a_{n-1}a_n\cos2\theta_n(\delta_n^2+\delta_{n-1}^2)+O(h^3)$. Since $\delta_n,\delta_{n-1}=\omega w_n+O(h^2)$, $a_n,a_{n-1}=\bar a_n+O(h)$,
+$C_n=\omega^2[(2\bar a_nw_n\sin\theta_n)^2-1]+O(h^3)=O(h^3)$ because $2\bar a_nw_n\sin\theta_n=1$ (the statement that $\omega$ is the Fermi frequency). Next $S_n=\omega\Sigma_n+O(h^3)$ where, with $A'=a_n-a_{n-1}$, $B'=\frac12(B_{n+1}-B_{n-1})$, $W=\frac12(w_{n+1}-w_{n-1})$,
+$\Sigma_n=4\bar a_nwA'+w^{-2}W-wB_nB'+O(\varepsilon_2)$ and the exact identity $w_j^{-2}=4a_ja_{j-1}-B_j^2$ gives $w^{-2}W=-w(4\bar a_nA'-B_nB')+O(\varepsilon_2)$, so $\Sigma_n=O(\varepsilon_2)$, $S_n=O(h\varepsilon_2)$ and $q_n=O(h\varepsilon_2)$.
+The sum bound follows from $\sum_n\sum_{|j-n|\le6}\varsigma_j\le13\mathcal V$ and $N=L$.
+\end{proof}
+(The ring proof is the paper's, without exceptional sites.)
+
+\begin{proposition}[Commutator on the ring, closed shells]\label{prop:ringcomm}\classP
+Let $(Y,\mu)$ be in the ring class and let the filling $n_F$ be closed. Then, for all real $\phi,c_0$,
+\[
+ \|[T,P]\|\le C\,(L^{-2}+L^{-1}\mathcal V)\le CL^{-1-\kappa_V}.
+\]
+In particular this holds for the two-node profile: let $e_i=(n_i,n_i+1)$, $i=1,2$, be two links with $\kappa L\le n_2-n_1\le N-\kappa L$, $\tau_{c,i}=\frac12(\tau_{n_i}+\tau_{n_i+1})$, $k_i=\cos\pi(\tau_{n_i+1}-\tau_{n_i})$,
+$\bar\tau_c=\frac12(\tau_{c,1}+\tau_{c,2})$, $\Delta\tau_c=\tau_{c,2}-\tau_{c,1}$, and choose
+\begin{equation}
+ \tan2\pi(\phi-\bar\tau_c)=\frac{k_1-k_2}{k_1+k_2}\cot(\pi\Delta\tau_c),\qquad c_0=k_1\cos2\pi(\tau_{c,1}-\phi)=k_2\cos2\pi(\tau_{c,2}-\phi);          \label{eq:ringphi}
+\end{equation}
+then $g_{n_i}+g_{n_i+1}=0$, $T$ is tridiagonal with $T_{n_i,n_i+1}=0$, hence $[T,W]=0$ for $W=\Id_{\{n_1+1,\dots,n_2\}}$, and $\|[T,P]\|\le C(L^{-2}+L^{-1}\mathcal V)$. (The sign in \eqref{eq:ringphi} matters for $[T,W]=0$, not for the bound.)
+\end{proposition}
+\begin{proof}
+\emph{Reduction.} $c_0$ drops out: $T=T_{\mathcal G}-2c_0H$, where $T_{\mathcal G}=\mathcal GH+H\mathcal G$ ($\mathcal G=\operatorname{diag}(\mathcal G_n)$), and $[H,P]=0$. Let $\varphi_k$ be the eigenvectors, $x_k=\mu_F-E_k>0$ ($k\le n_F$), $y_l=E_l-\mu_F>0$ ($l>n_F$), $s=x_k+y_l=E_l-E_k$, $g_{lk}=\langle\varphi_l,g\varphi_k\rangle$. Since $[H,P]=0$, $[T,P]=X-X^*$ with $X=(1-P)TP$,
+$X_{lk}=(y_l-x_k)g_{lk}$ on the \emph{cross pairs} $l>n_F\ge k$, and $\|[T,P]\|=\|X\|$ ($X$ and $X^*$ have orthogonal domains and ranges). Write $J_1=[\mu-\delta_1,\mu+\delta_1]$ and let $m_0$ be the shell of $E_{n_F}$, so $E_{n_F+1}\in\mathcal D_{m_0+1}$ and $E_{n_F}$, $E_{n_F+1}$ are the upper, resp.\ lower, member of their doublets.
+
+\emph{Spacing.} By Lemma~\ref{lem:ringlevels}: (a) for a cross pair in $J_1\times J_1$ let $\Delta m\ge1$ be the shell difference; then $l-k\le2\Delta m+1\le3\Delta m$ and $s\ge E^*_{m(l)}-E^*_{m(k)}-C\varepsilon_\circ/L\ge c\Delta m/L\ge c(l-k)/L$.
+(b) The \emph{Fermi quartet} $\mathcal F=\mathcal D_{m_0+1}\times\mathcal D_{m_0}$ consists of the four cross pairs with $\Delta m=1$ (these are all of them). For every other cross pair in $J_1\times J_1$, $s\ge\frac32\omega$: if $s\le\eta_0':=L^{-4/5}$ then both levels are within $\eta_0'$ of $\mu_F$, $\Delta m\ge2$ and Lemma~\ref{lem:ringlevels}(ii) with $\eta=2\eta_0'$ gives $s\ge\omega\Delta m(1-C\eta_0')-C\varepsilon_\circ/S\ge1.9\omega$; if $s>\eta_0'$ then $s\gg\omega$. For a cross pair not in $J_1\times J_1$, $s\ge\delta_1/2\gg\omega$.
+(c) On $\mathcal F$, $E_k\in\{E_{n_F-1},E_{n_F}\}$, $E_l\in\{E_{n_F+1},E_{n_F+2}\}$, and since $\mu_F=\frac12(E_{n_F}+E_{n_F+1})$,
+$y_l-x_k=E_l+E_k-2\mu_F=(E_l-E_{n_F+1})+(E_k-E_{n_F})$, so $|y_l-x_k|\le\delta_{m_0}+\delta_{m_0+1}\le C\varepsilon_\circ/L$ (the splittings of Lemma~\ref{lem:ringlevels}(i)). For $l\ne k$, $g_{lk}=\langle\varphi_l,\mathcal G\varphi_k\rangle$, so $|g_{lk}|\le1$ and $|X_{lk}|\le C\varepsilon_\circ/L$ on $\mathcal F$, uniformly in $c_0$.
+
+\emph{The identity.} For $l\ne k$: $(\operatorname{ad}_H^2g)_{lk}=s^2g_{lk}$ (since $(\operatorname{ad}_H g)_{lk}=(E_l-E_k)g_{lk}$), $(\omega^2c)_{lk}=\omega^2g_{lk}$, and $\{H,B_1\}_{lk}=(E_l+E_k-2\mu_F)(B_1)_{lk}=(y_l-x_k)(B_1)_{lk}$. Lemma~\ref{lem:ringdiv} gives on cross pairs
+$(s^2-\omega^2)g_{lk}=(y-x)(B_1)_{lk}+R_{lk}$. With $\psi$ of Lemma~C.6(ii), $\psi(s/\omega)=s^2/(s^2-\omega^2)$ for $s\ge\frac32\omega$. Put $M_b=\frac{(y-x)^2}{(x+y)^2}\psi(\frac{x+y}\omega)$, $M_a=\frac{y-x}{(x+y)^2}\psi(\frac{x+y}\omega)$ on all cross pairs and
+$\tilde X=M_b\circ(B_1)_{\rm cr}+M_a\circ R_{\rm cr}$, $(\cdot)_{\rm cr}$ the cross block in the eigenbasis. By (b) and the identity, $X_{lk}=\tilde X_{lk}$ for all cross pairs outside $\mathcal F$; so $X=\tilde X+E_{\mathcal F}$, $E_{\mathcal F}$ supported on the four pairs of $\mathcal F$.
+
+\emph{Bound on $\tilde X$.} By Lemma~C.6(i),(ii) and submultiplicativity, $\|M_b\|_{\rm S}\le2C_\psi$, so $\|M_b\circ(B_1)_{\rm cr}\|\le2C_\psi\|B_1\|\le CL^{-2}$. For the $R$-term write $(M_a\circ R_{\rm cr})=\sum_{i,j}R_{ij}Z^{ij}$ with $Z^{ij}_{lk}=M_a(x_k,y_l)\varphi_l(i)\varphi_k(j)$ on cross pairs. Since $|y-x|\le x+y$ and $\psi\le C$, $|M_a|\le C/s$.
+For $E_k,E_l\in J_1$, Lemma~\ref{lem:ringlevels}(iii) and (a) give $|Z^{ij}_{lk}|\le(C/s)(C/L)\le C'/(l-k)=C'/(p+q+1)$ with $p=l-n_F-1$, $q=n_F-k$; entrywise domination by the Hilbert matrix $(p+q+1)^{-1}$, of norm $\pi$, bounds this part of $Z^{ij}$ by $C$ (here $\rho\equiv1$: no end, no weight).
+The remaining pairs have $s\ge\delta_1/2$, $|M_a|\le C$, and $\|\cdot\|_{\rm HS}\le C(\sum_l\varphi_l(i)^2)^{1/2}(\sum_k\varphi_k(j)^2)^{1/2}\le C$. So $\|Z^{ij}\|\le C$ and $\|M_a\circ R_{\rm cr}\|\le C\sum_{ij}|R_{ij}|\le C(L^{-2}+L^{-1}\mathcal V)$ by Lemma~\ref{lem:ringdiv}. Hence $\|\tilde X\|\le C(L^{-2}+L^{-1}\mathcal V)$.
+
+\emph{The quartet.} $\|E_{\mathcal F}\|\le4\max_{\mathcal F}(|X_{lk}|+|\tilde X_{lk}|)\le4(C\varepsilon_\circ/L+\|\tilde X\|)$. Therefore $\|[T,P]\|=\|X\|\le\|\tilde X\|+\|E_{\mathcal F}\|\le C(L^{-2}+L^{-1}\mathcal V)$.
+
+\emph{Two nodes.} $\frac12(\mathcal G_{n_i}+\mathcal G_{n_i+1})=\cos(\pi\delta_{c,i})\cos2\pi(\tau_{c,i}-\phi)=k_i\cos2\pi(\tau_{c,i}-\phi)$ (sum formula for cosine, $\tau_{n_i},\tau_{n_i+1}=\tau_{c,i}\mp\frac12\delta_{c,i}$), so $g_{n_i}+g_{n_i+1}=0$ iff $k_1\cos2\pi(\tau_{c,1}-\phi)=k_2\cos2\pi(\tau_{c,2}-\phi)=c_0$. With $\xi=2\pi(\phi-\bar\tau_c)$ and $D=\pi\Delta\tau_c$ the first equality reads $k_1\cos(\xi+D)=k_2\cos(\xi-D)$, i.e.
+$(k_1-k_2)\cos\xi\cos D=(k_1+k_2)\sin\xi\sin D$, which is \eqref{eq:ringphi}. $T_{nm}=(g_n+g_m)H_{nm}$ is tridiagonal with $T_{n_i,n_i+1}=(g_{n_i}+g_{n_i+1})a_{n_i}=0$, so $T$ does not connect the two sides of the cuts.
+\end{proof}
+\begin{remark}[The sign in \eqref{eq:ringphi}]\label{rem:ringphi}
+With the opposite sign, $\tan2\pi(\phi-\bar\tau_c)=\frac{k_2-k_1}{k_1+k_2}\cot\pi\Delta\tau_c$, one gets $g_{n_i}+g_{n_i+1}=O(k_1-k_2)\ne0$ and $[T,W]\ne0$; in a ring $k_1-k_2=O(L^{-2})$, which is
+the size that has to vanish.
+Neither the bound of the proposition nor $\|[T,P]\|$ depends on $\phi$.
+\end{remark}
+
+\begin{proposition}[Open shells, and the necessity of closure]\label{prop:ringopen}\classP
+Let the filling be open: $E_{n_F},E_{n_F+1}\in\mathcal D_m$ (if they coincide, $P=\sum_{k\le n_F}|\varphi_k\rangle\langle\varphi_k|$ for any orthonormal eigenbasis). Then for all real $\phi,c_0$
+\[
+ \|[T,P]\|\ge\tfrac\omega2\,(1-C\varepsilon_\circ),\qquad\omega=2\pi/S\asymp L^{-1}.
+\]
+\end{proposition}
+\begin{proof}
+Let $v=\varphi_{n_F+1}$, a unit vector of $\mathcal D_m$ with $Pv=0$; then $\|[T,P]\|=\|X^*\|\ge\|X^*v\|=\|PTv\|\ge\|\Pi_{m-1}Tv\|$, $\Pi_{m-1}$ the projection on the (occupied) shell $m-1$. Since $H$ commutes with $\Pi_{m-1}$, $\Pi_{m-1}Tv=(E_v-\mu_F)\Pi_{m-1}gv+H\Pi_{m-1}gv$ with $|E_v-\mu_F|=\frac12(E_{n_F+1}-E_{n_F})\le C\varepsilon_\circ/L$ and, on $\mathcal D_{m-1}$, $H=-\omega(1+O(\varepsilon_\circ))$ by Lemma~\ref{lem:ringlevels}(ii) ($\mu_F$ is the centre of $\mathcal D_m$ up to $C\varepsilon_\circ/L$).
+So $\|\Pi_{m-1}Tv\|\ge\omega(1-C\varepsilon_\circ)\|\Pi_{m-1}gv\|-C\varepsilon_\circ/L$. By Lemma~\ref{lem:ringlevels}(iv), $v=\alpha\psi_+^{(m)}+\beta\psi_-^{(m)}+O(\varepsilon_\circ)$ with $|\alpha|^2+|\beta|^2=1+O(\varepsilon_\circ)$, and $\Pi_{m-1}$ may be replaced by $\Pi^{\rm WKB}_{m-1}$ at cost $C\varepsilon_\circ$.
+Using $\Xi^{(m-1)}_n=\Xi^{(m)}_n+2\pi\sigma_n+O(L^{-1})$, $\tau_n=\sigma_n+O(L^{-1})$, $c^{(m-1)}_n=c_n^{(m)}(1+O(L^{-1}))$:
+$\langle\psi_+^{(m-1)},g\psi_+^{(m)}\rangle=\sum_nc_n\bigl[\tfrac12\e^{2\pi\mathrm i(\sigma_n-\phi)}+\tfrac12\e^{-2\pi\mathrm i(\sigma_n-\phi)}-c_0\bigr]\e^{-2\pi\mathrm i\sigma_n}+O(L^{-1})=\tfrac12\e^{-2\pi\mathrm i\phi}+O(L^{-1})$
+(Riemann sums of $\e^{-4\pi\mathrm i\sigma}$, $\e^{-2\pi\mathrm i\sigma}$ over $\sigma_n$, whose increments are $c_n\asymp L^{-1}$), $\langle\psi_-^{(m-1)},g\psi_-^{(m)}\rangle=\frac12\e^{2\pi\mathrm i\phi}+O(L^{-1})$, and the mixed elements
+$\sum_nc_ng_n\e^{\pm\mathrm i(\Xi^{(m-1)}_n+\Xi^{(m)}_n)}=O(L^{-1})$ by Abel summation (the phase advances by $2\theta_n+O(L^{-1})$, and $c_ng_n$ has total variation $O(L^{-1})$). So the matrix of $\Pi^{\rm WKB}_{m-1}g\Pi^{\rm WKB}_m$ in the bases $(\psi_\pm)$ is $\frac12\operatorname{diag}(\e^{-2\pi\mathrm i\phi},\e^{2\pi\mathrm i\phi})+O(L^{-1})$ and $\|\Pi_{m-1}gv\|=\frac12+O(\varepsilon_\circ)$.
+\end{proof}
+\begin{remark}\classN\
+ (checks 2, 3): $L^2\|[T,P]\|$ at closed shells stays bounded and converges ($3.9$--$4.0$ for the smooth ring and $3.36$--$3.40$ for the kink ring, $N=100,\dots,800$), and at open shells
+$\|[T,P]\|/\omega\to\frac12$, the equality in Proposition~\ref{prop:ringopen}, so $L^2\|[T,P]\|$ grows like $L$; the upper bound there is not proved.
+\end{remark}
+
+\begin{proposition}[Rigidity of the profile on the ring]\label{prop:ringrigid}\classP
+Let $(Y,\mu)$ be in the ring class with $\kappa_V>0$, let the filling be closed, let $G:\mathbb R/\mathbb Z\to\mathbb R$ be Lipschitz and independent of $L$, $g^G_n=G(\tau_n)$, $T_G=g^GH+Hg^G$, and $\hat G(d)=\int_0^1G(\tau)\e^{-2\pi\mathrm id\tau}\dd\tau$. For every fixed $d\ge2$,
+\[
+ \|[T_G,P]\|\ \ge\ (d-1)\,\omega\,|\hat G(d)|-C_{d,G}\,(L^{-2}+L^{-1}\mathcal V).
+\]
+Hence $\|[T_G,P]\|=o(L^{-1})$ (along the family) iff $G(\tau)=\alpha+\beta_1\cos2\pi\tau+\beta_2\sin2\pi\tau=\alpha+\beta\cos2\pi(\tau-\phi)$, and then $T_G=\beta T+2\alpha'H$ and $[T_G,P]=\beta[T,P]$. A profile of this form vanishes at at most two points of $\mathbb R/\mathbb Z$ unless $\beta=0$: there is no admissible profile $G$ which changes sign at
+three or more cut links $e_i$ (so no $T_G=g^GH+Hg^G$ decoupling an arbitrary union of arcs with $\ge3$ boundary links has $\|[T_G,P]\|=o(L^{-1})$).
+\end{proposition}
+\begin{proof}
+Let $m=m_0$ as above, $X=(1-P)T_GP$ and $\Pi'=\Pi_{m_0+d}$, $\Pi=\Pi_{m_0}$ (occupied). For $k\in\mathcal D_{m_0}$, $l\in\mathcal D_{m_0+d}$, by Lemma~\ref{lem:ringlevels}(i),(ii) with $\eta=C(d+1)/L$ and $\mu_F=\frac12(E_{n_F}+E_{n_F+1})$ within $C\varepsilon_\circ/L$ of $\frac12(E^*_{m_0}+E^*_{m_0+1})$:
+$y_l-x_k=E_l+E_k-2\mu_F=E^*_{m_0+d}+E^*_{m_0}-E^*_{m_0}-E^*_{m_0+1}+O(\varepsilon_\circ/L)=(d-1)\omega\,(1+O(d/L))+O(\varepsilon_\circ/L)$, the same for all four pairs up to $O(\varepsilon_\circ/L)$. Hence $\Pi'X\Pi=(d-1)\omega\,\Pi'g^G\Pi+O(\varepsilon_\circ/L)$, and
+$\|[T_G,P]\|=\|X\|\ge\|\Pi'X\Pi\|\ge(d-1)\omega\|\Pi'g^G\Pi\|-C\varepsilon_\circ/L$. By Lemma~\ref{lem:ringlevels}(iv) it remains to compute $\Pi'^{\rm WKB}g^G\Pi^{\rm WKB}$ (the replacements cost $C\varepsilon_\circ$ in $\|\Pi'g^G\Pi\|$, and $\|g^G\|_\infty\le C$).
+With $\Xi^{(m_0)}_n-\Xi^{(m_0+d)}_n=2\pi d\sigma_n+O(d/L)$ and $c^{(m_0)}_n=c^{(m_0+d)}_n(1+O(d/L))$,
+$\langle\psi_+^{(m_0+d)},g^G\psi_+^{(m_0)}\rangle=\sum_nc_nG(\tau_n)\e^{2\pi\mathrm id\sigma_n}+O(d/L)=\hat G(-d)+O((1+d)/L)$, $\langle\psi_-^{(m_0+d)},g^G\psi_-^{(m_0)}\rangle=\hat G(d)+O((1+d)/L)$
+(Riemann sums for the Lipschitz function $G(\tau)\e^{\pm2\pi\mathrm id\tau}$ over $\sigma_n$, $\tau_n=\sigma_n+O(L^{-1})$), and the mixed elements $\sum_nc_nG(\tau_n)\e^{\pm\mathrm i(\Xi^{(m_0)}_n+\Xi^{(m_0+d)}_n)}=O(L^{-1})$ by Abel summation, since $c_nG(\tau_n)$ has total variation $O(L^{-1})$. As $G$ is real, $\hat G(-d)=\overline{\hat G(d)}$, the $2\times2$ matrix is $\operatorname{diag}(\overline{\hat G(d)},\hat G(d))+O(L^{-1})$ of norm $|\hat G(d)|+O(L^{-1})$. This is the lower bound.
+
+If $\|[T_G,P]\|=o(L^{-1})$ along the family then $\hat G(d)=0$ for all $|d|\ge2$ (the constants $C_{d,G}$ are fixed and $\varepsilon_\circ\to0$), so $G\in\operatorname{span}\{1,\cos2\pi\tau,\sin2\pi\tau\}$ by completeness of the trigonometric system in $L^2(\mathbb R/\mathbb Z)$ and continuity. Then $g^G=\beta(\mathcal G-c_0)+\alpha'$ for suitable $\phi,c_0,\alpha'$, so $T_G=\beta T+2\alpha'H$ and $[T_G,P]=\beta[T,P]=O(L^{-2}+L^{-1}\mathcal V)$ by Proposition~\ref{prop:ringcomm}. A nonconstant function $\alpha+\beta\cos2\pi(\tau-\phi)$ has exactly two zeros on $\mathbb R/\mathbb Z$ or fewer.
+\end{proof}
+\begin{remark}\classN\
+For closed shells and $G=\cos2\pi d\tau$ ($|\hat G(d)|=\frac12$) the ratio $\|[T_G,P]\|/(\frac12(d-1)\omega)$ tends to $1$ ($1.001$--$1.003$ for $d=2,3$ and $N=200,400$; for open shells it tends to $d/(d-1)$), so the lower bound of
+Proposition~\ref{prop:ringrigid} is attained asymptotically.
+\end{remark}
+\begin{remark}[Scope]
+The commutator bound needs a closed shell: without it the commutator is $\ge\omega/2$ (Proposition~\ref{prop:ringopen}), so closure cannot be dropped, and on a ring it is a
+condition on $\langle N\rangle$ (the parity statement above), not on $\mu$. Lemma~\ref{lem:ringlevels} is stated through $\Phi$, the sum of the Fermi angles, and uses no
+derivative bound on $\arg\mathfrak a(E)$ or $\beta(E)$. In Proposition~\ref{prop:ringrigid} the chiral basis makes opposite chiralities cancel by Abel summation and equal
+chiralities give $\hat G(\pm d)$; the doublet mixing angle $\vartheta_\pm$ drops out because $\Pi^{\rm WKB}$ is invariant in the doublet.
+\end{remark}
+
+\subsubsection{The block between two cuts and its Sturm phase}\label{sec:ringblock}
+\paragraph{Setting.} Let $(Y,\mu)$ be in the ring class, $n_F$ a closed filling with $|\mu_F-\mu|\le\delta_1/8$ (so (F$_g$) holds at $\mu_F$ with $\eta_0/2$, as $\delta_1=\frac14\eta_0c_0$), and $H,P,\theta_n,w_n,\varpi_r,S,\tau_n,\omega$
+as in Proposition~\ref{prop:ringcomm}, computed at $\mu_F$. Let $e_i=(n_i,n_i+1)$, $i=1,2$, be two links with $\kappa L\le n_2-n_1\le N-\kappa L$ ($0<\kappa\le\frac12$), $A=\{n_1+1,\dots,n_2\}$,
+$W=\Id_A$, $J=n_2-n_1-1$, and $j=n-n_1-1\in\{0,\dots,J\}$ the corner coordinate of corner~1; corner~2 has the coordinate $\tilde\jmath=J-j=n_2-n$. Put $C=C_L=WPW|_A$, let $\phi,c_0$ be as in \eqref{eq:ringphi},
+$g,T$ as in Proposition~\ref{prop:ringcomm}, and
+\begin{multline*}
+ \delta_{c,i}=\tau_{n_i+1} \\
+   -\tau_{n_i}=\frac{\varpi_{n_i+1}}S,\quad k_i=\cos\pi\delta_{c,i},\quad\varphi_1 \\
+   =\theta_{n_1+1},\quad\varphi_2=\theta_{n_2},\quad
+ \Omega_T=\frac{4\pi\sin\pi\Delta\tau_c}S,\quad\hat A=\Omega_T^{-1}WTW|_A .
+\end{multline*}
+Since $\varpi_r\in[c,C]$ and $S\asymp L$, one has $\delta_{c,i}\asymp L^{-1}$, $\Delta\tau_c\in[c\kappa,1-c\kappa]$, $\sin\pi\Delta\tau_c\ge c$ and $\Omega_T\asymp L^{-1}$.
+The key identity is the factorisation of the profile: with $\cos\pi\Delta'=c_0$, $\Delta'\in(0,1)$, $\tau_a=\phi-\frac12\Delta'$, $\tau_b=\phi+\frac12\Delta'$,
+\begin{multline}
+ g(\tau)=\cos2\pi(\tau-\phi)-c_0 \\
+   =2\sin\pi(\tau-\tau_a)\,\sin\pi(\tau_b-\tau),\qquad
+ \tau_a=\tau_{c,1} \\
+   +O(L^{-2}),\ \tau_b=\tau_{c,2}+O(L^{-2}),\ \Delta'=\Delta\tau_c \\
+   +O(L^{-2}).                         \label{eq:ringgfactor}
+\end{multline}
+Indeed $k_i=1-\frac{\pi^2}2\delta_{c,i}^2+O(L^{-4})$, so $k_1-k_2=O(L^{-2})$ and \eqref{eq:ringphi} gives $\phi-\bar\tau_c=O(L^{-2})$ and $c_0=k_1\cos2\pi(\tau_{c,1}-\phi)=\cos\pi\Delta\tau_c+O(L^{-2})$.
+
+\begin{lemma}[Exact decoupling and equal corner scales]\label{lem:ringdecouple}
+In this setting $[T,W]=0$, $g_n>0$ on $A$ (indeed $g_n\ge c/L$), and $\hat A$ is a Jacobi matrix with positive links $a^{\hat A}_j=(g_n+g_{n+1})a_n/\Omega_T$ and diagonal
+$b^{\hat A}_j=2g_n(b_n-\mu_F)/\Omega_T$ ($n=n_1+1+j$), with $a^{\hat A}_j\asymp\min(j+1,J-j)$. Both corners have the Meixner--Pollaczek form \eqref{eq:cornerform} with the \emph{same} scale $\Omega_T$:
+for $0\le j\le\kappa L/2$, with $\tilde a_{\tilde\jmath}=a^{\hat A}_{J-1-\tilde\jmath}$, $\tilde b_{\tilde\jmath}=b^{\hat A}_{J-\tilde\jmath}$ the reversed chain,
+\begin{align}
+ \Bigl|a^{\hat A}_j-\frac{j+1}{2\sin\varphi_1}\Bigr|+\Bigl|b^{\hat A}_j+(j+\tfrac12)\cot\varphi_1\Bigr|&\le C\frac{(j+1)^2}L,\label{eq:ringcorner1}\\
+ \Bigl|\tilde a_{j}-\frac{j+1}{2\sin\varphi_2}\Bigr|+\Bigl|\tilde b_{j}+(j+\tfrac12)\cot\varphi_2\Bigr|&\le C\frac{(j+1)^2}L.\label{eq:ringcorner2}
+\end{align}
+For $C(1+|x|)\le j\le J-C(1+|x|)$ the block is uniformly elliptic at $x$: $|\cos\theta_j^{\hat A}(x)|\le1-\eta_0/4$, and, with $\hat\jmath=\min(j,J-j)$ and $\varsigma_n$ as in Lemma~C.3,
+$|\Delta t_j|\le C[(1+|x|)\hat\jmath^{-2}+|x|L^{-1}\hat\jmath^{-1}+L^{-1}]$ and $|\Delta r_j|\le C(\hat\jmath^{-2}+L^{-2}+\varsigma_{j})$; the sums of $|\Delta r_j|$ and of $|\Delta^2t_j|$ over $n_*<j\le J'$ and over
+$n_*<\tilde\jmath\le\tilde J'$ ($J'=\lfloor J/2\rfloor$, $\tilde J'=J-J'$) are at most $C[(1+|x|)n_*^{-2}+|x|L^{-1}n_*^{-1}+n_*^{-1}+L^{-1}+\mathcal V]$.
+\end{lemma}
+\begin{proof}
+\emph{Decoupling.} $T$ is tridiagonal with $T_{n,n+1}=(g_n+g_{n+1})a_n$, and \eqref{eq:ringphi} gives $g_{n_i}+g_{n_i+1}=0$ (Proposition~\ref{prop:ringcomm}), so $T$ does not connect $A$ to its complement and $[T,W]=0$.
+For $n\in A$, $\tau_n\in[\tau_{c,1}+\frac12\delta_{c,1},\tau_{c,2}-\frac12\delta_{c,2}]$, so by \eqref{eq:ringgfactor} the smaller of the two sines in $g_n$ is at least $c/L$ and the larger at least $c$ (as $\sin\pi\Delta'\ge c$); hence $g_n\ge c/L>0$ and $a^{\hat A}_j>0$.
+\emph{Corner forms.} Let $s_j=\tau_{n_1+1+j}-\tau_{c,1}$. By (S$_1$), (F$_g$), $|\Delta w|\le CL^{-1}$, so $\varpi_{n_1+1+k}=w_{n_1+1}(1+O(\frac{k+1}L))$ and $s_j=(j+\frac12)\delta_{c,1}(1+O(\frac{j+1}L))$ with $\delta_{c,1}=w_{n_1+1}/S\,(1+O(L^{-1}))$.
+By \eqref{eq:ringgfactor}, $g_{n_1+1+j}=2\pi\sin(\pi\Delta\tau_c)\,s_j+O(s_j^2+L^{-2})=\frac12\Omega_Tw_{n_1+1}(j+\tfrac12)+O((j+1)^2L^{-2})$, hence $g_n+g_{n+1}=\Omega_Tw_{n_1+1}(j+1)+O((j+1)^2L^{-2})$. Since $a_n=\bar a_{n_1+1}(1+O(\frac{j+1}L))$ and
+$b_n-\mu_F=-2\bar a_n\cos\theta_n=-2\bar a_{n_1+1}\cos\varphi_1+O((j+1)/L)$, the identity $2\bar a_{n_1+1}w_{n_1+1}\sin\varphi_1=1$ gives $w_{n_1+1}a_n=\frac1{2\sin\varphi_1}+O(\frac{j+1}L)$ and $w_{n_1+1}(b_n-\mu_F)=-\cot\varphi_1+O(\frac{j+1}L)$;
+substituting in the definitions of $a^{\hat A}_j,b^{\hat A}_j$ proves \eqref{eq:ringcorner1}. At corner~2 put $s'_{\tilde\jmath}=\tau_{c,2}-\tau_{n_2-\tilde\jmath}=(\tilde\jmath+\frac12)\delta_{c,2}(1+O(\frac{\tilde\jmath+1}L))$; now $-g'(\tau_{c,2})=2\pi\sin\pi\Delta\tau_c+O(L^{-2})$ by \eqref{eq:ringgfactor},
+so $g_{n_2-\tilde\jmath}=\frac12\Omega_Tw_{n_2}(\tilde\jmath+\tfrac12)+O((\tilde\jmath+1)^2L^{-2})$ with the \emph{same} $\Omega_T$, and the same computation gives \eqref{eq:ringcorner2}. (The scales $\Omega_i=2\sin\varphi_i(g_{\rm near}+g_{\rm near'})a$ of the two cuts are thus equal up to a relative $O(L^{-1})$;
+this is what makes $\arg\Gamma(\frac12+\mathrm ix)$ appear in the phase with the same argument at both corners.)
+\emph{The middle.} For $n\in A$, $g_n=2\sin\pi\sigma_n\sin\pi(\Delta'-\sigma_n)$ exactly, with $\sigma_n=\tau_n-\tau_a$, so $g_n\asymp\min(j+1,J-j+1)/L$ and $a^{\hat A}_j\asymp\min(j+1,J-j)$. As in the proof of Lemma~C.3,
+$\cos\theta_j^{\hat A}(0)=-b_j^{\hat A}/(2\sqrt{a_j^{\hat A}a_{j-1}^{\hat A}})=\cos\theta_n\cdot2g_n/\sqrt{(g_{n-1}+g_n)(g_n+g_{n+1})}=\cos\theta_n\,(1+O(\hat\jmath^{-2}+L^{-1}))$ (here $\Delta g=O(L^{-1})$, $\Delta^2g=O(L^{-2})$ and $g_n\gtrsim\hat\jmath/L$), and
+$|x|/(2\sqrt{a^{\hat A}_ja^{\hat A}_{j-1}})\le C|x|/\hat\jmath$; (F$_g$) gives the ellipticity. The coefficient bounds are those of Lemma~C.3, with the function $\cos\pi\tau-\cos\pi\tau_c$ replaced by $g(\tau)$ of \eqref{eq:ringgfactor},
+which is a fixed analytic function of $\tau$ with the same structure (a simple zero at $\tau_a$ and at $\tau_b$, and no kink in between because the product of the two sines is analytic), so that $a^{\hat A}_j=\hat\jmath\,\mathfrak a_j$, $b^{\hat A}_j=(2d_j+1)\mathfrak b_j$ with $d_j=\min(j,J-j)$ with $\mathfrak a_j,\mathfrak b_j$
+built from $a_n,b_n$, $s_j/(j+\frac12)$ and a smooth difference quotient of $g$; their relative first and second differences are $O(L^{-1}+(L\hat\jmath^2)^{-1})$ and $O(L^{-2}+(L\hat\jmath^3)^{-1})$ plus a term of total mass $O(\mathcal V+L^{-1})$.
+\end{proof}
+
+\begin{theorem}[Sturm phase of the ring block]\label{thm:ringphase}\classP
+In the setting of Lemma~\ref{lem:ringdecouple} put
+\begin{equation}
+ \Lambda_i=\frac{\sin\pi\Delta\tau_c}{\pi\,\delta_{c,i}}=\frac{S\sin\pi\Delta\tau_c}{\pi\,\varpi_{n_i+1}},\qquad
+ LF_i=2\Lambda_i\sin\varphi_i=\frac2\pi\sin\varphi_i\,\sin(\pi\Delta\tau_c)\,\frac S{\varpi_{n_i+1}}\ \ (i=1,2),                     \label{eq:ringF}
+\end{equation}
+so $c\le F_i\le C$. There are $c_*,b>0$ (any $0<c_*<1/6$ and $0<b<\min(1/3-2c_*,\kappa_V)$) such that, with $X_L=L^{c_*}$, there is a continuous increasing phase $\Theta$ on $[-2X_L,2X_L]$ whose integer-$\pi$ levels are exactly the eigenvalues $x_r$ of $\hat A$
+in $[-2X_L,2X_L]$ and, for $|x|,|x'|\le2X_L$,
+\begin{equation}
+ \Theta(x)-\Theta(x')=G_{\rm ring}(x)-G_{\rm ring}(x')+O(L^{-b}),\qquad G_{\rm ring}(x)=\sum_{i=1}^2\bigl[x\log(LF_i)-\arg\Gamma(\tfrac12+\mathrm ix)\bigr].          \label{eq:ringphasethm}
+\end{equation}
+Consequently consecutive eigenvalues in $[-X_L,X_L]$ are $\asymp(\log L)^{-1}$ apart, and $x_{r+1}-x_r=\pi/G_{\rm ring}'(x_r)+O(L^{-b}/\log L+(\log L)^{-3})$, $G_{\rm ring}'=\ell_1+\ell_2-2\operatorname{Re}\psi(\frac12+\mathrm ix)$, $\ell_i=\log(LF_i)$.
+\end{theorem}
+\begin{proof}
+Apply Proposition~B.4 in case (C2) to $\hat A$ in the coordinate $j$, with $M=2X_L$, $n_*=n_*'=\lceil L^{1/3}\rceil$ and $J'$ the site nearest to the travel-time midpoint $\tau_{n_1+1+J'}-\tau_{c,1}=\frac12\Delta\tau_c+O(L^{-1})$, so $J',\tilde J=J-J'\ge cL$.
+By Lemma~\ref{lem:ringdecouple}, (C) holds at both corners (\eqref{eq:ringcorner1}, \eqref{eq:ringcorner2}) with $\varepsilon_C,\varepsilon_C'\le CM^2n_*^2/L$, $a_j\asymp j+1$ on $[n_*,J']$ and $\tilde a_j\asymp j+1$ on $[n_*,\tilde J]$, the block is uniformly elliptic with
+$\sum e_j\le C$ on both stretches, and $\varepsilon_R,\varepsilon_R'\le C(n_*^{-1}+L^{-1}+\mathcal V)$ (the right side of \eqref{eq:adiabatic}). The reversal of the chain is Lemma~G.2. It remains to compute the slope sums in (R) at both corners.
+For $n=n_1+1+j$ with $n_*<j\le J'$, $-\partial_x\theta^{\hat A}_j(0)=[2\sqrt{a^{\hat A}_ja^{\hat A}_{j-1}}\sin\theta^{\hat A}_j(0)]^{-1}=\Omega_Tw_n/(2g_n)\,(1+O(j^{-2}+L^{-1}))$, and by \eqref{eq:ringgfactor} and the identity
+$\sin(A+B)=\sin A\cos B+\cos A\sin B$ with $A=\pi(\tau_n-\tau_a)$, $B=\pi(\tau_b-\tau_n)$,
+\[
+ \frac{\Omega_T}{2g_n}=\frac{\pi}{S}\,\frac{\sin\pi\Delta\tau_c}{\sin\pi(\tau_n-\tau_a)\sin\pi(\tau_b-\tau_n)}\,(1+O(L^{-1}))=\frac\pi S\bigl[\cot\pi(\tau_n-\tau_a)+\cot\pi(\tau_b-\tau_n)\bigr](1+O(L^{-1})),
+\]
+up to the factor $1+O(L^{-2})$ from $\sin\pi\Delta'=\sin\pi\Delta\tau_c\,(1+O(L^{-2}))$. Since $w_n/S=(\tau_n-\tau_{n-1})(1+O(L^{-1}))$, the sum over $n_*<j\le J'$ is the midpoint Riemann sum of the integral of
+$\pi[\cot\pi(\tau-\tau_a)+\cot\pi(\tau_b-\tau)]$, whose primitive is $\log[\sin\pi(\tau-\tau_a)/\sin\pi(\tau_b-\tau)]$, vanishing at the midpoint $\tau=\bar\tau_c$. With $s=\tau_{n_1+1+n_*}-\tau_a=(n_*+\frac12)\delta_{c,1}(1+O(n_*/L))$ (Lemma~\ref{lem:ringdecouple}),
+\[
+ -\sum_{n_*<j\le J'}\partial_x\theta^{\hat A}_j(0)=\log\frac{\sin\pi(\Delta'-s)}{\sin\pi s}+O(\varepsilon_S)=\log\frac{\Lambda_1}{n_*}+O(\varepsilon_S),\qquad\varepsilon_S=n_*^{-1}+n_*/L+L^{-1}\log L,
+\]
+with $\Lambda_1=\sin(\pi\Delta\tau_c)/(\pi\delta_{c,1})$: the midpoint offset $O(L^{-1})$ is absorbed in $\varepsilon_S$. By the mirror symmetry $\tau\leftrightarrow\tau_a+\tau_b-\tau$ of the integrand, the reversed chain gives (R) with $\Lambda_2=\sin(\pi\Delta\tau_c)/(\pi\delta_{c,2})$ (by the same computation with $\tilde\jmath$, $\delta_{c,2}$, $\varphi_2$).
+Both $\Lambda_i\in[cL,CL]$. Hence $LF_i=2\Lambda_i\sin\varphi_i$ is \eqref{eq:ringF}, and \eqref{eq:ringphasethm} is \eqref{eq:phasecore} with $\varkappa=2$. For $c_*<1/6$ every term of $\varepsilon_\Theta$ in \eqref{eq:phaseerror} is a negative power of $L$ on $M=2X_L$: the largest are $(1+M)^2n_*^2/L+(1+M^2)/n_*=O(L^{2c_*-1/3})$ and
+$\mathcal V\le C_0L^{-\kappa_V}$, so every $b<\min(1/3-2c_*,\kappa_V)$ is allowed, as for two Dirichlet ends in Theorem~C.4. The spacing and counting statements are Proposition~B.4(ii) with $\varkappa=2$.
+\end{proof}
+\begin{remark}
+In physical variables $LF_i=\frac2\pi\sin q_F(x_i)\,\sin(\pi\Delta\tau_c)\,v_F(x_i)\,\mathcal T_{\rm ring}$, $\mathcal T_{\rm ring}=S$ the travel time around the ring, $v_F=1/w$ the Fermi velocity at the cut $x_i$ and $\Delta\tau_c$ the travel-time fraction of $A$.
+For the homogeneous half-filled ring $LF_1=LF_2=\frac2\pi N\sin(\pi|A|/N)$, the chord length of the interval; the single-orbit factor $\sin\pi\tau_c$ of an open chain is replaced by $\sin\pi\Delta\tau_c$, and the factor $4$ by $2$.
+\end{remark}
+
+\subsubsection{Kernel decay, the corner kernel and the far weight on a ring}\label{sec:ringkernels}
+The three estimates of Section~C that feed the calibration and the far block (Lemma~C.9, Lemma~C.10, Proposition~C.12) use of the level structure only three consequences of Lemma~C.5: the
+count of levels in a window, the gap around $\mu_F$ and delocalisation. On a ring they read as follows (this is where the doublets enter), and nothing else of Lemma~C.5 is used (the chiral WKB basis of Lemma~\ref{lem:ringlevels}(iv) is needed only for the lower bounds of Propositions~\ref{prop:ringopen} and \ref{prop:ringrigid}).
+\begin{lemma}[Level facts on a ring]\label{lem:ringfacts}
+In the setting of Section~\ref{sec:ringblock} (closed filling, $|\mu_F-\mu|\le\delta_1/8$), for $L\ge L_0$:
+(a) $|E_k-\mu_F|\ge c/L$ for every eigenvalue $E_k$ of $Y$;
+(b) $\#\{k:|E_k-x|\le\eta\}\le C(1+L\eta)$ for $|x-\mu_F|\le\delta_1/4$ and every $\eta>0$ (a doublet counts twice);
+(c) $\varphi_k(n)^2\le C/L$ for every normalised eigenvector with $|E_k-\mu|\le\delta_1$;
+(d) $\operatorname{Im}G(n,n;z)\le C(1+(L\operatorname{Im}z)^{-1})$ for $G=(H-z)^{-1}$ and $|\operatorname{Re}z|\le\delta_1/4$, $\operatorname{Im}z>0$.
+\end{lemma}
+\begin{proof}
+(a) $E_{n_F},E_{n_F+1}$ lie in the consecutive shells $m_0,m_0+1$ (closed filling), so by Lemma~\ref{lem:ringlevels}(i),(ii), $E_{n_F+1}-E_{n_F}\ge E^*_{m_0+1}-E^*_{m_0}-2C\varepsilon_\circ/L\ge c/L$; every other level is farther from $\mu_F=\frac12(E_{n_F}+E_{n_F+1})$.
+(b) By Lemma~\ref{lem:ringlevels}(i),(ii) the levels in $[\mu-\delta_1,\mu+\delta_1]$ lie in the sets $I_m$, two in each, and the centres $E^*_m$ are $\ge c/L$ apart; so a window of length $2\eta\le\delta_1/2$ about $x$ (which lies in $|E-\mu|\le\delta_1$) meets at most $C(1+L\eta)$ of the $I_m$; for $\eta>\delta_1/4$ the claim is trivial, as $N\le L$.
+(c) is Lemma~\ref{lem:ringlevels}(iii). (d) Write $z=x+\mathrm iy$, so $\operatorname{Im}G(n,n;z)=\sum_k\varphi_k(n)^2y/((E_k-x)^2+y^2)$. The levels with $|E_k-\mu|>\delta_1$ have $|E_k-\mu_F-x|\ge\delta_1/2$ and contribute $\le Cy$, and the others at most $\frac CL\sum_{q\ge0}\#\{k:|E_k-x|\in[2^{q-1}y,2^qy]\}\,(4^{q-1}y)^{-1}$ (together with the levels with $|E_k-x|\le y$) $\le\frac CL\sum_q(1+L2^qy)4^{-q}y^{-1}\le C(1+(Ly)^{-1})$ by (b), (c).
+\end{proof}
+
+\begin{lemma}[Kernel decay on a ring]\label{lem:ringkd}\classP
+In the setting of Section~\ref{sec:ringblock}, for each integer $i\ge0$ and $F_i(E)=E^i\Id(E\le0)$, $|F_i(H)(n,m)|\le C_i(1+d(n,m))^{-i-1}$ for all $n,m\in\mathbb Z/N$, $d$ the distance on the ring.
+\end{lemma}
+\begin{proof}
+This is the proof of Lemma~C.9 with $\rho\equiv1$, with Lemma~\ref{lem:ringfacts} in place of Lemma~C.5(i),(ii) (the count in a window carries the factor $2$ of a doublet, which only changes $C$), and one new point, the position operator. Split $F_i=F_i\chi+F_i(1-\chi)$ with $\chi$ supported in $[-\delta_1/8,\delta_1/8]$ (so that Lemma~\ref{lem:ringfacts}(d) applies on the support of the almost-analytic extensions), and expand $F_i\chi=\sum_s\psi_s$ dyadically as there;
+$\psi_s(H)=0$ if $\eta_s<c/(4L)$ by Lemma~\ref{lem:ringfacts}(a), and otherwise $|\psi_s(H)(n,m)|\le C\eta_s^i(1+L\eta_s)L^{-1}\le C\eta_s^{i+1}$ by (b), (c). For the decay in $d(n,m)$ fix $n$ and take
+$X=\operatorname{diag}(x(r))$ with $x(r)=d(r,n)$: it is $1$-Lipschitz on the ring, so $\operatorname{ad}_X^q(H)$ is a bounded nearest-neighbour matrix for every $q\ge1$, $\|\operatorname{ad}_X^qH\|\le C$, and $(\operatorname{ad}_X^qB)(n,m)=(-d(n,m))^qB(n,m)$ for every matrix $B$ (as $x(n)=0$, $x(m)=d(n,m)$). The expansion of $\operatorname{ad}_X^k(H-z)^{-1}$ into products of $k+1$ resolvents and $k$ factors $\operatorname{ad}_X^qH$, the Helffer--Sj\"ostrand formula with an almost-analytic extension of order $k+1$ supported in $|\operatorname{Im}z|\le2\eta_s$, and the Ward identity
+$\|(H-z)^{-1}e_n\|^2=\operatorname{Im}G(n,n;z)/\operatorname{Im}z$ with Lemma~\ref{lem:ringfacts}(d) for the two outer resolvents then give $d^k|\psi_s(H)(n,m)|\le C\eta_s^{i+1-k}$, exactly as there. Summing $\eta_s^{i+1}\min(1,(\eta_s d)^{-k})$ over $s$ with $k=i+2$ gives the claim for $F_i\chi$.
+The smooth part $F_i(1-\chi)$ is treated with Combes--Thomas bounds, which hold in the ring distance.
+\end{proof}
+
+\begin{lemma}[Corner kernel on a ring]\label{lem:ringkc}\classP
+In the setting of Section~\ref{sec:ringblock} there are $\delta,C>0$ such that for each cut $i=1,2$ and $1\le M_0\le M\le\delta L$,
+$\|\chi_{M_0}(C-P_{\rm arc}^{(i)})\chi_M\|\le C[(M_0+1)(M+1)]^{1/2}(M+\log L)L^{-1}$, where $\chi_M$ projects on the $M+1$ sites of $A$ nearest to the cut $e_i$ (those with $j\le M$, resp.\ $\tilde\jmath\le M$) and $P_{\rm arc}^{(i)}$ is \eqref{eq:arc} of angle $\varphi_i$ in the corner coordinate.
+\end{lemma}
+\begin{proof}
+Reverse the orientation if necessary and put $n_0=n_1+1$. Freeze the coefficients at $n_0$ as in Lemma~C.10, obtaining $H^0$ on the infinite line. Use its imaginary-axis sign-resolvent integral, with $G=(H-z)^{-1}$ the ring resolvent, $G^0=(H^0-z)^{-1}$, and $y_1=C_1L^{-1}\log L$. Lemma~\ref{lem:ringfacts}(a)--(c) gives the midgap, the count $O(1+LT)$ in energy windows of width $T$ around zero, and delocalisation there. Thus on the block $\|G(\mathrm iy)e_n\|^2\le C\min(L,y^{-1})$ for $0<y\le y_1$, by summation over dyadic energy shells, which gives the small-$y$ bound used in Lemma~C.10 (a doublet counts twice). In particular the small-$y$ integral is $O(y_1)$ once the resolvent is bounded at $y_1$.
+
+To use the local Weyl comparison, cut a link at ring distance at least $N/4$ from the block, giving an open-chain resolvent $G^\circ$. The resolvent identity and Combes--Thomas in the ring distance give
+\[
+ |G(n,m;\mathrm iy)-G^\circ(n,m;\mathrm iy)|\le Cy^{-2}\exp[-cL\min(y,1)] .
+\]
+For $y_1\le y\le\delta_1/8$ this is $O(L^{-3})$ for large $C_1$. The Weyl estimates \eqref{eq:sitelocal}, \eqref{eq:GWKB} apply to $G^\circ$ because their Riccati iteration stays inside the local regular window; they give boundedness at $y_1$ and an integrated difference from the frozen Green function of $O((M+\log L)/L)$, exactly as in Lemma~C.10. For $y\ge\delta_1/8$ the same resolvent identity has integrable bound $Cy^{-2}\e^{-c'L}$, and the large-$y$ frozen comparison for the extended open chain costs $O((M+1)/L)$. Combining the three ranges yields the claimed entrywise and rectangular norm estimates.
+\end{proof}
+
+\begin{proposition}[Far weight on a ring]\label{prop:ringfar}\classP
+In the setting of Section~\ref{sec:ringblock} let $\tilde B=(1-W)PW|_{\operatorname{Ran}W}$, so that $\tilde B^*\tilde B=C(1-C)$. Then $\|\tilde B\hat A\|\le C_1$ and $\|\tilde B\hat A\|_{\rm HS}^2\le C\log L$.
+\end{proposition}
+\begin{proof}
+As in Proposition~C.12, $[T,W]=0$ and $T=2Hg-\operatorname{ad}_H(g)$ give $\tilde B\hat A=\Omega_T^{-1}(1-W)\bigl(2F_1(H)g-F_0(H)\operatorname{ad}_H(g)\bigr)W$. Here $\operatorname{ad}_H(g)$ has the entries $a_n(g_{n+1}-g_n)=O(L^{-1})$ on the two neighbouring diagonals, and by \eqref{eq:ringgfactor},
+for $n\in A$ and each cut $c\in\{1,2\}$, $|g_n|\le C(1+j_c(n))/L$, where $j_c(n)$ is the distance of $n$ from the cut $c$ inside $A$. For $n\in A$, $n'\notin A$ a shortest path from $n$ to $n'$ crosses a cut $c=c(n,n')$ and $d(n,n')=j_c(n)+j_c'(n')+1$, with $j'_c(n')$ the distance of $n'$ from the cut $c$ in the complement. By Lemma~\ref{lem:ringkd} and $\Omega_T\ge c/L$ the
+kernel of $\tilde B\hat A$ at $(n',n)$ is bounded by $C[(1+j_c)(1+d)^{-2}+(1+d)^{-1}]\le C(1+j_c+j_c'+1)^{-1}$. Split the pairs according to $c(n,n')$: for fixed $c$ the maps $n\mapsto j_c(n)$ on $A$ and $n'\mapsto j'_c(n')$ on $A^c$ are injective, so this part is entrywise dominated by the Hilbert matrix $((1+j+j')^{-1})_{j,j'\ge0}$, of norm $\pi$,
+and its squared Hilbert--Schmidt norm is at most $C\sum_{j\le L}\sum_{j'\ge0}(1+j+j')^{-2}\le C\sum_{j\le L}(1+j)^{-1}\le C\log L$. Adding the two cuts gives both bounds.
+\end{proof}
+
+\subsubsection{Calibration with two corners}\label{sec:ringcal}
+In Proposition~B.3 the block has one corner and a far end on which the eigenvector is controlled by the elliptic envelope (E). A block with two corners has no such end: the links vanish at both cuts and the envelope breaks down in a layer of width $\asymp1+|x|$ at the second corner,
+where the eigenvector is controlled by Lemma~B.2 for the reversed chain (it vanishes at the second cut too, so it is a multiple of the regular solution there). The occupation is still read off at the first corner, and the second only enters the mass and the tail.
+
+\begin{proposition}[Calibration from a corner comparison, two corners]\label{prop:calcore2}\classP
+Let $\eta\in(0,\frac\pi2)$, $\varphi_1,\varphi_2\in[\eta,\pi-\eta]$ and $\hat A$ a real Jacobi matrix on the sites $0\le j\le J$, $c_JL\le J\le C_JL$, with
+\begin{equation}
+ c_a\min(j+1,J-j)\le a^L_j\le C_a\min(j+1,J-j)\qquad(0\le j<J),                                         \label{eq:twoends}
+\end{equation}
+the corner form \eqref{eq:cornerform} with angle $\varphi_1$ for $0\le j\le N_1+1$, and, for the reversed chain $\tilde a_j=a^L_{J-1-j}$, $\tilde b_j=b^L_{J-j}$, the corner form with angle $\varphi_2$ for $0\le j\le n_1+1$. Let $C$, $P_{\rm arc}$ (of angle $\varphi_1$), $\nu$, $\chi_N$, $M\ge1$, $|x|\le M$, $u$, $\lambda$, $q$,
+$n_1=\lceil C_1(1+M)\rceil$, $\mathfrak a=|\Psi^u_{n_1}|$ and $N_0,N_1$, $\varepsilon$, $\delta$ be as in Proposition~B.3, with $2n_1\le N_0\le\frac12N_1\le\frac14J$. Assume
+\begin{enumerate}
+\item[(E$''$)] $c_E\mathfrak a\le|\Psi^u_j|\le C_E\mathfrak a$ for $n_1\le j\le J-n_1$;
+\item[(K)] $\|\chi_{N_0}(C-P_{\rm arc})\chi_{N_1}\|\le\kappa_K$;
+\item[(T$''$)] $|C(n,m)|\le C_Tm^{-1}$ for $0\le n\le N_0<N_1<m\le J/2$, and $|C(n,m)|\le C_TL^{-1}$ for $0\le n\le N_0$, $J/2<m\le J$.
+\end{enumerate}
+Then \eqref{eq:corebound} holds, with a constant depending only on $\eta,K_0,c_J,C_J,c_a,C_a,c_E,C_E,C_T$:
+$|\lambda-\nu(2\pi x)|\le C'(1+M)^{1/2}(\log L)^{1/2}[\|q\|+\kappa_K+(N_0/N_1)^2\varepsilon+N_0/L]+C'(N_0/N_1)^{1/2}$.
+\end{proposition}
+\begin{proof}
+The exact identity \eqref{eq:fourterms} holds unchanged, and so do the bounds of its first, second and fourth terms (they involve only $0\le j\le N_1$ and the half-line solution $v$); what changes is the mass bound \eqref{eq:mass} and the third term.
+
+\emph{Mass.} By \eqref{eq:twoends}, $a^L_j\asymp j+1$ for $j\le J/2$. For $n_1\le j\le N_1$ (E$''$) gives $|u_j|^2+|u_{j+1}|^2=|\Psi^u_j|^2/a^L_j\asymp\mathfrak a^2/(j+1)$, and for $j<n_1$ Lemma~B.2 at the first corner gives $|\Psi^u_j|\le C(1+M)^{1/2}\mathfrak a$. Summing over $[n_1,N_0]$ and $[0,N_1]$ gives the first two bounds of \eqref{eq:mass}. For $\|u\|^2$ split $\{0,\dots,J\}$ into three zones. First corner, $j<n_1$: $\sum(|u_j|^2+|u_{j+1}|^2)\le C(1+M)\mathfrak a^2\sum_{j<n_1}(j+1)^{-1}\le C(1+M)\mathfrak a^2\log L$. Interior, $n_1\le j\le J-n_1$: by (E$''$) and \eqref{eq:twoends},
+$|u_j|^2+|u_{j+1}|^2\le C\mathfrak a^2/\min(j+1,J-j)$, so the sum is $\le C\mathfrak a^2\sum_j[(j+1)^{-1}+(J-j)^{-1}]\le C\mathfrak a^2\log L$. Second corner, $J-n_1<j\le J$: since $\hat Au=xu$ on $\{0,\dots,J\}$ the vector $u$ vanishes at the fictitious site $J+1$, so $\tilde u_{\tilde\jmath}=u_{J-\tilde\jmath}$ solves the reversed recurrence with $\tilde u_{-1}=0$, and the second corner form with $\varepsilon\le\delta$ (as $n_1\le N_1$) lets the last assertion of Lemma~B.2 apply to the reversed chain:
+$|\tilde\Psi^{\tilde u}_{\tilde\jmath}|\le C(1+M)^{1/2}|\tilde\Psi^{\tilde u}_{n_1-1}|$ for $0\le\tilde\jmath\le n_1-1$. Now $|\tilde\Psi^{\tilde u}_{n_1-1}|=|\Psi^u_{J-n_1}|\le C_E\mathfrak a$, because $\tilde\Psi^{\tilde u}_{n_1-1}=\sqrt{a_{J-n_1}}(u_{J-n_1},u_{J-n_1+1})^{\mathsf T}$ is a coordinate permutation of $\Psi^u_{J-n_1}$. Hence, with $\tilde a_{\tilde\jmath}\ge c_a(\tilde\jmath+1)$,
+\begin{equation}
+ |u_{J-\tilde\jmath}|^2+|u_{J-\tilde\jmath-1}|^2\le C(1+M)\mathfrak a^2(\tilde\jmath+1)^{-1}\quad(0\le\tilde\jmath<n_1),                  \label{eq:secondcorner}
+\end{equation}
+and this zone contributes $\le C(1+M)\mathfrak a^2\log L$. So $1=\|u\|^2\le C(1+M)\mathfrak a^2\log L$, the third bound of \eqref{eq:mass}.
+
+\emph{The tail.} Split $\Id_{m>N_1}=\Id_{N_1<m\le J/2}+\Id_{J/2<m\le J}$. On the first range $a^L_m\ge c(m+1)$ and (E$''$) give $|u_m|\le C\mathfrak a(m+1)^{-1/2}$, so by the first bound of (T$''$) $\|\chi_{N_0}C\Id_{N_1<m\le J/2}u\|\le C\mathfrak a(N_0+1)^{1/2}\sum_{m>N_1}m^{-3/2}\le C\mathfrak a(N_0/N_1)^{1/2}$.
+On the second range, \eqref{eq:secondcorner} and (E$''$) give $\sum_{J/2<m\le J}|u_m|\le C\mathfrak a(J^{1/2}+(1+M)^{1/2}n_1^{1/2})\le C\mathfrak aL^{1/2}$, because $\varepsilon\le\delta$ and $N_1\ge2n_1$ force $(1+M)^4\le CL$. By the second bound of (T$''$),
+$\|\chi_{N_0}C\Id_{J/2<m\le J}u\|\le(N_0+1)^{1/2}C_TL^{-1}\sum|u_m|\le C\mathfrak a(N_0/L)^{1/2}\le C\mathfrak a(N_0/N_1)^{1/2}$. This is (T) of Proposition~B.3, and the conclusion is as there: divide by $\|\chi_{N_0}u\|\ge c\mathfrak a$ and use $\mathfrak a^{-1}\le C(1+M)^{1/2}(\log L)^{1/2}$.
+\end{proof}
+(In a ring the second line of (T$''$) holds because the interval $A$ and its complement are both macroscopic; this is the only place where the ring distance enters the calibration.)
+
+\begin{theorem}[Calibration of the ring block]\label{thm:ringcal}\classP
+In the setting of Section~\ref{sec:ringblock} let $0<c_*<1/6$, $X_L=L^{c_*}$, $a_{\rm cal}=\min(1/4-c_*,\kappa_V-c_*/2)$ and $0<a<a_{\rm cal}$. Then for large $L$ every normalised eigenvector $u$ of $\hat A$, $\hat Au=xu$, with $|x|\le X_L$ satisfies $|\langle u,Cu\rangle-\nu(2\pi x)|\le L^{-a}$.
+\end{theorem}
+\begin{proof}
+Apply Proposition~\ref{prop:calcore2} to $\hat A$ and $C$ with $M=\max(1,|x|)$, $n_1=\lceil C_1(1+M)\rceil$, $N_1=\lfloor\delta_1L^{\rho_1}\rfloor$, $\rho_1=\frac12-c_*$, $\delta_1$ small, and $N_0=\lceil5C_1L^{c_*}\rceil$, exactly as in Theorem~C.11. \eqref{eq:twoends} and the corner forms at both corners are Lemma~\ref{lem:ringdecouple}, and $\varepsilon\le C\delta_1^2\le\delta$.
+(E$''$): by Lemma~\ref{lem:ringdecouple} the block is uniformly elliptic on $n_1\le j\le J-n_1$ with $\sum e_j\le C$, and the elliptic argument of Appendix~{G\,1} bounds the transfer matrices between indices in this range independently of $x$.
+(K) is Lemma~\ref{lem:ringkc} at the first corner with $M_0=N_0$, $M=N_1$: $\kappa_K=C(N_0N_1)^{1/2}(N_1+\log L)L^{-1}\le CL^{-1/4-c_*}$.
+(T$''$): for $n\le N_0<N_1<m\le J/2$ the distance on the ring is $d(n,m)=m-n\ge m/2$ (as $m-n\le J/2\le N/2$), so Lemma~\ref{lem:ringkd} with $i=0$ gives $|C(n,m)|\le C/m$; for $J/2<m\le J$ the two paths from $n$ to $m$ have lengths $m-n\ge J/2-N_0\ge\kappa L/3$ and $N-(m-n)\ge N-J\ge\kappa L$, so $d(n,m)\ge\kappa L/3$ and $|C(n,m)|\le C/L$.
+Finally $q\perp u$, $(\hat A-x)q=[\hat A,C]u$ and $[\hat A,C]=\Omega_T^{-1}W[T,P]W$ (since $[T,W]=0$), so Proposition~\ref{prop:ringcomm}, $\Omega_T\ge c/L$ and the spacing of Theorem~\ref{thm:ringphase} give
+$\|q\|\le CL(L^{-2}+L^{-1}\mathcal V)\log L\le CL^{-\kappa_V}\log L$. Inserting these in \eqref{eq:corebound} gives
+\[
+ |\lambda-\nu(2\pi x)|\le C\bigl[L^{c_*/2-\kappa_V}(\log L)^{3/2}+L^{-1/4-c_*/2}\sqrt{\log L}+L^{9c_*/2-1}\sqrt{\log L}+L^{-1/4+c_*}\bigr].
+\]
+The third exponent is smaller than $-1/4+c_*$ for $c_*<1/6$, and the remaining terms give $a_{\rm cal}$.
+\end{proof}
+
+\subsubsection{Summation over a $\varkappa$-corner phase lattice (recalled)}\label{sec:ringconst}
+The constants of Appendix~B are linear in the level density $G'/\pi$ of the phase lattice (Lemma~B.6(ii)). For a block with $\varkappa$ corners the phase of Theorem~\ref{thm:ringphase} is
+$G(s)=\theta_0+\sum_{i=1}^\varkappa[s\ell_i-\arg\Gamma(\frac12+\mathrm is)]$, $\ell_i=\log(LF_i)$, $F_-\le F_i\le F_+$, so $G'(s)=\ell_\Sigma-\varkappa\operatorname{Re}\psi(\frac12+\mathrm is)$, $\ell_\Sigma=\sum_i\ell_i$; $\varkappa=2$ is the ring with two cuts.
+\emph{Recalled results} (statements without proof, $\varkappa\ge1$ fixed; the home is the paper, Appendix~B, where Lemma~B.6 (summation), Proposition~B.7 (offset), Lemma~B.9 (variance) and Theorem~B.12 (trace functionals) are proved with $\varkappa$ corners; the lattice hypotheses are checked for the ring in Theorem~\ref{thm:ringphase}): under \eqref{eq:TCop}, \eqref{eq:FMalpha}, for every $(\sigma,\delta,\kappa)$-admissible $h$, $\Tr h(C)=\frac1\pi\int h(\nu(2\pi s))[\ell_\Sigma-\varkappa\operatorname{Re}\psi(\frac12+\mathrm is)]\dd s+O(L^{-b_h})=\sum_{i=1}^\varkappa T_h(\ell_i)+O(L^{-b_h})$, $b_h=\min(\sigma a/3,b_1)$; $\sum_r\lambda_r(1-\lambda_r)=\sum_{i=1}^\varkappa\frac{\ell_i+1+\gamma_E}{2\pi^2}+O(L^{-b_1}+\varkappa X\log L\,\varepsilon_\lambda)$; and the offset $\Theta(0)/\pi\equiv\mathfrak t+\frac12$ (modulo $1$, up to $O(\varepsilon_{\mathfrak t})$) does not depend on $\varkappa$.
+The fractional-moment hypothesis \eqref{eq:FMalpha} for an arc of a ring is Proposition~B.15 with $b=\varkappa$ boundary links; for $\varkappa=2$, $b=2$.
+
+\begin{lemma}[Trace-norm block form, ring]\label{lem:ringtrace}\classP
+In the setting of Theorem~\ref{thm:ringcal}, with $c_*<\frac12\kappa_V$ let $X\in[X_L/4,X_L/2]$ be such that $\operatorname{dist}(\{\pm X\},\operatorname{spec}\hat A)\ge c/\log L$ (by the excluded-interval argument of Theorem~C.13), $\Pi=\Id_{[-X,X]}(\hat A)$, $\Pi'=1-\Pi$, $u_r$ the normalised eigenvectors of $\hat A$ with $|x_r|\le X$, $\lambda_r=\langle u_r,Cu_r\rangle$, $D=\sum_r\lambda_ru_ru_r^*$, $C'=\Pi'C\Pi'$. Then
+\begin{gather*}
+ \|C-D-C'\|\le CL^{-\kappa_V}\log L,\qquad \|C-D \\
+   -C'\|_1\le CL^{c_*-\kappa_V}(\log L)^2,\qquad\|C'(1-C')\|\le CL^{-2c_*},\\
+ \Tr C'(1-C')\le CL^{-2c_*}\log L,\qquad\Tr[C(1-C)]^p\le C_p\log L\quad(p>0).
+\end{gather*}
+\end{lemma}
+\begin{proof}
+The first four bounds are those of \eqref{eq:blockdiag}, Lemma~C.14 and \eqref{eq:farbound}, whose proofs use $\hat A$, $C$ only through $\epsilon=\|[\hat A,C]\|\le CL^{-\kappa_V}$ (Proposition~\ref{prop:ringcomm}), the calibration of Theorem~\ref{thm:ringcal}, the spacing $\gamma_L=c/\log L$ of Theorem~\ref{thm:ringphase}, $n_X\le CX_L\log L$, and the far weight $\|\tilde B\hat A\|\le C_1$, $\|\tilde B\hat A\|_{\rm HS}^2\le C\log L$ (Proposition~\ref{prop:ringfar}), together with the Bhatia--Davis--McIntosh bound~\cite{BDM} exactly as in the proof of Theorem~C.13. The last bound is Proposition~B.15 with $b=2$ (two boundary links): a closed filling has $\lambda_{R+1}-\lambda_R\ge c/L$ (Lemma~\ref{lem:ringfacts}(a)) and $\lambda_N-\lambda_1\le2\|Y\|\le C$, so $\gamma_F\le CL$.
+\end{proof}
+
+\subsubsection{The ring theorem}\label{sec:ringtheorem}
+\begin{theorem}[Ring, two cuts]\label{thm:ring}\classP
+Let $(Y_L,\mu_L)$, $N=L$, be in the ring class, $n_F$ a closed filling ($N-n_F$ odd) with $|\mu_F-\mu_L|\le\delta_1/8$, $e_1,e_2$ two cut links with $\kappa L\le n_2-n_1\le N-\kappa L$, $A$ the arc between them, $C_L=WPW|_A$ and $\hat A$ the block of Lemma~\ref{lem:ringdecouple}
+(with $\phi,c_0$ of \eqref{eq:ringphi}), $\ell_i=\log(LF_i)$ with $F_i$ of \eqref{eq:ringF} and $\ell_\Sigma=\ell_1+\ell_2$. Put $b_*=\min(1/6,4\kappa_V/5)$ and $\Theta_{\rm mod}(s)=s\ell_\Sigma-2\arg\Gamma(\frac12+\mathrm is)$, $\mathcal N_2(e)=\Theta_{\rm mod}(e/2\pi)/\pi$.
+Then the following exponents hold:
+\begin{enumerate}
+\item[(i)] \emph{(Logits.)} Let $0<c_*<\min(1/6,\kappa_V/2)$, $a_{\rm cal}=\min(1/4-c_*,\kappa_V-c_*/2)$, $0<c_{\rm w}<\min(2c_*,a_{\rm cal})$, $0<a<a_{\rm cal}-c_{\rm w}$. For large $L$ and every interval $I\subset[-c_{\rm w}\log L,c_{\rm w}\log L]$,
+$\#\{r:2\pi x_r\in I^-\}\le\#\{j:e_j\in I\}\le\#\{r:2\pi x_r\in I^+\}$, where $x_r$ are the eigenvalues of $\hat A$, $e_j$ the logits of $C_L$ and $I^\mp$ is $I$ shrunk or enlarged by $L^{-a}$. The $x_r$ are the integer-$\pi$ levels of a phase with
+$\Theta(x)-\Theta(x')=G_{\rm ring}(x)-G_{\rm ring}(x')+O(L^{-b})$, so the logits have the density $\rho(e)=\frac1{2\pi^2}[\ell_\Sigma-2\operatorname{Re}\psi(\frac12+\frac{\mathrm ie}{2\pi})]$ and the mesh $e_{j+1}-e_j=2\pi^2/[\ell_\Sigma-2\operatorname{Re}\psi(\frac12+\frac{\mathrm ie_j}{2\pi})]\,(1+o(1))$ (for $|e_j|\le C\log\log L$: $\frac{\pi^2}{\log L}(1+o(1))$).
+\item[(ii)] \emph{(Offset.)} $\operatorname{dist}(\Theta(0)/\pi-\Tr C_L-\frac12,\mathbb Z)\le CL^{-b'}$ for every $b'<b_*$, equivalently $\mathcal N_2(e_j)+\Tr C_L+\frac12\in\mathbb Z+O(L^{-b'})$ for the logits in a window $|e|\le c_{\rm w}\log L$, $0<c_{\rm w}<b_*-b'$.
+\item[(iii)] \emph{(Variance.)} For every $b<b_*$,
+\[
+ \Tr C_L(1-C_L)=\sum_{i=1}^2\frac{\log(LF_i)+1+\gamma_E}{2\pi^2}+O(L^{-b}),
+\]
+and for every $c<b_*$ the eigenvalues with logit $|e_j|>c\log L$ contribute $O(L^{-c}\log L)$. Under (S$_2$) ($\kappa_V=1$; (R1)--(R3) of \NF{chord_kernel}) the error in the variance is $O(L^{-1}\log L)$: Theorem~\ref{thm:cv} of \NF{chord_variance}, whose ring scales \eqref{eq:mkscaleII} for $K=2$ are $\ell_i=\log(LF_i)$ with $F_i$ of \eqref{eq:ringF}.
+\item[(iv)] \emph{(Constants.)} The hypotheses \eqref{eq:TCop}, \eqref{eq:FMalpha} of Theorem~B.12 (with $\varkappa=2$ corners) hold for every $0<a<\min(a_{\rm cal},2c_*)$ with $c_*$ as in (i), and every $\sigma\in(0,1]$ (the stronger \eqref{eq:TC} holds for $0<a<\min(a_{\rm cal}-c_*,2c_*)$); hence every constant of Theorem~B.12 and its consequences is the sum over the two cuts of the single-corner constant with $\ell\to\ell_i$ (Corollary~\ref{cor:ringconstants}).
+\end{enumerate}
+For $\kappa_V\ge1/4$: every $b<1/6$, and $a<23/100$ in (i) at $c_*=c_{\rm w}=1/100$.
+\end{theorem}
+\begin{proof}
+\emph{Inputs.} (1) $\|[\hat A,C]\|=\Omega_T^{-1}\|W[T,P]W\|\le CL^{-\kappa_V}$ (Proposition~\ref{prop:ringcomm}; $[T,W]=0$, $\Omega_T\ge c/L$). (2) The Sturm phase of $\hat A$ with its spacing $\ge c/\log L$ on $|x|\le X_L$ (Theorem~\ref{thm:ringphase}). (3) The calibration $|\langle u,Cu\rangle-\nu(2\pi x)|\le L^{-a}$ for $|x|\le X_L$ (Theorem~\ref{thm:ringcal}).
+(4) The far weight $\|\tilde B\hat A\|\le C_1$, $\|\tilde B\hat A\|^2_{\rm HS}\le C\log L$ (Proposition~\ref{prop:ringfar}). (5) Lemma~\ref{lem:ringtrace}.
+
+(i) The proof of Theorem~C.13 uses the block $\hat A$ and $C$ only through (1)--(4) and Lemma~B.5: the Bhatia--Davis--McIntosh bound for $\Pi'C\Pi$ with the gap $\gamma_L=c_0/\log L$ and $\epsilon=\|[\hat A,C]\|$, the block form \eqref{eq:blockdiag} (with $n_X\le CX_L\log L$ eigenvalues in $[-X,X]$), the far bound \eqref{eq:farbound} from the far weight, and the logit counting of Lemma~B.5 for $\tilde C=D\oplus C'$. It therefore applies with the calibration exponent in Theorem~\ref{thm:ringcal}, giving (i).
+The density and mesh are Theorem~\ref{thm:ringphase} ($G_{\rm ring}'=\ell_\Sigma-2\operatorname{Re}\psi$) with $e=2\pi x$.
+
+(ii)--(iv) By Lemma~\ref{lem:ringtrace} and Theorem~\ref{thm:ringcal}, \eqref{eq:TCop} holds for every $a<\min(a_{\rm cal},2c_*)$, and \eqref{eq:TC} in the stronger range of (iv). The phase is that of Lemma~B.6 with $\varkappa=2$, and all fractional moments are $O_p(\log L)$. This proves (iv). Choose $c_*=b_*/2$, so the operator-norm calibration and phase bounds allow every exponent below $b_*$. Equations \eqref{eq:roundedblock}--\eqref{eq:pairedoffset} give the sorted occupation pairing and offset with every exponent $b'<b_*$. Applying (i) with $c_{\rm w}<b_*-b'$ gives the logit congruence. The variance and tail follow from Lemma~B.9 by the same pairing argument as Corollary~C.17, with $\varkappa=2$. For the sharper variance in (S$_2$), use the independent chord-kernel proof cited in (iii).
+\end{proof}
+
+\begin{corollary}[Constants of the ring with two cuts]\label{cor:ringconstants}\classP
+In the setting of Theorem~\ref{thm:ring}, with $N_{\rm eff}=\Tr C_L$ and $b=\theta/(2\pi)$, there are exponents $b_\eta,b_n>0$ such that, uniformly for $|\theta|\le\pi-\eta$,
+\begin{align*}
+ \chi_L(\theta)=\det[1+(\e^{\mathrm i\theta}-1)C_L]&=\e^{\mathrm i\theta N_{\rm eff}}\prod_{i=1}^2\bigl[(LF_i)^{-b^2}\,G(1+b)G(1-b)\bigr]\,\bigl(1+O(L^{-b_\eta})\bigr),\\
+ S^{(n)}_L&=\sum_{i=1}^2\Bigl[\frac{1+n^{-1}}{12}\log(LF_i)+\mathcal E_n\Bigr]+O(L^{-b_n})\qquad(n>0),
+\end{align*}
+with $G$ the Barnes function, $\mathcal E_n$ of \eqref{eq:entropyconstant}, and the coefficient $\frac16$ at $n=1$; for integer $n\ge2$, $\mathcal E_n$ is \eqref{eq:entropyBarnes}. In words: the full counting statistics is the \emph{product} of the single-corner counting statistics, and the number variance and every R\'enyi entropy are the \emph{sum} of the single-corner ones with $\ell\to\ell_i$ (the
+constants $1+\gamma_E$, $\mathcal E_n$ and the Barnes factors occur twice).
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:ring}(iv) the hypothesis $(\mathrm H_\varkappa)$ of \NF{corner_sum_constants} holds with $\varkappa=2$ , so this is Theorem~\ref{thm:constK}(b)--(d) with $\varkappa=2$.
+\end{proof}
+\begin{remark}[What else is a sum, and what is not]\label{rem:ringsum}
+Under the hypotheses of Theorem~\ref{thm:ring}(iv) (and $\Tr C'(1-C')\le CL^{-2c_*}\log L$, Lemma~\ref{lem:ringtrace}) the symmetry-resolved entropies and the integer-resolved lattice $e_{q+1}=2\pi^2(q+\frac12-N_{\rm eff})/[\ell_\Sigma+2(\gamma_E+2\log2)]+\dots$ are Theorem~\ref{thm:constK}(e), (g) of \NF{corner_sum_constants} with $\varkappa=2$, which also records why the \emph{oscillating} corrections are products over the corners, not sums ($L^{-2/n}$ for the R\'enyi entropies, $L^{-2(1-2|b|)}$ near $|\theta|=\pi$, which is why Corollary~\ref{cor:ringconstants} is restricted to $|\theta|\le\pi-\eta$).
+\end{remark}
+
+\begin{remark}[Several intervals, $\varkappa$ corners]\label{rem:ringK}
+Lemma~B.6, Proposition~B.7, Lemma~B.9, Theorem~B.12 (all in the paper, for $\varkappa$ corners) and Theorem~\ref{thm:constK} (\NF{corner_sum_constants}) are proved for every fixed $\varkappa$, with the fractional moments of Proposition~B.15 ($b=\varkappa$). So for a union of $m$ arcs ($\varkappa=2m$ cuts) every constant is the sum over the $\varkappa$ cuts of the single-corner constant, by this lattice route \emph{conditionally} on the lattice hypothesis (the master theorem below proves it without that hypothesis), i.e.\ on a calibrated phase $|\Theta-G|\le L^{-b}$ with $\varkappa$ scales $\ell_i=\log(LF_i)$,
+and the smallness of $\Tr C'(1-C')$. For $\varkappa=2$ these are proved above. For $\varkappa\ge4$ the first step fails: no profile $G$ with $\|[T_G,P]\|=o(L^{-1})$ changes sign at three or more cut links (Proposition~\ref{prop:ringrigid}), so the travel-time commutant does not decouple $\ge3$ cuts, and the scales $F_i$ are not given by the two-cut formula \eqref{eq:ringF}.
+The four-corner scales $LF_i=\frac1\pi\sin\theta_i\frac S{\varpi_i}\prod_{j\ne i}|2\sin\pi(\tau_i-\tau_j)|^{(-1)^{i+j+1}}$ (the free-fermion chord formula, which reduces to \eqref{eq:ringF} for $\varkappa=2$) are the scales of the entropy and counting-statistics constants for $\varkappa=4$ (and the analogous ones for every even $\varkappa$): \classP\ under (R1)--(R3) of \NF{chord_kernel} (cyclic (S$_2$), closed filling, $\mu_F$ mid-gap), the variance, the entropies and the counting statistics have these scales with power-law errors, by the $K$-cut master theorem of \NF{master_cuts} (see below); outside (R1)--(R3), in particular for open fillings, they remain a conjecture \classO.
+\NF{master_cuts} (the K-cut master theorem) shows that the two-cut scales \eqref{eq:ringF} and the four-corner scales above are the ring instances \eqref{eq:mkscaleII} of one definition \eqref{eq:mkscale} (Remark~\ref{rem:fkr-instances}(a),(b)), so that the ring constants of Theorem~\ref{thm:ring} are its $K=2$ instance; the variance part of this statement is Theorem~\ref{thm:cv} of \NF{chord_variance} for every even $K$ (from the ring chord kernel of \NF{chord_kernel}, Theorem~\ref{thm:fkr-kernel}), and its entropy and counting-statistics parts follow there from the separation of cuts (CG$_h$) \eqref{eq:mkcg} on a ring (Theorem~\ref{thm:cgr} of \NF{gluing} and, with power-law rates, Proposition~\ref{prop:sr-ring} of \NF{separation_rates}; closed filling, (R1)--(R3); open fillings are conjectural, Remark~\ref{rem:cgr-open} there).
+\end{remark}

@@ -1,0 +1,219 @@
+
+\subsection{Several cuts in the harmonic trap}\label{sec:trapmc}
+
+\paragraph{Setting.} $\varphi_n$ are the Hermite functions, $P=\sum_{n<N}|\varphi_n\rangle\langle\varphi_n|$ on $L^2(\mathbb R)$ with kernel $K_N(x,y)$, $a=\sqrt{2N}$ (the classical turning points $\pm a$ at the Fermi level $\mu_F=N$, the mid-gap of
+the levels $n+\frac12$). For a measurable $S\subset\mathbb R$ put $C_S=\Id_SP\Id_S|_{L^2(S)}$; its nonzero spectrum is that of the $N\times N$ matrix $C^S_{mn}=\int_S\varphi_m\varphi_n$, and $N_S=\sum_{n<N}\int_S\varphi_n^2$, $\chi_S(\theta)=\det[1+(\e^{\mathrm i\theta}-1)C_S]$,
+$S_S^{(n)}=\Tr H_n(C_S)$. The \emph{travel time} on the classically allowed orbit $(-a,a)$ and its density are
+\begin{multline*}
+ \tau(x)=1 \\
+   -\frac1\pi\arccos\frac xa\in(0,1)\quad(x=-a\cos\pi\tau),\qquad c(x) \\
+   =\tau'(x)=\frac1{\pi\sqrt{a^2-x^2}},\qquad
+ \alpha(x)=\int_{-a}^x\sqrt{a^2-s^2}\,\dd s \\
+   -\frac\pi4 .
+\end{multline*}
+($c=1/(\pi p)$ with $p$ the classical momentum at $E=N$; the half period is $\pi$, $\int c=1$; $\alpha$ is the semiclassical phase measured from the left turning point.) The \emph{orbit circle} is $\Gamma=\mathbb R/2\mathbb Z$ of Definition~C.34, with the chord kernel $\Pi(u,u')=\mathrm i/(4\sin\frac{\pi(u-u')}2)$.
+
+\begin{definition}[$K$-cut configuration in the trap]\label{def:tm-config}
+Fix $K\ge1$, $\kappa\in(0,\frac14]$, $\xi_{\max}<1$. Cuts $x_i=\xi_ia$, $\xi_1<\dots<\xi_K$, $|\xi_i|\le\xi_{\max}$, $\xi_{i+1}-\xi_i\ge\kappa$ (so $|x_i-x_j|\ge\kappa a$); $A\subset\mathbb R$ is a finite union of intervals, bounded or with one or two unbounded components, whose boundary points are exactly the cuts;
+$s_i=+1$ if $A$ lies to the left of $x_i$ near $x_i$ (a right end of a component) and $s_i=-1$ otherwise, so $s_{i+1}=-s_i$. $\tau_i=\tau(x_i)$, $\xi_i=-\cos\pi\tau_i$, and $A_i=(-\infty,x_i)$, $C^{(i)}=C_{A_i}$.
+\end{definition}
+
+\begin{definition}[Scales in the trap]\label{def:tm-scale}
+\[
+ LF_i=8N(1-\xi_i^2)^{3/2}\prod_{j\ne i}\Bigl[\frac{1-\xi_i\xi_j+\sqrt{(1-\xi_i^2)(1-\xi_j^2)}}{|\xi_i-\xi_j|}\Bigr]^{s_is_j},\qquad\ell_i=\log LF_i,\quad\ell_\Sigma=\sum_i\ell_i .
+\]
+\end{definition}
+
+\begin{lemma}[The scale is the one of Definition~C.34]\label{lem:tm-scale}\classP
+With $\xi_i=-\cos\pi\tau_i$, $\sin\varphi_i=\sqrt{1-\xi_i^2}=\sin\pi\tau_i$ and the effective cut weight $\delta_i^{\rm eff}=1/(2\pi N\sqrt{1-\xi_i^2})$, $LF_i$ of Definition~\ref{def:tm-scale} is \eqref{eq:mkscaleI}:
+$\frac{4\sin\varphi_i\sin\pi\tau_i}{\pi\delta_i^{\rm eff}}=8N(1-\xi_i^2)^{3/2}$, and
+$\frac{1-\xi_i\xi_j+\sqrt{(1-\xi_i^2)(1-\xi_j^2)}}{|\xi_i-\xi_j|}=\frac{\sin\frac\pi2(\tau_i+\tau_j)}{|\sin\frac\pi2(\tau_i-\tau_j)|}$. For the symmetric pair $-\xi_1=\xi_2=\xi>0$ ($s_1s_2=-1$): $LF_1=LF_2=8N\xi(1-\xi^2)^{3/2}$, the scale of Lemma~\ref{lem:si-kernel}(c).
+\end{lemma}
+\begin{proof}
+Put $\theta_i=\pi\tau_i$, $\xi=-\cos\theta$: $\xi_i-\xi_j=\cos\theta_j-\cos\theta_i=2\sin\frac{\theta_i+\theta_j}2\sin\frac{\theta_i-\theta_j}2$ and
+$1-\xi_i\xi_j+\sqrt{\cdot}=1-\cos\theta_i\cos\theta_j+\sin\theta_i\sin\theta_j=1-\cos(\theta_i+\theta_j)=2\sin^2\frac{\theta_i+\theta_j}2$. The single-cut factor is Theorem~D.1's $8N(1-\xi^2)^{3/2}$: this fixes
+$\delta^{\rm eff}$ (the weight of the cut ``link'' in the dual picture where the sites are the levels $n$, Section~D). For $\xi_2=-\xi_1$ the factor is $[2\xi/(1+\xi^2+1-\xi^2)]=\xi$. 
+\end{proof}
+
+\begin{theorem}[Several cuts in the harmonic trap]\label{thm:tm-master}\classP
+Let $A$ be a $K$-cut configuration (Definition~\ref{def:tm-config}) and $N_{\rm eff}=\Tr C_A$. As $N\to\infty$, uniformly over configurations with given $K,\kappa,\xi_{\max}$, with errors $O(N^{-b})$ for some $b>0$ depending on $K,\kappa,\xi_{\max}$ and, in (ii), $\eta$, in (iii), $n$, in (iv), the admissibility constants of $h$ (Corollary~\ref{cor:sr-master}):
+\begin{enumerate}
+\item[(i)] $\Tr C_A(1-C_A)=\sum_{i=1}^K\frac{\ell_i+1+\gamma_E}{2\pi^2}+O(N^{-b})$ for every $b<\frac16$ (the single-cut rate of Theorem~D.1; the cross terms contribute $O(N^{-1})$, Proposition~\ref{prop:tm-cov-rate});
+\item[(ii)] for every $\eta>0$, uniformly in $|\theta|\le\pi-\eta$, $b=\theta/2\pi$: $\chi_A(\theta)=\e^{\mathrm i\theta N_{\rm eff}}\prod_i\bigl[(LF_i)^{-b^2}G(1+b)G(1-b)\bigr]\bigl(1+O(N^{-b'})\bigr)$ for some $b'>0$;
+\item[(iii)] for every real $n>0$: $S^{(n)}_A=\sum_i\bigl[\frac{1+n^{-1}}{12}\ell_i+\mathcal E_n\bigr]+O(N^{-b})$;
+\item[(iv)] for every admissible $h$ (Theorem~\ref{thm:sr-adm} extends the slit-analytic case; uniformly, with $b<\min(b_h,\gamma_h\delta_0/29,\frac16)$, $b_h$ of the single-cut constant of Theorem~B.12): $\Tr h(C_A)=\int h(\nu(e))\rho_K(e)\dd e+O(N^{-b})$, $\rho_K=\frac1{2\pi^2}[\ell_\Sigma-K\operatorname{Re}\psi(\frac12+\frac{\mathrm ie}{2\pi})]$.
+\end{enumerate}
+In particular the symmetric pair $[-x_0,x_0]$ gives $\ell_\Sigma=2\log[8N\xi(1-\xi^2)^{3/2}]$, in agreement with Theorem~\ref{thm:si-trap}, which proves it with power-law errors.
+\end{theorem}
+\emph{Architecture of the proof.} The two layers of Theorem~C.35: the exact prefix decomposition (Lemma~\ref{lem:tm-decomp}), whose pieces $A_i=(-\infty,x_i)$ are one-cut problems covered by Theorem~D.1 (the suffix by Lemma~C.38); and the separation of cuts (Theorem~\ref{thm:tm-cgh}), whose proof is that of Theorem~C.64
+once the hypotheses (G1)--(G4) of Definition~C.62, with (G2q), are verified for the Hermite Christoffel--Darboux kernel (Lemmas~\ref{lem:tm-cd}--\ref{lem:tm-d4}). The Hermite case is easier than the chain case in one respect: the kernel is $K_N=\sqrt{N/2}\,[\varphi_N\otimes\varphi_{N-1}-\varphi_{N-1}\otimes\varphi_N]/(x-y)$ with \emph{two} functions of known asymptotics, so no thermal splitting of $P$ is needed.
+
+\subsubsection{Exact identities}
+\begin{lemma}[Prefix decomposition in the trap]\label{lem:tm-decomp}\classP
+$\Id_A=\sum_is_i\Id_{A_i}+c_A$ with $c_A=1$ if $A$ contains a neighbourhood of $+\infty$ and $c_A=0$ otherwise; $N_A=\sum_is_iN_{A_i}+c_AN$ in the Slater determinant, and
+\begin{multline*}
+ \Tr C_A(1-C_A)=\sum_i\Tr C^{(i)}(1-C^{(i)}) \\
+   +2\sum_{i<j}s_is_j\mathrm{Cov}_{ij},\qquad\mathrm{Cov}_{ij} \\
+   =\int_{x<x_i}\int_{y>x_j}K_N(x,y)^2\dd x\dd y=\Tr\bigl[C^{(i)}(1-C^{(j)})\bigr],
+\end{multline*}
+the last trace of $N\times N$ matrices. Lemmas~C.38, Proposition~C.40 and Theorem~C.41 hold verbatim for measurable $X,Y\subset\mathbb R$ (with $Z=\Id_XP\Id_Y$ Hilbert--Schmidt, since $P$ has finite rank).
+\end{lemma}
+\begin{proof}
+As in Lemma~C.37: $N$ is deterministic, $\mathrm{Var}(N_X)=\Tr C_X(1-C_X)$, and for $X\subset Y$, $\mathrm{Cov}(N_X,N_Y)=\int_X\int_{Y^c}K_N^2$ by Wick's theorem and $\int K_N(x,y)^2\dd y=K_N(x,x)$. With $X=A_i$, $Y^c=(x_j,\infty)$: $\|\Id_XP\Id_{Y^c}\|_2^2=\Tr C^{(i)}C_{Y^c}$ and $C_{Y^c}=1-C^{(j)}$ (as $P\Id_{Y^c}P=P-P\Id_YP$). The remaining statements use only that $P$ is a projection and the block algebra.
+\end{proof}
+
+\subsubsection{The hypotheses (G1)--(G4), (G2q)}
+Fix $\delta=\delta_N=N^{-12/29}$ and the bulk $B=\{|x|\le a(1-\delta)\}$; $\tau,c,\alpha$ as above. For a separated pair $(X,Y)$ (unions of at most $K$ intervals, $\operatorname{dist}(X,Y)\ge\kappa a$) put $\tilde S=\{\pm\tau(x):x\in S\cap B\}\subset\Gamma$, $Z=\Id_XP\Id_Y$ and $Z_{c,N}=\Id_{\tilde X}\Pi\Id_{\tilde Y}$. Since $\tau'=c\ge1/(\pi a)$, $|\tau(x)-\tau(y)|\ge\kappa/(\pi\sqrt2)$ and $\tau(x)+\tau(y)\in[c\kappa,2-c\kappa]$ for $x\in X\cap B$, $y\in Y\cap B$ (the sum is small only if both lie near $-a$, where the difference is small): $(\tilde X,\tilde Y)$ is a continuum pair with $M=2K$ arcs at distance $\delta_\Gamma=c\kappa$.
+
+\begin{lemma}[Plancherel--Rotach on the bulk, and the chord form of the kernel]\label{lem:tm-cd}\classP
+(a) $K_N(x,y)=\sqrt{N/2}\,[\varphi_N(x)\varphi_{N-1}(y)-\varphi_{N-1}(x)\varphi_N(y)]/(x-y)$.
+(b) Put $t=\arccos(x/a)$, $\psi_{N}=\sqrt{2c}\cos(\Phi+t/2)$, $\psi_{N-1}=\sqrt{2c}\cos(\Phi-t/2)$ with $\Phi=\pi N-\alpha-\frac\pi2$ (the right-based phase $\int_x^a p-\frac\pi4$). Then $\varphi_n=\psi_n+\epsilon_n$ on $B$ with
+$\|\epsilon_n\|_{L^2(B)}\le C(N\delta^{3/2})^{-1}$ ($n=N,N-1$), and $\|\Id_{B^c}\varphi_n\|_{L^2}^2\le C\sqrt\delta$ for $|n-N|\le k_0$ ($C=C(k_0)$).
+(c) For all $x,y$ with $x\ne y$ (exact algebra),
+\begin{multline*}
+ K_\psi(x,y):=\sqrt{N/2}\, \\
+   \frac{\psi_N(x)\psi_{N-1}(y)-\psi_{N-1}(x)\psi_N(y)}{x-y} \\
+   =\frac{\sqrt{c_xc_y}}2\Bigl[\frac{\sin(\alpha_x+\alpha_y)}{\sin\frac\pi2(\tau_x+\tau_y)}-\frac{\sin(\alpha_x-\alpha_y)}{\sin\frac\pi2(\tau_y-\tau_x)}\Bigr] \\
+   =(\bar JZ_{c,\cdot}\bar J^*)(x,y)\ \text{ with }\ \bar J\text{ of Lemma~\ref{lem:tm-J}}.
+\end{multline*}
+(d) For $x,y\in B$, $|x-y|\ge\kappa a$: $|K_N(x,y)-K_\psi(x,y)|\le C\sqrt{c_xc_y}\,(N\delta^{3/2})^{-1}$.
+\end{lemma}
+\begin{proof}
+(a) is the Christoffel--Darboux formula ($a_{N-1}=\sqrt{N/2}$).
+(b) The Plancherel--Rotach expansion in the oscillatory region, with the Airy-uniform remainder $O(1/(n\delta^{3/2}))$ relative to the amplitude for $|x|\le a_n(1-\delta)$ (Szeg\H{o}~\cite{Szego}, Theorem~8.22.8; \cite{DLMF}, \S12.10(vii)), is $\varphi_n(x)=\sqrt{2/(\pi p_n)}[\cos(\Phi_n(x))+O((n\delta^{3/2})^{-1})]$ with the right-based phase $\Phi_n=\frac{2n+1}4(2t_n-\sin2t_n)-\frac\pi4$ of Lemma~D.3(a), $\partial_n\Phi_n=t_n$ and $\partial_n t_n=\cot t_n/(2n+1)$. Taylor expansion in $n$ from $n=N-\frac12$ (the Fermi level $2n+1=2N$, where $t=\arccos(x/a)$ and $\Phi_{N-1/2}=\Phi$) gives $\Phi_{N}=\Phi+\frac t2+O(1/N\sqrt\delta)$ and $\Phi_{N-1}=\Phi-\frac t2+O(1/N\sqrt\delta)$, and $\sqrt{2/(\pi p_n)}=\sqrt{2c}\,(1+O(1/N\delta))$. The $L^2(B)$ norm of $\sqrt{2c}=\sqrt{2/(\pi p)}$ is $\le C$, so $\|\epsilon_n\|_{L^2(B)}\le C(N\delta^{3/2})^{-1}$. The mass outside $B$: $\int_{B^c}\varphi_n^2\le C\int_{a(1-\delta)\le|x|}\min(|a_n^2-x^2|^{-1/2},n^{-1/6})\dd x$ (plus an exponentially small tail), by the uniform Airy bound $\varphi_n(x)^2\le C\min(|2n+1-x^2|^{-1/2},n^{-1/6})$ of the proof of Lemma~D.3, $\le C\sqrt\delta+CN^{-1/3}$.
+(c) With $a_F=a$, $x=a\cos t_x$, so $x-y=-2a\sin\frac{t_x+t_y}2\sin\frac{t_x-t_y}2$, and with $u=t_x/2,v=t_y/2$, $A=\Phi_x,B=\Phi_y$: $\cos(A+u)\cos(B-v)-\cos(A-u)\cos(B+v)=-\sin(A+B)\sin(u-v)-\sin(A-B)\sin(u+v)$. With $2c_x\cdot2c_y$ giving the amplitude $2\sqrt{c_xc_y}$ and $\sqrt{N/2}/(2a)=\frac14$,
+$K_\psi=\frac{\sqrt{c_xc_y}}2\bigl[\frac{\sin(A+B)}{\sin\frac{t_x+t_y}2}+\frac{\sin(A-B)}{\sin\frac{t_x-t_y}2}\bigr]$. Insert $t=\pi(1-\tau)$ and $\Phi=\pi N-\alpha-\frac\pi2$: $\sin(A+B)=\sin(\alpha_x+\alpha_y)$, $\sin(A-B)=-\sin(\alpha_x-\alpha_y)$, $\sin\frac{t_x+t_y}2=\sin\frac\pi2(\tau_x+\tau_y)$, $\sin\frac{t_x-t_y}2=\sin\frac\pi2(\tau_y-\tau_x)$. On the other side, the kernel of $\bar J\Id_{\tilde X}\Pi\Id_{\tilde Y}\bar J^*$ at $(x,y)$ is $\sqrt{c_xc_y}\sum_{\sigma,\sigma'=\pm}\e^{\mathrm i\sigma\alpha_x-\mathrm i\sigma'\alpha_y}\Pi(-\sigma\tau_x,-\sigma'\tau_y)$, which is the same expression by $\Pi=\frac{\mathrm i}{4\sin(\pi(u-u')/2)}$ (the four terms pair into $\sin(\alpha_x\mp\alpha_y)$).
+(d) $K_N-K_\psi=\sqrt{N/2}\,[\epsilon_N(x)\varphi_{N-1}(y)+\psi_N(x)\epsilon_{N-1}(y)-(\ldots)]/(x-y)$ and pointwise PR errors are $O((N\delta^{3/2})^{-1})\sqrt{c}$ relative; $|x-y|\ge\kappa a$ gives $\sqrt{N/2}/|x-y|\le C$.
+\end{proof}
+
+\begin{lemma}[(G1) The dictionary]\label{lem:tm-J}\classP
+Let $(\bar Jf)(x)=\sqrt{c(x)}\bigl[\e^{\mathrm i\alpha(x)}f(-\tau(x))+\e^{-\mathrm i\alpha(x)}f(\tau(x))\bigr]$ for $x\in B$ and $0$ otherwise, $f\in L^2(\Gamma)$. Then $\|\bar J\|\le2$, $\Id_S\bar J=\bar J\Id_{\tilde S}$ for every measurable $S\subset\mathbb R$, and $(\tilde X,\tilde Y)$ is a continuum pair of at most $2K$ arcs at distance $\ge c\kappa$ (so Lemmas~C.45, C.46 apply to it).
+\end{lemma}
+\begin{proof}
+$\int|(\bar Jf)|^2\dd x\le2\int c(x)[|f(-\tau(x))|^2+|f(\tau(x))|^2]\dd x\le2\int_\Gamma|f|^2$ by $\dd\tau=c\,\dd x$ (the two images $\pm\tau(B)\subset\Gamma$ are disjoint); $(\bar Jf)(x)$ depends only on $f(\pm\tau(x))$. The pair was treated above.
+\end{proof}
+
+\begin{lemma}[(G2q) Strong intertwining, with a rate]\label{lem:tm-strong}\classP
+Let $e_k(u)=2^{-1/2}\e^{\mathrm i\pi(k+\frac12)u}$ ($k\in\mathbb Z$), $\Pi=\sum_{k\ge0}|e_k\rangle\langle e_k|$, $\sigma_k=(-1)^{N-1-k}$, $\delta=\delta_N=N^{-12/29}$ and $K_L=\lfloor\delta^{-1/3}\rfloor$. For $|k|\le K_L$,
+$\|\bar Je_k-\sigma_k\varphi_{N-1-k}\|\le C\delta^{1/4}+C(1+k^2)(N\delta^{3/2})^{-1}$: (G2q) holds with $\varepsilon_1=C\delta^{1/4}$, $\varepsilon_2=C(N\delta^{3/2})^{-1}$. In particular $\|(P\bar J-\bar J\Pi)f\|\to0$ and $\langle\bar Jf,\bar Jg\rangle\to\langle f,g\rangle$ for all $f,g\in L^2(\Gamma)$.
+\end{lemma}
+\begin{proof}
+$(\bar Je_k)(x)=\sqrt{2c}\cos(\alpha-\pi k'\tau)$, $k'=k+\frac12$, on $B$. For $n=N-1-k$, $|k|\le K_L$, the turning point $a_n$ satisfies $a_n\ge a(1-\delta/4)$, so $B\subset\{|x|\le a_n(1-\delta/2)\}$ and the Airy-uniform expansion of Lemma~D.3 (uniform in $n$)
+applies on $B$ with relative error $C(N\delta^{3/2})^{-1}$; the Taylor expansion of the phase in $n$ about $N-\frac12$ ($\Phi_n=\Phi-k't+O(k'^2/(N\sqrt\delta))$, $t=\pi(1-\tau)$, so that $\cos(\Phi-k'\pi+k'\pi\tau)=(-1)^{N-1-k}\cos(\alpha-\pi k'\tau)$ with $\Phi=\pi N-\alpha-\frac\pi2$)
+has remainder $Ck'^2\sup_B|\partial_nt_n|\le Ck'^2/(N\sqrt\delta)$ and the amplitude is $\sqrt{2c_n}=\sqrt{2c}(1+O(|k'|/(N\delta)))$. So $\|\Id_B(\varphi_n-\sigma_k\bar Je_k)\|\le C(1+k^2)(N\delta^{3/2})^{-1}$, and $\|\Id_{B^c}\varphi_n\|^2\le C\sqrt\delta$ (Lemma~\ref{lem:tm-cd}(b)),
+uniformly in $|n-N|\le K_L$ (S5); $\bar Je_k=0$ off $B$. The rest is the proof of Lemma~C.60: $P\varphi_{N-1-k}=\Id_{k\ge0}\varphi_{N-1-k}$, and density of the span of the $e_k$ with $\|\bar J\|\le2$.
+\end{proof}
+
+\begin{lemma}[(G3) The far-field block]\label{lem:tm-z}\classP
+For a separated pair, $\|Z\|_1\le C$ and $\|Z-\bar JZ_{c,N}\bar J^*\|_1\le\varepsilon_N:=C\bigl(\delta_N^{1/4}+N^{-1}\delta_N^{-3/2}\bigr)\le CN^{-3/29}$.
+\end{lemma}
+\begin{proof}
+\emph{A Cauchy lemma.} Let $X,Y\subset\mathbb R$ with $\operatorname{dist}(X,Y)\ge\kappa a$, $f\in L^2(X)$, $g\in L^2(Y)$, and cut $\mathbb R$ into blocks $I_k$ of length $\kappa a/4$. Put $\|f\|_{\flat}=\sum_k\|\Id_{I_k}f\|$. Then the operator $M_f\mathfrak h M_g:L^2(Y)\to L^2(X)$ with kernel $f(x)g(y)/(x-y)$ has $\|M_f\mathfrak hM_g\|_1\le\frac2{\kappa a}\|f\|_\flat\|g\|_\flat$,
+and, truncating the series below, there is $F_r$ of rank $\le Cr$ if $f,g$ are supported in $[-3a,3a]$ with $\|M_f\mathfrak hM_g-F_r\|_1\le\frac C{\kappa a}2^{-r}\|f\|_\flat\|g\|_\flat$.
+Indeed, for $x\in I$, $y\in J$ (blocks at distance $d\ge\kappa a$, centre $y_J$) $\frac1{x-y}=\sum_{n\ge0}\frac{(y-y_J)^n}{(x-y_J)^{n+1}}$ with ratio $\le\frac{\kappa a/8}{\kappa a}$, a sum of rank-one operators with $\|f(x-y_J)^{-n-1}\|\|g(y-y_J)^n\|\le\|f\|\|g\|d^{-1}8^{-n}$.
+\emph{Application.} By Lemma~\ref{lem:tm-cd}(a), $Z=\sqrt{N/2}\,[M_{\Id_X\varphi_N}\mathfrak hM_{\Id_Y\varphi_{N-1}}-M_{\Id_X\varphi_{N-1}}\mathfrak hM_{\Id_Y\varphi_N}]$ and $\sqrt{N/2}/(\kappa a)=1/(2\kappa)$. Since $\|\Id_{I_k}\varphi_n\|\le C\e^{-cN}$ for blocks beyond $2a$ and there are $\le C(\kappa)$ blocks in $[-2a,2a]$, $\|\varphi_n\|_\flat\le C(\kappa)$: this is $\|Z\|_1\le C$. Next split $\varphi_n=\Id_B(\psi_n+\epsilon_n)+\Id_{B^c}\varphi_n$ in each factor ($\Id_X\varphi_N=\Id_{X\cap B}\psi_N+\ldots$): the term with only $\psi$'s on $X\cap B$, $Y\cap B$ is, by Lemma~\ref{lem:tm-cd}(c), $\bar JZ_{c,N}\bar J^*$ exactly (its kernel on $B\times B$ is $K_\psi$, and $\bar J$ vanishes off $B$); every other term contains a factor $\epsilon_n$ or $\Id_{B^c}\varphi_n$, with $\flat$-norm $\le C(\kappa)\,(N\delta^{3/2})^{-1}$ resp.\ $\le C(\kappa)\delta^{1/4}$, the other factor having $\flat$-norm $\le C$. So the difference has trace norm $\le C(\delta^{1/4}+N^{-1}\delta^{-3/2})$; $\delta=N^{-12/29}$ gives $N^{-3/29}$.
+\end{proof}
+
+\begin{lemma}[(G4) Trace moments]\label{lem:tm-d4}\classP
+For $S\in\{X,Y,X\cup Y\}$ (a union of at most $2K$ intervals; at most $b_S\le 4K$ boundary points) and $p\in(0,\frac12]$: $\Tr[C_S(1-C_S)]^p\le 2b_S\,2^{2p}\bigl(1+\log(16N)/(2p\pi^2)\bigr)\le M_p\log N$.
+\end{lemma}
+\begin{proof}
+The proof of Lemma~D.2(c) with $\Id_S$ in place of $\Id_{(-\infty,x_0)}$: $B=(1-P)\Id_SP$, $B^*B=P\Id_S(1-P)\Id_SP$ has the nonzero spectrum of $C_S(1-C_S)$, $\|B\|\le\frac12$; $H$ commutes with $P$ and $[H,\Id_S]P$ has the entries $(E_n-E_m)\int_S\varphi_n\varphi_m=\frac12\sum_{e\in\partial S}\pm(\varphi_n\varphi_m'-\varphi_m\varphi_n')(e)$ (from $\varphi_n\varphi_m''-\varphi_m\varphi_n''=2(n-m)\varphi_n\varphi_m$), of rank $\le2b_S$. Lemma~B.14 (spectra in $[\frac12,N-\frac12]$ and $[N+\frac12,M-\frac12]$, $\gamma\le N$, $M\to\infty$) gives the bound.
+\end{proof}
+
+\begin{theorem}[Separation of cuts in the trap]\label{thm:tm-cgh}\classP
+Let $(X,Y)$ be a separated pair in the trap ($\operatorname{dist}(X,Y)\ge\kappa a$, unions of at most $K$ intervals, $|\xi|\le\xi_{\max}$ at the boundary points), $Z=\Id_XP\Id_Y$, $\delta_N=N^{-12/29}$. The trap is a chiral dictionary class over $(\mathbb R/2\mathbb Z,\Pi)$ with $M=2K$, $\delta=c\kappa$, satisfying (G1)--(G4) and (G2q) with $\varepsilon_N\le CN^{-3/29}$ and $\tilde\varepsilon_a\le CN^{-4a/29}$ ($0<a\le\frac14$). Hence:
+(i) for every $f\in C^1[0,1]$, $D_N(f)=\Tr f(C_{X\cup Y})-\Tr f(C_X)-\Tr f(C_Y)=-2\langle f\rangle\|Z\|_2^2+o(1)$ uniformly on compact sets, and $\log\det[1-\gamma^2(1+\gamma C_X)^{-1}Z(1+\gamma C_Y)^{-1}Z^*]=\theta^2\|Z\|_2^2+o(1)$ for $|\theta|\le\pi-\eta$ (Theorem~\ref{thm:cg-abstract}(i); with a power-law error, Remark~C.65);
+(ii) for every admissible $h$, $\Tr h(C_{X\cup Y})=\Tr h(C_X)+\Tr h(C_Y)-2\langle h\rangle\|Z\|_2^2+O(N^{-b}\log N)$, $b=\gamma_h\delta_0/29$, uniformly in $h$ with given admissibility constants (Theorem~\ref{thm:sr-adm} of \NF{separation_lens});
+(iii) $\|Z\|_1\le C$ and $\|Z\|_2^2=\|Z_{c,N}\|_2^2+O(N^{-1/29})$ (Theorem~C.64(i)).
+\end{theorem}
+\begin{proof}
+(G1) is Lemma~\ref{lem:tm-J}, (G2q) Lemma~\ref{lem:tm-strong} (with $\varepsilon_1=C\delta_N^{1/4}$, $\varepsilon_2=C(N\delta_N^{3/2})^{-1}$, $K_L=\lfloor\delta_N^{-1/3}\rfloor$), (G3) Lemma~\ref{lem:tm-z} ($\varepsilon_N=C(\delta_N^{1/4}+N^{-1}\delta_N^{-3/2})\le CN^{-3/29}$), (G4) Lemma~\ref{lem:tm-d4}; the identities of Lemma~C.38
+and Lemma~B.10 are valid here, and $L^2(\mathbb R)$ replaces $\ell^2(\{1..N\})$. In $\eta_a$ take $K=\lfloor\delta_N^{-1/3}\rfloor=\lfloor N^{4/29}\rfloor$: $\varepsilon_1K^{1/2}\le CN^{-1/29}$, $\varepsilon_2K^{5/2}\le CN^{-1/29}$, $K^{-a}\le CN^{-4a/29}$, so $\tilde\varepsilon_a\le CN^{-4a/29}$. Theorem~C.64(i) and Theorem~\ref{thm:sr-adm} give (iii), (ii), and Theorem~\ref{thm:cg-abstract} (which needs (G1)--(G4) with the qualitative (G2), implied by (G2q)) gives (i).
+\end{proof}
+
+\begin{corollary}[Cross terms: covariance and mutual information]\label{cor:tm-cross}\classP
+In the setting of Theorem~\ref{thm:tm-cgh}, with the positions $u=\tau(x)$ and the signs of the ends of $X$, $Y$ ($-1$ at a left, $+1$ at a right end), $\|Z\|_2^2=\frac1{2\pi^2}\Lambda(X,Y)+O(N^{-1/29})$ with $\Lambda$ of Corollary~C.67 (the rate is $O(N^{-1})$, Corollary~\ref{cor:tm-Z-rate}), and, for every admissible $h$, $\Tr h(C_X)+\Tr h(C_Y)-\Tr h(C_{X\cup Y})=\frac{\langle h\rangle}{\pi^2}\Lambda+O(N^{-b}\log N)$ with $b=\gamma_h\delta_0/29$ of Theorem~\ref{thm:tm-cgh}(ii), in particular $I_n(X{:}Y)=\frac{1+n^{-1}}6\Lambda+O(N^{-b}\log N)$ with $b=\gamma_{H_n}\delta_0/29$ for every $n>0$. For two cuts $i<j$,
+\begin{multline*}
+ \mathrm{Cov}_{ij}=\Tr\bigl[C^{(i)}(1-C^{(j)})\bigr] \\
+   =\frac1{2\pi^2}\log\frac{\sin\frac\pi2(\tau_i+\tau_j)}{\sin\frac\pi2(\tau_j-\tau_i)} \\
+   +O(N^{-1}) \\
+   =\frac1{2\pi^2}\log\frac{1-\xi_i\xi_j+\sqrt{(1-\xi_i^2)(1-\xi_j^2)}}{\xi_j-\xi_i} \\
+   +O(N^{-1})\qquad\text{(Proposition~\ref{prop:tm-cov-rate}).}
+\end{multline*}
+\end{corollary}
+\begin{proof}
+$\|Z_{c,N}\|_2^2=\iint_{\tilde X\times\tilde Y}|\Pi|^2$ is computed in the proof of Corollary~C.67; the doubled pieces differ from the arcs $[\pm\tau,\pm\tau']$ of the ends by a set of measure $O(\sqrt{\delta_N})$, on which the kernel is bounded, and $\|Z\|_2^2-\|Z_{c,N}\|_2^2=O(N^{-1/29})$ (Theorem~\ref{thm:tm-cgh}(iii)). Then Theorem~\ref{thm:tm-cgh}(ii), with $\langle H_n\rangle=\frac{\pi^2}6(1+n^{-1})$ ($H_n$ is admissible for every $n>0$), gives the trace identity. With $X=A_i$, $Y=A_j^c$ the ends are $\tau_i$ ($+1$) and $\tau_j$ ($-1$). The second form is Lemma~\ref{lem:tm-scale}.
+\end{proof}
+
+\subsubsection{A rate for the cross term}
+The cross term is a double integral of the smooth weight $g(x,y)=a^2/(x-y)^2$ against products of the one-variable densities of $\varphi_N,\varphi_{N-1}$; each one-variable integral over a half-line ending at a bulk cut is an exact boundary term, and no turning-point information enters.
+\begin{lemma}[Exact integration by parts]\label{lem:tm-ibp}\classP
+Let $\varphi''=q\varphi$ with $q=x^2-E$ and $u=\varphi^2$; for $f\in C^3$,
+\[ u\,(4qf'+4xf-f''')=\bigl(4qfu-fu''+f'u'-f''u\bigr)'. \]
+Let $\varphi_1=\varphi_N$, $\varphi_2=\varphi_{N-1}$ (so $\varphi_k''=q_k\varphi_k$, $q_{1,2}=x^2-2N\mp1$), $\bar q=x^2-2N$, $P=\varphi_1\varphi_2$, $S=\varphi_1'\varphi_2'$, $D=\varphi_1\varphi_2'-\varphi_2\varphi_1'$. For $d\in C^4$,
+\[ P\bigl(\tfrac12d''''-2\bar qd''-2xd'+2d\bigr)=\bigl[(\tfrac12d'''-\bar qd')P-\tfrac12d''P'+d'S+dD\bigr]'. \]
+\end{lemma}
+\begin{proof}
+First: $(fu''-f'u'+f''u)'=fu'''+f'''u$, $u'''=4qu'+4xu$ (from $u'=2\varphi\varphi'$, $u''=2\varphi'^2+2q u$), and $4f(qu'+xu)=(4qfu)'-4xfu-4qf'u$. Second: $P''=2\bar qP+2S$, $S'=\bar qP'-D$, $D'=2P$ (as $q_2-q_1=2$); differentiate the bracket and collect the coefficients of $P,P',S,D$: those of $P',S,D$ vanish and that of $P$ is the left side (R1, symbolic check).
+\end{proof}
+
+\begin{lemma}[Half-line integrals at a bulk cut]\label{lem:tm-half}\classP
+Let $|\xi|\le\xi_{\max}$, $x_0=\xi a$, and $h(x)=H(x/a)$ with $H\in C^5(-\infty,\xi]$, $\|H^{(k)}\|_\infty\le M$ ($k\le5$). Put $a_n=\sqrt{2n+1}$, $c_n=1/(\pi\sqrt{a_n^2-x^2})$. Then, with $C=C(\xi_{\max})$,
+\[ \Bigl|\int_{-\infty}^{x_0}h\varphi_n^2-\int_{-a_n}^{x_0}hc_n\Bigr|\le\frac{CM}N\ (n=N,N-1),\qquad \Bigl|\int_{-\infty}^{x_0}h\varphi_N\varphi_{N-1}-\int_{-a}^{x_0}h\,c\,\frac xa\Bigr|\le\frac{CM}N. \]
+The mirror statements hold on $(x_0,\infty)$ for $H\in C^5[\xi,\infty)$ ($x\to-x$, $\varphi_n(-x)=(-1)^n\varphi_n(x)$).
+\end{lemma}
+\begin{proof}
+\emph{Inputs.} (a) Lemma~D.3(a) at $x_0$ for $n=N,N-1$ (pointwise, relative error $O(1/N)$), with the Taylor expansion of the phase of Lemma~\ref{lem:tm-cd}(b): $\varphi_N=\sqrt{2c}[\cos(\Phi+\frac t2)+O(\frac1N)]$, $\varphi_{N-1}=\sqrt{2c}[\cos(\Phi-\frac t2)+O(\frac1N)]$ at $x_0$, $c=c(x_0)$, $t=\arccos(x_0/a)$. By the ladder relations $\varphi_N'=a\varphi_{N-1}-x\varphi_N$, $\varphi_{N-1}'=x\varphi_{N-1}-a\varphi_N$ (from $x\varphi_n=a_n\varphi_{n+1}+a_{n-1}\varphi_{n-1}$, $\varphi_n'=a_{n-1}\varphi_{n-1}-a_n\varphi_{n+1}$) and $\cos(\Phi-\frac t2)-\cos t\cos(\Phi+\frac t2)=\sin t\sin(\Phi+\frac t2)$, we get $\varphi_N'=\sqrt{2c}\,p[\sin(\Phi+\frac t2)+O(\frac1N)]$, $p=a\sin t=1/(\pi c)$, and likewise $\varphi_{N-1}'=\sqrt{2c}\,p[\sin(\Phi-\frac t2)+O(\frac1N)]$ ($W_n=\varphi_n'^2+(2n+1-x_0^2)\varphi_n^2=\frac{2p}\pi(1+O(\frac1N))$). (b) $\|\varphi_n\varphi_m\|_1\le1$. (c) Forbidden region: $\varphi_n(x)^2\le\e^{-c_0N}$ for $x\le-\frac98a$, $n\in\{N-1,N\}$ (Szeg\H{o}~\cite{Szego}, Theorem~8.22.8(c), as in the proof of Lemma~D.3).
+
+\emph{$u=\varphi_n^2$.} Write $\varrho=a_n^2-x^2$, $z=x/a_n$. Put $f_0=-\frac1{4\sqrt\varrho}\int_{-a_n}^xh/\sqrt\varrho$, i.e. in the variable $s=x+a_n$, $f_0=-\frac1{4\sqrt{2a_n-s}}\int_0^1h(-a_n+s\theta)\,\theta^{-1/2}(2a_n-s\theta)^{-1/2}\dd\theta$. Write $f_0=-F(s)/(4\sqrt{2a_n-s})$ with $F$ the $\theta$-integral. $F$ is $C^5$ in $s$ also for $s<0$ (across the turning point), and $s\partial_s[h(-a_n+s\theta)(2a_n-s\theta)^{-1/2}]=\theta\partial_\theta[\cdots]$ gives $sF'+\frac12F=\int_0^1\partial_\theta\bigl(\theta^{1/2}[\cdots]\bigr)\dd\theta=h(x)(2a_n-s)^{-1/2}$ for every $s$, which is $4qf_0'+4xf_0=h$ ($q=-\varrho=s(s-2a_n)$); so $4qf_0'+4xf_0-f_0'''=h-f_0'''$ on $[-\frac54a,x_0]$ (for $s>0$ this is $-4\sqrt\varrho(\sqrt\varrho f_0)'=h$). By scaling, $|f_0^{(k)}|\le CMa^{-1-k}$ on $[-\frac54a,x_0]$, $k\le3$. Let $\psi$ be a cutoff, $\psi=1$ on $x\ge-\frac98a$, $\psi=0$ on $x\le-\frac54a$. Lemma~\ref{lem:tm-ibp} for $f=\psi f_0$ integrated over $(-\infty,x_0)$ (no boundary term at $-\infty$) gives
+\begin{multline*} \int_{-\infty}^{x_0}hu=B(x_0)+\int_{-\infty}^{x_0}uf_0'''+O(\e^{-c_0N/2}),\qquad \\
+   B=4qf_0u-f_0u''+f_0'u'-f_0''u=-2f_0W_n+f_0'u'-f_0''u, \end{multline*}
+where $W_n=\varphi'^2-q\varphi^2$ (from $u''=2\varphi'^2+2qu$), the $\e^{-c_0N/2}$ collects $x\le-\frac98a$ by (c). By (b) the integral is $O(Ma^{-4})$. By (a), $u'=2\varphi\varphi'=O(1)$, so $f_0'u'=O(M/N)$ and $f_0''u=O(MN^{-3/2})$, and $W_n=\frac{2p_n}\pi(1+O(\frac1N))$, $p_n=\sqrt{\varrho(x_0)}$; $f_0=O(M/a)$ gives $-2f_0W_n=-\frac4\pi p_nf_0(x_0)+O(M/N)=\frac1\pi\int_{-a_n}^{x_0}\frac h{\sqrt\varrho}+O(M/N)=\int_{-a_n}^{x_0}hc_n+O(M/N)$.
+
+\emph{$P=\varphi_N\varphi_{N-1}$.} With $r=a^2-x^2$ the operator $\mathcal Md=2rd''-2xd'+2d$ has the null solutions $x$ and $\sqrt r$; put $d_0=\frac1{2a^2}\bigl[x\int_{-a}^xh-\sqrt r\int_{-a}^x\frac{x'h}{\sqrt{r}}\bigr]$ (variation of constants; smooth through $x=-a$ and satisfying $\mathcal Md_0=h$ for every $s$ by the same integration by parts in $\theta$), so that $|d_0^{(k)}|\le CMa^{-k}$ ($k\le4$), and with $\mathcal Md=-2\bar qd''-2xd'+2d$ the left side of Lemma~\ref{lem:tm-ibp} is $P(h+\frac12d_0'''')$. With the same cutoff,
+\[ \int_{-\infty}^{x_0}hP=\mathrm{Bd}[d_0](x_0)+O(Ma^{-4})+O(\e^{-c_0N/2}),\quad \mathrm{Bd}=(\tfrac12d_0'''+rd_0')P-\tfrac12d_0''P'+d_0'S+d_0D. \]
+By (a): $P=c\,[\cos t+\cos2\Phi]+O(c/N)$, $S=\varphi_N'\varphi_{N-1}'=cp^2[\cos t-\cos2\Phi]+O(cp^2/N)$, $D=-2cp\sin t+O(cp/N)$, $P'=O(1)$; as $rc=cp^2$ the oscillating parts of $rd_0'P+d_0'S$ cancel (this is why only the \emph{non}-oscillating $\sin t$ and $\cos t$ survive), and $\mathrm{Bd}=\frac{2\sqrt r}{\pi a}(xd_0'-d_0)+O(M/N)$ at $x_0$ (the terms with $d_0'''P$, $d_0''P'$ are $O(Ma^{-2})$). Finally $G=\sqrt r(xd_0'-d_0)$ has $G'=\frac x{\sqrt r}\,(rd_0''-xd_0'+d_0)=\frac{xh}{2\sqrt r}$, $G(-a)=0$, so $\frac{2}{\pi a}G(x_0)=\frac1{\pi a}\int_{-a}^{x_0}\frac{xh}{\sqrt r}=\int_{-a}^{x_0}h\,c\,\frac xa$.
+\end{proof}
+
+\begin{proposition}[Rate for the cross term]\label{prop:tm-cov-rate}\classP
+Let $-\xi_{\max}\le\xi_i<\xi_j\le\xi_{\max}$, $\xi_j-\xi_i\ge\kappa$, $x_k=\xi_ka$. Then with $C=C(\kappa,\xi_{\max})$
+\[ \Bigl|\mathrm{Cov}_{ij}-\frac1{2\pi^2}\log\frac{\sin\frac\pi2(\tau_i+\tau_j)}{\sin\frac\pi2(\tau_j-\tau_i)}\Bigr|\le\frac CN. \]
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:tm-cd}(a), $K_N^2=\frac g4\bigl[u_N(x)u_{N-1}(y)+u_{N-1}(x)u_N(y)-2P(x)P(y)\bigr]$, $u_n=\varphi_n^2$, $g=a^2/(x-y)^2$ (the factor of $P\otimes P$ is $2$, not $1$). On $x<x_i<x_j<y$, $g=G(x/a,y/a)$ with $G(z,w)=(z-w)^{-2}$, and $|z-w|\ge\kappa$: for each fixed $y\ge x_j$, $h=g(\cdot,y)$ satisfies Lemma~\ref{lem:tm-half} with $M=C(\kappa)$, uniformly in $y$. For $T_1=\iint g\,u_N(x)u_{N-1}(y)$: Lemma~\ref{lem:tm-half} in $x$ gives $\int_{x<x_i}g\,u_N\dd x=m_1(y)+e(y)$, $m_1(y)=\int_{-a_N}^{x_i}g\,c_N\dd x$, $|e|\le C/N$ uniformly in $y$; then $\int|e|u_{N-1}\le C/N$, and $m_1$ is smooth on $[x_j,\infty)$ at scale $a$ with $\|m_1^{(k)}\|a^k\le C(\kappa)$, so the mirror of Lemma~\ref{lem:tm-half} in $y$ gives $T_1=\int_{-a_N}^{x_i}\!\int_{x_j}^{a_{N-1}}g\,c_N\otimes c_{N-1}+O(1/N)$. The same for $T_2$ and for $T_3=\iint g\,P\otimes P$ (main term $\iint g\,c\,\frac xa\otimes c\,\frac ya$). Replacing $a_N,a_{N-1}$ by $a$ costs $O(1/N)$ ($a_n-a=O(1/a)$, smooth dependence away from $|\xi|=1$). Hence $\mathrm{Cov}_{ij}=\frac12\iint g\,c(x)c(y)(1-\frac{xy}{a^2})+O(1/N)$. With $z=-\cos\theta$, $w=-\cos\theta'$, $c\,\dd x=\dd\theta/\pi$ and $L(\theta,\theta')=\log\frac{\sin\frac{\theta+\theta'}2}{\sin\frac{\theta'-\theta}2}$ one checks $\partial_\theta\partial_{\theta'}L=-\frac{1-zw}{(z-w)^2}$ (as $\sin^2\frac{\theta+\theta'}2+\sin^2\frac{\theta'-\theta}2=1-\cos\theta\cos\theta'$ and $(z-w)^2=4\sin^2\frac{\theta+\theta'}2\sin^2\frac{\theta'-\theta}2$), so the main term is $-\frac1{2\pi^2}\int_0^{\pi\tau_i}\!\int_{\pi\tau_j}^\pi\partial\partial L=\frac1{2\pi^2}L(\pi\tau_i,\pi\tau_j)$, because $L(\theta,\pi)=0=L(0,\theta')$ (R3).
+\end{proof}
+
+\begin{corollary}[Far block, Hilbert--Schmidt norm with a rate]\label{cor:tm-Z-rate}\classP
+For a separated pair $(X,Y)$ as in Theorem~\ref{thm:tm-cgh} with boundary points $u\in\partial X$, $v\in\partial Y$ and signs $s_u,s_v$ as in Definition~\ref{def:tm-config}, $\|Z\|_2^2=-\sum_{u,v}s_us_v\,\mathrm{Cov}_{\min(u,v),\max(u,v)}=\frac1{2\pi^2}\Lambda(X,Y)+O(N^{-1})$, $\Lambda$ of Corollary~C.67; this rate is for $\|Z\|_2^2$ itself (the continuum block $\|Z_{c,N}\|_2^2$ of Theorem~\ref{thm:tm-cgh} differs from $\Lambda/2\pi^2$ by $O(\sqrt{\delta_N})$, the cut-off near $\tau\in\{0,1\}$).
+\end{corollary}
+\begin{proof}
+$\|Z\|_2^2=\int_X\!\int_YK_N^2=-\mathrm{Cov}(N_X,N_Y)$ for disjoint $X,Y$ (Wick; $N_{\mathbb R}$ is deterministic). Expand $\Id_X,\Id_Y$ by Lemma~\ref{lem:tm-decomp} and use $\mathrm{Cov}(N_{A_u},N_{A_v})=\mathrm{Cov}_{uv}$ ($u<v$). Both $\Lambda$ and the log-sum are explicit functions of the $\tau$'s, equal at $o(1)$ by Corollary~\ref{cor:tm-cross}, hence identical; the rate is Proposition~\ref{prop:tm-cov-rate}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tm-master}]
+(i) By Lemma~\ref{lem:tm-decomp} the variance is $\sum_i\Tr C^{(i)}(1-C^{(i)})+2\sum_{i<j}s_is_j\mathrm{Cov}_{ij}$. Each prefix $A_i$ is the one-cut problem of Theorem~D.1 (with $\xi=\xi_i$, $|\xi_i|\le\xi_{\max}$; the centre $\xi_i=0$ is included): $\Tr C^{(i)}(1-C^{(i)})=(\ell_i^{(1)}+1+\gamma_E)/(2\pi^2)+O(N^{-b})$, $\ell_i^{(1)}=\log[8N(1-\xi_i^2)^{3/2}]$. Insert Proposition~\ref{prop:tm-cov-rate} and sum; the cross terms add $O(N^{-1})$ and the single cuts $O(N^{-b})$, $b<\frac16$: with $R_{ij}$ the chord ratio, $\sum_i\ell_i=\sum_i\ell_i^{(1)}+2\sum_{i<j}s_is_j\log R_{ij}$ (the algebra of Lemma~C.39), which is the claim.
+(ii)--(iv) Proposition~C.40, which uses Theorem~\ref{thm:tm-cgh}(ii) in the induction on $K$ (the gap between the first prefix and the rest is $\ge\kappa a$; pieces are separated pairs, complements by Lemma~C.38), Theorem~C.41 with the single-cut constants (Theorems~B.12, D.1) and the variance (i), and the final step of the proof of Theorem~C.35 ($T_{g_\theta}$, $T_{H_n}$ from Theorems~B.17, B.19). The rates are those of Corollary~\ref{cor:sr-master}: the separation of cuts is Theorem~\ref{thm:tm-cgh} with Corollaries~C.73, C.75 for (ii), (iii), and the other inputs have power-law errors.
+\end{proof}
+The sharp rates are open:
+
+\begin{conjecture}[Rates]\label{conj:tm-rate}\classO{}
+Theorem~\ref{thm:tm-master} holds with errors $O(N^{-1+\epsilon})$ for (i) (this needs only the single-cut variance with that rate, the cross terms being proved) and (iii) at $n=1$, a power law (measured exponent $\approx0.5$ to $0.8$ at $\theta=1$) for $\log\chi_A(\theta)$ at fixed $\theta$, and $O(N^{-1/2})$ for $S^{(2)}_A$ (the oscillating Rényi term of Proposition~B.21, $\propto(LF)^{-1/n}$).
+\end{conjecture}
+Evidence: Remark~\ref{rem:tm-const}. The proved exponents in (ii)--(iv) are far below the conjectured ones (Remark~\ref{rem:sr-open}); for the symmetric pair Theorem~\ref{thm:si-trap} gives power laws too. The Hilbert--Schmidt part, which fixes the constants, has the rate $O(N^{-1})$ (Corollary~\ref{cor:tm-Z-rate}).
+
+\subsubsection{Numerical evidence and negative controls}
+\begin{remark}[The constants for $K=2,3,4$]\label{rem:tm-const}\classN{}
+For $A=[-.5,.5]$, $[-.3,.5]$ (in units of $a$), $(-\infty,-.4]\cup[0,.6]$ ($K=3$), $[-.7,-.3]\cup[.1,.6]$ and $[-.7,-.4]\cup[.4,.7]$ ($K=4$), $N=100,\dots,1600$, the variance, $S_1$, $S_2$, $\log\chi_A(1)-\mathrm i\Tr C_A$ and $\log\chi_A(2)-\mathrm i2\Tr C_A$ minus the sums of the single-cut constants at the scales $LF_i$ of Definition~\ref{def:tm-scale}:
+the variance and $S_1$ residuals oscillate in sign and are $\le1.3/N$ in modulus for every configuration and $N$; the envelope exponents (maximum over this and all larger $N$) are $-0.55$ to $-1.3$ for them, $-0.45$ to $-0.8$ for $\log\chi(1)$, and $\sqrt N\,|S_2\text{ residual}|\le0.5$ (the oscillating Rényi term $\propto N^{-1/2}$, with a sign depending on $\cos2\pi\Tr C_A$); $\log\chi(2)$ decays more slowly (exponent $-0.1$ to $-0.7$, $|\cdot|\le0.06$ at $N=100$). These are fits over a decade only (Conjecture~\ref{conj:tm-rate}).
+\end{remark}
+\begin{remark}[Negative controls]\label{rem:tm-neg}\classN{}
+With the bare single-cut scale $8N(1-\xi_i^2)^{3/2}$ (no image ratio) the variance residual is $-0.092$ ($K=2$ asymmetric), $-0.201$ ($K=3$), $-0.304$ ($K=4$) at $N=1600$ and does not decay from $N=800$ to $1600$ (the image ratio is $\ge1$ for the alternating signs: the residual is $\sum_{i<j}s_is_j\log R_{ij}/\pi^2$). With $F\to F/2$ (each $\ell_i\to\ell_i-\log2$) the variance is off by $+0.070,+0.105,+0.140=K\log2/2\pi^2$ for $K=2,3,4$, again constant in $N$. Only the full image-charge recipe has residuals decaying at the rates of Remark~\ref{rem:tm-const} (it is $<10^{-2}$ of the bare residual at $N=1600$).
+\end{remark}
+\subsubsection{What is not covered}
+\begin{enumerate}
+\item The sharp rates of (ii)--(iv) and an $O(N^{-1+\epsilon})$ rate for (i) (Conjecture~\ref{conj:tm-rate}).
+\item Cuts at or beyond the turning points ($|\xi_i|\to1$ with $N$), where the cell structure of the dictionary degenerates and the Airy-uniform expansion is needed with the cut inside the transition zone (the single-cut problem is covered by Theorem~D.1 for $|\xi|\le\xi_0<1$ only).
+\item Level-by-level statements (digamma lattice with images) for $K\ge2$: the unfolded travel-time operator does not commute with $C_A$ (Remark~\ref{rem:si-neg}), except for the centred pair, where Theorem~\ref{thm:si-trap} gives them sector by sector.
+\item $K=2m$ cuts symmetric about the centre: the sector picture of Theorem~\ref{thm:si-trap} would give each sector as an $m$-cut problem on the half orbit; the $K$-cut constants above are the consistency check.
+\end{enumerate}

@@ -1,0 +1,35 @@
+[1] Lemma cc-model
+  |F_x(0)-1| 5.6e-14   |F_x - e^(-i rho) M|, |Im| 5.9e-14   ODE residual 4.8e-15
+  |(1/2pi) int m (pi + i Lambda) - nu(2 pi x)| 2.9e-13   Abel integral (eta = 1/4) against its Fourier form 1.4e-08
+  PASS  Lemma cc-model (a) and (c)
+  sup |F_x(rho)| sqrt(rho) / ((1+|x|) cosh(pi x)) over the grid = 0.816
+  PASS  Lemma cc-model (b): the bound holds on the grid with C_F = 1
+[2] (S1): spread over the central levels |x| <= 1.3 of [x log(LF) - arg Gamma(1/2+ix)]/pi mod 1
+  quartic  N= 40  log(LF) = 5.421   spread A 6.4e-03   A^c 3.8e-03
+  quartic  N= 80  log(LF) = 6.109   spread A 4.3e-03   A^c 2.9e-03
+  asym     N= 40  log(LF) = 5.297   spread A 8.1e-03   A^c 1.1e-02
+  asym     N= 80  log(LF) = 5.977   spread A 3.5e-03   A^c 4.0e-03
+  PASS  spread < 5e-3 at N = 80 and decreasing in N
+[3] doublets, the mass ratio, the normalisation and the profile at the cut (levels |x| <= 1.3)
+  quartic  N= 40  |x_A - x_Ac| 1.4e-03   |lam_A + lam_Ac - 1| 8.2e-08   |lam - mass ratio| 2.2e-04   psi(x0)^2 Theta'/(2 pi k (1-nu)) in [0.996, 1.047]   profile rho<=1: 1.4e-02, rho<=3: 2.3e-01
+  quartic  N= 80  |x_A - x_Ac| 6.6e-04   |lam_A + lam_Ac - 1| 2.1e-08   |lam - mass ratio| 1.1e-04   psi(x0)^2 Theta'/(2 pi k (1-nu)) in [0.997, 1.017]   profile rho<=1: 5.7e-03, rho<=3: 7.0e-02
+  asym     N= 40  |x_A - x_Ac| 1.5e-03   |lam_A + lam_Ac - 1| 6.3e-08   |lam - mass ratio| 2.1e-04   psi(x0)^2 Theta'/(2 pi k (1-nu)) in [0.966, 1.006]   profile rho<=1: 1.2e-02, rho<=3: 1.2e-01
+  asym     N= 80  |x_A - x_Ac| 2.8e-04   |lam_A + lam_Ac - 1| 8.3e-09   |lam - mass ratio| 1.1e-04   psi(x0)^2 Theta'/(2 pi k (1-nu)) in [0.975, 1.003]   profile rho<=1: 7.6e-03, rho<=3: 9.6e-02
+  PASS  levels of T_A and T_{A^c} coincide to 1e-3, occupations complementary to 1e-5 (N = 80)
+  PASS  lam = psi_c(x0)^2/(psi(x0)^2 + psi_c(x0)^2) to 3e-4 (N = 80)
+  PASS  normalisation at the cut within 5% of the model value (N = 80)
+  PASS  profile within 0.01 of F_x for rho <= 1 and within 0.12 for rho <= 3 (N = 80), decreasing in N
+[4] calibration from one row, and the closure by the variance
+  quartic  N= 40  |lam - (P psi)(x0)/psi(x0)| 3.0e-04   |lam - nu(2 pi x)| 5.4e-04   dist(lam, spec C) 9.1e-08
+           Tr C(1-C) = 0.35003   formula 0.35452   window |x| < 3.2 (10 levels): 0.35003   rest -1.4e-07   (e^(-2 pi 2.6) log(LF)/pi = 1.4e-07)
+  quartic  N= 80  |lam - (P psi)(x0)/psi(x0)| 1.3e-04   |lam - nu(2 pi x)| 2.9e-04   dist(lam, spec C) 2.4e-08
+           Tr C(1-C) = 0.38882   formula 0.38937   window |x| < 3.2 (12 levels): 0.38882   rest -3.7e-08   (e^(-2 pi 2.6) log(LF)/pi = 1.6e-07)
+  asym     N= 40  |lam - (P psi)(x0)/psi(x0)| 2.2e-04   |lam - nu(2 pi x)| 8.7e-04   dist(lam, spec C) 4.0e-08
+           Tr C(1-C) = 0.34242   formula 0.34824   window |x| < 3.2 (10 levels): 0.34242   rest -1.1e-07   (e^(-2 pi 2.6) log(LF)/pi = 1.4e-07)
+  asym     N= 80  |lam - (P psi)(x0)/psi(x0)| 9.0e-05   |lam - nu(2 pi x)| 3.9e-04   dist(lam, spec C) 1.1e-08
+           Tr C(1-C) = 0.38607   formula 0.38270   window |x| < 3.2 (11 levels): 0.38607   rest -2.6e-08   (e^(-2 pi 2.6) log(LF)/pi = 1.5e-07)
+  PASS  lam = (P psi)(x0)/psi(x0) to 3e-4 and lam = nu(2 pi x) to 6e-4 (N = 80)
+  PASS  each lam is an eigenvalue of C to 1e-5
+  PASS  variance outside the window |x| < 3.2 is below 1e-5 in modulus
+
+ALL PASS   (61 s)

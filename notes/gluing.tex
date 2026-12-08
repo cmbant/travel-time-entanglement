@@ -1,0 +1,417 @@
+
+\paragraph{Recalled from the paper.} The continuum Lemmas~C.45, C.46 ($\Gamma=\mathbb R/2\mathbb Z$, the projection $\Pi$ of \eqref{eq:cg-Pi}), the fractional moments Proposition~B.15, the functionals \eqref{eq:cg-weight},
+the chiral dictionary class (Definition~C.62, hypotheses (G1)--(G4)), the quantitative hypothesis (G2q) (Definition~C.63) and the rate theorem for the chain (Theorem~C.64, Corollary~C.67), all in Section~{C\,8} of the paper.
+This section proves the qualitative form of the abstract theorem and verifies (G1)--(G4) on rings.
+
+\subsection{The abstract chiral gluing theorem, qualitative form}\label{sec:cg-abstract}
+The rate theorem needs (G2) with a rate and gives a power-law error for every admissible weight. The compactness argument below needs only the weak (G2): it gives $o(1)$ for every $f\in C^1[0,1]$ (for the counting statistics $g_\theta$ without any decay assumption), and it applies to classes without a rate,
+such as the spherical shells (Remark~\ref{rem:cg-var}) and the open fillings of rings (Proposition~\ref{prop:cgr-open}).
+
+\begin{theorem}[Chiral gluing, qualitative]\label{thm:cg-abstract}\classP
+Let $\mathfrak D$ be a chiral dictionary class. For every member and every separated pair:
+\begin{enumerate}
+\item[(i)] $D_L(f)=-2\langle f\rangle\|Z\|_2^2+o(1)$ uniformly for $f$ in a compact subset of $C^1[0,1]$; in particular, for $\eta>0$ and
+$|\theta|\le\pi-\eta$, $\gamma=\e^{\mathrm i\theta}-1$, with the logarithm continued from $\theta=0$,
+\[
+ \log\det\nolimits_{\ell^2(X)}\bigl[1-\gamma^2(1+\gamma C_X)^{-1}Z(1+\gamma C_Y)^{-1}Z^*\bigr]=\theta^2\|Z\|_2^2+o(1);
+\]
+\item[(ii)] $D_L(h)=-2\langle h\rangle\|Z\|_2^2+o(1)$ uniformly over $(\sigma,\delta_h,\kappa_h)$-admissible $h$ with constant $C_h$;
+\item[(iii)] $\|Z\|_1\le C'$ and $\|Z\|_2^2=\|Z_{c,L}\|_2^2+o(1)$.
+\end{enumerate}
+Here $o(1)$ means: for every $\varepsilon>0$ there is $L_0$, depending on $\varepsilon$, on the compact set (resp.\ $\eta$, resp.\
+$(\sigma,\delta_h,\kappa_h,C_h)$) and on $\mathfrak D$, such that the error is at most $\varepsilon$ for every member with $L\ge L_0$ and every separated pair.
+\end{theorem}
+
+\begin{proposition}[Polynomial gluing]\label{prop:cg-poly}\classP
+Let a sequence in $\mathfrak D$ with $L\to\infty$ carry separated pairs with $\tilde X\to\tilde X_\infty$, $\tilde Y\to\tilde Y_\infty$ in measure,
+$(\tilde X_\infty,\tilde Y_\infty)\in\mathcal C$ with block $Z_c^\infty$ and functional $D_c$. Then $D_L(p)\to D_c(p)=-2\langle p\rangle\|Z_c^\infty\|_2^2$ for
+every polynomial $p$ with $p(0)=0$, and $\|Z\|_2^2\to\|Z_c^\infty\|_2^2$.
+\end{proposition}
+\begin{proof}
+Regard $C_X$, $Z$ as operators on $\ell^2(\Lambda)$ and $T_\infty=T_{\tilde X_\infty}$, $T_{\tilde X}$ on $\mathcal H$ (extended by $0$); $T_{\tilde X}\to T_\infty$ strongly.
+\emph{Step 1: $\|C_X^n\bar J\Id_{\tilde X}f-\bar JT_\infty^nf\|\to0$ for $f\in L^2(\tilde X_\infty)$} ($T_\infty^0=\Id_{\tilde X_\infty}$). For $n=0$ this is
+$\|\bar J(\Id_{\tilde X}-\Id_{\tilde X_\infty})f\|\to0$. With $g=T_\infty^nf$, $C_X^{n+1}\bar J\Id_{\tilde X}f-\bar JT_\infty^{n+1}f=C_X(C_X^n\bar J\Id_{\tilde X}f-\bar Jg)+(C_X\bar Jg-\bar JT_\infty g)$,
+$\|C_X\|\le1$, and by (G1)
+$C_X\bar Jg-\bar JT_\infty g=\Id_X(P\bar J-\bar J\Pi)\Id_{\tilde X}g+\bar J(T_{\tilde X}-T_\infty)g\to0$ by (G2) and strong convergence. With (G2) again,
+\begin{equation}\label{eq:cg-matrix}
+ \langle\bar J\Id_{\tilde X}a,\,C_X^n\bar J\Id_{\tilde X}a'\rangle\to\langle a,T_\infty^na'\rangle\qquad(a,a'\in L^2(\tilde X_\infty),\ n\ge0),
+\end{equation}
+and the same for $Y$.
+\emph{Step 2: words.} $D_L(t^n)$ is a sum of at most $2^n$ traces of words $\Tr(C_X^{m_1}ZC_Y^{m_2}Z^*\cdots C_Y^{m_{2s}}Z^*)$, $s\ge1$, and $D_c(t^n)$ is the
+same sum with $(T_\infty,T_{\tilde Y_\infty},Z_c^\infty)$. Let $F_r=\sum_i|a_i\rangle\langle b_i|$ be the operator of Lemma~C.45 for $Z_c^\infty$ and
+$Z'=\sum_i|\bar J\Id_{\tilde X}a_i\rangle\langle\bar J\Id_{\tilde Y}b_i|$. By (G1), (G3) and the bounded kernel,
+$\|Z-Z'\|_2\le\varepsilon_L+C^2\|Z_{c,L}-\Id_{\tilde X}Z_c^\infty\Id_{\tilde Y}\|_2+C^2\|Z_c^\infty-F_r\|_2\le\varepsilon_L+o(1)+Cq^r$. Replacing every $Z$ by $Z'$ changes a word
+by at most $2s\|Z-Z'\|_2\max(\|Z\|_2,\|Z'\|_2)\max(1,\|Z'\|)^{2s}$, and $\|Z'\|_2\le C$; with $Z'$ the word is a finite sum of products of the matrix
+elements \eqref{eq:cg-matrix}, so it converges to the continuum word with $F_r$, which is within $O(q^r)$ of the one with $Z_c^\infty$. Let $L\to\infty$,
+then $r\to\infty$. The word $\Tr ZZ^*$ gives $\|Z\|_2^2\to\|Z_c^\infty\|_2^2$, and Lemma~C.46 evaluates $D_c$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cg-abstract}]
+\emph{Lipschitz bound.} \eqref{eq:cgh-lip} of the paper (Step 0 of the proof of Theorem~C.64; it uses (G1), (G3) and Lemma~C.45 only), with $\|Z\|_1\le C'$.
+\emph{(i) and (iii).} We may take compact sets $\mathcal K\subset C^1[0,1]$ of functions vanishing at $0$. If (i) fails, there are $\varepsilon>0$,
+members with $L\to\infty$, separated pairs and $f_L\in\mathcal K$ with $|D_L(f_L)+2\langle f_L\rangle\|Z\|_2^2|\ge\varepsilon$. Along a subsequence
+$f_L\to f$ in $C^1$ and the (at most $M$) arc endpoints of $\tilde X$, $\tilde Y$ converge, so $\tilde X\to\tilde X_\infty$, $\tilde Y\to\tilde Y_\infty$
+in measure with $(\tilde X_\infty,\tilde Y_\infty)\in\mathcal C$. Choose a polynomial $p$, $p(0)=0$, with $\sup|f'-p'|\le\varepsilon'$. By \eqref{eq:cgh-lip},
+\eqref{eq:cg-weightbound} and $\|Z\|_2\le C$, $|D_L(f_L)+2\langle f_L\rangle\|Z\|_2^2|\le|D_L(p)+2\langle p\rangle\|Z\|_2^2|+C(\varepsilon'+\sup|f_L'-f'|)$, and
+the first term tends to $0$ by Proposition~\ref{prop:cg-poly}: a contradiction for small $\varepsilon'$. The family $\{g_\theta:|\theta|\le\pi-\eta\}$
+is compact in $C^1$ ($|1+(\e^{\mathrm i\theta}-1)t|\ge\sin\frac\eta2$), $D_L(g_\theta)$ is the logarithm of the determinant by Lemma~C.38, and
+$-2\langle g_\theta\rangle=\theta^2$. For (iii), along the same subsequences $\|Z\|_2^2\to\|Z_c^\infty\|_2^2$ (Proposition~\ref{prop:cg-poly}) and
+$\|Z_{c,L}\|_2^2\to\|Z_c^\infty\|_2^2$ (bounded kernel, $|\tilde X\triangle\tilde X_\infty|+|\tilde Y\triangle\tilde Y_\infty|\to0$).
+
+\emph{(ii): the edges.} Let $h$ be admissible as stated, $d=t(1-t)$, $\rho\in(0,\frac1{16})$, and with $\chi_0$ of the proof of Theorem~B.12
+split $h=h_1+h_2$, $h_1=h\,\chi_0(d/\rho)$, a $C^1$ function vanishing near $0$ and $1$; $h_2$ is supported in $\{d\le2\rho\}$ and
+$|\langle h_2\rangle|\le CC_h\rho^\sigma\log\frac1\rho$ (Definition~B.11(a); $d(\nu(e))\le\e^{-|e|}$). Let $\varphi\in C_c^\infty((\frac12,2))$ with
+$\sum_{k\in\mathbb Z}\varphi(2^ks)=1$ for $s>0$, $\rho_2=\varepsilon_L^{1/2}$, $h^{(k)}=h_2\varphi(2^kd)$ for $k\in\mathcal K_\rho=\{k:2^{-k}\ge\rho_2,\ 2^{-k-1}\le2\rho\}$ and
+$h_3=h_2-\sum_{k\in\mathcal K_\rho}h^{(k)}$, supported in $\{d\le2\rho_2\}$. Each $h^{(k)}$ is supported in $\{d\ge2^{-k-1}\}\subset(0,1)$; extend it by $0$ to a $C^1_c$ function on $\mathbb R$. By Definition~B.11(a),
+$\sup|h^{(k)}|\le CC_h(1+k)2^{-k\sigma}$, $\sup|h^{(k)\prime}|\le CC_h(1+k)2^{k(1-\sigma)}$ and $\int_0^1|h^{(k)\prime}|\le CC_h(1+k)2^{-k\sigma}$.
+\emph{Dyadic pieces.} Let $r_k=\lceil k\log2/\log\frac1q\rceil$ and, by (G3) and Lemma~C.45, $Z=\mathcal F+\mathcal R$ with
+$\mathcal F=\bar JF_{r_k}\bar J^*$ of rank $\le(M+1)r_k$ and $\|\mathcal R\|_1\le C(\varepsilon_L+2^{-k})$; let $V_{\mathcal F}$, $V_{\mathcal R}$ be the off-diagonal
+block matrices and $C_0=C_X\oplus C_Y$. Then $D_L(h^{(k)})=[\Tr h^{(k)}(C_0+V_{\mathcal R}+V_{\mathcal F})-\Tr h^{(k)}(C_0+V_{\mathcal R})]+[\Tr h^{(k)}(C_0+V_{\mathcal R})-\Tr h^{(k)}(C_0)]$.
+The first bracket is at most $\operatorname{rank}V_{\mathcal F}\int|h^{(k)\prime}|$, since $\Tr\phi(B)=-\int\phi'(t)N_B(t)\dd t$ for $\phi\in C^1_c$ ($N_B$ the
+eigenvalue counting function) and $|N_{B+W}-N_B|\le\operatorname{rank}W$; the second is at most $\sup|h^{(k)\prime}|\|V_{\mathcal R}\|_1$
+(Lemma~B.10 with $I$ an interval containing both spectra). Hence
+$\sum_{k\in\mathcal K_\rho}|D_L(h^{(k)})|\le CC_h\sum_k[(1+k)^22^{-k\sigma}+(1+k)2^{k(1-\sigma)}\varepsilon_L]\le CC_h[\rho^\sigma\log^2\frac1\rho+\varepsilon_L^{(1+\sigma)/2}\log^2\frac1{\varepsilon_L}]$.
+\emph{Extreme edge.} For $d\le2\rho_2$, $|h_3|\le CC_h\rho_2^{\sigma/4}d^{\sigma/2}$, so by (G4) $|\Tr h_3(C_S)|\le CC_hM_{\sigma/2}\varepsilon_L^{\sigma/8}\log L$ for each
+of the three matrices.
+\emph{Uniformity in $h$.} The set $\mathcal H_1(\rho)$ of all $h_1$ (given constants) is relatively compact in $C^1[0,1]$: each $h_1$ is supported in
+$\{d\ge\rho\}$, where $t=\nu(2\pi s)$ with $|s|\le s_\rho$, and $g(s)=h(\nu(2\pi s))$ is analytic in $|\operatorname{Im}s|\le\delta_h$ with $|g|\le C_h$
+(Definition~B.11(b)), so Cauchy's estimates bound $\|h_1\|_{C^2}$ by $C(\rho,C_h,\delta_h)$ (Arzel\`a--Ascoli). So (i) applies to its closure.
+\emph{Conclusion.} $D_L(h)+2\langle h\rangle\|Z\|_2^2=[D_L(h_1)+2\langle h_1\rangle\|Z\|_2^2]+\sum_kD_L(h^{(k)})+D_L(h_3)+2\langle h_2\rangle\|Z\|_2^2$; the first
+term is $o(1)$ uniformly over $\mathcal H_1(\rho)$, the others are at most
+$CC_h[\rho^\sigma\log^2\frac1\rho+\varepsilon_L^{(1+\sigma)/2}\log^2\frac1{\varepsilon_L}+\varepsilon_L^{\sigma/8}\log L]$. Choose $\rho$, then $L_0$.
+\end{proof}
+
+\begin{remark}[Variants of the hypotheses]\label{rem:cg-var}
+(a) Parts (i) and (iii) use only (G1), (G2), (G3) and $\|Z\|_1\le C$, with $\varepsilon_L\to0$ in (G3) (no power is needed).
+(b) For (ii), (G4) and the power $\varepsilon_L=CL^{-a}$ can be replaced by \emph{(G3$'$)}: $\|Z\|_1\le C$, and for each $r\ge1$ the far block splits as $Z=\mathcal F_r+\mathcal R_r$ with $\operatorname{rank}\mathcal F_r\le Cr$ and $\|\mathcal R_r\|_1\le Cq^r$, $q<1$
+(an exact low-rank structure); (ii) then holds with $\varepsilon_L\to0$ in (G3), without (G4), for finite $\Lambda$. In the proof of (ii) take $\rho_2=0$: the pieces $h^{(k)}$, $2^{-k-1}\le2\rho$, sum to $h_2$ ($h(0)=h(1)=0$ and the spectrum is finite), $h_3$ is absent, and the dyadic estimate
+with $\mathcal F=\mathcal F_{r_k}$ and $\|\mathcal R\|_1\le C2^{-k}$ gives $\sum_k|D_L(h^{(k)})|\le CC_h\rho^\sigma\log^2\frac1\rho$; the rest is unchanged. (With $\varepsilon_L\to0$ slower than a power the extreme-edge term $\varepsilon_L^{\sigma/8}\log L$ of the proof need not tend to $0$; this is why (G3$'$) is needed.)
+\end{remark}
+
+\begin{remark}[Families of continua]\label{rem:cg-family}
+Definition~C.62 and Theorem~\ref{thm:cg-abstract} extend to a \emph{family} $(\Gamma,\Pi_\vartheta,\mathcal C)$, $\vartheta$ in a compact metric space $\Theta$, of chiral continua with
+constants uniform in $\vartheta$ and $\vartheta\mapsto\Pi_\vartheta-\Pi_{\vartheta_0}$ continuous in trace norm: each member carries a $\vartheta\in\Theta$, $\Pi=\Pi_\vartheta$ in (G2), (G3) and in $Z_{c,L}$,
+and (G2) is required along every sequence with $L\to\infty$ and $\vartheta_L\to\vartheta_\infty$, with $\Pi_{\vartheta_\infty}$ in the limit. The proofs are unchanged except that the subsequences
+in the proof of Theorem~\ref{thm:cg-abstract} also take $\vartheta_L\to\vartheta_\infty$ ($\Theta$ is compact), with $\Pi=\Pi_{\vartheta_\infty}$ in Proposition~\ref{prop:cg-poly}, whose bound on
+$\|Z-Z'\|_2$ gains the term $\|\Id_{\tilde X}(\Pi_{\vartheta_L}-\Pi_{\vartheta_\infty})\Id_{\tilde Y}\|_1\to0$, and likewise $Z_{c,L}\to Z_c^\infty$ in part (iii).
+\end{remark}
+
+\subsection{The ring}\label{sec:cgr}
+
+\paragraph{What this subsection does.}
+It proves the separation of cuts \eqref{eq:mkcg} for every admissible $h$ on a ring with (R1)--(R3) of Section~\ref{sec:fkr}, for every pair of separated unions of arcs
+(Theorem~\ref{thm:cgr}), and states only what changes relative to the chain of Section~{C\,8} (Theorem~C.64); the table below lists every replacement, and every other lemma is cited by label.
+The mechanism is that of Section~{C\,8}, but the continuum model is \emph{two} chiral fermions, one on each of two circles $\mathbb R/\mathbb Z$ (right and left movers around the ring),
+instead of one on the doubled orbit circle. One input changes. On an orbit with two ends the dictionary was controlled through the individual eigenvectors at the Fermi level (Lemma~C.49).
+On a ring these are not available: near $\mu_F$ the levels come in doublets of splitting $O(\varepsilon_\circ/L)$, and the eigenvectors of a doublet are undetermined real standing waves
+(Section~\ref{sec:fkr}). But a closed filling never splits a doublet, so $P$ is a sum of whole doublet projections near $\mu_F$, and the doublet projections \emph{are} controlled:
+$\|\Pi_m-\Pi_m^{\rm WKB}\|\le C\varepsilon_\circ$ is Lemma~\ref{lem:ringlevels}(iv) of \NF{ring_two_cuts}. This is all the strong intertwining needs (Lemma~\ref{lem:cgr-strong}).
+The far-field block is Theorem~\ref{thm:fkr-kernel}.
+
+\paragraph{Setting and notation.}
+$Y$ is a periodic Jacobi matrix on $\mathbb Z/N$ with (R1)--(R3) (Section~\ref{sec:fkr}): $c_0L\le N\le C_0L$, cyclic (S$_1$), (S$_2$), no turning point at $\mu_F$, $N-n_F$ odd,
+$\mu_F=\frac12(E_{n_F}+E_{n_F+1})$, $P=\Id(Y\le\mu_F)$.
+\emph{Class.} (R1), (R2) put $(Y,\mu_F)$ in the ring class of Definition~\ref{def:ringclass} of \NF{ring_two_cuts} with $\mu:=\mu_F$, $\kappa_V=1$ ($\mathcal V\le2C_2N/L^2$ by the bound on $\Delta^2a_n$, $\Delta^2b_n$) and $\varepsilon_\circ\le C/L$;
+that definition is stated with $N=L$, and $N\asymp L$ changes nothing in the results cited from it. Lemma~\ref{lem:ringlevels}(iv) is used uniformly in the shell of index $|r|\le c_*L^{1/2}$ from the Fermi level (Lemma~\ref{lem:cgr-eig}); its constants do not depend on the shell.
+Sites are labelled $1,\dots,N$; $\theta_n,w_n,\varpi_r,S$, $c_n=w_n/S$, $\tau_n=\frac1S\sum_{r\le n}\varpi_r$ ($\tau_N=1$)
+and $\Xi_n=\sum_{r\le n}\theta_r-\frac12\theta_n$ are those of Section~\ref{sec:fkr} at $\mu_F$; $\Phi=\sum_{n=1}^N\theta_n=\pi(2j_0+1)+\gamma$, $|\gamma|\le C/L$ (Lemma~\ref{lem:fkr-gamma}).
+Put
+\begin{multline*}
+ \hat\Xi_n=\Xi_n \\
+   +\pi\tau_n\quad(1\le n\le N),\qquad \tau_{n+1/2} \\
+   =\tfrac12(\tau_n+\tau_{n+1})\ (0\le n\le N;\ \tau_0=0,\ \tau_{N+1}=1+\tau_1), \\
+   \qquad I_n \\
+   =[\tau_{n-1/2},\tau_{n+1/2}]\subset\mathbb R/\mathbb Z .
+\end{multline*}
+The cells $I_1,\dots,I_N$ tile the circle $\mathbb R/\mathbb Z$ (they tile $[\tau_{1/2},1+\tau_{1/2}]$). Since $|I_n|=(\varpi_n+\varpi_{n+1})/(2S)$ and $|\Delta w|\le C/L$ (R1), $|I_n|=c_n(1+O(L^{-1}))$, the
+midpoint of $I_n$ is $\tau_n+O(L^{-2})$, and $c\le Lc_n\le C$. Constants $C,c$ depend only on the constants of (R1), (R2), on $C_\gamma$ of Lemma~\ref{lem:fkr-gamma}, and on $K,\kappa$.
+\emph{The lifts, and no seam.} $\hat\Xi$ is defined for the labels $1,\dots,N$ only and is periodic only up to a constant phase: continued past $N$ it satisfies $\hat\Xi_{x+N}=\hat\Xi_x+\Phi+\pi$, and $\e^{\mathrm i(\Phi+\pi)}=\e^{\mathrm i\gamma}$ with $\gamma=O(1/L)$.
+The dictionary $\bar J$ below uses the lifts $x=1,\dots,N$ and nothing else, and each cell carries one number $\e^{\pm\mathrm i\hat\Xi_x}$; so no continuity condition at the seam between the labels $N$ and $1$ is needed, and an arc across the seam is treated like any other
+(Lemma~\ref{lem:cgr-K} takes the arc between two sites that does not contain the link $(N,1)$, and Theorem~\ref{thm:fkr-kernel} holds along either arc).
+
+Fix $K\ge1$, $\kappa\in(0,\frac14]$. A \emph{separated pair} is a pair $(X,Y)$ of disjoint subsets of $\mathbb Z/N$, each a union of at most $K$ arcs, with cyclic distance
+$d_{\rm cyc}(x,y)\ge\kappa L$ for all $x\in X$, $y\in Y$. $C_S$, $Z=\Id_XP\Id_Y$, $D_L(f)$ and $\langle f\rangle$ are as in \eqref{eq:cg-weight}, and \eqref{eq:cg-weightbound} holds.
+
+\begin{theorem}[Separation of cuts on a ring]\label{thm:cgr}\classP
+Assume (R1)--(R3) (cyclic (S$_1$), (S$_2$), no turning point, closed filling $N-n_F$ odd, $\mu_F$ mid-gap). Fix $K$, $\kappa$. For every separated pair $(X,Y)$:
+\begin{enumerate}
+\item[(i)] for every $f\in C^1[0,1]$, $D_L(f)=-2\langle f\rangle\|Z\|_2^2+o(1)$, uniformly for $f$ in a compact subset of $C^1[0,1]$; in particular, for every $\eta>0$, uniformly for $|\theta|\le\pi-\eta$,
+\[
+ \log\det\nolimits_{\ell^2(X)}\bigl[1-\gamma^2(1+\gamma C_X)^{-1}Z(1+\gamma C_Y)^{-1}Z^*\bigr]=\theta^2\|Z\|_2^2+o(1)\qquad(\gamma=\e^{\mathrm i\theta}-1),
+\]
+with the branch of the logarithm continuous from $\theta=0$;
+\item[(ii)] for every admissible $h$, $D_L(h)=-2\langle h\rangle\|Z\|_2^2+o(1)$, uniformly over the $(\sigma,\delta_h,\kappa_h)$-admissible $h$ with a given constant $C_h$.
+\end{enumerate}
+Here $o(1)$ means: for every $\varepsilon>0$ there is $L_0$, depending on $\varepsilon$, on the compact set of (i) (resp.\ on $\eta$, resp.\ on $(\sigma,\delta_h,\kappa_h,C_h)$), on $K$, $\kappa$
+and on the constants of (R1), (R2) and $C_\gamma$, such that the error is at most $\varepsilon$ for every ring with (R1)--(R3) and $L\ge L_0$ and every separated pair.
+Moreover $\|Z\|_1\le C$ and
+\[
+ \|Z\|_2^2=\int_{X^\circ}\!\int_{Y^\circ}\frac{\dd u\,\dd u'}{2\sin^2\pi(u-u')}+O(L^{-1}),\qquad S^\circ:=\bigcup_{x\in S}I_x\subset\mathbb R/\mathbb Z
+\]
+($\|Z\|_2^2$ is the sum over the pairs of arcs of $X$ and $Y$, each given to $O(L^{-1})$ by the closed form of Proposition~\ref{prop:fkr-cov}; Corollary~\ref{cor:cgr-mi}).
+Consequently (CG$_h$) holds on rings with (R1)--(R3) for every admissible $h$; with Proposition~\ref{prop:fkr-assembly} and Theorem~C.41 this gives
+Theorem~C.35(ii)--(iv) on rings for every even $K$ (Theorem~\ref{thm:fkr-master}, with power-law errors by Proposition~\ref{prop:sr-ring}).
+\emph{Not claimed:} a rate for open fillings (Proposition~\ref{prop:cgr-open}; for closed fillings the rates are Proposition~\ref{prop:sr-ring} of \NF{separation_rates}); the ring class with (V) but without (S$_2$) (Remark~\ref{rem:cgr-uses}(c)). (The statement involves only $P$, so the position of $\mu_F$ in the gap is immaterial for it; the mid-gap value only fixes the travel-time data used in the proof.)
+\end{theorem}
+
+\begin{corollary}[Mutual information of separated unions of arcs]\label{cor:cgr-mi}\classP
+Let $(X,Y)$ be a separated pair on a ring with (R1)--(R3), $X$, $Y$ unions of arcs $(a_j,b_j]$, $(c_k,d_k]$, $E_X$, $E_Y$ the sets of pairs $(s,\varepsilon)$ with $s=\tau_{n+1/2}\in\mathbb R/\mathbb Z$ for the cut link $(n,n+1)$ and $\varepsilon=-1$ at a left end ($n=a_j,c_k$), $+1$ at a right end ($n=b_j,d_k$).
+Then $\|Z\|_2^2=\frac1{2\pi^2}\sum_{E_X\times E_Y}\varepsilon\varepsilon'\log|\sin\pi(s-s')|+o(1)$, and for every real $n>0$ the R\'enyi mutual information is $I_n(X{:}Y)=\frac{1+n^{-1}}6\Lambda+o(1)$ with $\Lambda=\sum_{E_X\times E_Y}\varepsilon\varepsilon'\log|\sin\pi(s-s')|$;
+for two arcs $\Lambda=\log\frac{\sin\pi(c-a)\,\sin\pi(d-b)}{\sin\pi(d-a)\,\sin\pi(c-b)}$ (cyclic order $a<b<c<d<a+1$), the cross ratio of the four chord lengths on $\mathbb R/\mathbb Z$ (Proposition~\ref{prop:fkr-cov}).
+\end{corollary}
+\begin{proof}
+As Corollary~C.67, with Theorem~\ref{thm:cgr}(ii) for $h=H_n$ in place of Theorem~C.64: $\langle H_n\rangle=\frac{\pi^2}6(1+\frac1n)$ and $\|Z_c\|_2^2=\int_{X^\circ}\int_{Y^\circ}\frac{\dd u\,\dd u'}{2\sin^2\pi(u-u')}$, a sum over the ends of the arcs of $F(w)=-\frac1{2\pi^2}\log|\sin\pi w|$ ($F''(w)=\frac1{2\sin^2\pi w}$, $1$-periodic) by the same four-term evaluation, with no image charges and both chiralities contributing equally (the total is $2\|Z_c^+\|_2^2$).
+\end{proof}
+
+\paragraph{What is reused verbatim, and what changes.}
+\begin{center}\small
+\begin{tabular}{p{0.3\textwidth}p{0.62\textwidth}}
+ one orbit (Section~{C\,8}) & ring (this subsection)\\\hline
+ Proposition~B.15 & verbatim ($Y$ the ring matrix; a union of $m$ arcs has $2m$ boundary links, among them possibly $(N,1)$); a ring is allowed\\
+ the gap at $\mu_F$ (proof of Theorem~C.64(iii)) & replaced by Lemma~\ref{lem:cgr-gap} (from Lemma~\ref{lem:ringfacts}(a))\\
+ $\Gamma=\mathbb R/2\mathbb Z$, $\Pi$, half-integer modes & $\mathcal H=L^2(\mathbb R/\mathbb Z)^{\oplus2}$, $\mathcal P=\Pi_+\oplus\Pi_-$, integer modes; the half-shift is in $\hat\Xi$ \\
+ Lemmas~C.45, C.46 & applied on $\mathbb R/\mathbb Z$, once per chirality (Lemma~\ref{lem:cgr-cont}) \\
+ $\bar J$, Lemma~C.59 & two envelopes per cell instead of one envelope on two mirror cells (Lemma~\ref{lem:cgr-J}) \\
+ Lemma~C.49 (eigenvectors) & \textbf{new}: Lemma~\ref{lem:cgr-eig} (doublet projections; no eigenvector is used) \\
+ Lemma~C.60 & same statement, new proof (Lemma~\ref{lem:cgr-strong}) \\
+ Lemma~C.61 (far-field block) & Lemma~\ref{lem:cgr-Z}: the identity $\bar J\mathcal P\bar J^*=\mathcal K_{\rm arc}$ (Lemma~\ref{lem:cgr-K}) and Theorem~\ref{thm:fkr-kernel} \\
+ Theorem~\ref{thm:cg-abstract} (with Proposition~\ref{prop:cg-poly}) & verbatim: the rows above are (G1)--(G4) and the continuum of Definition~C.62 (proof of Theorem~\ref{thm:cgr})\\
+ Theorem~C.64 (rates) & Lemma~\ref{lem:sr-ring} (the rate machinery on two circles) and Proposition~\ref{prop:sr-ring} ((G2q)$_{\rm ring}$), in \NF{separation_rates}
+\end{tabular}
+\end{center}
+
+\subsubsection{Spectral gap}
+\begin{lemma}[Spectral gap at $\mu_F$]\label{lem:cgr-gap}\classP
+Under (R1)--(R3), with $R=n_F$: $\lambda_{R+1}-\lambda_R\ge c/L$ and $\lambda_N-\lambda_1\le C$, so $\gamma_F\le CL$ in Proposition~B.15.
+\end{lemma}
+\begin{proof}
+$(Y,\mu_F)$ is in the ring class with $\varepsilon_\circ\le C/L$ and the filling is closed, so Lemma~\ref{lem:ringfacts}(a) gives $|E_k-\mu_F|\ge c/L$ for every level, in particular $\lambda_{R+1}-\lambda_R\ge2c/L$.
+$\operatorname{spec}Y\subset[\min b_n-2a^*,\max b_n+2a^*]$.
+\end{proof}
+
+\subsubsection{The continuum model: two chiral circles}
+Let $\mathcal H=L^2(\mathbb R/\mathbb Z)\oplus L^2(\mathbb R/\mathbb Z)$ (components $\sigma=+,-$: right and left movers), $\varepsilon_m(u)=\e^{2\pi\mathrm imu}$ ($m\in\mathbb Z$),
+\begin{multline*}
+ \Pi_+=\sum_{m\ge0}|\varepsilon_m\rangle\langle\varepsilon_m|, \\
+   \qquad\Pi_-=\sum_{m\le0}|\varepsilon_m\rangle\langle\varepsilon_m|, \\
+   \qquad\mathcal P \\
+   =\Pi_+\oplus\Pi_-,\qquad
+ \mathbf e^+_r=(\varepsilon_r,0),\ \ \mathbf e^-_r \\
+   =(0,\varepsilon_{-r})\ (r\in\mathbb Z).
+\end{multline*}
+The $\mathbf e^\sigma_r$ form an orthonormal basis of $\mathcal H$ and $\mathcal P\mathbf e^\sigma_r=\Id_{r\ge0}\,\mathbf e^\sigma_r$ for both $\sigma$. By Abel summation, for $u\ne u'$ in $\mathbb R/\mathbb Z$,
+\begin{multline}\label{eq:cgr-Pi}
+ \Pi_+(u,u')=\frac1{1-\e^{2\pi\mathrm i(u-u')}} \\
+   =\frac{\mathrm i\,\e^{-\mathrm i\pi(u-u')}}{2\sin\pi(u-u')},\qquad\Pi_-(u,u') \\
+   =\overline{\Pi_+(u,u')},\qquad|\Pi_\pm(u,u')|^2=\frac1{4\sin^2\pi(u-u')},
+\end{multline}
+real-analytic off the diagonal; the middle expression is valid for every real lift of $u-u'$ (numerator and denominator are both antiperiodic). $\Pi_+$ is the Riesz projection of $\mathbb R/\mathbb Z$, and the reflection
+$(\mathcal Rg)(u)=g(-u)$ is a unitary with $\mathcal R\Pi_+\mathcal R=\Pi_-$, $\mathcal R\Id_S\mathcal R=\Id_{-S}$.
+For $S\subset\mathbb R/\mathbb Z$ measurable write $\Id_{\tilde S}=\Id_S\oplus\Id_S$ on $\mathcal H$ and $T_{\tilde S}=\Id_{\tilde S}\mathcal P\Id_{\tilde S}=(\Id_S\Pi_+\Id_S)\oplus(\Id_S\Pi_-\Id_S)$.
+A \emph{continuum pair} $(X^\circ,Y^\circ)$ is a pair of unions of at most $K$ closed arcs of $\mathbb R/\mathbb Z$ at distance $\ge\delta>0$; put $Z_c=\Id_{\tilde X}\mathcal P\Id_{\tilde Y}=Z_c^+\oplus Z_c^-$,
+$Z^\pm_c=\Id_{X^\circ}\Pi_\pm\Id_{Y^\circ}$, so that $\|Z_c\|_2^2=2\|Z_c^+\|_2^2=\int_{X^\circ}\int_{Y^\circ}\frac{\dd u\dd u'}{2\sin^2\pi(u-u')}$.
+(The half-integer modes $\e^{2\pi\mathrm i(r+\frac12)\tau}$ on $[0,1)$ with phases $\Xi$ give the same model conjugated by the multiplication $\e^{\mathrm i\pi u}\oplus\e^{-\mathrm i\pi u}$ on a fundamental domain;
+putting the half-shift into $\hat\Xi$ keeps the circle untwisted, so that no cell straddles a seam of the modes.)
+
+\begin{lemma}[Continuum: far-field block and gluing identity, two chiralities]\label{lem:cgr-cont}\classP
+For a continuum pair: (a) there are $C$, $q<1$ (depending on $K,\delta$) and for each $r\ge1$ an operator $F_r$ of rank $\le2Kr$, $F_r=\sum_i|a_i\rangle\langle b_i|$ with $a_i\in\operatorname{Ran}\Id_{\tilde X}$,
+$b_i\in\operatorname{Ran}\Id_{\tilde Y}$, and $\|Z_c-F_r\|_1\le Cq^r$; (b) for every polynomial $p$ with $p(0)=0$, $p(T_{\tilde X\cup\tilde Y})-p(T_{\tilde X})\oplus p(T_{\tilde Y})$ is trace class and
+\[
+ D_c(p):=\Tr\bigl[p(T_{\tilde X\cup\tilde Y})-p(T_{\tilde X})\oplus p(T_{\tilde Y})\bigr]=-2\langle p\rangle\|Z_c\|_2^2 ;
+\]
+(c) for $\gamma\notin(-\infty,-1]$, $\det[1-\gamma^2(1+\gamma T_{\tilde X})^{-1}Z_c(1+\gamma T_{\tilde Y})^{-1}Z_c^*]=\exp(-(\log(1+\gamma))^2\|Z_c\|_2^2)$.
+\end{lemma}
+\begin{proof}
+All operators involved are block diagonal for $\mathcal H=L^2\oplus L^2$, so traces and determinants factor over $\sigma=\pm$. For $\sigma=+$, Lemmas~C.45 and C.46 hold on
+$\mathbb R/\mathbb Z$ with $\Pi_+$ in place of $\Pi$ by the same proofs: the proof of Lemma~C.45 uses only that the kernel is analytic and bounded on the complex $\frac\delta2$-neighbourhood of
+$Y^\circ$ for $u\in X^\circ$, true for \eqref{eq:cgr-Pi} ($|1-\e^{2\pi\mathrm iw}|\ge c(\delta)$ if $\operatorname{dist}(\operatorname{Re}w,\mathbb Z)\ge\frac\delta2$, $|\operatorname{Im}w|\le\frac\delta2$); the proof of
+Lemma~C.46 first transfers $\Pi$ to the Riesz projection of a circle (here $\Pi_+$ already is one: take $U=\Id$ and Fourier coefficients $a_m=\int_0^1a\,\e^{-2\pi\mathrm imu}\dd u$), and uses
+only that $\tilde X$, $\tilde Y$ are disjoint unions of arcs at positive distance; it gives (b) and (c) for $\sigma=+$ with $\|Z_c^+\|_2^2$. For $\sigma=-$, $\Id_S\Pi_-\Id_S=\mathcal R(\Id_{-S}\Pi_+\Id_{-S})\mathcal R$
+and $Z_c^-=\mathcal R\,\Id_{-X^\circ}\Pi_+\Id_{-Y^\circ}\mathcal R$, so the $-$ component is unitarily equivalent to the $+$ component of the continuum pair $(-X^\circ,-Y^\circ)$, whose block has the same
+Hilbert--Schmidt norm ($|\Pi_+|^2$ is even). Adding the two components gives (a) (rank $Kr$ each), (b) and (c) with $\|Z_c^+\|_2^2+\|Z_c^-\|_2^2=\|Z_c\|_2^2$.
+\end{proof}
+
+\subsubsection{The dictionary}
+Define $\bar J:\mathcal H\to\ell^2(\mathbb Z/N)$ by
+\[
+ (\bar J(g_+,g_-))(x)=c_x^{-1/2}\Bigl[\e^{\mathrm i\hat\Xi_x}\int_{I_x}g_++\e^{-\mathrm i\hat\Xi_x}\int_{I_x}g_-\Bigr]\qquad(x=1,\dots,N),
+\]
+the cell average of $\sqrt{c_x}\,[\e^{\mathrm i\hat\Xi_x}g_+(\tau_x)+\e^{-\mathrm i\hat\Xi_x}g_-(\tau_x)]$ (the right-moving envelope $g_+$ and the left-moving one $g_-$), with the lifts $x=1,\dots,N$ (see \emph{The lifts, and no seam} above). For $S\subset\mathbb Z/N$ let $S^\circ=\bigcup_{x\in S}I_x$ and $\tilde S$ as above.
+
+\begin{lemma}[Dictionary: boundedness and locality]\label{lem:cgr-J}\classP
+For $L\ge L_0$: $\|\bar J\|\le2$, and $\Id_S\bar J=\bar J\Id_{\tilde S}$ for every $S\subset\mathbb Z/N$.
+\end{lemma}
+\begin{proof}
+$|(\bar Jg)(x)|^2\le\frac{2|I_x|}{c_x}\int_{I_x}(|g_+|^2+|g_-|^2)$ and the cells tile the circle; $|I_x|\le2c_x$. $(\bar Jg)(x)$ depends only on $g|_{I_x}$ in both components.
+\end{proof}
+
+\begin{lemma}[Kernel identity]\label{lem:cgr-K}\classP
+For all sites $x\ne y$, with the lifts of the labelling,
+\[
+ \sqrt{c_xc_y}\,\Bigl[\e^{\mathrm i(\hat\Xi_x-\hat\Xi_y)}\Pi_+(\tau_x,\tau_y)+\e^{-\mathrm i(\hat\Xi_x-\hat\Xi_y)}\Pi_-(\tau_x,\tau_y)\Bigr]=-\sqrt{c_xc_y}\,\frac{\sin(\Xi_x-\Xi_y)}{\sin\pi(\tau_x-\tau_y)}=\mathcal K_{\rm arc}(x,y),
+\]
+the ring chord kernel of Theorem~\ref{thm:fkr-kernel} along the arc between $x$ and $y$ that does not contain the link $(N,1)$, with its minus sign (exactly, for every pair, including pairs on the two sides of the link $(N,1)$).
+\end{lemma}
+\begin{proof}
+With $X=\Xi_x-\Xi_y$, $D=\tau_x-\tau_y$, $\hat\Xi_x-\hat\Xi_y=X+\pi D$, and \eqref{eq:cgr-Pi}: the first term is $\sqrt{c_xc_y}\,\mathrm i\e^{\mathrm iX}/(2\sin\pi D)$, the second its complex conjugate; the sum is
+$\sqrt{c_xc_y}\,\mathrm i(\e^{\mathrm iX}-\e^{-\mathrm iX})/(2\sin\pi D)=-\sqrt{c_xc_y}\sin X/\sin\pi D$. The labelling's lifts are the arc sums $\sum\vartheta_r$, $\frac1S\sum\varpi_r$ over the arc between $y$ and $x$ inside $\{1,\dots,N\}$.
+\end{proof}
+(Only the opposite chirality projection in the left movers reproduces the kernel: with $\Pi_+$ in place of $\Pi_-$ there the sum would be $\sqrt{c_xc_y}\,\mathrm i\,\e^{-\mathrm i\pi D}\cos(X+\pi D)/\sin\pi D$, which is not real. The choice $\mathcal P=\Pi_+\oplus\Pi_-$ is forced by which doublets are filled, Lemma~\ref{lem:cgr-eig}.)
+
+\begin{lemma}[Doublets at the Fermi level]\label{lem:cgr-eig}\classP
+Assume (R1)--(R3). There are $c_*,C,L_0>0$, depending only on the constants of (R1), (R2) and on $C_\gamma$ of Lemma~\ref{lem:fkr-gamma} ($c_*$ may be decreased), such that for $L\ge L_0$ and every $r\in\mathbb Z$ with $|r|\le c_*L^{1/2}$ the following holds.
+Let $E^*_{(r)}$ be the solution near $\mu_F$ of $\Phi(E)=\Phi(\mu_F)-\gamma+(2r+1)\pi$ $(\in2\pi\mathbb Z)$, $\Pi_{(r)}$ the spectral projection of $Y$
+onto the two eigenvalues in $I_{(r)}$ (the doublet of Lemma~\ref{lem:ringlevels}(i) at $E^*_{(r)}$), and $\psi^{(r)}_\pm(n)=\sqrt{c^{(r)}_n}\e^{\pm\mathrm i\Xi^{(r)}_n}$ the vectors of Lemma~\ref{lem:ringlevels}(iv) at $E^*_{(r)}$. Then, uniformly in such $r$:
+\begin{enumerate}
+\item[(a)] $(E^*_{(r)}-\mu_F)S=-(2r+1)\pi+O((1+r^2)L^{-1})$; both eigenvalues of the doublet lie below $\mu_F$ if $r\ge0$ and above if $r<0$, so $P\Pi_{(r)}=\Id_{r\ge0}\Pi_{(r)}$; and $\Pi_{(r)}\Pi_{(s)}=0$ for $r\ne s$;
+\item[(b)] $\|\bar J\mathbf e^\pm_r-\psi^{(r)}_\pm\|\le C(1+r^2)/L$;
+\item[(c)] $\|(1-\Pi_{(r)})\bar J\mathbf e^\pm_r\|\le C(1+r^2)/L$, $\bigl|\|\bar J\mathbf e^\pm_r\|-1\bigr|\le C(1+r^2)/L$, $|\langle\bar J\mathbf e^+_r,\bar J\mathbf e^-_r\rangle|\le C(1+r^2)/L$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $\Phi'=-S$ with $cL\le S\le CL$ and $|\Phi''|=|S'|\le CL$ on $J=[\mu_F-2\delta_1,\mu_F+2\delta_1]$ (\eqref{eq:ringS} of \NF{ring_two_cuts}); so the solution exists, $|E^*_{(r)}-\mu_F|\le C(1+|r|)/L\le Cc_*L^{-1/2}+C/L\le\delta_1$, and Taylor's formula at $\mu_F$ gives
+$-(E^*_{(r)}-\mu_F)S=(2r+1)\pi-\gamma+O(L|E^*_{(r)}-\mu_F|^2)$, which is the claim with $|\gamma|\le C/L$. Its error is $\le C_a(1+r^2)/L\le C_a(c_*^2+L^{-1})\le\frac\pi2$ for $c_*$ small and $L\ge L_0$; as $|2r+1|\ge1$,
+$|E^*_{(r)}-\mu_F|\ge\pi/(2S)\ge c/L$ with the sign of $-(2r+1)$. $E^*_{(r)}$ is a shell centre $E^*_m$ of Lemma~\ref{lem:ringlevels}, whose constants do not depend on $m$: its two eigenvalues are within
+$C\varepsilon_\circ/L\le C/L^2$ of $E^*_{(r)}$, hence on the same side of $\mu_F$. Distinct $r$ give shells at distance $\ge c|r-s|/L\gg L^{-2}$ (Lemma~\ref{lem:ringlevels}(ii)), so the intervals $I_{(r)}$ are disjoint and the spectral projections orthogonal.
+
+(b) \emph{Phase.} With $\partial_E\theta_s=-w_s$: $\partial_E\Xi_x=-\sum_{s\le x}w_s+\frac12w_x=-S\tau_x+\frac12w_0$ exactly (all at $E$), because $S\tau_x=\sum_{s\le x}\frac12(w_{s-1}+w_s)$. Since $|\partial_E(S\tau_x)|\le Cx\le CL$,
+integrating from $\mu_F$ to $E^*_{(r)}$ and using (a),
+\[
+ \Xi^{(r)}_x=\Xi_x+(2r+1)\pi\tau_x+O\bigl((1+r^2)L^{-1}\bigr)\qquad\text{uniformly in }1\le x\le N .
+\]
+Also $c^{(r)}_x=c_x(1+O((1+|r|)L^{-1}))$ ($|\partial_E\log w_x|\le C$, $|\partial_E\log S|\le C$). \emph{Envelope.} $\int_{I_x}\varepsilon_m=|I_x|\varepsilon_m(\tau_x)+O(c_x(1+m^2)L^{-2})=c_x\varepsilon_m(\tau_x)+O(c_x(1+m^2)L^{-1})$
+(midpoint $\tau_x+O(L^{-2})$, $|I_x|=c_x(1+O(L^{-1}))$). Hence $(\bar J\mathbf e^+_r)(x)=\sqrt{c_x}\,\e^{\mathrm i(\hat\Xi_x+2\pi r\tau_x)}+O(\sqrt{c_x}(1+r^2)L^{-1})$ and $\hat\Xi_x+2\pi r\tau_x=\Xi_x+(2r+1)\pi\tau_x$,
+so $(\bar J\mathbf e^+_r)(x)=\psi^{(r)}_+(x)+O(\sqrt{c_x}(1+r^2)L^{-1})$; likewise $(\bar J\mathbf e^-_r)(x)=\sqrt{c_x}\e^{-\mathrm i(\hat\Xi_x+2\pi r\tau_x)}+\dots=\psi^{(r)}_-(x)+\dots$. Summing the squared errors ($\sum c_x=1$) gives (b).
+
+(c) $\psi^{(r)}_\pm\in\operatorname{Ran}\Pi^{\rm WKB}_{(r)}$, so $(1-\Pi_{(r)})\psi^{(r)}_\pm=(\Pi^{\rm WKB}_{(r)}-\Pi_{(r)})\psi^{(r)}_\pm$ has norm $\le C\varepsilon_\circ\le C/L$ by Lemma~\ref{lem:ringlevels}(iv) (uniform in the shell); with (b) this is the first bound.
+Lemma~\ref{lem:ringlevels}(iv) also gives $\|\psi^{(r)}_\pm\|=1$ and $|\langle\psi^{(r)}_+,\psi^{(r)}_-\rangle|\le C/L$; with (b) these are the other two.
+\end{proof}
+The lemma says nothing about the individual eigenvectors of the doublet, which are real standing waves $\sqrt{2c^{(r)}}\cos(\Xi^{(r)}-\vartheta_s)$ with phases $\vartheta_s$ that the method does not determine
+(Lemma~\ref{lem:ringlevels}(iv)); $\bar J\mathbf e^\pm_r$ is a travelling wave, at distance $\approx1$ from each of them (Remark~\ref{rem:cgr-num}[2b]). Only the two-dimensional projection $\Pi_{(r)}$, which is invariant under
+the $U(2)$ rotations of the doublet, enters, and a closed filling contains every doublet near $\mu_F$ entirely or not at all.
+
+\begin{lemma}[Strong intertwining]\label{lem:cgr-strong}\classP
+Along any sequence of rings with (R1)--(R3) and $L\to\infty$, for all $a,a'\in\mathcal H$: $\|(P\bar J-\bar J\mathcal P)a\|\to0$ and $\langle\bar Ja,\bar Ja'\rangle\to\langle a,a'\rangle$.
+\end{lemma}
+\begin{proof}
+Let $|r|\le c_*L^{1/2}$. Then $\mathcal P\mathbf e^\sigma_r=\Id_{r\ge0}\mathbf e^\sigma_r$ and $(P-\Id_{r\ge0})\Pi_{(r)}=0$ by Lemma~\ref{lem:cgr-eig}(a), so by (c)
+\[
+ \|(P\bar J-\bar J\mathcal P)\mathbf e^\sigma_r\|=\|(P-\Id_{r\ge0})(1-\Pi_{(r)})\bar J\mathbf e^\sigma_r\|\le C\,\frac{1+r^2}L .
+\]
+For $|r|,|s|\le c_*L^{1/2}$, $r\ne s$, the vectors $\Pi_{(r)}\bar J\mathbf e^\sigma_r$ and $\Pi_{(s)}\bar J\mathbf e^{\sigma'}_s$ are orthogonal (Lemma~\ref{lem:cgr-eig}(a)), so by (c) $|\langle\bar J\mathbf e^\sigma_r,\bar J\mathbf e^{\sigma'}_s\rangle|\le C(2+r^2+s^2)/L$ ($\|\bar J\|\le2$); and $\langle\bar J\mathbf e^\sigma_r,\bar J\mathbf e^{\sigma'}_r\rangle=\delta_{\sigma\sigma'}+O((1+r^2)/L)$ by (c).
+An element of the span of the $\mathbf e^\sigma_r$ involves finitely many $r$, all with $|r|\le c_*L^{1/2}$ for $L$ large; so both claims hold on this dense span, and for all $a,a'$ since $\|P\bar J-\bar J\mathcal P\|\le4$ and $\|\bar J\|\le2$ (Lemma~\ref{lem:cgr-J}).
+\end{proof}
+(As on the open chain, $\bar J^*\bar J\to1$ only weakly: $\bar J$ sees one number per cell for two envelopes. Only the weak form is used.)
+
+\begin{lemma}[The far-field block]\label{lem:cgr-Z}\classP
+For a separated pair, $Z_{c,L}:=\Id_{\tilde X}\mathcal P\Id_{\tilde Y}$ (the block of the continuum pair $(X^\circ,Y^\circ)$) satisfies $\Id_X\bar JZ_{c,L}\bar J^*\Id_Y=\bar JZ_{c,L}\bar J^*$ and
+\[
+ \|Z-\bar JZ_{c,L}\bar J^*\|_2\le CL^{-1},\qquad\|Z-\bar JZ_{c,L}\bar J^*\|_1\le CL^{-1/2},\qquad\|Z\|_1\le C .
+\]
+$(X^\circ,Y^\circ)$ is a continuum pair with $\delta\ge c\kappa$, and for every $r$ there is $\mathcal F_r$ of rank $\le2Kr$ with $\|Z-\mathcal F_r\|_1\le C(L^{-1/2}+q^r)$.
+\end{lemma}
+\begin{proof}
+Locality is Lemma~\ref{lem:cgr-J}. For $x\in X$, $y\in Y$ the cyclic distance is $\ge\kappa L$ and the steps $\varpi_r/S$ are $\ge c/L$, so $\operatorname{dist}_{\mathbb R/\mathbb Z}(\tau_x,\tau_y)\ge c\kappa$ and the cells are at distance
+$\ge c\kappa-C/L$; $X^\circ$, $Y^\circ$ are unions of at most $K$ arcs (consecutive cells are adjacent). The entry is
+\begin{multline*}
+ (\bar JZ_{c,L}\bar J^*)(x,y) \\
+   =\frac1{\sqrt{c_xc_y}}\sum_{\sigma=\pm}\e^{\mathrm i\sigma(\hat\Xi_x-\hat\Xi_y)}\int_{I_x}\int_{I_y}\Pi_\sigma(u,u')\dd u\dd u'
+ =\sqrt{c_xc_y}\sum_\sigma\e^{\mathrm i\sigma(\hat\Xi_x-\hat\Xi_y)}\Pi_\sigma(\tau_x,\tau_y) \\
+   +O(L^{-2})
+\end{multline*}
+by the midpoint rule ($\Pi_\sigma$ smooth there), and by Lemma~\ref{lem:cgr-K} the main term is $\mathcal K_{\rm arc}(x,y)$ along one of the two arcs.
+By Theorem~\ref{thm:fkr-kernel} (either arc), $|P(x,y)-\mathcal K_{\rm arc}(x,y)|\le C/(Ld_{\rm cyc})\le C/(\kappa L^2)$. So every entry of $Z-\bar JZ_{c,L}\bar J^*$ is $O(L^{-2})$; there are $\le N^2$ of them and the rank is $\le N$, which gives the two bounds.
+Finally $\|\bar JZ_{c,L}\bar J^*\|_1\le4\|Z_{c,L}\|_1\le C$ and $\mathcal F_r=\bar JF_r\bar J^*$ by Lemma~\ref{lem:cgr-cont}(a).
+\end{proof}
+
+\subsubsection{The proof of Theorem~\ref{thm:cgr}}
+\begin{proof}[Proof of Theorem~\ref{thm:cgr}]
+The rings with (R1)--(R3) and their separated pairs form a chiral dictionary class (Definition~C.62) over $(\mathbb R/\mathbb Z\sqcup\mathbb R/\mathbb Z,\mathcal P)$, with $M=2K$, $\delta=c\kappa$, $\varepsilon_L=CL^{-1/2}$: the continuum is
+Lemma~\ref{lem:cgr-cont} (and \eqref{eq:cgr-Pi} is bounded at distance $\ge\delta$), (G1) is Lemmas~\ref{lem:cgr-J} and \ref{lem:cgr-Z}, (G2) Lemma~\ref{lem:cgr-strong}, (G3) Lemma~\ref{lem:cgr-Z}, and (G4) Proposition~B.15 for the real symmetric ring
+matrix $Y$ and $W=\Id_S$, $S$ a union of $m\le2K$ arcs of $\mathbb Z/N$, which has $b\le2m$ boundary links (possibly the link $(N,1)$) and $\operatorname{rank}[Y,W]\le2b$, with $\gamma_F\le CL$ (Lemma~\ref{lem:cgr-gap}).
+Theorem~\ref{thm:cg-abstract} gives (i), (ii), $\|Z\|_1\le C$ and $\|Z\|_2^2=\|Z_{c,L}\|_2^2+o(1)$, and $\|Z_{c,L}\|_2^2$ is the stated integral. In particular the polynomial step holds on rings: Proposition~\ref{prop:cg-poly} applies to sequences of rings with converging arc endpoints, with limit
+$D_c(p)=-2\langle p\rangle\|Z_c^\infty\|_2^2$ for the two-chirality continuum (Lemma~\ref{lem:cgr-cont}(b)).
+
+\emph{Consequences.} The pieces in Proposition~C.40 (ring form) are $X=A_1\cup\dots\cup A_{j}$ and $Y=A_{j+1}$ for the arcs $A_i$ of a $K$-cut configuration (case (II), $K$ even): unions of at most $K/2$ arcs
+at cyclic distance $\ge\kappa L$, i.e.\ separated pairs. So (CG$_h$) holds for every admissible $h$ and (Theorem~\ref{thm:cgr}(i)) for $g_\theta$ uniformly in $|\theta|\le\pi-\eta$; Proposition~\ref{prop:fkr-assembly} (which on a ring needs
+(CG$_h$) alone, no complement step), Theorem~C.41 and the variance Theorem~\ref{thm:fkr-var} give Theorem~C.35(ii)--(iv) for every even $K$ on rings with (R1)--(R3) (Theorem~\ref{thm:fkr-master}).
+\end{proof}
+
+\subsubsection{Remarks}
+\begin{remark}[What the proof uses; the role of the closed shell]\label{rem:cgr-uses}
+(a) From the ring only: Lemma~\ref{lem:ringlevels}(i), (iv) (doublets, and the doublet projections within $C\varepsilon_\circ$ of the WKB plane), the phase lemma $|\gamma|\le C/L$ (Lemma~\ref{lem:fkr-gamma}), the ring chord kernel at cyclic
+distances $\ge\kappa L$ (Theorem~\ref{thm:fkr-kernel}) and the gap $\ge c/L$ (Lemma~\ref{lem:ringfacts}(a)). Lemma~\ref{lem:ringlevels} rests on the Floquet facts (F1), (F2) and the Pr\"ufer monodromy normal form
+(Lemma~\ref{lem:ringmono}); the LG-basis monodromy of Section~\ref{sec:fkr} is used only through Theorem~\ref{thm:fkr-kernel}. No individual eigenvector and no Floquet eigenvector is used.
+(b) \emph{Closed shell.} It enters twice: through Theorem~\ref{thm:fkr-kernel} (Lemma~\ref{lem:cgr-Z}), and through $P\Pi_{(r)}\in\{0,\Pi_{(r)}\}$ in Lemma~\ref{lem:cgr-eig}(a). Open fillings: Proposition~\ref{prop:cgr-open} (the closed shell $n_F-1$ carries the dictionary; the extra mode is a standing wave).
+(c) \emph{(S$_2$) versus (V).} The strong intertwining needs only $\varepsilon_\circ\to0$, so it holds in the full ring class with (V); the far-field block needs Theorem~\ref{thm:fkr-kernel}, which is proved under (S$_2$) only
+(its remark). With a far-field kernel $|P-\mathcal K_{\rm arc}|=o(L^{-1})$ uniformly at distances $\ge\kappa L$ in the class (V), this would give the first input of Lemma~\ref{lem:cgr-Z}, $\|Z-\bar JZ_{c,L}\bar J^*\|_2\le N\max|\cdot|\to0$; the second input, $\|Z\|_1\le C$, would still need its own argument (the entrywise bound gives only $\|\cdot\|_1\le N^{1/2}\|\cdot\|_2=o(L^{1/2})$). Neither is claimed.
+(d) \emph{Rates.} For closed fillings Theorem~C.64 holds on rings (Lemma~\ref{lem:sr-ring}, Proposition~\ref{prop:sr-ring}, $\tilde\varepsilon_a\le CL^{-a/(5/2+a)}$); for open fillings none is claimed. Numerically (Remark~\ref{rem:cgr-num}) the residuals of $g_1$ and $S_1$ decay at least like $L^{-1}$ over $N=200,\dots,1600$ (faster in absolute terms than on the open chain), and the R\'enyi residuals more slowly, of the order $L^{-2/n}$ (Remark~\ref{rem:mkcgstatus}(b)); no exponent is claimed.
+\end{remark}
+
+\begin{proposition}[Open fillings]\label{prop:cgr-open}\classP
+Theorem~\ref{thm:cgr} holds for open fillings: assume (R1), (R2) at the mid-gap level $\mu_c=\frac12(E_{n_F-1}+E_{n_F})$ of the closed filling $n_F-1$ ($N-n_F$ even; (R3) for $n_F-1$), with $P=\Id_{\{1,\dots,n_F\}}(Y)$ the projection onto the $n_F$ lowest levels
+(for a degenerate doublet, any $P=P_{n_F-1}+|\varphi\rangle\langle\varphi|$ with $\varphi$ a real unit vector in the doublet). Then the conclusions (i), (ii) of Theorem~\ref{thm:cgr} hold, uniformly over this class,
+and $\|Z\|_2^2=\int_{X^\circ}\!\int_{Y^\circ}\frac{\dd u\dd u'}{2\sin^2\pi(u-u')}+o(1)$, the value of the closed filling; so (CG$_h$) and the mutual information of Corollary~\ref{cor:cgr-mi} hold unchanged.
+\end{proposition}
+\begin{proof}
+Write $P_c=P_{n_F-1}$ (closed) and build $\bar J$, $\mathcal P$ and the travel-time data at the mid-gap level of $P_c$, so that Lemmas~\ref{lem:cgr-J}--\ref{lem:cgr-Z} hold for $P_c$. Then $P=P_c+|\varphi\rangle\langle\varphi|$ with
+$\varphi$ a real unit vector in $\operatorname{Ran}\Pi_{(-1)}$, the first empty doublet of $P_c$ (Lemma~\ref{lem:cgr-eig}(a)).
+
+\emph{The extra mode.} By Lemma~\ref{lem:cgr-eig}(b), (c) and Lemma~\ref{lem:ringlevels}(iv), $\|\Pi_{(-1)}-\bar J(|\mathbf e^+_{-1}\rangle\langle\mathbf e^+_{-1}|+|\mathbf e^-_{-1}\rangle\langle\mathbf e^-_{-1}|)\bar J^*\|\le C/L$ and
+$\overline{\bar J\mathbf e^+_{-1}}=\bar J\mathbf e^-_{-1}$ exactly ($\hat\Xi$ and the cells are real, so $\bar J$ is real up to the swap of the chiralities). Hence $\varphi=\alpha\bar J\mathbf e^+_{-1}+\beta\bar J\mathbf e^-_{-1}+O(L^{-1})$, and $\varphi=\bar\varphi$ forces
+$\beta=\bar\alpha+O(L^{-1})$, $|\alpha|^2=\frac12+O(L^{-1})$: there is $\vartheta_L\in\mathbb R/2\pi\mathbb Z$ with
+\begin{equation}\label{eq:cgr-open-v}
+ \|\varphi-\bar Jv_{\vartheta_L}\|\le C/L,\qquad v_\vartheta=2^{-1/2}\bigl(\e^{-\mathrm i\vartheta}\mathbf e^+_{-1}+\e^{\mathrm i\vartheta}\mathbf e^-_{-1}\bigr).
+\end{equation}
+\emph{The class.} With $\Pi_\vartheta=\mathcal P+|v_\vartheta\rangle\langle v_\vartheta|$ ($v_\vartheta\perp\operatorname{Ran}\mathcal P$, so $\Pi_\vartheta$ is a projection; $\Pi_\vartheta-\Pi_{\vartheta'}$ has rank $\le2$ and is continuous in trace norm), the rings
+with open fillings form a chiral dictionary class (Remark~\ref{rem:cg-family}) over the family $(\mathbb R/\mathbb Z\sqcup\mathbb R/\mathbb Z,\Pi_\vartheta)$, $\vartheta\in\mathbb R/2\pi\mathbb Z$, with $\vartheta=\vartheta_L$:
+(G1) is unchanged. (G2): $(P\bar J-\bar J\Pi_{\vartheta_L})a=(P_c\bar J-\bar J\mathcal P)a+\varphi\langle\varphi,\bar Ja\rangle-\bar Jv_{\vartheta_L}\langle v_{\vartheta_L},a\rangle$; the first term $\to0$ (Lemma~\ref{lem:cgr-strong}), and by
+\eqref{eq:cgr-open-v} and $\langle\bar Jv,\bar Ja\rangle\to\langle v,a\rangle$ (uniformly for $v$ in the compact set $\{v_\vartheta\}$) so does the rest. (G3): $Z=Z^{\rm cl}+\Id_X|\varphi\rangle\langle\varphi|\Id_Y$ with $Z^{\rm cl}=\Id_XP_c\Id_Y$, and
+$\|\Id_X(|\varphi\rangle\langle\varphi|-\bar J|v\rangle\langle v|\bar J^*)\Id_Y\|_1\le2(1+\|\bar J\|)\|\varphi-\bar Jv_{\vartheta_L}\|\le C/L$, so with Lemma~\ref{lem:cgr-Z} (G3) holds with $\varepsilon_L=CL^{-1/2}$ and
+$Z_{c,L}=\Id_{\tilde X}\Pi_{\vartheta_L}\Id_{\tilde Y}$. (G4): $C_S=\Id_SP\Id_S$ is a rank-one positive perturbation of $C^c_S=\Id_SP_c\Id_S$, so the eigenvalues interlace, $\lambda_k(C^c_S)\le\lambda_k(C_S)\le\lambda_{k+1}(C^c_S)$ (with $\lambda_{|S|+1}(C^c_S):=1$); since
+$f(t)=(t(1-t))^p$ increases on $[0,\frac12]$ and decreases on $[\frac12,1]$, $f(\lambda_k(C_S))\le f(\lambda_{k+1}(C^c_S))$ or $\le f(\lambda_k(C^c_S))$ except for at most one $k$ (the one with $\frac12\in[\lambda_k(C^c_S),\lambda_{k+1}(C^c_S)]$), so
+$\Tr f(C_S)\le\Tr f(C^c_S)+4^{-p}$, and (G4) for $C^c_S$ (proof of Theorem~\ref{thm:cgr}) gives it for $C_S$.
+
+\emph{The continuum.} The kernel of $\Pi_\vartheta$ is that of $\mathcal P$ plus $v_\vartheta(u)\overline{v_\vartheta(u')}$, bounded; and $\Id_{\tilde X}\Pi_\vartheta\Id_{\tilde Y}$ is $Z_c$ plus a rank-one operator, so Lemma~C.45 holds with rank
+$\le Mr+1$. It remains to prove Lemma~C.46 for $\Pi_\vartheta$, with $\|Z'_c\|_2=\|Z_c\|_2$, $Z'_c=\Id_{\tilde X}\Pi_\vartheta\Id_{\tilde Y}$; the polynomial statement then follows from the determinant
+identity exactly as in the proof of Lemma~C.46 (that step uses only that $V_c$ is trace class). By the reduction in that proof the left side of \eqref{eq:cg-cont} for $\Pi_\vartheta$ is $\det(1-R'_XR'_Y)$ on
+$\mathcal K=\operatorname{Ran}\Pi_\vartheta=\operatorname{Ran}\mathcal P\oplus\mathbb Cv$, $R'_S=\gamma G'_S(1+\gamma G'_S)^{-1}$, $G'_S=\Pi_\vartheta\Id_{\tilde S}\Pi_\vartheta$, and
+$1-R'_XR'_Y=(1+\gamma G'_X)^{-1}(1+\gamma G'_{X\cup Y})(1+\gamma G'_Y)^{-1}$. In the decomposition $\mathcal K=\operatorname{Ran}\mathcal P\oplus\mathbb Cv$ write
+$1+\gamma G'_S=D_S(1+D_S^{-1}N_S)$ with $D_S=\operatorname{diag}(A_S,1+\gamma a_S)$, $A_S=1+\gamma\mathcal P\Id_{\tilde S}\mathcal P$, $a_S=\langle v,\Id_{\tilde S}v\rangle=|S^\circ|$, and $N_S$ the off-diagonal part,
+of rank $\le2$ ($b_S=\mathcal P\Id_{\tilde S}v$). All of $A_S$, $1+\gamma a_S$ and $1+\gamma G'_S$ are invertible ($\gamma\notin(-\infty,-1]$). Then
+\[
+ 1-R'_XR'_Y=F_X^{-1}\,\bigl(D_X^{-1}D_{X\cup Y}D_Y^{-1}\bigr)\,\bigl(D_YF_{X\cup Y}F_Y^{-1}D_Y^{-1}\bigr),\qquad F_S=1+D_S^{-1}N_S,
+\]
+and each factor is $1+$trace class: $F_S-1$ has rank $\le2$, and $D_X^{-1}D_{X\cup Y}D_Y^{-1}=\operatorname{diag}\bigl(1-R_XR_Y,\ \frac{1+\gamma a_{X\cup Y}}{(1+\gamma a_X)(1+\gamma a_Y)}\bigr)$ with $1-R_XR_Y$ the operator of Lemma~C.46 for $\mathcal P$
+(the identity \eqref{eq:cg-toep}). Multiplicativity of the Fredholm determinant and $\det F_S=1-\gamma^2\langle b_S,A_S^{-1}b_S\rangle/(1+\gamma a_S)$ give
+\[
+ \det(1-R'_XR'_Y)=\det(1-R_XR_Y)\,\frac{s(X\cup Y)}{s(X)\,s(Y)},\qquad s(S)=1+\gamma a_S-\gamma^2\langle b_S,A_S^{-1}b_S\rangle .
+\]
+$\mathcal P$, $\Id_{\tilde S}$ and $A_S$ are diagonal in the chiralities and $v_\vartheta=2^{-1/2}(\e^{-\mathrm i\vartheta}\mathbf e^+_{-1}+\e^{\mathrm i\vartheta}\mathbf e^-_{-1})$, so the cross-chirality terms of $\langle b_S,A_S^{-1}b_S\rangle$ vanish, $a_S=\frac12(a^+_S+a^-_S)$ and $\langle b_S,A_S^{-1}b_S\rangle=\frac12(\cdots)^++\frac12(\cdots)^-$ ($|\e^{\pm\mathrm i\vartheta}|=1$); since $s$ is affine in these, $s(S)=\frac12(s_+(S)+s_-(S))$, with $s_\sigma(S)$ the same expression for the single mode
+$\mathbf e^\sigma_{-1}$ of chirality $\sigma$. For $\sigma=+$, multiplication by $\e^{2\pi\mathrm iu}$ maps $\operatorname{Ran}\Pi_+\oplus\mathbb C\mathbf e^+_{-1}$ onto $H^2$ and $\mathbf e^+_{-1}$ to the constant $1$, and commutes with $\Id_{\tilde S}$; so
+$1+\gamma(\Pi_++|\mathbf e^+_{-1}\rangle\langle\mathbf e^+_{-1}|)\Id_{\tilde S}(\cdots)$ becomes the Toeplitz operator $T(\phi_S)$, $\phi_S=1+\gamma\Id_{S^\circ}$, and $s_+(S)$ is the Schur complement of its $(0,0)$ entry:
+$s_+(S)=1/[T(\phi_S)^{-1}]_{00}$. For smooth $\phi=\e^{\varsigma}$ with $\varsigma=\log\phi$ (principal branch), $T(\phi)^{-1}=T(\e^{-\varsigma_+})T(\e^{-\varsigma_-})$ (notation of the proof of Lemma~C.46), whose $(0,0)$ entry is
+$\e^{-\varsigma_0}$; approximating $\Id_{S^\circ}$ by $\chi_\epsilon$ as there (the inverses are bounded by $\delta_\gamma^{-1}$ and converge strongly), $[T(\phi_S)^{-1}]_{00}=\exp(-\int\log\phi_S)=(1+\gamma)^{-|S^\circ|}$. The same holds for
+$\sigma=-$ (reflect $u\mapsto-u$, which preserves $|S^\circ|$). Hence $s(S)=(1+\gamma)^{|S^\circ|}$, $s(X\cup Y)=s(X)s(Y)$, and $\det(1-R'_XR'_Y)=\det(1-R_XR_Y)=\exp(-(\log(1+\gamma))^2\|Z_c\|_2^2)$ by Lemma~\ref{lem:cgr-cont}(c).
+Finally $\|Z'_c\|_2^2=\|Z_c\|_2^2+2\operatorname{Re}\langle\Id_{\tilde Y}v,Z_c^*\Id_{\tilde X}v\rangle+|X^\circ||Y^\circ|$, and per chirality $\langle\Id_{\tilde Y}\mathbf e_{-1},\Pi_+\Id_{\tilde X}\mathbf e_{-1}\rangle=\sum_{m\ge1}\hat x_m\overline{\hat y_m}$
+($\hat x$, $\hat y$ the Fourier coefficients of $\Id_{X^\circ}$, $\Id_{Y^\circ}$), whose real part is $-\frac12\hat x_0\hat y_0=-\frac12|X^\circ||Y^\circ|$ because $\sum_m\hat x_m\overline{\hat y_m}=\int\Id_{X^\circ}\Id_{Y^\circ}=0$ and the coefficients of a
+real function satisfy $\hat x_{-m}=\overline{\hat x_m}$; the cross-chirality terms vanish. With the weights $\frac12$ of $v$ and the factor $2$, $2\operatorname{Re}\langle\Id_{\tilde Y}v,Z_c^*\Id_{\tilde X}v\rangle=-|X^\circ||Y^\circ|$, so $\|Z'_c\|_2=\|Z_c\|_2$.
+(Both uses of $a_S=|S^\circ|$ need the diagonal form $\tilde S=S^\circ\sqcup S^\circ$; for pairs with different arcs on the two circles the Schur factor is not multiplicative, which is why Definition~C.62 restricts the continuum pairs to $\mathcal C$.)
+
+Theorem~\ref{thm:cg-abstract} now gives (i), (ii) and $\|Z\|_2^2=\|Z_{c,L}\|_2^2+o(1)=\|\Id_{\tilde X}\mathcal P\Id_{\tilde Y}\|_2^2+o(1)$, the closed-filling value.
+\end{proof}
+
+\begin{remark}[Open fillings]\label{rem:cgr-open}
+Proposition~\ref{prop:cgr-open} extends Theorem~\ref{thm:cgr} to open fillings. For an open filling $n_F$ (so that $n_F-1$ is closed) $P=P_{n_F-1}+|\varphi\rangle\langle\varphi|$, with $\varphi$ one real standing wave $\sqrt{2c}\cos(\Xi^{(-1)}-\vartheta_L)+O(\varepsilon_\circ)$ of the split doublet
+(Lemma~\ref{lem:ringlevels}(iv)), and with a phase $\vartheta_L$ that the method does not determine. Numerical evidence:
+(1) \classN\ The open fillings $n_F\pm1$ of the rings of Remark~\ref{rem:cgr-num} have $D_L(g_1)$ residuals $\le6\cdot10^{-4}$ at $N=400,\dots,1600$, and $1.8$ to $3.0\cdot10^{-4}$ at $N=1600$ ($35$ to $60$ times the closed ones), $D_L(S_1)$ residuals $3.4$ to $5.3\cdot10^{-4}$ at $N=1600$, all small against the cross terms ($0.035$, $0.23$ for profile A),
+with $N\,|\|Z_{\rm open}\|_2^2-\|Z_{\rm closed}\|_2^2|\le0.2$; and for the homogeneous ring with a fixed standing-wave phase the residuals decay, $D_L(g_1)$ like $N^{-0.6}$ and $D_L(S_1)$ like $N^{-1.0}$, $N=400,\dots,6400$
+(in these ring families the phase $\vartheta_L$ varies with $N$ and the inhomogeneous residuals are not monotone). The decay of the open-filling residual is slower for larger $|\theta|$ than for the closed filling; Proposition~\ref{prop:cgr-open} claims no rate.
+\end{remark}
+
+\begin{remark}[Numerical evidence on the rates]\label{rem:cgr-num}\classN{}
+Exact diagonalisation in double precision. Ring (profile A) $a=1+0.2\cos2\pi x$, $b=0.3\sin2\pi x$, closed filling, $\mu_F$ mid-gap, $N=200,400,800,1600$.
+Residual of Theorem~\ref{thm:cgr}, $|D_L(f)+2\langle f\rangle\|Z\|_2^2|$: two arcs $X=(0.1,0.3)N$, $Y=(0.5,0.8)N$ ($\|Z\|_2^2=0.035$), $g_1$: $1.1\cdot10^{-4},4.4,1.7,0.61\cdot10^{-5}$; $S_1$ (cross term $0.23$): $5.7\cdot10^{-5},1.7,0.37,0.099\cdot10^{-5}$;
+three arcs: $g_1$ $1.1\cdot10^{-4}\to7.3\cdot10^{-6}$, $S_1$ $8.2\cdot10^{-5}\to1.3\cdot10^{-6}$; across the link $(N,1)$: $g_1$ $1.2\cdot10^{-4}\to8.4\cdot10^{-6}$ (root mean square over six cut shifts).
+The R\'enyi residuals are not part of this check; their slow decay, consistent with $L^{-2/n}$ on a ring, is Remark~\ref{rem:mkcgstatus}(b).
+\end{remark}

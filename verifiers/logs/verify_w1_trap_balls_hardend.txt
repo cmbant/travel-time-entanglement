@@ -1,0 +1,30 @@
+hard end class: 177 channels, d = 2, 3, nmax = 200, ..., 3200, K from 40 to 1121, khat from 0.00 to 30.0
+[A] exact algebra of the hard end
+PASS sympy: 4p(p+alpha) - (2p+alpha-u0)^2 = 4 u0 (p - khat), khat = (u0-alpha)^2/(4 u0)
+PASS sympy: c_0'(p) = (alpha^2 - u0 (2p+alpha))/(4 (p(p+alpha))^(3/2)), c_0 = cos of the classical angle, sin^2 = u0 (p-khat)/(p(p+alpha)); max difference 0.0e+00 at 3 points
+PASS lem:tbe-disc: Omega^2 (4 a_i a_{i-1} - b_i^2) = 64 u0 y^2 (p - khat) - 64 y^2 p(p+alpha) eps_i - 16 Pi_i, 0 <= eps_i <= 1/(2p^2) (all i, all channels): relative error 1.9e-15, max 2 p^2 eps = 0.322
+PASS regime II (khat >= 1): a_i = 4K sqrt(alpha khat) a_s(i/khat), b_i = 4K sqrt(alpha khat) b_s(i/khat, 1/khat) (error 8.9e-16); D_0 = (4 u0/alpha)(1 - khat t/K)^2 (t - 1) (8.9e-15); Omega s_0 D_0^(-1/2) = 1/(y sqrt(1 - y/Jt)), y = K - khat t, so Omega s_0 khat D_0^(-1/2) dt = dy/(y sqrt(1 - y/Jt)) (relative 8.2e-13)
+PASS control: the turning point khat -> 1.1 khat in the main term of lem:tbe-disc is rejected (relative error up to 2.7e-02, against 1e-11)
+[B] lem:tbe-stretch: the block between 3 khat and the regular side
+PASS lem:tbe-stretch (S1): theta_i in [1.06, 2.46] subset [0.6, pi - 0.6] and r_i in [0.992, 0.998] for nu <= i <= K - J', |x| <= 3, nu = ceil(3 max(khat, 10))
+PASS lem:tbe-stretch (S2): e_i = |theta_i - theta_{i-1}| + |r_i - r_{i-1}| <= 0.61 / i and d_i + |dr_i| <= 1.21 / i^2
+PASS discriminant: |4a_i a_{i-1} - b_i^2 - y^2 (1 - y/Jt)| / (y^2 (1 - y/Jt)) <= 0.33 p^-2 on the stretch; the additive error is <= 1.4 on the regular side j <= J' but up to 5.6 on the stretch (so lem:tbe-reg(a) does not extend)
+PASS control: the regular-side form e_j <= C (j^-2 + 1/K) fails on the stretch: max e_j K grows with K (d = 2, khat = 1: K = [561, 1121], e K = ['4.1', '7.0']), as 1/i not 1/K
+PASS flux N_nu = N_J' (1 + O(1/nu)): nu |N_nu/N_J' - 1| <= 0.88; stretch mass = N_J' [I(J'+1/2) - I(K-nu+1/2) + O((E_F nu)^(-1/2))]: error x sqrt(E_F nu) <= 3.00
+[C] lem:tbe-turn at the hard end: lambda_D, regime II mass, regime III compactness
+PASS lambda_D(x) = log((1+q)/(1-q)) + O(K^(-1/3)), |x| <= 3, khat in [0, 30]: max error x K^(1/3) = 0.382; max error 0.1072 for K < 120, 0.0094 for K >= 400 (708 values)
+PASS control (Dirichlet end, lambda_* = 0): lambda_D >= 0.57 over the class
+PASS regime II (khat >= 10; 17 channels): mass of the sites i < 3 khat / flux = I(K - 3 khat) + O(khat^(1/6) E_F^(-1/2)): max error x sqrt(E_F) = 0.69
+PASS controls: no turning end (I = 0) gives mass x sqrt(E_F) >= 15.1; turning point khat -> 1.2 khat: mean error x sqrt(E_F) 0.89 against 0.19
+PASS regime III (khat < 10): the unit-flux vectors |Psi_i| (i <= 30) are comparable to sqrt(flux) with a constant depending only on khat (max over the class 51139; for each (khat, sign of u0 - alpha) the values over nmax, d agree within a factor 1.45); mass of the sites i < 30 / flux <= 52.9 E_F^(-1/2)
+[D]/[E] (CAL), (CH), envelope and corner kernel on the hard end
+   Jt max|lambda - nu|: 0.107; Jt max spacing err: 1.45; Jt max offset err: 5.22; max |[A,C]| = 3.6e-12
+PASS exact commutant [Ahat, C~] = 0 (prop:tb-comm(iv)) on the hard end, max 3.6e-12
+PASS (CAL)(ii): Jt max_{|x_r| <= 1.5} |lambda_r - nu(2 pi x_r)| = 0.107 <= 0.5 over 177 channels (khat from 0 to 30)
+PASS control Omega -> 1.1 Omega (Jt >= 60): mean calibration error 0.0205 against 0.00043
+PASS (CAL)(i): Jt max|(G(x_{r+1}) - G(x_r))/pi - 1| = 1.45, Jt max dist(G(x_r)/pi + Tr C + 1/2, Z) = 5.22 (|x_r| <= 2.5)
+PASS controls (Jt >= 60): mean offset error 0.009; LF -> 1.25 LF: 0.169; turning mass dropped, LF -> LF (1-q)/(1+q): 0.482
+PASS (CH): max |S_l - (log LF_l/6 + E_1)| = 0.0037 over the hard end (mean 0.0008); control LF -> 1.25 LF: mean 0.0372
+PASS (E'), (M'), tail: max|Psi_n|/min|Psi_n| on [n_1, J'] <= 4.49; sum_{j>J'} u_j^2/|Psi_{n_1}|^2 and the mass on non-bulk levels <= 6.72 (|x| <= 1.5)
+PASS lem:tbe-kernel: off-diagonal |C~_{jj'} - P_arc| K/N_1 <= 0.12; diagonal |C_nn - (1 - 2 phi/pi)| <= 0.14 N_1/K; ||block - P_arc||/(N_1^2/K) <= 0.05 (N_1 = sqrt K)
+RESULT=PASS
