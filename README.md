@@ -60,11 +60,13 @@ The companion uses only standard packages; no RevTeX is needed.
 If you use this work, please cite the paper and this repository:
 
 ```bibtex
-@article{Lewis_travel_time_entanglement,
-  author  = {Lewis, Antony},
-  title   = {Travel-time entanglement Hamiltonian and entanglement spectrum of one-dimensional inhomogeneous Fermi gases},
-  url     = "https://hexagonmath.org/2612.00804v1",
-  year    = {2026}
+@misc{hexagon:2612.00804v1,
+  author       = {Lewis, Antony},
+  title        = {Travel-time entanglement Hamiltonian and entanglement spectrum of one-dimensional inhomogeneous Fermi gases},
+  key          = {hexagon:2612.00804v1},
+  howpublished = {Hexagon preprint hexagon:2612.00804v1},
+  url          = {https://hexagonmath.org/2612.00804v1},
+  year         = {2026}
 }
 
 @software{Lewis_travel_time_entanglement_companion,
